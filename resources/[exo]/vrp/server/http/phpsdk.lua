@@ -216,8 +216,8 @@ function phpSDKKickPlayer(adminId, targetId, reason)
 	local targetName = Account.getNameFromId(targetId)
 
 	Admin:getSingleton():sendShortMessage(_("%s hat %s gekickt! Grund: %s", nil, adminName, targetName, reason))
-	outputChatBox("Der Spieler "..targetName.." wurde von "..adminName.." gekickt!",root, 200, 0, 0)
-	outputChatBox("Grund: "..reason,root, 200, 0, 0)
+	outputChatBox(targetName.." oyundan atıldı, atan: "..adminName,root, 200, 0, 0)
+	outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 
 	if isElement(admin) then
 		kickPlayer(target, admin, reason)

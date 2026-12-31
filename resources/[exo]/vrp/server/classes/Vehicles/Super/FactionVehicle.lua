@@ -304,7 +304,7 @@ end
 function FactionVehicle:respawn(force, ignoreCooldown)
     local vehicleType = self:getVehicleType()
 	if vehicleType ~= VehicleType.Plane and vehicleType ~= VehicleType.Helicopter and vehicleType ~= VehicleType.Boat and self:getHealth() <= 310 and not force then
-		self:getFaction():sendShortMessage("Fahrzeug-respawn ["..self.getNameFromModel(self:getModel()).."] ist fehlgeschlagen!\nFahrzeug muss zuerst repariert werden!")
+		self:getFaction():sendShortMessage("Araç yerine döndürülemedi ["..self.getNameFromModel(self:getModel()).."]!\nÖnce araç onarılmalı!")
 		return false
 	end
 

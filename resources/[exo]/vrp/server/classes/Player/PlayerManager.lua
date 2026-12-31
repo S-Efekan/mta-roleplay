@@ -203,7 +203,7 @@ function PlayerManager:Event_OnDeathPedWasted( pPed )
 		if pPed and isElement(pPed) then
 			local owner = pPed.m_ExecutedPlayer
 			if owner then
-				client:meChat(true, "setzte "..getPlayerName(owner).." ein Ende!")
+				client:meChat(true, getPlayerName(owner).." adlı kişinin hayatına son verdi!")
 				setElementData(pPed, "NPC:isDyingPed", false)
 				owner:dropReviveWeapons()
 				owner:dropReviveMoney()

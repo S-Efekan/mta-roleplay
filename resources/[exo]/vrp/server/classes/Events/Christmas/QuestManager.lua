@@ -248,7 +248,7 @@ function QuestManager:stopQuest()
 end
 
 function QuestManager:onShortMessageClick()
-	QuestionBox:new(client, "Möchtest du die Quest "..self.m_CurrentQuest.m_Name.." abbrechen? Du kannst diesen jederzeit wieder starten.",
+	QuestionBox:new(client, self.m_CurrentQuest.m_Name.." görevini bırakmak istiyor musun? İstediğin zaman yeniden başlatabilirsin.",
 	function()
 		self:endQuestForPlayer(client)
 	end,

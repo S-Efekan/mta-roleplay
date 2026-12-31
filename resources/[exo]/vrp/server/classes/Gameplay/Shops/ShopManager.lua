@@ -423,7 +423,7 @@ function ShopManager:deposit(amount, shopId)
 		end
 
 		client:transferMoney(shop.m_BankAccount, amount, "Shop-Einlage", "Shop", "Deposit")
-		shop.m_Owner:addLog(client, "Kasse", "hat "..toMoneyString(amount).." in die Shop-Kasse gelegt! ("..shop:getName()..")")
+		shop.m_Owner:addLog(client, "Kasse", toMoneyString(amount).." dükkân kasasına koydu! ("..shop:getName()..")")
 		shop:refreshBankGui(client)
 	else
 		client:sendError(_("Internal Error! Shop not found!", client))
@@ -447,7 +447,7 @@ function ShopManager:withdraw(amount, shopId)
 		end
 
 		shop.m_BankAccount:transferMoney(client, amount, "Shop-Auslage", "Shop", "Deposit")
-		shop.m_Owner:addLog(client, "Kasse", "hat "..toMoneyString(amount).." aus der Shop-Kasse genommen! ("..shop:getName()..")")
+		shop.m_Owner:addLog(client, "Kasse", toMoneyString(amount).." dükkân kasasından aldı! ("..shop:getName()..")")
 		shop:refreshBankGui(client)
 	else
 		client:sendError(_("Internal Error! Shop not found!", client))

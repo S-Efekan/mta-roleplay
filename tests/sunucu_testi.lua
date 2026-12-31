@@ -107,6 +107,20 @@ local function run()
 		manager.sendInfosToClient = realInfo
 		QuestionBox, Group.create, Account.loginSuccess = real.questionBox, real.create, real.loginSuccess
 		getDistanceBetweenPoints3D, getElementsByType, isElement = real.distance, real.getElementsByType, real.isElement
+		-- giriş sinematiği: karakter başına bir kez açılır
+		local once = client
+		client = fake("tanitim", 0, 0, 0)
+		function client:getId() return 999999 end
+		sql:queryExec("DELETE FROM ??_character WHERE Id = 999999", sql:getPrefix())
+		sql:queryExec("INSERT INTO ??_character (Id) VALUES (999999)", sql:getPrefix())
+		local sinematik = GirisSinematigi:getSingleton()
+		sinematik:sor()
+		check("yeni karakter tanıtımı izlememiş", client.last[1] == "giris:durum" and client.last[2] == false)
+		sinematik:bitti()
+		sinematik:sor()
+		check("izleyince bir daha açılmaz", client.last[2] == true)
+		sql:queryExec("DELETE FROM ??_character WHERE Id = 999999", sql:getPrefix())
+		client = once
 		outputServerLog("[TEST] bitti")
 	end, 9000, 1)
 end

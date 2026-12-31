@@ -6,17 +6,29 @@ local function check(name, ok)
 	outputServerLog((ok and "[TEST] ok   " or "[TEST] HATA ") .. name)
 end
 
-local gercek = {isElement = isElement, getElementPosition = getElementPosition, getElementsByType = getElementsByType, getTickCount = getTickCount}
+local gercek = {isElement = isElement, getElementPosition = getElementPosition, getElementsByType = getElementsByType, getTickCount = getTickCount,
+	instanceof = instanceof, takeAllWeapons = takeAllWeapons}
+local rutbe = Faction.getPlayerRank
 local kisiler, ilerleme, sahte = {}, 0, {}
 
 local function sahteKur()
 	isElement = function(e) if e ~= nil and sahte[e] then return true end return gercek.isElement(e) end
 	getElementPosition = function(e) if e ~= nil and sahte[e] then return e.yer.x, e.yer.y, e.yer.z end return gercek.getElementPosition(e) end
 	getElementsByType = function(t, ...) if t == "player" then return kisiler end return gercek.getElementsByType(t, ...) end
+	Faction.getPlayerRank = function(self, p) return rutbe(self, type(p) == "table" and p:getId() or p) end
+	takeAllWeapons = function() end
+	instanceof = function(e, ...)
+		local s = e ~= nil and sahte[e]
+		if s then sahte[e] = nil end
+		local sonuc = gercek.instanceof(e, ...)
+		if s then sahte[e] = true end
+		return sonuc
+	end
 	getTickCount = function() return gercek.getTickCount() + ilerleme end
 end
 
 local function sahteBitir()
+	Faction.getPlayerRank = rutbe
 	for ad, fn in pairs(gercek) do _G[ad] = fn end
 end
 
@@ -41,6 +53,7 @@ local function oyuncu(id)
 	p.m_HasDrivingLicense = true
 	p.isActive, p.isLoggedIn, p.isDead = function() return true end, function() return true end, function() return false end
 	p.getPosition, p.getInterior, p.getDimension = function(self) return self.yer end, function() return 0 end, function() return 0 end
+	p.setCorrectSkin, p.setFactionDuty = function() end, function(self, d) self.gorevde = d end
 	p.setPosition, p.setInterior, p.setDimension = function(self, v) self.yer = v end, function() end, function() end
 	p.getData, p.setData = function(self, k) return self.veri[k] end, function(self, k, v) self.veri[k] = v end
 	p.setPrivateSync = function(self, k, v) self.veri[k] = v end
@@ -172,7 +185,7 @@ adim("akademi ve staj", function()
 	check("varınca parmak izi açılır", p.m_DevletMinigame and p.m_DevletMinigame.tur == "parmakizi")
 	ilerleme = ilerleme + 5000
 	gonder(p, "devletMinigameBitti", p.m_DevletMinigame.no, p.m_DevletMinigame.cevap)
-	check(("ihbar primi ödendi (%d $)"):format(p:getBankMoney() - once), p:getBankMoney() > once and not p.m_DevletGorev and not p.m_DevletRota)
+	check(("ihbar primi ödendi (%d $): %s"):format(p:getBankMoney() - once, tostring(p.mesaj)), p:getBankMoney() > once and not p.m_DevletGorev and not p.m_DevletRota)
 	check("XP geldi", p:getJobXP("polis") >= 10)
 	DevletGorev.ac(p)
 	bas(p, "al", "devriye")
@@ -217,8 +230,9 @@ adim("akademi ve staj", function()
 	check("çalıntı kaydı", PoliceComputer.isStolen(1))
 	PoliceComputer.setStolen(1, false)
 	check("çalıntı silindi", not PoliceComputer.isStolen(1))
+	DatabasePlayer.Map[910002] = nil		-- çevrimdışı atılma
 	f:removePlayer(910002)
-	check("ayrılma zamanı", StateCareer.getLeftAt(910002) ~= nil and not p:isStateEmployee())
+	check("ayrılma zamanı", StateCareer.getLeftAt(910002) ~= nil and not f:getPlayerRank(910002))
 end)
 
 adim("hâkim ve hapis", function()

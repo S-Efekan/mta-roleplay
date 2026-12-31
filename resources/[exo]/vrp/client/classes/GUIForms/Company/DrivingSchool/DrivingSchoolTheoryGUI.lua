@@ -91,7 +91,7 @@ function DrivingSchoolTheoryGUI:nextQuestion()
 		self.m_QuestionButtons = {	}
 		self.m_QuestionCounter = self.m_QuestionCounter + 1
 		local question = QUESTIONS[randomInt][1]
-		self.m_QuestionPoints = GUILabel:new( self.m_Width*0.025, self.m_Height*0.15, 50, 2, QUESTIONS[randomInt][6].." Punkte" ,self.m_Window):setFont(VRPFont(22))
+		self.m_QuestionPoints = GUILabel:new( self.m_Width*0.025, self.m_Height*0.15, 50, 2, QUESTIONS[randomInt][6].." puan" ,self.m_Window):setFont(VRPFont(22))
 		self.m_QuestionPoints:setAlignX( "left" )
 		self.m_QuestionPoints:setAlignY( "top" )
 		self.m_QuestionText = GUILabel:new( self.m_Width*0.05, self.m_Height*0.2, self.m_Width*0.9, 28, self.m_QuestionCounter..". "..question ,self.m_Window):setFont(VRPFont(28))
@@ -117,14 +117,14 @@ function DrivingSchoolTheoryGUI:showResult()
 		self.m_RBGroup:delete()
 	end
 	if self.m_ErrPoints <= 10 then
-		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Glückwunsch, Bestanden! Fehlerpunkte:".." "..self.m_ErrPoints,self):setFont(VRPFont(30))
+		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Tebrikler, geçtin! Hata puanı:".." "..self.m_ErrPoints,self):setFont(VRPFont(30))
 		self.m_ResultText:setAlignX( "center" )
 		self.m_ResultText:setAlignY( "center" )
 		self.m_ResultText:setColor(Color.Green)
 		triggerServerEvent("drivingSchoolPassTheory",localPlayer, true)
 		self.m_Success = true
 	else
-		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Sie sind durchgefallen! Fehlerpunkte:".." "..self.m_ErrPoints,self ):setFont(VRPFont(30))
+		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Kaldın! Hata puanı:".." "..self.m_ErrPoints,self ):setFont(VRPFont(30))
 		self.m_ResultText:setAlignX( "center" )
 		self.m_ResultText:setAlignY( "center" )
 		self.m_ResultText:setColor(Color.Red)

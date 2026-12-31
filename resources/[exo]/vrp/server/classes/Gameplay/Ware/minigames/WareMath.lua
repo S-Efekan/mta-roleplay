@@ -42,13 +42,13 @@ function WareMath:onChat(player, text, type)
 		if not self.m_WrongPlayers[player] then
 			self.m_Super:addPlayerToWinners(player)
 			self.m_Winners[player] = true
-			outputChatBox("#ffffffDeine Antwort: "..tonumber(text).." #00ff00Richtig!", player, 0, 255, 0, true)
+			outputChatBox("#ffffffCevabın: "..tonumber(text).." #00ff00Richtig!", player, 0, 255, 0, true)
 		end
 	else
 		if not self.m_Winners[player] then
 			self.m_WrongPlayers[player] = true
 			player:triggerEvent("onClientWareFail")
-			outputChatBox("#ffffffDeine Antwort: "..text.." #ff0000Falsch! #00ff00(Richtig wäre: "..self.m_RightAnswer..")", player, 255, 0, 0, true)
+			outputChatBox("#ffffffCevabın: "..text.." #ff0000Yanlış! #00ff00(Doğrusu: "..self.m_RightAnswer..")", player, 255, 0, 0, true)
 		end
 	end
 	return true

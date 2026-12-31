@@ -128,11 +128,11 @@ function House:toggleLockState( player )
 	end
 
 	self.m_LockStatus = not self.m_LockStatus
-	local info = "aufgeschlossen"
+	local info = "açık"
 	if self.m_LockStatus then
-		info = "abgeschlossen"
+		info = "kilitli"
 	end
-	player:sendInfo("Das Haus wurde "..info.."!")
+	player:sendInfo("Ev artık "..info.."!")
 	self:showGUI(player)
 end
 
@@ -625,7 +625,7 @@ function House:giveRobItem( player )
 		if group and self.m_RobGroup then
 			if group == self.m_RobGroup then
 				local item = GroupHouseRob:getSingleton():getRandomItem()
-				player:meChat(true, "entdeckt etwas und versucht es einzustecken. (("..item.."))")
+				player:meChat(true, "bir şey fark edip cebine atmaya çalışıyor. (("..item.."))")
 				player:getInventory():giveItem("Diebesgut",1)
 			end
 		end

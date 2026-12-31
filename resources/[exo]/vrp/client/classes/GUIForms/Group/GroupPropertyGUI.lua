@@ -64,8 +64,8 @@ function GroupPropertyGUI:constructor( tObj )
 	self.m_TabInfo = tabInfo
 	GUILabel:new(self.m_Width*0, self.m_Height*0.1, self.m_Width, self.m_Height*0.10, string.upper(self.m_PropertyTable.m_Name), tabInfo):setFont(VRPFont(self.m_Height*0.12)):setAlignX("center")
 	GUIRectangle:new(self.m_Width*0.1, self.m_Height*0.23, self.m_Width*0.8, self.m_Height*0.01, tocolor(255,255,255,255),tabInfo)
-	GUILabel:new(self.m_Width*0.1, self.m_Height*0.24, self.m_Width*0.65, self.m_Height*0.10, "Kaufpreis: "..self.m_PropertyTable.m_Price.."$", tabInfo):setFont(VRPFont(self.m_Height*0.08))
-	GUILabel:new(self.m_Width*0.1, self.m_Height*0.36, self.m_Width*0.65, self.m_Height*0.10, "Verkaufpreis (System): "..math.floor(self.m_PropertyTable.m_Price*0.66).."$", tabInfo):setFont(VRPFont(self.m_Height*0.08))
+	GUILabel:new(self.m_Width*0.1, self.m_Height*0.24, self.m_Width*0.65, self.m_Height*0.10, "Alış fiyatı: "..self.m_PropertyTable.m_Price.."$", tabInfo):setFont(VRPFont(self.m_Height*0.08))
+	GUILabel:new(self.m_Width*0.1, self.m_Height*0.36, self.m_Width*0.65, self.m_Height*0.10, "Satış fiyatı (sistem): "..math.floor(self.m_PropertyTable.m_Price*0.66).."$", tabInfo):setFont(VRPFont(self.m_Height*0.08))
 	GUILabel:new(self.m_Width*0.1, self.m_Height*0.48, self.m_Width*0.65, self.m_Height*0.10, "Lage: "..getZoneName(tObj.m_CamMatrix[1],tObj.m_CamMatrix[2],tObj.m_CamMatrix[3]), tabInfo):setFont(VRPFont(self.m_Height*0.08))
 
 	addEventHandler("sendGroupKeyList", root, function(tList, tChangeList)

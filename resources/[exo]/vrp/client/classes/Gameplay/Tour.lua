@@ -10,16 +10,20 @@ Tour = inherit(Singleton)
 
 function Tour:constructor()
   self.m_Active = false
-  if core:get("Tour", "done", false) == false then
-    QuestionBox:new(
-      _("Möchtest du eine Server-Tour starten? Nach Abschluss erhälst du Erfahrung und eine kleine Belohnung! (Wenn der Mauszeiger nicht aktiv ist, drücke 'B')"),
-      function() triggerServerEvent("tourStart", localPlayer) end, function() InfoBox:new("Du kannst die Tour jederzeit unter F2 -> Einstellungen erneut starten!") core:set("Tour", "done", true) end)
-  end
   addRemoteEvents{"tourShow", "tourStop"}
   addEventHandler("tourShow", root, bind(self.show, self))
   addEventHandler("tourStop", root, bind(self.stop, self))
 
   self.m_updateArrow = bind(self.updateArrow, self)
+end
+
+-- Giriş sinematiği bitince (ya da daha önce izlendiyse girişte) sorulur
+function Tour:sor()
+  if core:get("Tour", "done", false) == false then
+    QuestionBox:new(
+      _("Möchtest du eine Server-Tour starten? Nach Abschluss erhälst du Erfahrung und eine kleine Belohnung! (Wenn der Mauszeiger nicht aktiv ist, drücke 'B')"),
+      function() triggerServerEvent("tourStart", localPlayer) end, function() InfoBox:new("Du kannst die Tour jederzeit unter F2 -> Einstellungen erneut starten!") core:set("Tour", "done", true) end)
+  end
 end
 
 function Tour:stop()
