@@ -610,7 +610,7 @@ function GroupManager:Event_SaveRank(rank,name,loan)
 		end
 
 		group:saveRankSettings()
-		client:sendInfo(_("Die Einstellungen für Rang "..rank.." wurden gespeichert!", client))
+		client:sendInfo(_(rank..". rütbenin ayarları kaydedildi!", client))
 		group:addLog(client, "Gang/Firma", rank..". rütbenin ayarlarını değiştirdi!")
 		group:updateRankNameSync()
 		self:sendInfosToClient(client)

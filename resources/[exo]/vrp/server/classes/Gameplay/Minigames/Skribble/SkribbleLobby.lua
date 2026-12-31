@@ -153,7 +153,7 @@ function SkribbleLobby:setState(state)
 				data.queued = true
 			end
 
-			self:showInfoText("Runde " .. self.m_CurrentRound)
+			self:showInfoText("Tur " .. self.m_CurrentRound)
 
 			self.m_StartRoundTimer = setTimer(
 				function()
@@ -242,7 +242,7 @@ function SkribbleLobby:addPlayer(player)
 	end
 
 	if self:isState("idle") and playerCount > 1 and not isTimer(self.m_StartRoundTimer) then
-		self:showInfoText("Runde " .. self.m_CurrentRound)
+		self:showInfoText("Tur " .. self.m_CurrentRound)
 
 		self.m_StartRoundTimer = setTimer(
 			function()

@@ -61,7 +61,7 @@ end
 
 function TSConnect:sendMoveRequest(player, targetChannel, text)
 	if player.m_TeamspeakId then
-		text = text or "Klicke hier um in den Channel \""..targetChannel.."\" gemoved zu werden!"
+		text = text or "\""..targetChannel.."\" kanalına geçmek için buraya tıkla!"
 		player:sendShortMessage(text, self.m_SMTitle, self.m_SMColor, 10000, "acceptMoveRequest", "deleteMoveRequest")
 		self.m_MoveRequests[player] = targetChannel
 	end

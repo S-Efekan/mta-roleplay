@@ -634,7 +634,7 @@ function FactionState:Event_CuffSuccess( target )
 					toggleControl(target, "action", false)
 					target:setStateCuffed(true)
 					setPedWalkingStyle(target, 123)
-					source:meChat(true,"legt "..target:getName().." Handschellen an!")
+					source:meChat(true,target:getName().." kişisine kelepçe takıyor!")
 					source:triggerEvent("CountdownStop", "Gefesselt in", 10)
 					target:triggerEvent("CountdownStop", "Gefesselt in", 10)
 					target:triggerEvent("updateCuffImage", true)
@@ -1413,7 +1413,7 @@ function FactionState:freePlayer(player, prisonBreak)
 	if prisonBreak then
 		Hapis.firar(player)
 		player:sendShortMessage("Du bist aus dem Gefängnis ausgebrochen!")
-		self:sendShortMessage(player:getName().." ist aus dem Gefängnis ausgebrochen!")
+		self:sendShortMessage(player:getName().." hapishaneden kaçtı!")
 		player:setWanteds(math.max(4, player:getWanteds()))
 	else
 

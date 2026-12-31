@@ -147,8 +147,6 @@ function CustomModelManager:constructor()
 
 
 	--pickups
-	self:loadImportTXD("files/models/pickups/exo_logo.txd", 2836)
-	self:loadImportDFF("files/models/pickups/exo_logo.dff", 2836)
 	self:loadImportTXD("files/models/pickups/arrow.txd", 1868)
 	self:loadImportDFF("files/models/pickups/arrow.dff", 1868)
 

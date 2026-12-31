@@ -64,7 +64,7 @@ function WearableShirt:use(player, itemId, bag, place, itemName)
 		exports.bone_attach:attachElementToBone(obj, player, 3, 0, yOffset, zOffset, rotX , rotY, rotZ)
 		player.m_Shirt = obj
 		player.m_IsWearingShirt = itemName
-		player:meChat(true, "zieht "..objName.." an!")
+		player:meChat(true, turkce(objName).." takıyor!")
 		setElementData(player,"CanWeaponBeConcealed",bIsConceal)
 		if bConcealOutput then
 			player:meChat(true, "birkaç silah saklıyor ("..objName..")!")
@@ -83,7 +83,7 @@ function WearableShirt:use(player, itemId, bag, place, itemName)
 		self.m_Shirts[player] = nil
 		player.m_IsWearingShirt = false
 		player.m_Shirt = false
-		player:meChat(true, "setzt "..WearableShirt.objectTable[itemName][8].." ab!")
+		player:meChat(true, turkce(WearableShirt.objectTable[itemName][8]).." çıkarıyor!")
 		setElementData(player,"CanWeaponBeConcealed",false)
 		triggerEvent("WeaponAttach:unconcealWeapons", player)
 	else --// else the player must have clicked on another Shirt otherwise this instance of the class would have not been called
@@ -129,7 +129,7 @@ function WearableShirt:use(player, itemId, bag, place, itemName)
 		exports.bone_attach:attachElementToBone(obj, player, 3, 0, yOffset, zOffset, rotX, rotY, rotZ)
 		player.m_Shirt = obj
 		player.m_IsWearingShirt = itemName
-		player:meChat(true, "zieht "..objName.." an!")
+		player:meChat(true, turkce(objName).." takıyor!")
 	end
 end
 
@@ -138,7 +138,7 @@ function WearableShirt:destroyShirt(player)
 	self.m_Shirts[player] = nil
 	player.m_IsWearingShirt = false
 	player.m_Shirt = false
-	player:meChat(true, "setzt "..WearableShirt.objectTable[itemName][8].." ab!")
+	player:meChat(true, turkce(WearableShirt.objectTable[itemName][8]).." çıkarıyor!")
 	setElementData(player,"CanWeaponBeConcealed",false)
 	triggerEvent("WeaponAttach:unconcealWeapons", player)
 end

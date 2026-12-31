@@ -249,7 +249,7 @@ factionRankNames[8] = {
 [2] = "Dealer",
 [3] = "Smoker",
 [4] = "Homie",
-[5] = "OG.Nigga",
+[5] = "OG",
 [6] = "Big Boss"
 }
 factionColors[8] = {["r"] = 200,["g"] = 20,["b"] = 255}

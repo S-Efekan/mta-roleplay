@@ -211,6 +211,7 @@ adim("telefon", function()
 	p.vehicle, p.getData = nil, function() return nil end
 	p.getJailTime, p.getRemainingPrisonTime = function() return 0 end, function() return 0 end
 	bekle(2000)
+	p.position = p.yer
 	gonder(p, "telefon:taksi", {x = 1500, y = -1700})
 	local o = p.olay["telefon:taksionay"]
 	check("durak taksisi fiyat sorar: " .. tostring(o and o[1].yer) .. " " .. tostring(o and o[1].ucret), o and o[1].ucret > 0)
@@ -221,6 +222,56 @@ adim("telefon", function()
 	t:haber("Deneme haberi")
 	check("haber listede", t.m_Haberler[1].metin == "Deneme haberi")
 	table.remove(t.m_Haberler, 1)
+end)
+
+adim("durak taksisi", function()
+	local p = oyuncu(920011)
+	p.vehicle, p.getData = nil, function() return nil end
+	p.isDead = function() return false end
+	local eskiBlip, eskiBin, eskiTimer = Blip.new, warpPedIntoVehicle, setTimer
+	p.yer = Vector3(1480, -1740, 13.5) -- belediyenin önü
+	p.position = p.yer
+	p.setPosition = function(self, x, y, z) self.yer = y and Vector3(x, y, z) or x self.position = self.yer end
+	local yakin, neden = DurakTaksisi.hesapla(p, 1490, -1735)
+	check("yanı başına taksi gitmez: " .. tostring(neden), yakin == false)
+	local oniki = DurakTaksisi.hesapla(p, 1200, -1740)
+	check("300 metreye taksi gider: " .. tostring(oniki and oniki.ucret), oniki and oniki.ucret > 0)
+	check("denize gitmez", DurakTaksisi.hesapla(p, 2900, -2950) == false)
+	local basla = gercek.getTickCount()
+	local h = DurakTaksisi.hesapla(p, -2000, 150)
+	local y = TaksiYolu.kur(h.yol)
+	check(("San Fierro yolu %d m, %d dk, %d $, hesap %d ms"):format(y.uzunluk, h.dakika, h.ucret, gercek.getTickCount() - basla), y.uzunluk > 3500 and gercek.getTickCount() - basla < 1500)
+	local onceki, atlama = 0, 0
+	for t = 0, y.sure, 0.5 do local m = TaksiYolu.mesafe(y, t) atlama = math.max(atlama, m - onceki) onceki = m end
+	check("taksi yolda sıçramaz, sonunda varır", atlama <= TaksiYolu.HIZ * 0.5 + 0.1 and TaksiYolu.mesafe(y, y.sure) == y.uzunluk)
+	local g = TaksiYolu.kur(h.gelis)
+	check("taksi uzaktan gelir: " .. math.floor(g.uzunluk) .. " m", g.uzunluk >= 155)
+
+	local odenen = 0
+	Blip.new = function() return {setDisplayText = function() end, attach = function() end, delete = function() end} end
+	local gercekDelete = delete
+	delete = function(o, ...) if type(o) == "table" and rawget(o, "attach") then return end return gercekDelete(o, ...) end
+	warpPedIntoVehicle = function(ped, a, k) if sahte[ped] then p.vehicle, p.koltuk = a, k return true end return eskiBin(ped, a, k) end
+	setTimer = function(fn, ms, kac, ...) if kac == 1 and ms <= 100 then fn(...) return end return eskiTimer(fn, ms, kac, ...) end
+	local removePed = removePedFromVehicle
+	removePedFromVehicle = function(ped) if sahte[ped] then p.vehicle = nil return true end return removePed(ped) end
+	local eskiDon = setElementRotation
+	setElementRotation = function(e, ...) if sahte[e] then return true end return eskiDon(e, ...) end
+	local h2 = DurakTaksisi.hesapla(p, 1200, -1740)
+	local t = DurakTaksisi:new(p, h2, function(u) odenen = odenen + u return true end)
+	local ilk = t.m_Arac.position
+	bekle(3000) t:denetle()
+	check("araç gelirken ilerliyor", (t.m_Arac.position - ilk).length > 5)
+	bekle(g.sure * 1000 + 2000) t:denetle()
+	check("taksi geldi, bekliyor", t.m_Hal == "bekliyor" and (t.m_Arac.position - p.yer).length < 60 and p.olay["taksi:geldi"] ~= nil)
+	t:binis(p)
+	check("müşteri arka koltukta, ücret bir kez alındı", t.m_Hal == "yolda" and p.koltuk == 3 and odenen == h2.ucret)
+	t:inis(p)
+	check("bindiği tuşla hemen inmez", t.m_Hal == "yolda")
+	bekle(t.m_Yol.sure * 1000 + 1000) t:denetle()
+	check("hedefe vardı", p.vehicle == nil and (Vector2(p.yer.x, p.yer.y) - Vector2(1200, -1740)).length < 80 and not DurakTaksisi.Acik[p])
+	delete(t)
+	Blip.new, warpPedIntoVehicle, setTimer, delete, removePedFromVehicle, setElementRotation = eskiBlip, eskiBin, eskiTimer, gercekDelete, removePed, eskiDon
 end)
 
 adim("destek", function()

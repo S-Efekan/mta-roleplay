@@ -40,7 +40,7 @@ function WearablePortables:use(player, itemId, bag, place, itemName)
 		local model, zOffset, yOffset, scale, rotX, rotZ = WearablePortables.objectTable[itemName][1] or WearablePortables.objectTable["Swatschild"][1],  WearablePortables.objectTable[itemName][2] or WearablePortables.objectTable["Swatschild"][2], WearablePortables.objectTable[itemName][3] or WearablePortables.objectTable["Swatschild"][3], WearablePortables.objectTable[itemName][4] or WearablePortables.objectTable["Swatschild"][4], WearablePortables.objectTable[itemName][5] or WearablePortables.objectTable["Swatschild"][5],  WearablePortables.objectTable[itemName][6] or WearablePortables.objectTable["Swatschild"][6]
 		local rotY =  WearablePortables.objectTable[itemName][7] or WearablePortables.objectTable["Swatschild"][7]
 		local obj = createObject(model,x,y,z)
-		local objCollision =  WearablePortables.objectTable[itemName][8]
+		local objCollision =  WearablePortables.objectTable[itemName][9]
 		local objName =  WearablePortables.objectTable[itemName][9]
 		setElementDimension(obj, dim)
 		setElementInterior(obj, int)
@@ -56,7 +56,7 @@ function WearablePortables:use(player, itemId, bag, place, itemName)
 		self.m_Portabless[player] = nil
 		player.m_IsWearingPortables = false
 		player.m_Portables = false
-		player:meChat(true, "legt "..WearablePortables.objectTable[itemName][9].." nieder!")
+		player:meChat(true, turkce(WearablePortables.objectTable[itemName][9]).." yere bırakıyor!")
 	else --// else the player must have clicked on another Portables otherwise this instance of the class would have not been called
 		if isElement(player.m_Portables) then
 			destroyElement(player.m_Portables)
@@ -73,6 +73,6 @@ function WearablePortables:use(player, itemId, bag, place, itemName)
 		exports.bone_attach:attachElementToBone(obj, player, 11, 0, yOffset, zOffset, rotX, rotY, rotZ)
 		player.m_Portables = obj
 		player.m_IsWearingPortables = itemName
-		player:meChat(true, "legt "..WearablePortables.objectTable[itemName][8].." nieder!")
+		player:meChat(true, turkce(WearablePortables.objectTable[itemName][9]).." eline alıyor!")
 	end
 end

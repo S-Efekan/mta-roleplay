@@ -316,8 +316,8 @@ addEventHandler("telefon:parageldi", root, function(no, tutar)
 	if Telefon.Acik then gonder("sor") end
 end)
 addEventHandler("telefon:taksionay", root, function(t)
-	Arayuz.ac("onay", {ad = "telefon.taksi", baslik = "Durak taksisi", metin = ("%s, %s $."):format(t.yer, convertNumber(t.ucret)), evet = "Bin"}, function(eylem)
+	Arayuz.ac("onay", {ad = "telefon.taksi", baslik = "Durak taksisi", metin = ("%s, %s $. Yol yaklaşık %d dakika. Ücret binince alınır."):format(t.yer, convertNumber(t.ucret), t.dakika or 1), evet = "Taksiyi çağır"}, function(eylem)
 		if eylem == "evet" then gonder("taksi", {x = t.x, y = t.y, onay = true}) end
 	end)
 end)
-addEventHandler("telefon:yolculuk", root, function(yer) Arayuz.bildirim("Taksiyle gidiyorsun: " .. yer, "bilgi") end)
+addEventHandler("telefon:yolculuk", root, function() Arayuz.bildirim("Taksi yola çıktı, birazdan burada. Haritada sarı işaret.", "iyi") end)

@@ -12,8 +12,70 @@ for _, metin in pairs(TR) do
 	if metin:find("%s", 1, true) then turkceKalip[metin] = true end
 end
 
+-- ---- Tabloda birebir olmayan metinler ----
+-- eXo birçok yazıyı parçalardan kurar ("Besitzer: " .. ad, "3. " .. soru, satır satır). Bütünü tabloda yoksa parçasına bakılır.
+-- Sonuçlar saklanır: ekrana her karede aynı metin çizilir.
+local TEMIZ = {} -- sonundaki boşluk ve iki nokta olmadan aynı tablo
+for almanca, metin in pairs(TR) do
+	local k = almanca:match("^%s*(.-)%s*:?%s*$")
+	if k ~= "" and k ~= almanca and not TR[k] and not almanca:find("%%[sdi]") then TEMIZ[k] = metin:match("^%s*(.-)%s*:?%s*$") end
+end
+
+local sakli, sakliSayi = {}, 0
+local bul
+
+local function parca(metin)
+	if metin:find("\n", 1, true) then
+		local duz = metin:gsub("\r", "") -- veritabanındaki satır sonları \r\n olabilir
+		if TR[duz] then return TR[duz] end
+		local degisti, satirlar = false, {}
+		for satir in (metin .. "\n"):gmatch("(.-)\r?\n") do
+			local c = satir ~= "" and bul(satir)
+			degisti = degisti or c
+			satirlar[#satirlar + 1] = c or satir
+		end
+		return degisti and table.concat(satirlar, "\n")
+	end
+	local bas, govde, son = metin:match("^([%s%d%.%)#]*)(.-)(%s*)$")
+	if govde == "" then return end
+	-- Renk kodu
+	local renk, kalan = metin:match("^(#%x%x%x%x%x%x)(.+)$")
+	if renk then
+		local c = bul(kalan)
+		return c and renk .. c
+	end
+	local c = TR[govde] or TEMIZ[govde]
+	if c and (bas ~= "" or son ~= "" or TEMIZ[govde]) then return bas .. c .. son end
+	-- "Runde 3"
+	local once, sonra = govde:match("^(.-)(%s+[%d%s/%.,%$%%]+)$")
+	if once and (TR[once] or TEMIZ[once]) then return bas .. (TR[once] or TEMIZ[once]) .. sonra .. son end
+	-- "Etiket:" ve "Etiket: değer"
+	local etiket, ara, deger = govde:match("^([^:]+)(%s*:%s*)(.*)$")
+	if etiket then
+		local e = TR[etiket .. ":"] and TR[etiket .. ":"]:gsub(":%s*$", "") or TR[etiket] or TEMIZ[etiket]
+		if e then return bas .. e .. ara .. (deger ~= "" and (TR[deger] or deger) or "") .. son end
+	end
+	-- "Etiket (12)"
+	local ad, sayi = govde:match("^(.-)(%s*%([%d%s/%.,%$%%]+%))$")
+	if ad and (TR[ad] or TEMIZ[ad]) then return bas .. (TR[ad] or TEMIZ[ad]) .. sayi .. son end
+end
+
+-- Çeviri yoksa nil
+function bul(metin)
+	if type(metin) ~= "string" then return end
+	local c = TR[metin]
+	if c then return c end
+	c = sakli[metin]
+	if c == nil then
+		c = parca(metin) or false
+		if sakliSayi > 4000 then sakli, sakliSayi = {}, 0 end
+		sakli[metin], sakliSayi = c, sakliSayi + 1
+	end
+	return c or nil
+end
+
 function turkce(metin)
-	return TR[metin] or metin
+	return bul(metin) or metin
 end
 
 function string.format(kalip, ...)
@@ -39,15 +101,15 @@ if triggerServerEvent then -- istemci
 	local hamCiz, hamGenislik, hamBoyut = dxDrawText, dxGetTextWidth, dxGetTextSize
 
 	function dxDrawText(metin, ...)
-		return hamCiz(TR[metin] or metin, ...)
+		return hamCiz(bul(metin) or metin, ...)
 	end
 
 	function dxGetTextWidth(metin, ...)
-		return hamGenislik(TR[metin] or metin, ...)
+		return hamGenislik(bul(metin) or metin, ...)
 	end
 
 	function dxGetTextSize(metin, ...)
-		return hamBoyut(TR[metin] or metin, ...)
+		return hamBoyut(bul(metin) or metin, ...)
 	end
 end
 

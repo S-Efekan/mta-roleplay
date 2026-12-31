@@ -528,7 +528,7 @@ function DrivingSchool:Event_reduceSTVO(category, amount)
 	local stvoPricing = 250 * amount
 
 	if not client:transferMoney(self.m_BankAccountServer, stvoPricing, "STVO-Punkte abbauen", "Driving School", "ReduceSTVO") then
-		client:sendError(_("Du hast nicht genügend Geld! ("..tostring(stvoPricing).."$)", client))
+		client:sendError(_("Yeterli paran yok! ("..tostring(stvoPricing).."$)", client))
 		return false
 	end
 

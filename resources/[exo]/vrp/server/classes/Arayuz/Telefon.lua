@@ -238,17 +238,6 @@ function Telefon:taksi(player, veri)
 	self:durakTaksisi(player, tonumber(veri.x), tonumber(veri.y), veri.onay)
 end
 
-local function enYakinDurak(x, y)
-	local en, durak = math.huge, nil
-	local function bak(ad, px, py, pz)
-		local m = getDistanceBetweenPoints2D(x, y, px, py)
-		if m < en then en, durak = m, {ad = ad, x = px, y = py, z = pz} end
-	end
-	for _, a in ipairs(CITY_ADDRESSES) do bak(nil, a[1], a[2], a[3]) end
-	for _, d in ipairs(TELEFON_TAKSI_DURAKLARI) do bak(d[1], d[2], d[3], d[4]) end
-	return durak
-end
-
 -- Sürücüsü oyun olan taksi: yalnız müsait oyuncu taksisi yokken gelir, onu ekmeğinden etmesin
 function Telefon:durakTaksisi(player, x, y, onay)
 	if not x or not y then return end
@@ -256,30 +245,23 @@ function Telefon:durakTaksisi(player, x, y, onay)
 		or ((player:getJailTime() or 0) > 0 or (player:getRemainingPrisonTime() or 0) > 0) and "Cezaevinden çıkamazsın." or player:getData("isInDeathMatch") and "Şu an taksiye binemezsin." or player:isDead() and "Şu an taksiye binemezsin."
 		or #self:taksiler(player) > 0 and "Yakında boş taksi var, onu çağır."
 	if engel then return player:sendError(engel) end
-	local durak = enYakinDurak(x, y)
-	local m = getDistanceBetweenPoints2D(player.position.x, player.position.y, durak.x, durak.y)
-	if m < TELEFON_TAKSI_EN_AZ then return player:sendError("Orası yürüme mesafesinde.") end
-	local ucret, yer = JobTaxi.getFare(m * 1.3), durak.ad or getZoneName(durak.x, durak.y, durak.z)
-	if not onay then return player:triggerEvent("telefon:taksionay", {x = x, y = y, yer = yer, ucret = ucret}) end
-	local nakit = player:getMoney() >= ucret
-	if not nakit and player:getBankMoney() < ucret then return player:sendError(("Yolculuk %d $ tutuyor, paran yetmiyor."):format(ucret)) end
+	if DurakTaksisi.Acik[player] then return player:sendError("Taksin zaten yolda.") end
+	local h, neden = DurakTaksisi.hesapla(player, x, y)
+	if not h then return player:sendError(neden) end
+	if not onay then return player:triggerEvent("telefon:taksionay", {x = x, y = y, yer = h.yer, ucret = h.ucret, dakika = h.dakika}) end
+	if player:getMoney() < h.ucret and player:getBankMoney() < h.ucret then return player:sendError(("Yolculuk %d $ tutuyor, paran yetmiyor."):format(h.ucret)) end
+	DurakTaksisi:new(player, h, function(ucret) return self:taksiUcreti(player, ucret) end)
+	player:triggerEvent("telefon:yolculuk", h.yer)
+end
+
+-- Ücret binince alınır: önce nakit, yetmezse banka
+function Telefon:taksiUcreti(player, ucret)
 	self.m_Kasa = self.m_Kasa or BankServer.get("arayuz.telefon")
 	local odendi
-	if nakit then odendi = player:transferMoney(self.m_Kasa, ucret, "Taksi ücreti", "Telefon", "Taksi") else odendi = player:transferBankMoney(self.m_Kasa, ucret, "Taksi ücreti", "Telefon", "Taksi") end
-	if not odendi then return end
-	local sure = math.floor(math.max(4, math.min(12, m / 350)) * 1000)
-	player:setFrozen(true)
-	player:triggerEvent("telefon:yolculuk", yer, sure)
-	fadeCamera(player, false, 1)
-	setTimer(function()
-		if not isElement(player) then return end
-		if not player:isDead() and player:getInterior() == 0 and player:getDimension() == 0 then player:setPosition(durak.x, durak.y, durak.z + 1) end
-		setTimer(function()
-			if not isElement(player) then return end
-			fadeCamera(player, true, 1)
-			player:setFrozen(false)
-		end, 1200, 1)
-	end, sure, 1)
+	if player:getMoney() >= ucret then odendi = player:transferMoney(self.m_Kasa, ucret, "Taksi ücreti", "Telefon", "Taksi")
+	elseif player:getBankMoney() >= ucret then odendi = player:transferBankMoney(self.m_Kasa, ucret, "Taksi ücreti", "Telefon", "Taksi") end
+	if not odendi then player:sendError(("Yolculuk %d $ tutuyor, paran yetmiyor."):format(ucret)) end
+	return odendi
 end
 
 -- ---- 112 ----

@@ -144,6 +144,10 @@ Sabitler `shared/constants/underworld.lua`, kod `server/classes/Underworld` ve `
 | `FakeId.isForger(karakterId)` | Hiç kimlik basmış mı |
 | `GangManager:getSingleton():get(grup)` | Çetenin deposu, silah sandığı, üssü |
 | `Illegal.pay`, `Illegal.crime`, `Illegal.wanted`, `Illegal.alertPolice` | Suç ödemesi, suç sayacı, aranma, polis ihbarı |
+| Durak taksisi gerçekten gelir (`DurakTaksisi`, `TaksiYolu`) | Eski hâli ekranı karartıp ışınlıyordu, 600 metreden yakına hiç gitmiyordu. Araç yol ağında yürür, F ile binilir, boşluk yolu geçer; en kısa mesafe 150 m |
+| Yeni oyuncu turu F6 ya da `/turubitir` ile bitirilir, adım geçilebilir | Başlayan turdan çıkış yoktu. Geçilen adım ödül vermez; F1 > Ayarlar'dan sürdürülür |
+| eXo adı ve logoları oyuncunun gördüğü her yerden çıktı (yazılar, resimler, kaplamalar, veritabanı kayıtları) | Efekan'ın isteği. Dönen logo toplama işi (`Collectables`) bütünüyle silindi. Lisans, kaynak dosyalarındaki telif satırları ve iç isimler durur |
+| Çeviri tablosu metnin parçalarına da bakar (`Turkce.lua`) | "Etiket: değer", numaralı ve çok satırlı metinler Almanca kalıyordu |
 
 Komutlar: `/cete`, `/kimliksat isim fiyat`; yönetici için `/yeralti acik|kapali|oto` ve `/sandikdusur`.
 

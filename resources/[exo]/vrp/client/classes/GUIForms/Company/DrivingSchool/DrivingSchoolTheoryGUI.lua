@@ -12,34 +12,35 @@ addRemoteEvents{"showDrivingSchoolTest"}
 
 --// CONSTANTS //
 local width,height = screenWidth*0.4,screenHeight*0.4
-local TEXT_INFO = "Prüfungsablauf:\nWillkommen zur theoretischen Fahrprüfung für die Führerscheinklasse B. Es werden 10 Fragen folgen, welche mit einer maximal Fehlerpunktzahl von 10 beantwortet werden müssen. Das Ergebnis wird sofort danach angezeigt."
+local TEXT_INFO = "B sınıfı ehliyetin teori sınavına hoş geldin.\nSana 10 soru sorulacak. Yanlış cevaplar hata puanı yazar; 10 hata puanını geçersen kalırsın. Sonucu sınav bitince hemen görürsün."
+-- soru, dört cevap, hata puanı, doğru cevabın sırası
 local QUESTIONS =
 {
-	{"Wie schnell darf hier auf eXo-Reallife in Los Santos gefahren werden?","30 km/H","50 km/H","80 km/H","120 km/H",3,3},
-	{"Wann darf rechts überholt werden?","Auf einer Autobahn","Innerorts auf einer Mehrspurigen Straße","Überall","Außerorts",3,2},
-	{"In welchem Zustand dürfen Sie fahren?","alkoholisiert","Nüchtern","auf Drogen",nil, 3,2},
-	{"Was gilt an einer Kreuzung ohne Beschilderung oder Ampel?","Wer zuerst kommt fährt","Wer am schnellsten ankommt fährt","Rechts vor Links","Wer hupt fährt zuerst",5,3},
-	{"Wo darf auf eXo-Reallife geparkt werden?","Auf der Straße","Vor Gebäude-Eingängen","Es gibt keine Regelung","auf Parkplätzen",4,4},
-	{"Auf welche Verkehrsteilnehmer muss besonders geachtet werden?","LKW-Fahrer","PKW-Fahrer","Passanten",nil,5,3},
-	{"Was müssen Sie bei schlechten Lichtverhältnissen beachten?","Ausreichend Frühstücken","Ausreichende Beleuchtung am Fahrzeug","Laute Musik um wach zu bleiben","Schnell fahren",3,2},
-	{"Wie dürfen Sie Pesonen mit Ihrem Fahrzeug NICHT befördern?", "Auf dem Dach oder Motorhaube", "Auf Sitzplätzen im Fahrzeug", nil,nil,5,1},
-	{"Was gilt bei gefährlichen Kreuzungen?","schnell durchfahren","langsam und vorsichtig durchfahren","durchgehend hupen","keine Kreuzungen befahren",4,2},
-	{"Was ist in der StVO verboten?","rechts abbiegen","gemütlich fahren","hupen","Burn-outs (Räder durchdrehen)",4,4},
-	{"Was machen Sie bei einem Unfall?", "Ich bleibe stehen und kläre den Sachverhalt", "Ich fahre einfach weiter", "Ich beschimpfe den Unfallgegner",nil,4,1},
-	{"Was machen Sie wenn ein Streifenwagen Sie auffordert anzuhalten?","langsam weiter fahren","schneller Fahren","rechts anhalten","ignorieren",4,3},
-	{"Wie verhalten Sie sich bei einer Verkehrskontrolle?","höflich gegenüber dem Beamten","mit wüsten Beschimpfungen","Waffengebrauch","Ich laufe weg",4,1},
-	{"Was machen Sie wenn ein Beamter Sie auffordert Ihren Führerschein zu zeigen?","Ich lehne ab","Ich zeige ihm den Führerschein",nil,nil,4,2},
+	{"Los Santos içinde en çok kaç km/sa hızla gidebilirsin?","30 km/sa","50 km/sa","80 km/sa","120 km/sa",3,3},
+	{"Sağdan sollama ne zaman serbesttir?","Otoyolda","Şehir içinde çok şeritli yolda","Her yerde","Şehir dışında",3,2},
+	{"Hangi durumda araç kullanabilirsin?","Alkollüyken","Ayıkken","Uyuşturucu etkisindeyken",nil,3,2},
+	{"Işığı ve levhası olmayan kavşakta kim önce geçer?","İlk gelen","En hızlı gelen","Sağdan gelen","Korna çalan",5,3},
+	{"Aracını nereye park edebilirsin?","Yolun ortasına","Bina girişlerinin önüne","Kural yok, istediğin yere","Park yerlerine",4,4},
+	{"Trafikte en çok kime dikkat etmelisin?","Kamyon şoförlerine","Otomobil sürücülerine","Yayalara",nil,5,3},
+	{"Hava karardığında ne yapmalısın?","İyi bir kahvaltı","Aracın farlarını açmak","Uyanık kalmak için yüksek sesle müzik dinlemek","Hızlı gitmek",3,2},
+	{"Aracında insan taşırken hangisi yasaktır?","Tavanda ya da kaputta taşımak","Koltukta taşımak",nil,nil,5,1},
+	{"Tehlikeli bir kavşaktan nasıl geçersin?","Hızla","Yavaş ve dikkatli","Durmadan korna çalarak","Kavşaklara hiç girmem",4,2},
+	{"Hangisi trafikte yasaktır?","Sağa dönmek","Sakin sürmek","Korna çalmak","Patinaj çekmek",4,4},
+	{"Kaza yaparsan ne yaparsın?","Durur, olayı karşı tarafla çözerim","Yoluma devam ederim","Karşı tarafa söverim",nil,4,1},
+	{"Polis aracı dur işareti verirse ne yaparsın?","Yavaşça devam ederim","Hızlanırım","Sağa çekip dururum","Görmezden gelirim",4,3},
+	{"Trafik kontrolünde nasıl davranırsın?","Memura saygılı davranırım","Hakaret ederim","Silah çekerim","Kaçarım",4,1},
+	{"Memur ehliyetini görmek isterse ne yaparsın?","Vermem","Ehliyetimi gösteririm",nil,nil,4,2},
 }
 
 function DrivingSchoolTheoryGUI:constructor(type, ped)
 	GUIForm.constructor(self, screenWidth/2-width/2, screenHeight/2 - height/2, width,height, false, false, ped)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _("Theoretische Prüfung"), true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Teori sınavı", true, true, self)
 	self.m_Window:toggleMoving(false)
 	self.m_Window:deleteOnClose(true)
 	self.m_Text = GUILabel:new( self.m_Width*0.05, self.m_Height*0.2, self.m_Width*0.9,self.m_Height, TEXT_INFO, self):setFont(VRPFont(24))
 	self.m_Text:setAlignX( "left" )
 	self.m_Text:setAlignY( "top" )
-	self.m_StartButton = GUIButton:new( self.m_Width*0.3, self.m_Height*0.7 , self.m_Width*0.4,self.m_Height*0.1, "Starten", self)
+	self.m_StartButton = GUIButton:new( self.m_Width*0.3, self.m_Height*0.7 , self.m_Width*0.4,self.m_Height*0.1, "Başla", self)
 	self.m_StartButton.onLeftClick = function()
 
 		self.m_Text:delete(); self.m_StartButton:delete(); self:nextQuestion();
@@ -62,7 +63,7 @@ function DrivingSchoolTheoryGUI:submitQuestion( pQuestion )
 	local iAnswer = QUESTIONS[pQuestion][7]
 	local iChecked
 	for i = 1,4 do
-		if self.m_QuestionButtons[i]:isChecked() then
+		if self.m_QuestionButtons[i] and self.m_QuestionButtons[i]:isChecked() then
 			iChecked = i
 			break
 		end
@@ -79,7 +80,7 @@ end
 
 function DrivingSchoolTheoryGUI:nextQuestion()
 	if not self.m_SubmitButton then
-		self.m_SubmitButton = GUIButton:new( self.m_Width*0.3, self.m_Height*0.9 , self.m_Width*0.4,self.m_Height*0.08, "Weiter", self)
+		self.m_SubmitButton = GUIButton:new( self.m_Width*0.3, self.m_Height*0.9 , self.m_Width*0.4,self.m_Height*0.08, "Devam", self)
 	end
 	if self.m_QuestionText then
 		self.m_QuestionText:delete()
@@ -117,14 +118,14 @@ function DrivingSchoolTheoryGUI:showResult()
 		self.m_RBGroup:delete()
 	end
 	if self.m_ErrPoints <= 10 then
-		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Tebrikler, geçtin! Hata puanı:".." "..self.m_ErrPoints,self):setFont(VRPFont(30))
+		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Tebrikler, geçtin! Hata puanı: "..self.m_ErrPoints,self):setFont(VRPFont(30))
 		self.m_ResultText:setAlignX( "center" )
 		self.m_ResultText:setAlignY( "center" )
 		self.m_ResultText:setColor(Color.Green)
 		triggerServerEvent("drivingSchoolPassTheory",localPlayer, true)
 		self.m_Success = true
 	else
-		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Kaldın! Hata puanı:".." "..self.m_ErrPoints,self ):setFont(VRPFont(30))
+		self.m_ResultText = GUILabel:new( self.m_Width*0.05, self.m_Height*0, self.m_Width*0.9,self.m_Height,"Kaldın! Hata puanı: "..self.m_ErrPoints,self ):setFont(VRPFont(30))
 		self.m_ResultText:setAlignX( "center" )
 		self.m_ResultText:setAlignY( "center" )
 		self.m_ResultText:setColor(Color.Red)

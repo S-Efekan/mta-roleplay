@@ -418,6 +418,7 @@ local SECENEK = {
 	{is = "radar", ad = "Küçük haritayı göster", al = function() return core:get("HUD", "showRadar", true) end, yap = function(d) core:set("HUD", "showRadar", d) HUDRadar:getSingleton():setEnabled(d) end},
 	{is = "sohbet", ad = "Sohbeti göster", al = function() return isChatVisible() end, yap = function(d) showChat(d) end},
 	{is = "ipucu", ad = "Eşyaların üstünde yardım yazısı", al = function() return core:get("HUD", "elementHelpCaption", true) end, yap = function(d) core:set("HUD", "elementHelpCaption", d) ElementInfoManager:getSingleton():setState(d) end},
+	{is = "tur", ad = "Yeni oyuncu turu", al = function() return Tour:getSingleton():isActive() end, yap = function(d) triggerServerEvent(d and "tourStart" or "tourStop", localPlayer) end},
 	{is = "tus", ad = "Tuşları değiştir", ac = function() KeyBindings:getSingleton():open() end},
 	{is = "gorsel", ad = "Görüntü ve ses ayarları", ac = function() SelfGUI:getSingleton():open() SelfGUI:getSingleton().m_TabPanel:forceTab(SelfGUI:getSingleton().m_TabSettings.TabIndex) end}
 }

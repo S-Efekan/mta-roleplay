@@ -19,7 +19,7 @@ RadarDesign = {Monochrome = 1, GTA = 2}
 for i, v in pairs(RadarDesign) do RadarDesign[v] = i end
 
 UIStyle = {vRoleplay = 1, eXo = 2, Default = 3, Chart = 4,
-		[1] = "vRoleplay", [2] = "eXo", [3] = "Default", [4] = "Chart",}
+		[1] = "vRoleplay", [2] = "Klasik", [3] = "Default", [4] = "Chart",}
 
 --for i, v in pairs(UIStyle) do UIStyle[v] = i end -- this doesn't work for some weird reason!
 

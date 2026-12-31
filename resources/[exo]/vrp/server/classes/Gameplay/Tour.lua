@@ -18,10 +18,11 @@ Tour.Steps = {
 }
 
 function Tour:constructor()
-	addRemoteEvents{"tourStart", "tourStop", "tourSuccess"}
+	addRemoteEvents{"tourStart", "tourStop", "tourSuccess", "tourSkip"}
 	addEventHandler("tourStart", root, bind(self.start, self))
 	addEventHandler("tourStop", root, function() if client then self:stop(client) end end)
 	addEventHandler("tourSuccess", root, function(id) if client then self:onArrive(client, id) end end)
+	addEventHandler("tourSkip", root, function() if client then self:skip(client) end end)
 	self.m_Active = {}		-- [oyuncu] = {step, count}
 	self.m_BankAccountServer = BankServer.get("gameplay.tour")
 	Player.getQuitHook():register(function(player)
@@ -73,7 +74,22 @@ function Tour:stop(player)
 	self:save(player)
 	self.m_Active[player] = nil
 	player:triggerEvent("tourStop")
-	player:sendInfo("Tur durdu. Ayarlardan kaldığın yerden sürdürebilirsin.")
+	player:sendInfo("Turu bitirdin. Fikrin değişirse F1 menüsünde Ayarlar'dan kaldığın yerden sürdürebilirsin.")
+end
+
+-- Adımı ödülsüz geçer
+function Tour:skip(player)
+	local state = self.m_Active[player]
+	if not state then return end
+	state.step, state.count = state.step + 1, 0
+	self:save(player)
+	player:triggerEvent("tourStop")
+	if state.step > #Tour.Steps then
+		self.m_Active[player] = nil
+		player:sendSuccess("Turun sonuna geldin. İyi oyunlar.")
+		return
+	end
+	self:show(player)
 end
 
 function Tour:onArrive(player, id)
@@ -106,7 +122,8 @@ function Tour:finishStep(player, id)
 		player:sendSuccess("Turu bitirdin. İlk 5 saat kimse sana zarar veremez, seni soyamaz; sen de suç işleyemezsin.")
 		return
 	end
-	setTimer(function() if isElement(player) and self.m_Active[player] == state then self:show(player) end end, 4000, 1)
+	id = state.step
+	setTimer(function() if isElement(player) and self.m_Active[player] == state and state.step == id then self:show(player) end end, 4000, 1)
 end
 
 -- Turdaki yeni oyuncu otomobil ehliyetini ücretsiz alır.

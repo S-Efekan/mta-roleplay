@@ -30,7 +30,7 @@ function VehicleSpawnGUI:constructor(spawnerId, vehicleList, showEPTAdvertisemen
 		GUIRectangle:new(5, self.m_Height - 86, self.m_Width - 10, 1, Color.Grey, self.m_Window)
 		--GUIImage:new(5, self.m_Height - 85, 80, 80, "...", self.m_Window) -- EPT Logo
 		GUILabel:new(5, self.m_Height - 85, self.m_Width - 10, 30, "Oder doch lieber ein Taxi?", self.m_Window)
-		GUILabel:new(5, self.m_Height - 85 + 25, self.m_Width - 10, 23, "Sicher, schnell und günstig in LS unterwegs; Rufe gleich das eXo Public Transport (EPT) an!", self.m_Window)
+		GUILabel:new(5, self.m_Height - 85 + 25, self.m_Width - 10, 23, "LS'de güvenli, hızlı ve ucuz yolculuk; hemen toplu taşımayı ara!", self.m_Window)
 		self.m_CallButton = GUIButton:new(self.m_Width - 130, self.m_Height - 30, 125, 25, "Verbinden", self.m_Window):setBackgroundColor(Color.Orange):setBarEnabled(true)
 		self.m_CallButton.onLeftClick = bind(self.CallEPT_Click, self)
 	end

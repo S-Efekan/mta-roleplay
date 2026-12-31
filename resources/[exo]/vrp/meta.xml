@@ -313,7 +313,6 @@
 	<script src="server/classes/Gameplay/ColorCars/ColorCarsManager.lua" type="server"/>
 	<script src="server/classes/Gameplay/ColorCars/ColorCars.lua" type="server"/>
 
-	<script src="server/classes/Gameplay/Collectables.lua" type="server"/>
 	<script src="server/classes/Gameplay/VendingMachine.lua" type="server"/>
 
 	<script src="server/classes/Gameplay/Chair.lua" type="server" />
@@ -601,7 +600,10 @@
 	<script src="shared/constants/telefon.lua" type="shared"/>
 	<script src="server/migrations/Migration_20261231_1910_telefon.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1920_destek.lua" type="server"/>
+	<script src="server/migrations/Migration_20261231_2000_adsiz.lua" type="server"/>
 	<script src="server/classes/Arayuz/Karakter.lua" type="server"/>
+	<script src="shared/classes/TaksiYolu.lua" type="shared"/>
+	<script src="server/classes/Arayuz/DurakTaksisi.lua" type="server"/>
 	<script src="server/classes/Arayuz/Telefon.lua" type="server"/>
 	<script src="server/classes/Arayuz/Destek.lua" type="server"/>
 	<script src="server/classes/Arayuz/AnaMenuVeri.lua" type="server"/>
@@ -613,6 +615,7 @@
 	<script src="client/classes/Arayuz/Cuzdan.lua" type="client"/>
 	<script src="client/classes/Arayuz/Sehir.lua" type="client"/>
 	<script src="client/classes/Arayuz/Telefon.lua" type="client"/>
+	<script src="client/classes/Arayuz/DurakTaksisi.lua" type="client"/>
 	<script src="client/classes/Arayuz/Destek.lua" type="client"/>
 	<!-- /Arayüz (AnaMenu.lua sabitleri kullandığı için ekonomi bloğundan sonra) -->
 
@@ -1339,7 +1342,6 @@
 	<script src="client/classes/Gameplay/NoDm.lua" type="client"/>
 	<script src="client/classes/Gameplay/Tour.lua" type="client"/>
 	<script src="client/classes/Gameplay/Housing.lua" type="client"/>
-	<script src="client/classes/Gameplay/Collectables.lua" type="client"/>
 	<script src="client/classes/Gameplay/RobableShop.lua" type="client"/>
 	<script src="client/classes/Gameplay/BarShop.lua" type="client"/>
 	<script src="client/classes/Gameplay/TrainManager.lua" type="client"/>
@@ -1861,7 +1863,6 @@
 	<file src="files/images/Other/Circle.png"/>
 	<file src="files/images/Other/nodm.png"/>
 	<file src="files/images/Other/noImg.png"/>
-	<file src="files/images/Other/Tour.png"/>
 	<file src="files/images/Other/blood.png"/>
 	<file src="files/images/Other/Neon.png"/>
 	<file src="files/images/Other/bubble_border.png"/>
@@ -3458,8 +3459,6 @@
 	<!--Pickups-->
 	<file src="files/models/pickups/arrow.txd" />
 	<file src="files/models/pickups/arrow.dff" />
-	<file src="files/models/pickups/exo_logo.dff"/>
-	<file src="files/models/pickups/exo_logo.txd"/>
 	<!--<file src="files/models/pickups/repair.txd"/>
 	<file src="files/models/pickups/repair.dff"/>
 	<file src="files/models/pickups/nitro.txd"/>

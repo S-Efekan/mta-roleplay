@@ -660,8 +660,8 @@ function LocalPlayer:renderPedNameTags()
 								dxDrawText(nameTag, x+1, y+1, nil, nil, tocolor(200, 200, 200, 255), 5/dist, "default-bold", "center", "center")
 							elseif mortemTag and mortemTag ~= localPlayer:getName() then
 								if DEBUG then ExecTimeRecorder:getSingleton():addIteration("3D/PedNameTag", true) end
-								dxDrawText("* "..mortemTag.." kriecht blutend am Boden! *", x, y+1, x, y+1, tocolor(0, 0, 0, 255), 5/dist, "default-bold", "center", "center")
-								dxDrawText("* "..mortemTag.." kriecht blutend am Boden! *", x, y, x, y, tocolor(200, 150, 0, 255), 5/dist, "default-bold", "center", "center")
+								dxDrawText("* "..mortemTag.." kanlar içinde yerde sürünüyor! *", x, y+1, x, y+1, tocolor(0, 0, 0, 255), 5/dist, "default-bold", "center", "center")
+								dxDrawText("* "..mortemTag.." kanlar içinde yerde sürünüyor! *", x, y, x, y, tocolor(200, 150, 0, 255), 5/dist, "default-bold", "center", "center")
 							end
 						end
 					end
@@ -816,7 +816,7 @@ function LocalPlayer:Event_toggleRadar(state)
 end
 
 function LocalPlayer:sendTrayNotification(text, icon, sound)
-	createTrayNotification("eXo-RL: "..text, icon, sound)
+	createTrayNotification("MTA Roleplay: "..text, icon, sound)
 end
 
 function LocalPlayer:getWorldObject()

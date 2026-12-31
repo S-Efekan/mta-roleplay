@@ -171,7 +171,7 @@ function Admin:Event_OnAdminGangwarReset( id, ts )
 			area.m_RadarArea:delete()
 			area:createRadar()
 			self:sendShortMessage(_("%s hat die Attackier-Zeit des Gebietes %s geändert!", client, client:getName(), Gangwar:getSingleton().m_Areas[id].m_Name))
-			client:sendInfo(_("Das Gebiet wird freigegeben am: "..day.."/"..month.."/"..year.." "..hour..":"..minute.."h !", client))
+			client:sendInfo(_("Bölgenin açılacağı zaman: "..day.."/"..month.."/"..year.." "..hour..":"..minute, client))
 			client:triggerEvent("gangwarRefresh")
 			StatisticsLogger:getSingleton():addAdminAction( client, "GW-AttackTime", "Gebiet: "..Gangwar:getSingleton().m_Areas[id].m_Name.."; AttackTime: "..day.."/"..month.."/"..year.." "..hour..":"..minute.."h !")
 		end
@@ -1253,7 +1253,7 @@ function Admin:Event_adminSetPlayerFaction(targetPlayer, Id, rank, internal, ext
 
 				faction:addPlayer(targetPlayer, tonumber(rank))
 				Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(targetPlayer.m_Id)
-    			client:sendInfo(_("Du hast den Spieler in die Fraktion "..faction:getName().." gesetzt!", client))
+    			client:sendInfo(_("Oyuncu ekibe alındı: "..faction:getName(), client))
     		else
     			client:sendError(_("Fraktion nicht gefunden!", client))
     		end
@@ -1285,7 +1285,7 @@ function Admin:Event_adminSetPlayerCompany(targetPlayer, Id, rank, internal, ext
 				end
     			company:addPlayer(targetPlayer, tonumber(rank))
 				Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(targetPlayer.m_Id)
-    			client:sendInfo(_("Du hast den Spieler in das Unternehmen "..company:getName().." gesetzt!", client))
+    			client:sendInfo(_("Oyuncu şirkete alındı: "..company:getName(), client))
     		else
     			client:sendError(_("Unternehmen nicht gefunden!", client))
     		end

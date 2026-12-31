@@ -10,7 +10,7 @@ PublicTransportTaxiGUI = inherit(GUIButtonMenu)
 addRemoteEvents{"showPublicTransportTaxiGUI"}
 
 function PublicTransportTaxiGUI:constructor(driver, player)
-	GUIButtonMenu.constructor(self, "eXo Public Transport")
+	GUIButtonMenu.constructor(self, "Toplu taşıma")
 	if driver then
 		self:addItem(_"Taxometer aktivieren", Color.Green,
 			function()
