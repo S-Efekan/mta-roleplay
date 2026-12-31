@@ -19,13 +19,10 @@ function StateFactionArrestGUI:constructor(col)
 	self.m_List:addColumn(_"Wanteds", 0.3)
 
 
-	self.m_mitKaution = GUIButton:new(30, 265, self.m_Width-60, 35,_"mit Kaution einknasten", self.m_Window)
-	self.m_mitKaution:setBackgroundColor(Color.Blue):setFont(VRPFont(28)):setFontSize(1)
-	self.m_mitKaution.onLeftClick = bind(self.factionArrestMitKaution,self)
-
-	self.m_ohneKaution = GUIButton:new(30, 310, self.m_Width-60, 35,_"ohne Kaution einknasten", self.m_Window)
-	self.m_ohneKaution:setBackgroundColor(Color.Blue):setFont(VRPFont(28)):setFontSize(1)
-	self.m_ohneKaution.onLeftClick = bind(self.factionArrestOhneKaution,self)
+	self.m_ArrestButton = GUIButton:new(30, 285, self.m_Width-60, 40, "Hâkime çıkar", self.m_Window)
+	self.m_ArrestButton:setBackgroundColor(Color.Blue):setFont(VRPFont(28)):setFontSize(1)
+	self.m_ArrestButton:setEnabled(false)
+	self.m_ArrestButton.onLeftClick = bind(self.factionArrest, self)
 
 	self.m_ArrestCol = col
 
@@ -39,12 +36,10 @@ end
 function StateFactionArrestGUI:onSelectPlayer(player)
 	if isElement(player) then
 		self.m_SelectedPlayer = player
-		self.m_mitKaution:setEnabled(true)
-		self.m_ohneKaution:setEnabled(true)
+		self.m_ArrestButton:setEnabled(true)
 	else
 		self.m_SelectedPlayer = nil
-		self.m_mitKaution:setEnabled(false)
-		self.m_ohneKaution:setEnabled(false)
+		self.m_ArrestButton:setEnabled(false)
 	end
 end
 
@@ -73,25 +68,10 @@ function StateFactionArrestGUI:hide()
 	removeEventHandler("updateStateFactionArrestGUI", root, bind(self.Event_updateStateFactionArrestGUI, self))
 end
 
-function StateFactionArrestGUI:factionArrestMitKaution()
+function StateFactionArrestGUI:factionArrest()
 	if self.m_SelectedPlayer and isElement(self.m_SelectedPlayer) then
-		triggerServerEvent("factionStateArrestPlayer", localPlayer,self.m_SelectedPlayer,true)
-		self.m_mitKaution:setEnabled(false)
-		self.m_ohneKaution:setEnabled(false)
-		self.m_SelectedPlayer = nil
-		setTimer(function()
-			self:refreshGrid()
-		end, 250, 1)
-	else
-		ErrorBox:new(_"Du hast keinen Spieler ausgewählt!")
-	end
-end
-
-function StateFactionArrestGUI:factionArrestOhneKaution()
-	if self.m_SelectedPlayer and isElement(self.m_SelectedPlayer) then
-		triggerServerEvent("factionStateArrestPlayer", localPlayer,self.m_SelectedPlayer, false)
-		self.m_mitKaution:setEnabled(false)
-		self.m_ohneKaution:setEnabled(false)
+		triggerServerEvent("factionStateArrestPlayer", localPlayer, self.m_SelectedPlayer)
+		self.m_ArrestButton:setEnabled(false)
 		self.m_SelectedPlayer = nil
 		setTimer(function()
 			self:refreshGrid()

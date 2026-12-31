@@ -20,7 +20,7 @@ function PolicePanel:constructor()
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Polizeicomputer", true, false, self)
-	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Spieler", "Knast", "Wanzen", "Wantedregeln"})
+	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Spieler", "Knast", "Wanzen", "Sorgu"})
 	self.m_TabPanel:updateGrid()
 	self.m_TabPanel.onTabChanged = bind(self.updateCurrentView, self)
 
@@ -152,11 +152,13 @@ function PolicePanel:constructor()
 	self.m_BugLogGrid:addColumn(_"Log", 1)
 
 	--
-	-- Wantedregeln
+	-- Sorgu (sabıka, plaka, muhbir, delil)
 	--
 
-	self.m_WantedRules = GUIGridWebView:new(1, 1, 15, 10, INGAME_WEB_PATH .. "/ingame/other/wanteds.php", true, self.m_Tabs[4])
-	self.m_WantedRules:setRenderingEnabled(false) --only render the browser if the player is on its tab
+	GUIGridLabel:new(1, 1, 15, 2, "Sabıka, plaka, ihbar ve delil kayıtları görev aracında ya da karakolda açılır.", self.m_Tabs[4])
+	GUIGridButton:new(1, 3, 6, 1, "Sorgu ekranını aç", self.m_Tabs[4]).onLeftClick = function()
+		triggerServerEvent("devletPolisBilgisayari", localPlayer)
+	end
 
 	addEventHandler("receiveJailPlayers", root, bind(self.receiveJailPlayers, self))
 	addEventHandler("receiveBugs", root, bind(self.receiveBugs, self))
@@ -170,7 +172,6 @@ function PolicePanel:constructor()
 end
 
 function PolicePanel:updateCurrentView()
-	self.m_WantedRules:setRenderingEnabled(false) --only render the browser if the player is on its tab
 	local curTab = self.m_TabPanel:getCurrentTab()
 	if curTab == 1 then
 		self:loadPlayers()
@@ -178,8 +179,6 @@ function PolicePanel:updateCurrentView()
 		triggerServerEvent("factionStateLoadJailPlayers", root)
 	elseif curTab == 3 then
 		triggerServerEvent("factionStateLoadBugs", root)
-	elseif curTab == 4 then
-		self.m_WantedRules:setRenderingEnabled(true)
 	end
 end
 

@@ -58,23 +58,23 @@ FACION_STATE_VEHICLE_MARK =
 }
 -- ID 1 = Police Departement:
 factionRankNames[1] = {
-	[0] = "Officer",
-	[1] = "Detective",
-	[2] = "Sergeant",
-	[3] = "Lieutenant",
-	[4] = "Captain",
-	[5] = "Deputy",
-	[6] = "Chief of Police"
+	[0] = "Stajyer Polis",
+	[1] = "Polis Memuru",
+	[2] = "Kıdemli Memur",
+	[3] = "Komiser",
+	[4] = "Başkomiser",
+	[5] = "Emniyet Amiri",
+	[6] = "Emniyet Müdürü"
 }
 
 factionBadgeId[1] = {
-	[0] = "Off.",
-	[1] = "Det.",
-	[2] = "Serg.",
-	[3] = "Lieut.",
-	[4] = "Capt.",
-	[5] = "Dep.",
-	[6] = "Chief"
+	[0] = "Stj.",
+	[1] = "Memur",
+	[2] = "Kd. Mem.",
+	[3] = "Kom.",
+	[4] = "Bşk.",
+	[5] = "Amir",
+	[6] = "Müdür"
 }
 
 factionColors[1] = {["r"] = 0,["g"] = 200,["b"] = 255}
@@ -88,23 +88,23 @@ factionDTDestination[1] = {Vector3(1209.12, -1752.04, 13.59), 55.41, 155, 166, "
 
 -- ID 2 = FBI:
 factionRankNames[2] = {
-	[0] = "Probat. Agent",
-	[1] = "Special Agent",
-	[2] = "Sen. Special Agent",
-	[3] = "Sup. Special Agent",
-	[4] = "Section Chief",
-	[5] = "Deputy Director",
-	[6] = "FBI-Director"
+	[0] = "Stajyer Ajan",
+	[1] = "Ajan",
+	[2] = "Kıdemli Ajan",
+	[3] = "Şef Ajan",
+	[4] = "Bölüm Şefi",
+	[5] = "Başkan Yardımcısı",
+	[6] = "İstihbarat Başkanı"
 }
 
 factionBadgeId[2] = {
-	[0] = "Agent",
-	[1] = "Agent",
-	[2] = "Agent",
-	[3] = "Agent",
-	[4] = "Sec-Chief",
-	[5] = "Dep.",
-	[6] = "Director"
+	[0] = "Ajan",
+	[1] = "Ajan",
+	[2] = "Ajan",
+	[3] = "Ajan",
+	[4] = "Şef",
+	[5] = "Bşk. Y.",
+	[6] = "Başkan"
 }
 
 
@@ -119,23 +119,23 @@ factionDTDestination[2] = {Vector3(1209.12, -1752.04, 13.59), 55.41, 166, "Agent
 
 -- ID 3 = Army:
 factionRankNames[3] = {
-	[0] = "Private",
-	[1] = "Corporal",
-	[2] = "Staff Sergeant",
-	[3] = "Warrant Officer",
-	[4] = "Major",
-	[5] = "Colonel",
-	[6] = "General"
+	[0] = "Stajyer Jandarma",
+	[1] = "Jandarma Eri",
+	[2] = "Onbaşı",
+	[3] = "Çavuş",
+	[4] = "Teğmen",
+	[5] = "Yüzbaşı",
+	[6] = "Jandarma Komutanı"
 }
 
 factionBadgeId[3] = {
-	[0] = "Priv.",
-	[1] = "Corp.",
-	[2] = "Serg.",
-	[3] = "W-Off.",
-	[4] = "Maj.",
-	[5] = "Col.",
-	[6] = "General"
+	[0] = "Stj.",
+	[1] = "Er",
+	[2] = "Onb.",
+	[3] = "Çvş.",
+	[4] = "Tğm.",
+	[5] = "Yzb.",
+	[6] = "Komutan"
 }
 
 
@@ -151,24 +151,24 @@ factionDTDestination[3] = {Vector3(1209.12, -1752.04, 13.59), 55.41, 166, "Agent
 
 -- ID 4 = Rescue Team:
 factionRankNames[4] = {
-	[0] = "Trainee",
-	[1] = "Assistant",
-	[2] = "Paramedic",
-	[3] = "Engineer",
-	[4] = "Battalion Chief",
-	[5] = "Division Chief",
-	[6] = "Commissioner"
+	[0] = "Stajyer Doktor",
+	[1] = "Sağlık Memuru",
+	[2] = "Doktor",
+	[3] = "Uzman Doktor",
+	[4] = "Klinik Şefi",
+	[5] = "Başhekim Yardımcısı",
+	[6] = "Başhekim"
 }
 
 
 factionBadgeId[4] = {
-	[0] = "Train.",
-	[1] = "Assist.",
-	[2] = "Medic.",
-	[3] = "Engin.",
-	[4] = "Bat Chief.",
-	[5] = "Div Chief.",
-	[6] = "Comm."
+	[0] = "Stj. Dr.",
+	[1] = "Sağ. M.",
+	[2] = "Dr.",
+	[3] = "Uzm. Dr.",
+	[4] = "Şef Dr.",
+	[5] = "Bşh. Y.",
+	[6] = "Başhekim"
 }
 
 factionColors[4] = {["r"] = 255, ["g"] = 120, ["b"] = 0}
