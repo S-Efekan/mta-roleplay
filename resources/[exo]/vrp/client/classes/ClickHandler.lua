@@ -32,7 +32,7 @@ function ClickHandler:constructor()
 
 	addEventHandler("onClientClick", root,
 		function(button, state, absoluteX, absoluteY, worldX, worldY, worldZ, element)
-			if state == "up" then
+			if state == "up" and not Arayuz.cagir("masadaMi") then -- arayuz açıkken tıklama onundur
 				self.m_ClickInfo = {button = button, absoluteX = absoluteX, absoluteY = absoluteY, element = element, worldX = worldX, worldY = worldY, worldZ = worldZ}
 			end
 		end
@@ -43,7 +43,7 @@ function ClickHandler:constructor()
 			if not self.m_Rendered then return false end -- only update if client rendered a new frame (hack to get the args from onClientCursorMove but every onClientRender)
 			self.m_Rendered = false
 			-- Do not draw if cursor is not visible and is not on top of any GUI element
-			if not isCursorShowing() or GUIElement.getHoveredElement() then
+			if not isCursorShowing() or GUIElement.getHoveredElement() or Arayuz.cagir("masadaMi") then
 				self.m_DrawCursor = false
 				setCursorAlpha(255)
 				return

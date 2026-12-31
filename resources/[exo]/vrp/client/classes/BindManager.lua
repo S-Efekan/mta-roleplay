@@ -34,7 +34,7 @@ function BindManager:destructor()
 end
 
 function BindManager:Event_OnClientKey(button, pressOrRelease)
-	if GUIInputControl.ms_CurrentInputFocus or isChatBoxInputActive() or isConsoleActive() then -- Textboxes
+	if GUIInputControl.ms_CurrentInputFocus or guiGetInputEnabled() or isChatBoxInputActive() or isConsoleActive() then -- Textboxes
 		return
 	end
 

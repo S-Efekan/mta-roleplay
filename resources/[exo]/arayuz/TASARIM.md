@@ -72,6 +72,8 @@ Bu tuşlar ayarlardan değişebilir. Tuş satırında yazmayan bir tuşu dinleme
 
 - Eski Windows'ta Chromium 109 çalışır: iç içe CSS, `color-mix`, `oklch` kullanılmaz.
 - Doku alfa ile çarpılmış gelir; `dxSetBlendMode("add")` olmadan yarı saydam yerler kararır. Arkadaki oyun bulanıklaştırılamaz.
+- Yazı `onClientCharacter` ile gelir, tarayıcı odağı (`focusBrowser`) kullanılmaz: vrp'nin `ClickHandler`'ı her tıklamada odağı kaldırır. Yazı alan ekran `yaziyor` ile bildirir, harfler `tus(harf)` olarak düşer.
+- Basılı tutulan tuşu MTA yinelemez; okları ve silme tuşunu `kopru.lua` yineler.
 - Escape art arda iki kez iptal edilemez, ikinci basış oyunun menüsünü açar. Kapatma tuşu Backspace, Escape de çalışır.
 - Uzak adres yüklenmez; yazı ve görsel paketin içindedir.
 

@@ -50,7 +50,9 @@ end
 local function yaziAyari(ac)
 	if durum.yazi == ac then return end
 	durum.yazi = ac
-	focusBrowser(ac and tarayici or nil)
+	-- Harfler onClientCharacter ile gelir, tarayıcı odağı kullanılmaz: vrp her tıklamada odağı kaldırıyor.
+	-- Uzak adresli bir tarayıcıda odak kalırsa MTA harf ve tuş olaylarını hiç yollamaz.
+	focusBrowser(nil)
 	guiSetInputEnabled(ac) -- yazarken oyun kısayolları çalışmaz
 end
 
@@ -147,6 +149,24 @@ for i = 1, 12 do AD["F" .. i] = "F" .. i end
 local OYUNUN = {t = true, y = true, F8 = true, F12 = true, z = true}
 local TEKERLEK = {mouse_wheel_up = 40, mouse_wheel_down = -40}
 
+-- MTA basılı tutulan tuşu yeniden bildirmez; oklar ve yazarken silme tuşu burada yinelenir
+local function yinele(k, dugme)
+	local basis = tutulan[k]
+	local function bas()
+		if tutulan[k] ~= basis or not getKeyState(dugme) or (k == "Backspace" and not durum.yazi) then return false end
+		gonder("tus", k, true, true)
+		return true
+	end
+	setTimer(function()
+		if bas() then setTimer(function() if not bas() then killTimer(sourceTimer) end end, 50, 0) end
+	end, 400, 1)
+end
+
+-- Harf üreten tuşlar; yazarken bunların yerine harfin kendisi gider
+local function harfTusu(dugme)
+	return #dugme == 1 or dugme == "space" or (dugme:sub(1, 4) == "num_" and dugme ~= "num_enter")
+end
+
 local function tusAdi(dugme)
 	if AD[dugme] then return AD[dugme] end
 	if #dugme == 1 then return dugme end
@@ -159,23 +179,31 @@ addEventHandler("onClientKey", root, function(dugme, basili)
 		return cancelEvent()
 	end
 	if getElementData(localPlayer, "sinematik") then return end
-	if durum.yazi then return end -- odak tarayıcıda, tuşu kendisi alıyor
+	if durum.yazi and basili and harfTusu(dugme) then
+		if dugme ~= "v" or not (getKeyState("lctrl") or getKeyState("rctrl")) then cancelEvent() end -- Ctrl+V: onClientPaste
+		return
+	end
 	local k = tusAdi(dugme)
 	if not k then return end
 	if not basili then
 		if tutulan[k] then tutulan[k] = nil gonder("tus", k, false) end
 		return
 	end
-	if durum.tuslar[k] or (durum.masada and not OYUNUN[k]) then
-		tutulan[k] = true
+	-- Escape art arda iptal edilemez, ikinci basış oyunun menüsünü açar. Asıl kapatma tuşu Backspace.
+	if durum.tuslar[k] or (durum.masada and not OYUNUN[k]) or (durum.ekran and (k == "Backspace" or k == "Escape")) then
+		tutulan[k] = {}
 		gonder("tus", k, true)
 		cancelEvent()
-	elseif durum.ekran and (k == "Backspace" or k == "Escape") then
-		-- Escape art arda iptal edilemez, ikinci basış oyunun menüsünü açar. Asıl kapatma tuşu Backspace.
-		gonder("tus", k, true)
-		cancelEvent()
+		if k:sub(1, 5) == "Arrow" or (durum.yazi and k == "Backspace") then yinele(k, dugme) end
 	end
 end)
+
+-- Yazı: harfi klavye düzenine göre MTA verir (ş, ğ, büyük harf). Dinleyici, tuşu iptal edilse de çalışır.
+local function yaz(metin)
+	if durum.yazi and hazir and not (isMainMenuActive() or isConsoleActive() or isChatBoxInputActive()) then gonder("yaz", metin) end
+end
+addEventHandler("onClientCharacter", root, yaz)
+addEventHandler("onClientPaste", root, yaz)
 
 -- ---- Fare ----
 addEventHandler("onClientCursorMove", root, function(_, _, x, y)

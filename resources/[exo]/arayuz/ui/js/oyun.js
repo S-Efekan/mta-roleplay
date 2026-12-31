@@ -1,7 +1,7 @@
 /* Oyundaki tarayıcı: Lua buradan konuşur. istemci/kopru.lua her çağrıyı Kopru('ad', [değerler]) olarak yollar. */
 (function () {
   'use strict';
-  const A = Arayuz, IZIN = ['ac', 'kapat', 'guncelle', 'gosterge', 'gostergeGizle', 'sohbet', 'fis', 'tus', 'bildirim', 'ayarla'];
+  const A = Arayuz, IZIN = ['ac', 'kapat', 'guncelle', 'gosterge', 'gostergeGizle', 'sohbet', 'fis', 'tus', 'yaz', 'bildirim', 'ayarla'];
   A.kur(document.getElementById('arayuz')); A.klavye();
   /* Küçük haritanın ekrandaki yeri: çerçeve sayfada (css .g-radar), içini istemci/harita.lua çizer */
   A.radarBildir = () => { const g = document.getElementById('gosterge'), r = parseFloat(document.documentElement.style.fontSize) * (parseFloat(getComputedStyle(g).getPropertyValue('--og')) || 1); A.gonder('arayuz', 'radar', { x: 2.4 * r, y: innerHeight - 27.4 * r, w: 44 * r, h: 25 * r, r: r }); };

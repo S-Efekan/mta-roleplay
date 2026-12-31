@@ -48,6 +48,8 @@ g.cancelEvent = lambda: iptal.__setitem__(0, 1)
 g.addCommandHandler = lambda ad, f: komut.__setitem__(ad, f)
 g.executeBrowserJavascript = lambda b, s: js.append(s)
 g.createBrowser, g.guiGetScreenSize = (lambda *a: TAR), (lambda: (1920, 1080))
+basili = {}
+g.getKeyState = lambda k: basili.get(k, False)
 g.setTimer = lambda f, ms, n: (zaman.append(f), lua.table_from({"t": 1}))[1]
 for ad in ("addEvent setBrowserRenderingPaused showCursor focusBrowser guiSetInputEnabled injectBrowserMouseMove injectBrowserMouseDown "
            "injectBrowserMouseUp injectBrowserMouseWheel loadBrowserURL dxSetBlendMode dxDrawImage outputChatBox outputDebugString killTimer").split():
@@ -121,8 +123,22 @@ assert kayit["showCursor"][-1][0] is False
 eylem("gbt", "acildi", MASA)
 eylem("arayuz", "yazi", {"acik": True})
 n = len(js)
-assert not tus("a") and len(js) == n and kayit["guiSetInputEnabled"][-1][0] is True
+assert tus("a") and tus("t") and len(js) == n and kayit["guiSetInputEnabled"][-1][0] is True, "yazarken harf tuşu oyuna gitmemeli"
+tetik("onClientCharacter", KOKEL, "ş")
+assert js[-1] == 'Kopru("yaz",[["ş"]][0])', js[-1]
+basili["backspace"] = True
+assert tus("backspace") and js[-1] == 'Kopru("tus",[["Backspace", true]][0])'
+zaman[-1]()
+assert js[-1] == 'Kopru("tus",[["Backspace", true, true]][0])', "basılı tutulan silme tuşu yinelenmeli"
+basili.clear()
+tus("backspace", False)
+basili["lctrl"] = True
+assert not tus("v"), "Ctrl+V oyuna kalmalı ki yapıştırma olayı gelsin"
+basili.clear()
+n = len(js)
 eylem("gbt", "kapandi", {"sessiz": False})
+tetik("onClientCharacter", KOKEL, "a")
+assert len(js) == n, "yazı alanı yokken harf gitmemeli"
 assert kayit["guiSetInputEnabled"][-1][0] is False
 
 g.ac("onay", lu({"ad": "sat"}))
@@ -145,7 +161,7 @@ assert olaylar[-1][0] == "onArayuz", "gerçek ekran açılınca olaylar yine ger
 komut["arayuz"]("arayuz", "gosterge")
 n = len(js)
 for _ in range(20):
-    zaman[0]()
+    zaman[-1]()
 assert len(js) - n == 2, "gösterge değişmeyen veriyi yeniden yollamamalı"
 assert '"hiz": 70' in js[n] and '"ad": "Idlewood"' in js[n + 1], js[n:]
 tetik("onClientRender", KOKEL)

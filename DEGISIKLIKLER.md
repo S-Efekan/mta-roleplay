@@ -71,6 +71,7 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Destek talebi oyun içinde (`Destek`, tablo `vrp_support`) | eXo'nunki kapanmış web panosuydu. `TicketGUI`, `MigratorPanel` ve yönetici panelinin web sekmesi silindi |
 | Yardım, kurallar ve meslek penceresi oyun içi metinlerle yeniden yazıldı (`HelpGUI`, `LoginGUI`, `JobGUI`) | Metinler web servisinden geliyordu |
 | eXo pencerelerinin görünüşü `Tema.lua` ve `Color.lua` içinde; yazı tipi Barlow | Yeni ekranlarla aynı dursun. Bilgi kutuları `arayuz` bildirimi olarak çıkar |
+| `arayuz` ekranı fareyi tutarken `ClickHandler` tıklamaya karışmaz; yazarken `BindManager` çalışmaz | Tıklama yazı odağını siliyor, arkadaki nesnenin menüsünü açıyordu |
 | Maaş kutusu ve ayarı kaldırıldı | Saatlik maaş yok |
 | Girişte uzak site izni istenmez, dışarıdan kaplama indirilmez | eXo her saniye i.imgur.com izni soruyordu; adresler yabancı sunucudaydı |
 | `AppCall` döngüsündeki `_` ve `PhoneNumber.load` dönüşü düzeltildi | İkisi de eXo hatası: arama listesi açılmıyor, yeni numara `nil` dönüyordu |

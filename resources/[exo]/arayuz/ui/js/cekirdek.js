@@ -148,11 +148,12 @@
   }
 
   /* Tek tuş girişi: tarayıcı odaktaysa keydown'dan, değilse Lua'dan gelir. true dönerse tuş harcandı. */
-  A.tus = function (k, basili) {
+  A.tus = function (k, basili, tekrar) { /* tekrar: tuş basılı tutuluyor */
     const kk = k.length === 1 ? k.toLocaleLowerCase('tr') : k;
     if (!basili) { tutBirak(kk); const t0 = A.ekranlar[A.acik]; if (t0 && t0.birak) t0.birak(kk); return false; }
     const t = A.ekranlar[A.acik];
     if (!t) return A.gostergeTus ? A.gostergeTus(kk) : false;
+    if (tekrar && (t.elle || k === 'Backspace' && !(t.yaziyor && t.yaziyor()))) return true;
     const x = t.tuslar && t.tuslar().find(y => y && y.tut && !y.kapali && y.k.includes(kk));
     if (x) { tutBasla(x); return true; }
     const ham = t.yaziyor && t.yaziyor() ? k : kk;
@@ -160,6 +161,9 @@
     if (kk === 'Backspace' || kk === 'Escape') { A.kapat(); return true; }
     return false;
   };
+
+  /* Oyunda yazılan harfler ve yapıştırılan metin */
+  A.yaz = m => { for (const c of String(m).replace(/\s+/g, ' ').slice(0, 500)) { const t = A.ekranlar[A.acik]; if (!t || !t.yaziyor || !t.yaziyor()) return; A.tus(c, true); } };
 
   /* Klavye dinleyicisi (prototip ve odaktaki MTA tarayıcısı) */
   A.klavye = function () {
