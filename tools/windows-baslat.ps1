@@ -11,10 +11,35 @@ $ErrorActionPreference = 'Stop'
 $gunluk = Join-Path $Sunucu 'mods/deathmatch/logs/server.log'
 $adres = 'mtasa://127.0.0.1:22003'
 
+# MTA'nın yeri kayıt defterinden okunur; orada yoksa olağan kurulum klasörlerine bakılır.
+function Oyunu-Bul {
+    $adaylar = @()
+    foreach ($k in 'HKLM:\SOFTWARE\WOW6432Node\Multi Theft Auto: San Andreas All\1.6', 'HKLM:\SOFTWARE\Multi Theft Auto: San Andreas All\1.6') {
+        $o = Get-ItemProperty -LiteralPath $k -ErrorAction SilentlyContinue
+        if ($o -and $o.'Last Run Location') { $adaylar += (Join-Path $o.'Last Run Location' 'Multi Theft Auto.exe') }
+    }
+    foreach ($k in 'HKCU:\Software\Classes\mtasa\shell\open\command', 'HKLM:\SOFTWARE\Classes\mtasa\shell\open\command') {
+        $o = Get-ItemProperty -LiteralPath $k -ErrorAction SilentlyContinue
+        if ($o -and $o.'(default)' -match '^\s*"([^"]+\.exe)"') { $adaylar += $Matches[1] }
+    }
+    foreach ($k in ${env:ProgramFiles(x86)}, $env:ProgramFiles) {
+        if ($k) { $adaylar += "$k\MTA San Andreas 1.6\Multi Theft Auto.exe" }
+    }
+    foreach ($a in $adaylar) {
+        if (Test-Path -LiteralPath $a -ErrorAction SilentlyContinue) { return $a }
+    }
+}
+
 function Oyunu-Ac {
-    $oyun = Join-Path ${env:ProgramFiles(x86)} 'MTA San Andreas 1.6\Multi Theft Auto.exe'
-    if (Test-Path -LiteralPath $oyun) { Start-Process -FilePath $oyun -ArgumentList $adres }
-    else { Start-Process $adres }
+    $oyun = Oyunu-Bul
+    if ($oyun) { Start-Process -FilePath $oyun -ArgumentList $adres }
+}
+
+function Oyun-Bilgisi($bulundu) {
+    $oyun = Oyunu-Bul
+    if ($oyun) { Write-Host $bulundu; Write-Host "MTA: $oyun" }
+    else { Write-Warning 'MTA bu bilgisayarda bulunamadı, oyun kendiliğinden açılmayacak. MTA''yı kendin aç, sunucu adresine 127.0.0.1, porta 22003 yaz ve bağlan.' }
+    return
 }
 
 # Bu dosya kendini arka planda bir kez daha çalıştırır: günlüğe "hazır" satırı düşünce oyunu açar.
@@ -83,12 +108,12 @@ if ($YalnizHazirla) { return }
 $exe = Join-Path $Sunucu 'MTA Server.exe'
 if (Get-Process -Name 'MTA Server' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) {
     Write-Host 'Sunucu zaten açık.'
-    if (-not $YalnizSunucu) { Write-Host 'Oyun açılıyor.'; Oyunu-Ac }
+    if (-not $YalnizSunucu) { Oyun-Bilgisi 'Oyun açılıyor.'; Oyunu-Ac }
     return
 }
 Write-Host 'Sunucu açılıyor. İlk açılış bir iki dakika sürebilir. Kapatmak için bu pencereye shutdown yaz.'
 if (-not $YalnizSunucu) {
-    Write-Host 'Sunucu hazır olunca MTA kendiliğinden açılıp bağlanacak.'
+    Oyun-Bilgisi 'Sunucu hazır olunca MTA kendiliğinden açılıp bağlanacak.'
     $boy = 0
     if (Test-Path -LiteralPath $gunluk) { $boy = (Get-Item -LiteralPath $gunluk).Length }
     Start-Process -FilePath 'powershell' -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Sunucu `"$Sunucu`" -OyunuBekle $boy"
