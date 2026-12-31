@@ -41,14 +41,14 @@ local function arayuzAc(r, tur, spec)
 		for i, s in ipairs(spec.satirlar) do
 			satirlar[i] = {id = s.id, ad = s.ad, alt = s.alt, sag = s.sag, kapali = s.kapali, ayrinti = s.metin and {metin = s.metin} or nil}
 		end
-		for i, t in ipairs(spec.tuslar) do tuslar[i] = {k = TUSLAR[i], e = t.e, is = t.is} end
+		for i, t in ipairs(spec.tuslar) do tuslar[i] = {k = TUSLAR[i], e = t.e, is = t.is, bos = t.bos} end
 		return call(r, "ac", "liste", {ad = AD, yer = "orta", baslik = spec.baslik, alt = spec.alt, satirlar = satirlar, tuslar = tuslar, sure = spec.sure})
 	elseif tur == "form" then
 		local alanlar = {}
 		for i, a in ipairs(spec.alanlar) do
 			alanlar[i] = {id = a.id, ad = a.ad, tur = a.tur, secenek = a.secenek, deger = a.tur == "secim" and a.secenek[1][1] or ""}
 		end
-		return call(r, "ac", "form", {ad = AD, baslik = spec.baslik, metin = spec.metin, alanlar = alanlar, gonder = spec.gonder})
+		return call(r, "ac", "form", {ad = AD, baslik = spec.baslik, metin = spec.metin, alanlar = alanlar, gonder = spec.gonder, kalsin = true})
 	end
 	return call(r, "ac", "onay", {ad = AD, baslik = spec.baslik, metin = spec.metin, evet = spec.evet})
 end
@@ -56,12 +56,15 @@ end
 addEventHandler("onArayuz", root, function(ad, eylem, veri)
 	if ad ~= AD or not acik or not acik.arayuz then return end
 	veri = type(veri) == "table" and veri or {}
-	if eylem == "kapandi" or eylem == "hayir" then return kapat(true) end
+	-- acildi'den önce gelen kapandi bir önceki ekranındır, yenisini kapatmamalı
+	if eylem == "acildi" then acik.acildi = true return end
+	if eylem == "kapandi" and (veri.cevap or not acik.acildi) then return end
+	if eylem == "hayir" or eylem == "kapandi" then return kapat(true) end
 	if acik.tur == "liste" then
 		cevapla(eylem, veri.id)
-	elseif acik.tur == "form" then
-		cevapla("gonder", veri.degerler or veri)
-	else
+	elseif acik.tur == "form" and eylem == "gonder" then
+		cevapla("gonder", veri)
+	elseif acik.tur == "onay" and eylem == "evet" then
 		cevapla("evet")
 	end
 end)
@@ -151,8 +154,8 @@ end
 -------------------------------------------------------------------------------
 
 addEventHandler("devletEkranAc", root, function(no, tur, spec)
-	kapat(false)
 	local r = arayuz()
+	if r and acik and acik.arayuz then acik = nil else kapat(false) end		-- arayuz aynı adla açınca içeriği yeniler
 	acik = {no = no, tur = tur, spec = spec}
 	if r then
 		acik.arayuz = true
