@@ -153,6 +153,7 @@ function House:showGUI(player)
 end
 
 function House:breakHouse(player)
+	if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return end
 	if getRealTime().timestamp >= self.m_LastRobbed + ROB_DELAY then
 		if not HouseManager:getSingleton():isCharacterAllowedToRob(player) then
 			player:sendWarning(_("Du hast vor kurzem schon ein Haus ausgeraubt!", player))

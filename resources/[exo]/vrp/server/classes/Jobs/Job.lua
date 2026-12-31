@@ -29,8 +29,8 @@ function Job:registerJobVehicle(player, vehicle, countdown, stopJobOnDestroy)
 	end
 	player.jobVehicle = vehicle
 	vehicle.jobPlayer = player
-	-- 3. seviyeden sonra iş aracı daha güçlüdür.
-	if player:getJobXPLevel(self.m_Key) >= JOB_LEVEL_BETTER_VEHICLE then
+	-- 3. seviyeden sonra ve usta işletmesinin ekibinde iş aracı daha güçlüdür.
+	if player:getJobXPLevel(self.m_Key) >= JOB_LEVEL_BETTER_VEHICLE or Mastery:getSingleton():getBusiness(player:getId(), self.m_Key) then
 		local handling = getVehicleHandling(vehicle)
 		setVehicleHandling(vehicle, "engineAcceleration", handling.engineAcceleration * 1.15)
 		setVehicleHandling(vehicle, "maxVelocity", handling.maxVelocity * 1.1)

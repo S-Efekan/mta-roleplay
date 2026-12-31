@@ -5,6 +5,8 @@ DEATH_MONEY_LOSS = 0.5				-- ölünce düşen nakit ve kara para oranı
 NEWBIE_PROTECTION_MINUTES = 5 * 60	-- bu süre boyunca oyuncu soyulamaz, suç da işleyemez
 JOB_INCOME_TAX = 0.10				-- legal ve devlet işlerinden kesilir
 
+FIELD_RENT = 1000					-- çiftçinin tarlaya ödediği günlük kira
+
 JOB_XP_MAX_LEVEL = 10
 JOB_XP_MAX = 3600					-- 10. seviyenin toplam XP'si
 JOB_LEVEL_MAX_BONUS = 0.20

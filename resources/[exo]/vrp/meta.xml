@@ -601,6 +601,7 @@
 	<script src="shared/constants/market.lua" type="shared"/>
 	<script src="shared/constants/restaurants.lua" type="shared"/>
 	<script src="shared/constants/building.lua" type="shared"/>
+	<script src="shared/constants/mastery.lua" type="shared"/>
 	<script src="shared/constants/sinavlar.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1230_ekonomi.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1700_turkce.lua" type="server"/>
@@ -608,6 +609,7 @@
 	<script src="server/migrations/Migration_20261231_1710_haller.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1720_lokantalar.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1730_insa.lua" type="server"/>
+	<script src="server/migrations/Migration_20261231_1740_isletmeler.lua" type="server"/>
 	<script src="server/classes/Ekonomi/PlayerEconomy.lua" type="server"/>
 	<script src="server/classes/Ekonomi/ScreenManager.lua" type="server"/>
 	<script src="server/classes/Ekonomi/JobMinigame.lua" type="server"/>
@@ -620,6 +622,7 @@
 	<script src="server/classes/Ekonomi/RestaurantManager.lua" type="server"/>
 	<script src="server/classes/Ekonomi/Building.lua" type="server"/>
 	<script src="server/classes/Ekonomi/RealEstate.lua" type="server"/>
+	<script src="server/classes/Ekonomi/Mastery.lua" type="server"/>
 	<script src="server/classes/Jobs/JobTaxi.lua" type="server"/>
 	<script src="server/classes/Jobs/JobHunter.lua" type="server"/>
 	<script src="client/classes/Ekonomi/ScreenManager.lua" type="client"/>
@@ -1576,6 +1579,7 @@
 	<!-- Ekonomi ve legal meslekler (istemci) -->
 	<script src="client/classes/Ekonomi/GroundSnap.lua" type="client"/>
 	<script src="client/classes/Ekonomi/BuildTool.lua" type="client"/>
+	<script src="client/classes/Ekonomi/BusinessPage.lua" type="client"/>
 	<script src="client/classes/Jobs/JobTaxi.lua" type="client"/>
 	<script src="client/classes/Jobs/JobHunter.lua" type="client"/>
 	<!-- /Ekonomi ve legal meslekler (istemci) -->

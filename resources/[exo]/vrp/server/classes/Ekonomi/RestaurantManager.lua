@@ -20,6 +20,16 @@ function RestaurantManager:constructor()
 	self.m_HourTimer = setTimer(bind(self.hourly, self), 60 * 60 * 1000, 0)
 	addCommandHandler("mekan", function(player) if player:isLoggedIn() then self:openHere(player) end end)
 	addCommandHandler("teslim", function(player) if player:isLoggedIn() then self:openDelivery(player) end end)
+	-- F1 menüsündeki "İşlerim" sayfası
+	addRemoteEvents{"businessCommand"}
+	addEventHandler("businessCommand", root, function(action)
+		if not client or not client:isLoggedIn() or client:isDead() then return end
+		if action == "mekan" then self:openHere(client)
+		elseif action == "teslim" then self:openDelivery(client)
+		elseif action == "isletme" then Mastery:getSingleton():open(client)
+		elseif action == "insa" then Building:getSingleton():startHere(client)
+		elseif action == "defter" then Market:getSingleton():openBook(client) end
+	end)
 end
 
 function RestaurantManager:destructor()
@@ -408,6 +418,10 @@ function RestaurantManager:startRun(restaurant, good, amount)
 	warpPedIntoVehicle(run.driver, run.vehicle)
 	run.driver:setData("NPC:Immortal", true, true)
 	run.vehicle.m_SupplyRun = run
+	run.driver:setData("clickable", true, true)
+	addEventHandler("onElementClicked", run.driver, function(button, state, player)
+		if button == "left" and state == "down" and (player:getPosition() - run.vehicle:getPosition()).length < 6 then self:tryRobRun(player, run) end
+	end)
 	run.timer = setTimer(function() self:hideRun(run) end, 180 * 1000, 1)
 	table.insert(self.m_Runs, run)
 	return true
@@ -425,7 +439,24 @@ function RestaurantManager:finishRun(run)
 	self:notifyOwner(run.restaurant, ("%s: sürücü %d birim %s getirdi."):format(run.restaurant:getName(), run.amount, MARKET_GOODS[run.good].name:lower()))
 end
 
--- Suç tarafı çağırır: vehicle.m_SupplyRun olan araç soyulunca. Yükün değerini döndürür; sahibi sigortadan %70'ini alır.
+-- Yalnız illegal taraf soyabilir; mekân sahibi ve çalışanı kendi sürücüsünü soyup sigorta alamaz.
+function RestaurantManager:tryRobRun(player, run)
+	if not player:isIllegal() then return end
+	if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return end
+	if player.vehicle or isElement(run.robber) and JobMinigame:getSingleton():isPlaying(run.robber) or run.restaurant:isOwner(player) or run.restaurant:isWorker(player) then return end
+	if JobMinigame:getSingleton():start(player, "kilit", {title = "Kamyonetin kasası", hint = "Kilidi sessizce aç", difficulty = 3, job = "suc"}, function(player, score)
+		run.robber = nil
+		if not isElement(run.vehicle) or (player:getPosition() - run.vehicle:getPosition()).length > 10 then return end
+		local position = run.vehicle:getPosition()
+		Illegal.wanted(player, 2, "Mal kamyoneti soygunu")
+		Illegal.alertPolice("Bir mal kamyoneti soyuluyor.", position.x, position.y, position.z)
+		if score < 0.5 then player:sendError("Kasa açılmadı, sürücü polisi aradı.") return end
+		local value = self:robRun(run.vehicle)
+		if value then player:payForJob("suc", {base = value * 0.4, xp = 15, score = score, reason = "Mal kamyoneti"}) end
+	end) then run.robber = player end
+end
+
+-- Soyulan yükün değerini döndürür; sahibi sigortadan %70'ini alır. vehicle.m_SupplyRun olan araç.
 function RestaurantManager:robRun(vehicle)
 	local run = vehicle.m_SupplyRun
 	local index = run and table.find(self.m_Runs, run)

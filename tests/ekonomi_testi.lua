@@ -207,6 +207,16 @@ EkonomiTest.add("lokanta", function()
 	manager:placeOrders(r)
 	check("sürücü yolda", #manager.m_Runs == 1 and isElement(manager.m_Runs[1].vehicle))
 	till = r:getTill():getMoney()
+	-- Soygun: sahibi yapamaz, illegal oyuncu minigame ile yapar
+	local thief = EkonomiTest.player(900013, 20)
+	thief.isIllegal, p.isIllegal = function() return true end, function() return true end
+	thief.isActive = function() return false end
+	thief.m_BlackMoney, thief.m_JobXP = 0, {}
+	manager:tryRobRun(p, manager.m_Runs[1])
+	check("sahibi kendi sürücüsünü soyamaz", not JobMinigame:getSingleton():isPlaying(p))
+	manager:tryRobRun(thief, manager.m_Runs[1])
+	check("soygun minigame ister", JobMinigame:getSingleton():isPlaying(thief) and #manager.m_Runs == 1)
+	JobMinigame:getSingleton():clear(thief)
 	local value = manager:robRun(manager.m_Runs[1].vehicle)
 	check("soygunda sigorta", value and #manager.m_Runs == 0 and math.abs(r:getTill():getMoney() - till - math.floor(value * 0.7)) <= 1)
 	manager:placeOrders(r)
@@ -298,6 +308,62 @@ EkonomiTest.add("inşa ve emlak", function()
 	check("büro ekranı", pcall(estate.open, estate, p))
 	RestaurantManager:getSingleton():close(r)
 	check("mekân devri", not RestaurantManager:getSingleton():getFromShop(shop) and building:countObjects("restaurant", shop:getId()) == 0)
+end)
+
+EkonomiTest.add("usta işletmesi", function()
+	local mastery = Mastery:getSingleton()
+	if mastery.m_Businesses[900009] then mastery:close(mastery.m_Businesses[900009]) end
+	local boss, worker = EkonomiTest.player(900009), EkonomiTest.player(900010)
+	BankServer.get("server.bank"):transferMoney({boss, true}, 100000, "deneme", "x", "y")
+	boss.m_JobXP, worker.m_JobXP = {taksi = 3599}, {}
+	check("9. seviyede kurulmaz", not mastery:found(boss, "taksi"))
+	boss.m_JobXP.taksi = 3600
+	local before = boss:getBankMoney()
+	local business = mastery:found(boss, "taksi")
+	check("taksi durağı 80.000 $", business and before - boss:getBankMoney() == 80000)
+	check("ikinci işletme yok", not mastery:found(boss, "taksi"))
+	check("çalışan girdi", mastery:addWorker(business, worker) and not mastery:addWorker(business, worker))
+	before = worker:getBankMoney()
+	PlayerEconomy.workDone(worker, "taksi", 1000)
+	check("pay 100, çalışana 50", business.till == 100 and worker:getBankMoney() - before == 50)
+	PlayerEconomy.workDone(worker, "pizza", 1000)
+	check("başka meslek sayılmaz", business.till == 100 and business.progress == 1000)
+	PlayerEconomy.workDone(boss, "taksi", 7000)
+	check("sözleşme bitti", business.done and business.till >= 1700)
+	local till = business.till
+	PlayerEconomy.workDone(boss, "taksi", 9000)
+	check("sözleşme günde bir", business.till == till)
+	check("ekranlar", pcall(mastery.open, mastery, boss) and pcall(mastery.openFounding, mastery, worker) and pcall(mastery.open, mastery, worker))
+	business.lastWork = 0
+	mastery:hourly()
+	check("14 gün boş kalınca kapandı", not mastery.m_Businesses[900009] and not mastery.m_Workers[900010])
+end)
+
+EkonomiTest.add("yeni oyuncu turu ve koruma", function()
+	sql:queryExec("UPDATE ??_character SET Tour = NULL WHERE Id = 900011", sql:getPrefix())
+	local tour, p = Tour:getSingleton(), EkonomiTest.player(900011, 0)
+	p.m_HasDrivingLicense = false
+	local total = p:getMoney()
+	p.getPosition = function() local s = Tour.Steps[tour.m_Active[p] and tour.m_Active[p].step or 1] return Vector3(s.x, s.y, s.z) end
+	tour:begin(p)
+	check("tur başladı", tour.m_Active[p].step == 1 and tour:isLicenseFree(p))
+	tour:onArrive(p, 3)
+	check("sıra atlanmıyor", tour.m_Active[p].step == 1)
+	tour:finishStep(p, 1)
+	tour:finishStep(p, 1)
+	check("aynı adım iki kez ödenmiyor", p:getMoney() - total == 150)
+	tour:onArrive(p, 2)
+	check("ehliyet adımı", tour.m_Active[p].step == 3)
+	p.m_HasDrivingLicense = true
+	check("ehliyetliye ücretsiz değil", not tour:isLicenseFree(p) and Tour.Steps[3].check(p))
+	tour:finishStep(p, 3)
+	for n = 1, 3 do PlayerEconomy.workDone(p, "pizza", 100) end
+	check("üç pizza", tour.m_Active[p].step == 5)
+	tour:onArrive(p, 5)
+	check("toplam ödül 1.000 $", not tour.m_Active[p] and p:getMoney() - total == 1000)
+	tour:begin(p)
+	check("tur yeniden ödemez", not tour.m_Active[p])
+	check("ilk 5 saat koruması", p:isNewbieProtected() and not EkonomiTest.player(900012, 6):isNewbieProtected())
 end)
 
 addCommandHandler("ekotest", function()

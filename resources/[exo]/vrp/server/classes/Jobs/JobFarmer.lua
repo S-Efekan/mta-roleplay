@@ -14,7 +14,7 @@ function JobFarmer:constructor()
 	Job.constructor(self)
 
 	local x, y, z, rotation = unpack (VEHICLE_SPAWN)
-	self.m_VehicleSpawner = VehicleSpawner:new(x,y,z, {"Tractor"; "Combine Harvester"; "Walton"}, rotation, bind(Job.requireVehicle, self))
+	self.m_VehicleSpawner = VehicleSpawner:new(x,y,z, {"Tractor"; "Combine Harvester"; "Walton"}, rotation, bind(self.requireField, self))
 	self.m_VehicleSpawner.m_Hook:register(bind(self.onVehicleSpawn,self))
 	self.m_VehicleSpawner:disable()
 
@@ -186,6 +186,20 @@ function JobFarmer:createJobElement(element)
 	setElementVisibleTo(element, root, false)
 	table.insert (self.m_JobElements,element)
 	return element
+end
+
+-- Tarlanın günlük kirası: ilk araçta sorulur. Çiftliği olan ya da çiftlikte çalışan ödemez.
+function JobFarmer:requireField(player)
+	if player:getJob() ~= self then return false end
+	local day = Restaurant.getDay()
+	if player:getPermitValue("tarla") == day or Mastery:getSingleton():getBusiness(player:getId(), self.m_Key) then return true end
+	QuestionBox:new(player, ("Tarlanın bugünkü kirası %s. Ödüyor musun?"):format(toMoneyString(FIELD_RENT)), function()
+		if player:getPermitValue("tarla") == day then return end
+		if not player:transferBankMoney(BankServer.get("job.ciftci"), FIELD_RENT, "Tarla kirası", "Job", "ciftci") then player:sendError(("Bankanda %s olmalı."):format(toMoneyString(FIELD_RENT))) return end
+		player:setPermit("tarla", day)
+		player:sendSuccess("Tarla bugün senin. Aracını şimdi alabilirsin.")
+	end, function() end)
+	return false
 end
 
 function JobFarmer:start(player)

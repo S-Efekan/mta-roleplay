@@ -42,6 +42,22 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Çeteye yalnız illegal taraf girer, ayrılan 7 gün bekler, kurucu en az 3 suç işi yapmış olur | Oyun dinamikleri tasarımı |
 | `arayuz` resource'u eklendi: bütün yeni ekranlar, gösterge, harita, minigame'ler | Efekan: basit, sade, modern arayüz. Kurallar ve kullanım `arayuz/TASARIM.md` içinde |
 | `arayuz-deneme` resource'u eklendi | Ekranları oyunun gerçek yerlerinde örnek veriyle gezdirir. Yalnız `mods/deathmatch/arayuz.conf` ile açılır, gerçek sunucuda başlamaz |
+| Bütün legal meslekler `payForJob` ile öder, minigame ve özel müşteri var | Taban ücret iş birimine bağlı; hız, minigame puanı, şans ve seviye çarpar |
+| Yeni meslekler: taksici (`JobTaxi`), avcı (`JobHunter`), tüccar, esnaf, emlakçı | NPC ve oyuncu müşteri, av bölgesi, toptan ticaret, lokanta, ev satışı |
+| Balıkçılık yeniden yazıldı (`Fishing`) | Türü ve fiyatı sunucu belirler (5 kademe), çekme minigame ile. eXo'da istemci belirliyordu |
+| Ruhsat bürosu (`PermitOffice`, belediye önü) | Balık, av (atış sınavı), taksi (yazılı), ticaret, emlak ruhsatları. Sorular `shared/constants/sinavlar.lua` |
+| Sürücü kursunda ağır vasıta için otomatik sınav | Eğitmen oyuncu yokken kamyonculuğa girilemiyordu; sınavdan kalmak ehliyeti silmez |
+| Beş toptan hal, 13 mal (`Market`), fiyat stoğa göre oynar | Tüccarlık: `/defter` gezilen halin fiyatını tutar, defter satılabilir, `/teslim` lokanta siparişini doldurur |
+| Yemek dükkânları oyuncuya satılır (`Restaurant`, `RestaurantManager`, `/mekan`) | Menü, fiyat, bozulan stok, düzenli sipariş, çalışan, NPC misafir (en çok 60) ve NPC sürücü. Misafir yalnız sahibi ya da çalışanı içerideyken gelir. Idlewood pizzacısı mesleğe ayrıldı |
+| NPC sürücü malı halde yüklerken soyulabilir | Yalnız illegal taraf; sahibine sigorta %70 öder |
+| İnşa aracı (`Building`, istemcide `BuildTool`, `/insa`) | Ev içi 60, arsa 150, mekân 40 parça. Katalog `shared/constants/building.lua`; kaldırılan parçanın yarısı geri gelir |
+| Kırsalda 9 arsa ve emlak bürosu (`RealEstate`, belediye önü) | 40.000 $; kereste kamyonetle getirilir ya da pahalıya hazır alınır. Konumların zemini oyunda bakılacak |
+| Haftalık emlak vergisi %1, %2, %3; araç vergisi haftada araç başına 600 $ | Pazartesi 18.00. Üç hafta ödenmeyen mülk yarı bedelle devlete döner. eXo araç vergisini oynanan her saatte alıyordu |
+| Oyuncu en çok 3 ev alır | eXo'da tekti; vergi oranı ev sayısıyla artar. Ev oyuncuya satılınca eşyası evle geçer |
+| 10. seviye işletmeleri (`Mastery`, `/isletme`, ticaret odası) | 80.000 $, 5 çalışan, %10 pay, günlük sözleşme; 14 gün çalışmayan kapanır |
+| Çiftçi tarla için günde 1.000 $ kira öder | Çiftlik ekibi ödemez |
+| Yeni oyuncu turu yeniden yazıldı (`Tour`), başlangıç parası 2.500 $ | Kural sınavı, ücretsiz ehliyet, 3 pizza, banka; toplam 1.000 $. eXo turu yaklaşık 17.000 $ veriyordu |
+| İlk 5 saat koruması iki yönlü (`Guns:isDamageBetweenAllowed`) | Yeni oyuncu vurulamaz, soyulamaz, suç işleyemez, ölünce nakdi düşmez. Görevdeki polis dışında |
 
 ## Ortak ekonomi arayüzü
 
@@ -57,6 +73,13 @@ Sabitler `shared/constants/ekonomi.lua`, kod `server/classes/Ekonomi`.
 | `player:hasPermit(ad)` / `setPermit(ad, durum)` | Ruhsatlar |
 | `player:isNewbieProtected()` | İlk 5 saat |
 | `JobMinigame:getSingleton():start(player, tur, {title, hint, difficulty = 1-5, job}, function(player, puan) end)` | Süreyi sunucu denetler; türler `MINIGAMES` tablosunda |
+| `table.insert(PlayerEconomy.WorkListeners, function(player, meslek, tutar) end)` | Biten her işi dinler |
+| `Market.supply(mal, miktar, hal)` | Üretilen malı hal stoğuna ekler |
+| `Cargo.findVehicle(player, konum, uzaklık)`, `Cargo.change(araç, mal, fark)` | Araçtaki yük |
+| `ServiceNPC.create(skin, konum, açı, ad, tıklanınca, blip)`, `Exam.start(player, soru bankası, başlık, function(player, geçti) end)` | Görevli NPC, sınav |
+| `RestaurantManager:getSingleton():getDailyTurnover(player)` | Mekânlarının bugünkü cirosu |
+| `Building:getSingleton():addArea(tür, function(id) return alan end)` | Yeni inşa alanı (ör. çete üssü); `BUILD_AREAS` satırı da gerekir |
+| `Mastery:getSingleton():getBusiness(oyuncu id, meslek)` | Sahibi ya da çalışanı olduğu usta işletmesi |
 | `ScreenManager:getSingleton():open(player, "liste", {ad = ...}, function(player, eylem, veri) end)` | `arayuz` ekranını sunucudan açar, cevabı getirir |
 
 ## Devlet tarafının ortak arayüzü

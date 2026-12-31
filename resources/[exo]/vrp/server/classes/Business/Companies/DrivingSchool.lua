@@ -125,7 +125,7 @@ function DrivingSchool:Event_startTheory(ped)
 
 	QuestionBox:new(client, _("Möchtest du die Theorie-Prüfung starten? Kosten: 300$", client),
 		function(player)
-			if not player:transferMoney(self.m_BankAccountServer, 300, "Fahrschule Theorie", "Company", "License") then
+			if not Tour:getSingleton():isLicenseFree(player) and not player:transferMoney(self.m_BankAccountServer, 300, "Fahrschule Theorie", "Company", "License") then
 				player:sendError(_("Du hast nicht genug Geld dabei!", player))
 				return
 			end
@@ -178,11 +178,13 @@ function DrivingSchool:Event_startAutomaticTest(type)
 
 	QuestionBox:new(client, _("Möchtest du die automatische Fahrprüfung starten? Kosten: %s$", client, DrivingSchool.LicenseCosts[type]),
 		function(player, type)
-			if player:getMoney() <  DrivingSchool.LicenseCosts[type] then
-				player:sendError(_("Du hast nicht genug Geld dabei!", player))
-				return
+			if type ~= "car" or not Tour:getSingleton():isLicenseFree(player) then
+				if player:getMoney() <  DrivingSchool.LicenseCosts[type] then
+					player:sendError(_("Du hast nicht genug Geld dabei!", player))
+					return
+				end
+				player:transferMoney(self.m_BankAccountServer, DrivingSchool.LicenseCosts[type], ("%s-Prüfung"):format(DrivingSchool.TypeNames[type]), "Company", "License")
 			end
-			player:transferMoney(self.m_BankAccountServer, DrivingSchool.LicenseCosts[type], ("%s-Prüfung"):format(DrivingSchool.TypeNames[type]), "Company", "License")
 
 			player.m_AutoTestMode = type
 			self:startAutomaticTest(player, type)
