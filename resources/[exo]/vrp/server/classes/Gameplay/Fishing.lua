@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 Fishing = inherit(Singleton)
-addRemoteEvents{"clientFishingRodCast", "clientFishHit", "clientFishCaught", "clientFishEscape", "clientRequestFishPricing", "clientRequestFishTrading", "clientSendFishTrading", "clientRequestFishStatistics", "clientAddFishingRodEquipment", "clientRemoveFishingRodEquipment"}
+addRemoteEvents{"clientFishingRodCast", "clientFishHit", "clientRequestFishPricing", "clientRequestFishTrading", "clientRequestFishStatistics", "clientAddFishingRodEquipment", "clientRemoveFishingRodEquipment"}
 
 function Fishing:constructor()
 	self.Random = Randomizer:new()
@@ -14,23 +14,18 @@ function Fishing:constructor()
 
 	self:loadFishDatas()
 	self:createDesertWater()
-	self:updatePricing()
 	self:updateStatistics()
 	self.m_BankAccountServer = BankServer.get("gameplay.fishing")
 
 	self.m_UpdatePricingPulse = TimedPulse:new(3600000)
-	self.m_UpdatePricingPulse:registerHandler(bind(Fishing.updatePricing, self))
 	self.m_UpdatePricingPulse:registerHandler(bind(Fishing.updateStatistics, self))
 
 	addEventHandler("onPlayerQuit", root, bind(Fishing.onPlayerQuit, self))
 	addEventHandler("clientFishingRodCast", root, bind(Fishing.FishingRodCast, self))
 	addEventHandler("clientFishHit", root, bind(Fishing.FishHit, self))
-	addEventHandler("clientFishCaught", root, bind(Fishing.FishCaught, self))
-	addEventHandler("clientFishEscape", root, bind(Fishing.FishEscape, self))
 
 	addEventHandler("clientRequestFishPricing", root, bind(Fishing.onFishRequestPricing, self))
-	addEventHandler("clientRequestFishTrading", root, bind(Fishing.onFishRequestTrading, self))
-	addEventHandler("clientSendFishTrading", root, bind(Fishing.clientSendFishTrading, self))
+	addEventHandler("clientRequestFishTrading", root, function() self:openTrade(client) end)
 	addEventHandler("clientRequestFishStatistics", root, bind(Fishing.onFishRequestStatistics, self))
 
 	addEventHandler("clientAddFishingRodEquipment", root, bind(Fishing.onAddFishingRodEquipment, self))
@@ -59,7 +54,53 @@ function Fishing:loadFishDatas()
 				Fishing.Fish[i][key] = readFuncs[key](value)
 			end
 		end
+		if type(fish.Size) ~= "table" or not tonumber(fish.Size[2]) then fish.Size = {13, 35} end -- eXo verisinde bozuk satır var
+		fish.Name_DE = FISH_NAMES[fish.Id] or fish.Name_DE
 	end
+	self:assignTiers()
+end
+
+-- Türleri fiyat sırasına göre beş gruba ayırır.
+function Fishing:assignTiers()
+	local sorted = {}
+	for _, fish in pairs(Fishing.Fish) do table.insert(sorted, fish) end
+	table.sort(sorted, function(a, b) return a.DefaultPrice == b.DefaultPrice and a.Id < b.Id or a.DefaultPrice < b.DefaultPrice end)
+	local tier, limit = 1, FISHING_TIERS[1].share
+	for i, fish in ipairs(sorted) do
+		while i / #sorted > limit + 0.0001 and tier < #FISHING_TIERS do
+			tier = tier + 1
+			limit = limit + FISHING_TIERS[tier].share
+		end
+		fish.Tier = tier
+	end
+end
+
+-- rareBonus: nadir ve üstünün şansını büyütür (0,3 = %30 daha sık). Uygun tür yoksa bir alt gruba iner.
+function Fishing:drawFish(available, rareBonus, random)
+	local total, weights, byTier = 0, {}, {}
+	for i, tier in ipairs(FISHING_TIERS) do
+		weights[i] = tier.chance * (i >= 3 and 1 + rareBonus or 1)
+		total = total + weights[i]
+		byTier[i] = {}
+	end
+	for _, fish in ipairs(available) do table.insert(byTier[fish.Tier], fish) end
+	local roll, drawn = (random or math.random)() * total, 1
+	for i, weight in ipairs(weights) do
+		roll = roll - weight
+		if roll < 0 then drawn = i break end
+	end
+	for i = drawn, 1, -1 do
+		if #byTier[i] > 0 then return byTier[i][math.random(#byTier[i])] end
+	end
+	return #byTier[2] > 0 and byTier[2][math.random(#byTier[2])] or false
+end
+
+-- Boyun türün sınırları içindeki yeri fiyatı belirler.
+function Fishing:getFishPrice(fishId, size)
+	local fish = Fishing.Fish[fishId]
+	local price = FISHING_TIERS[fish.Tier].price
+	local fraction = math.max(0, math.min(1, (size - fish.Size[1]) / (fish.Size[2] - fish.Size[1])))
+	return price[1] + (price[2] - price[1]) * fraction
 end
 
 function Fishing:updateStatistics()
@@ -163,17 +204,13 @@ function Fishing:getFish(location, timeOfDay, weather, season, playerLevel, fish
 		end
 	end
 
-	local availableFishCount = #tmp
-	if availableFishCount > 0 and self.Random:get(1, 6) > math.max(1, 6 - availableFishCount) then
-		return tmp[self.Random:get(1, availableFishCount)]
-	else
-		return false
-	end
+	return tmp
 end
 
 function Fishing:FishingRodCast()
 	if not self.m_Players[client] then return end
 
+	self.m_Players[client].castTime = getTickCount()
 	local fishingRodName = self.m_Players[client].fishingRodName
 	local fishingRodEquipments = self:getFishingRodEquipments(client, fishingRodName)
 	local baitName = fishingRodEquipments["bait"] or false
@@ -209,7 +246,14 @@ function Fishing:FishingRodCast()
 end
 
 function Fishing:FishHit(location, castPower)
-	if not self.m_Players[client] then return end
+	local session = self.m_Players[client]
+	if not session or session.reeling then return end
+	-- Her atışta bir vuruş; ilk vuruş atıştan en az 3 saniye sonra gelir.
+	if not session.castTime or getTickCount() - session.castTime < 2800 then return end
+	session.castTime = nil
+	castPower = tonumber(castPower) or 0
+	if isNan(castPower) then castPower = 0 end
+	castPower = math.max(0, math.min(1, castPower))
 
 	local time = tonumber(("%s%.2d"):format(getRealTime().hour, getRealTime().minute))
 	local weather = getWeather()
@@ -225,7 +269,9 @@ function Fishing:FishHit(location, castPower)
 		self.m_Players[client].lastBait = nil
 	end
 
-	local fish = self:getFish(location, time, weather, season, playerLevel, {baitName, accessorieName})
+	local available = self:getFish(location, time, weather, season, playerLevel, {baitName, accessorieName})
+	local rareBonus = 0.2 * castPower + FISHING_RODS[fishingRodName].difficultyReduction / 200 + (baitName and 0.15 or 0) + (accessorieName and 0.1 or 0)
+	local fish = self.Random:get(1, 20) > 1 and self:drawFish(available, rareBonus)
 	if not fish then
 		client:triggerEvent("onFishingBadCatch")
 		local randomMessage 
@@ -249,24 +295,32 @@ function Fishing:FishHit(location, castPower)
 		return
 	end
 
-	client:triggerEvent("fishingBobberBar", fish, fishingRodName, baitName, accessorieName)
-
-	self.m_Players[client].lastFish = fish
-	self.m_Players[client].location = location
-	self.m_Players[client].castPower = castPower
-	self.m_Players[client].lastFishHit = getTickCount()
+	session.lastFish = fish
+	session.location = location
+	-- Tür, çekme bitene kadar oyuncudan gizli; ekrana yalnız ağırlığı ve süresi gider.
+	local tier = FISHING_TIERS[fish.Tier]
+	local help = math.floor((FISHING_RODS[fishingRodName].difficultyReduction + FISHING_BAITS[baitName].difficultyReduction) / 30)
+	session.reeling = JobMinigame:getSingleton():start(client, "balik", {title = "Balığı çek", hint = "Gerilimi yeşil aralıkta tut", job = "balikci",
+		difficulty = tier.difficulty + 1 - help, sure = tier.reel, agirlik = fish.Tier, minTime = tier.reel * 600}, function(player, score)
+		if self.m_Players[player] ~= session then return end
+		session.reeling = nil
+		player:triggerEvent("onFishingReeled")
+		if score > 0 then self:FishCaught(player, score) else self:FishEscape(player) end
+	end)
+	if not session.reeling then client:triggerEvent("onFishingReeled") end
 end
 
-function Fishing:FishCaught()
-	if not self.m_Players[client] then return end
-	local playerLevel = client:getPrivateSync("FishingLevel")
+function Fishing:FishCaught(client, score)
 	local tbl = self.m_Players[client]
-	local timeToCatch = getTickCount() - tbl.lastFishHit
-	local size, isLegendary = self:getFishSize(playerLevel, tbl.lastFish.Id, timeToCatch, tbl.castPower)
+	local size, isLegendary = self:getFishSize(tbl.lastFish.Id, score)
 	local playerInventory = client:getInventory()
 	local allBagsFull = false
 
-	self:updatePlayerSkill(client, size)
+	client:giveFishingSkill(size)
+	client:giveJobXP("balikci", JOBS.balikci.xp * (score >= JOB_PERFECT_SCORE and JOB_PERFECT_XP_FACTOR or 1))
+	PlayerEconomy.workDone(client, "balikci", self:getFishPrice(tbl.lastFish.Id, size))
+	-- eXo'nun balıkçı seviyesi (ekipman ve tür kilitleri) meslek seviyesinden gelir.
+	client:setFishingLevel(math.max(client:getFishingLevel(), math.floor((client:getJobXPLevel("balikci") - 1) * MAX_FISHING_LEVEL / (JOB_XP_MAX_LEVEL - 1))))
 	local newFishRecord = client:addFishSpecies(tbl.lastFish.Id, size)
 	client:increaseStatistics("FishCaught")
 
@@ -317,8 +371,8 @@ function Fishing:FishCaught()
 				self:increaseFishCaughtCount(fishId)
 
 				StatisticsLogger:getSingleton():addfishCaughtLogs(client, fishName, size, tbl.location, fishId)
-				client:sendInfo(("Du hast ein(e) %s gefangen.\nGröße: %scm"):format(fishName, size, newFishRecord and "(Rekord!)" or ""))
-				client:meChat(true, ("hat ein(e) %s gefangen. Größe: %scm %s"):format(fishName, size, newFishRecord and "(Rekord!)" or ""))
+				client:sendInfo(("%s yakaladın! Boyu %s cm.%s"):format(fishName, size, newFishRecord and " Yeni rekorun!" or ""))
+				client:meChat(true, ("%s yakaladı. Boyu %s cm %s"):format(fishName, size, newFishRecord and "(rekor)" or ""))
 				return
 			end
 
@@ -334,9 +388,8 @@ function Fishing:FishCaught()
 	client:sendError(_("Du besitzt keine Kühltaschen, in der du deine Fische lagern kannst!", client))
 end
 
-function Fishing:FishEscape()
-	if not self.m_Players[client] then return end
-	client:meChat(true, "hat einen Fisch verloren!")
+function Fishing:FishEscape(client)
+	client:meChat(true, "balığı kaçırdı.")
 	client:increaseStatistics("FishLost")
 end
 
@@ -344,33 +397,12 @@ function Fishing:getFishNameFromId(fishId)
 	return Fishing.Fish[fishId].Name_DE
 end
 
-function Fishing:getFishSize(playerLevel, fishId, timeToCatch, castPower)
-	local minFishSize = Fishing.Fish[fishId].Size[1]
-	local maxFishSize = Fishing.Fish[fishId].Size[2]
-
-	-- Check for a legendary fish
-	if playerLevel >= LEGENDARY_MIN_LEVEL and self.Random:get(0, 200) <= playerLevel then
-		return maxFishSize, true -- Normally we don't reach the maximum size due to time to catch reduction
-	end
-
-	local fishSizeTimeReduction = timeToCatch/2500
-	local fishSizeLevelReduction = (self.Random:get(15, 15 + self.Random:get(0, playerLevel)) - playerLevel)*((maxFishSize-minFishSize)/self.Random:get(15, 25))
-
-	local fishSize = math.max(minFishSize, (minFishSize + (maxFishSize - minFishSize) - (fishSizeTimeReduction + fishSizeLevelReduction))*castPower)
-
-	return math.floor(fishSize)
-end
-
-function Fishing:updatePlayerSkill(player, skill)
-	player:giveFishingSkill(skill)
-
-	if player:getFishingLevel() < MAX_FISHING_LEVEL then
-		if player:getFishingSkill() >= FISHING_LEVELS[player:getFishingLevel() + 1] then
-			player:sendInfo("Fischer Level erhöht!")
-			player:setFishingLevel(player:getFishingLevel() + 1)
-			player:setFishingSkill(player:getFishingSkill() - FISHING_LEVELS[player:getFishingLevel()])
-		end
-	end
+-- Boyun yarıdan çoğunu çekme puanı, kalanını şans belirler.
+function Fishing:getFishSize(fishId, score)
+	local minSize, maxSize = unpack(Fishing.Fish[fishId].Size)
+	local fraction = 0.1 + 0.6 * score + 0.35 * math.random()
+	if fraction >= 1 then return maxSize, true end
+	return math.max(minSize, math.floor(minSize + (maxSize - minSize) * fraction))
 end
 
 function Fishing:increaseFishCaughtCount(fishId)
@@ -386,77 +418,70 @@ function Fishing:increaseFishSoldCount(fishId)
 end
 
 function Fishing:onFishRequestPricing()
-	local playerSpeciesCaught = client:getFishSpeciesCaught()
-	client:triggerEvent("openFishPricingGUI", Fishing.Fish, playerSpeciesCaught)
+	local rows = {}
+	for i, tier in ipairs(FISHING_TIERS) do
+		table.insert(rows, {id = i, ik = "balik", ad = tier.name, sag = ("%s - %s"):format(toMoneyString(tier.price[1]), toMoneyString(tier.price[2])),
+			ayrinti = {metin = "Büyük balık daha çok eder. Uzağa atış, iyi olta ve yem nadir balık şansını artırır.", degerler = {{"Yakalama şansı", ("%%%s"):format(tostring(tier.chance):gsub("%.", ","))}}}})
+	end
+	ScreenManager:getSingleton():open(client, "liste", {ad = "balikFiyat", yer = "sag", baslik = "Balık fiyatları", satirlar = rows})
 end
 
-function Fishing:onFishRequestTrading()
-	local fishes = {}
-	local playerInventory = client:getInventory()
-
+function Fishing:getStoredFish(player)
+	local inventory, fishes = player:getInventory(), {}
 	for bagName in pairs(FISHING_BAGS) do
-		if playerInventory:getItemAmount(bagName) > 0 then
-			local place = playerInventory:getItemPlacesByName(bagName)[1][1]
-			local currentValue = playerInventory:getItemValueByBag(FISHING_INVENTORY_BAG, place)
-			currentValue = fromJSON(currentValue) or {}
-
-			for _, v in pairs(currentValue) do
-				v.fishName = self:getFishNameFromId(v.Id)
-			end
-
-			table.insert(fishes, {name = bagName, content = currentValue})
+		if inventory:getItemAmount(bagName) > 0 then
+			local place = inventory:getItemPlacesByName(bagName)[1][1]
+			for _, fish in pairs(fromJSON(inventory:getItemValueByBag(FISHING_INVENTORY_BAG, place) or "") or {}) do table.insert(fishes, fish) end
 		end
 	end
-
-	client:triggerEvent("openFishTradeGUI", fishes, Fishing.Fish)
+	return fishes
 end
 
-function Fishing:clientSendFishTrading(list)
-	local fishingLevel = client:getPrivateSync("FishingLevel")
-	local fishingLevelMultiplicator = fishingLevel >= 10 and 1.5 or (fishingLevel >= 5 and 1.25 or 1)
-	local totalPrice = 0
+-- Vergi ve seviye bonusu düşülmüş, oyuncunun eline geçecek tutar
+function Fishing:getSellPrice(player, fish)
+	return math.floor(self:getFishPrice(fish.Id, fish.size) * getJobLevelFactor(player:getJobXPLevel("balikci")) * (1 - JOB_INCOME_TAX) * (JOB_PAY_MULTIPLICATOR or 1))
+end
 
-	for _, item in pairs(list) do
-		local fish = self:getFishInCoolingBag(item.fishId, item.fishSize)
-		if fish then
-			local default = Fishing.Fish[fish.Id].DefaultPrice
-			local qualityMultiplicator = fish.quality == 3 and 2 or (fish.quality == 2 and 1.5 or (fish.quality == 1 and 1.25 or 1))
-			local rareBonusMultiplicator = Fishing.Fish[fish.Id].RareBonus + 1
+function Fishing:openTrade(player)
+	local rows, total = {}, 0
+	for _, fish in ipairs(self:getStoredFish(player)) do
+		local price = self:getSellPrice(player, fish)
+		total = total + price
+		table.insert(rows, {id = ("%d:%s"):format(fish.Id, tostring(fish.size)), ik = "balik", ad = self:getFishNameFromId(fish.Id), alt = ("%s, %s cm"):format(FISHING_TIERS[Fishing.Fish[fish.Id].Tier].name, tostring(fish.size)),
+			sag = toMoneyString(price), price = price})
+	end
+	table.sort(rows, function(a, b) return a.price > b.price end)
+	if #rows > 1 then table.insert(rows, 1, {id = "hepsi", ik = "para", ad = "Hepsini sat", alt = ("%d balık"):format(#rows), sag = toMoneyString(total)}) end
+	ScreenManager:getSingleton():open(player, "liste", {ad = "balikSat", yer = "sag", baslik = "Balık sat", satirlar = rows, bos = "Soğutucu çantanda balık yok.",
+		tuslar = {{k = "Enter", e = "Sat", is = "sat"}}}, function(player, action, data)
+			if action == "sat" then self:sellFish(player, data.id) end
+		end)
+end
 
-			local fishIncome = default*fishingLevelMultiplicator*qualityMultiplicator*rareBonusMultiplicator
-			totalPrice = totalPrice + fishIncome
-
-			self:removeFrishFromCoolingBag(fish.Id, fish.size)
+function Fishing:sellFish(player, id)
+	if not player:hasPermit("balik") then
+		player:sendError("Balık satmak için balıkçılık ruhsatı gerekiyor. Belediyenin önündeki ruhsat bürosundan alabilirsin.")
+		return
+	end
+	local total = 0
+	for _, fish in ipairs(self:getStoredFish(player)) do
+		if id == "hepsi" or id == ("%d:%s"):format(fish.Id, tostring(fish.size)) then
+			local price = self:getSellPrice(player, fish)
+			total = total + price
+			self:removeFrishFromCoolingBag(player, fish.Id, fish.size)
 			self:increaseFishSoldCount(fish.Id)
-			StatisticsLogger:getSingleton():addFishTradeLogs(client:getId(), 0, fish.fishName, fish.size, fishIncome, rareBonusMultiplicator)
+			StatisticsLogger:getSingleton():addFishTradeLogs(player:getId(), 0, self:getFishNameFromId(fish.Id), fish.size, price, 1)
+			if id ~= "hepsi" then break end
 		end
 	end
-
-	if totalPrice > 0 then
-		self.m_BankAccountServer:transferMoney(client, totalPrice, "Fischhandel", "Gampelay", "Fishing")
+	if total > 0 then
+		self.m_BankAccountServer:transferMoney(player, total, "Balık satışı", "Job", "balikci")
+		self:openTrade(player)
 	end
 end
 
-function Fishing:getFishInCoolingBag(fishId, fishSize)
-	local playerInventory = client:getInventory()
-
-	for bagName in pairs(FISHING_BAGS) do
-		if playerInventory:getItemAmount(bagName) > 0 then
-			local place = playerInventory:getItemPlacesByName(bagName)[1][1]
-			local currentValue = playerInventory:getItemValueByBag(FISHING_INVENTORY_BAG, place)
-			currentValue = fromJSON(currentValue) or {}
-
-			for _, fish in pairs(currentValue) do
-				if fish.Id == fishId and fish.size == fishSize then
-					return fish
-				end
-			end
-		end
-	end
-end
-
-function Fishing:removeFrishFromCoolingBag(fishId, fishSize)
-	local playerInventory = client:getInventory()
+function Fishing:removeFrishFromCoolingBag(player, fishId, fishSize)
+	local playerInventory = player:getInventory()
 
 	for bagName in pairs(FISHING_BAGS) do
 		if playerInventory:getItemAmount(bagName) > 0 then
@@ -488,25 +513,6 @@ function Fishing:getFishQuality(fishId, size)
 		return 2
 	else
 		return 1
-	end
-end
-
-function Fishing:updatePricing()
-	-- Create a sort table, otherwise we get trouble with Fish Ids
-	local sortTable = {}
-	for _, fish in pairs(Fishing.Statistics) do
-		table.insert(sortTable, fish.SoldCount)
-	end
-
-	-- Calculate fish price depending by sold count
-	table.sort(sortTable)
-
-	-- Define price by the ratio with the average sold fish
-	local averageSoldFish = sortTable[math.floor(#sortTable/3)]
-
-	for _, fish in pairs(Fishing.Fish) do
-		-- for i = 1, 5000000 do end -- otherwise the script is too fast to create random numbers
-		fish.RareBonus = math.random(0, 10^6)/10^6 --math.max(1 - (Fishing.Statistics[fish.Id].SoldCount)/(averageSoldFish + 1), 0)
 	end
 end
 

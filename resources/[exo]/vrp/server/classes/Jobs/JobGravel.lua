@@ -10,9 +10,6 @@ JobGravel = inherit(Job)
 MAX_STONES_IN_STOCK = 250
 MAX_STONES_MINED = 100
 
-LOAN_MINING = 32*2 -- Per Stone
-LOAN_DOZER = 62*2 -- Per Stone
-LOAN_DUMPER = 82*2 -- Per Stone
 
 MAX_STONES_IN_DUMPER = 10
 
@@ -214,6 +211,13 @@ end
 
 --Step 1 Mine
 
+function JobGravel:payVein(player, score)
+	local special = PlayerEconomy.rollSpecial(player, "madenci")
+	self:pay(player, {score = score, factor = special and special.factor, reason = special and "Damar: " .. special.name or "Damar"}, "jobGravel.mining", chance(6) and 1 or 0)
+	Market.supply("parca", 1, "bb")
+	if chance(25) then Market.supply("elektronik", 1, "sf") end
+end
+
 function JobGravel:Event_onGravelMine(rockDestroyed, times)
 	if self.m_GravelMined < MAX_STONES_MINED then
 		client:setAnimation("sword", "sword_4", 2200, true, false, false, false)
@@ -236,15 +240,16 @@ function JobGravel:Event_onGravelMine(rockDestroyed, times)
 			end
 		)
 		if rockDestroyed then
-			local duration = getRealTime().timestamp - client.m_LastJobAction
-			client.m_LastJobAction = getRealTime().timestamp
-			local points = 0
-			self.m_BankAccount:transferMoney({client, true}, times*LOAN_MINING * JOB_PAY_MULTIPLICATOR, "Kiesgruben-Job", "job", "gravel.mining")
-			if chance(6) then
-				points = math.floor(1*JOB_EXTRA_POINT_FACTOR)
-				client:givePoints(points)
+			-- Bir kaya en az 8 vuruşta kırılır.
+			if self:cooldown(client, 8) then
+				if chance(50) and not JobMinigame:getSingleton():isPlaying(client) then
+					JobMinigame:getSingleton():start(client, "maden", {title = "Damarı bul", hint = "Çatlak noktasına vur", job = "madenci"}, function(player, score)
+						if player:getJob() == self then self:payVein(player, score) end
+					end)
+				else
+					self:payVein(client)
+				end
 			end
-			StatisticsLogger:getSingleton():addJobLog(client, "jobGravel.mining", duration, times*LOAN_MINING * JOB_PAY_MULTIPLICATOR, nil, nil, points)
 		end
 
 		self:updateGravelAmount("mined", true)
@@ -285,16 +290,9 @@ function JobGravel:Event_onCollectingContainerHit(track)
 
 					if not self.m_DozerDropTimer[client] then
 						self.m_DozerDropTimer[client] = setTimer(function()
-							local loan = LOAN_DOZER * (self.m_DozerDropStones[client] or 0) * JOB_PAY_MULTIPLICATOR
-							local duration = getRealTime().timestamp - client.m_LastJobAction
-							client.m_LastJobAction = getRealTime().timestamp
-							local points = 0
-							if chance(6) then
-								points = math.floor(1*JOB_EXTRA_POINT_FACTOR)
-								client:givePoints(points)
+							if isElement(client) and client:getJob() == self then
+								self:pay(client, {base = 25, xp = 0.7, count = self.m_DozerDropStones[client] or 0, reason = ("%d taş itildi"):format(self.m_DozerDropStones[client] or 0)}, "jobGravel.dozer", chance(6) and 1 or 0)
 							end
-							self.m_BankAccount:transferMoney({source.vehicle:getOccupant(), true}, loan, ("Kiesgruben-Job (%d Steine)"):format(self.m_DozerDropStones[client]), "job", "gravel.dozer")
-							StatisticsLogger:getSingleton():addJobLog(client, "jobGravel.dozer", duration, loan, nil, nil, points, self.m_DozerDropStones[client])
 							self.m_DozerDropStones[client] = nil
 							self.m_DozerDropTimer[client] = nil
 						end, 1500, 1)
@@ -407,16 +405,11 @@ end
 function JobGravel:giveDumperDeliverLoan(player)
 	local amount = self.m_DumperDeliverStones[player] or 0
 	if amount > MAX_STONES_IN_DUMPER then amount = MAX_STONES_IN_DUMPER end
-	local loan = amount*LOAN_DUMPER * JOB_PAY_MULTIPLICATOR
-	local duration = getRealTime().timestamp - player.m_LastJobAction
-	local points = math.floor(math.floor(amount/2)*JOB_EXTRA_POINT_FACTOR)
-	player.m_LastJobAction = getRealTime().timestamp
-	StatisticsLogger:getSingleton():addJobLog(player, "jobGravel.dumper", duration, loan, nil, nil, points)
-	self.m_BankAccount:transferMoney({player, true}, loan, ("Kiesgruben-Job (%d Steine)"):format(amount), "job", "gravel.dumper")
+	if not isElement(player) then return end
+	self:pay(player, {base = 30, xp = 0.8, count = amount, reason = ("%d taş taşındı"):format(amount)}, "jobGravel.dumper", math.floor(amount / 2))
 	self:destroyDumperGravel(player)
 	self.m_DumperDeliverTimer[player] = nil
 	self.m_DumperDeliverStones[player] =  nil
-	player:givePoints(points)
 end
 
 JobGravel.Tracks = {

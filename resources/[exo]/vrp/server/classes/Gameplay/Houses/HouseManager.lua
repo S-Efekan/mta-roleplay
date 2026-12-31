@@ -273,6 +273,12 @@ function HouseManager:getPlayerHouse(player)
 	return false
 end
 
+function HouseManager:getPlayerHouses(player)
+	local houses = {}
+	for _, house in pairs(self.m_Houses) do if house:getOwner() == player:getId() then table.insert(houses, house) end end
+	return houses
+end
+
 function HouseManager:getPlayerRentedHouses(player)
 	local houses = {}
 	local playerId = player:getId()
@@ -285,8 +291,7 @@ function HouseManager:getPlayerRentedHouses(player)
 end
 
 function HouseManager:loadBlips(player)
-	local house = self:getPlayerHouse(player)
-	if house then
+	for _, house in ipairs(self:getPlayerHouses(player)) do
 		if #house.m_Garage > 0 then
 			for i, garage in pairs(house.m_Garage) do
 				player:triggerEvent("addGarageBlip", garage.m_Id, garage.m_GaragePosition.x, garage.m_GaragePosition.y)
@@ -354,8 +359,8 @@ function HouseManager:Event_buyHouseFromPlayer()
 	if not house:isPlayerNearby(client) then 
 		return client:sendError(_("Du bist zu weit entfernt!", client))
 	end
-	if self:getPlayerHouse(client) then
-		return client:sendWarning(_("Du hast bereits ein Haus!", client))
+	if #self:getPlayerHouses(client) >= HOUSE_LIMIT then
+		return client:sendWarning(("En çok %d evin olabilir."):format(HOUSE_LIMIT))
 	end
 	if not house.m_Owner or house.m_Owner == 0 then
 		return client:sendError(_("Das Haus hat keinen Besitzer", client)) 

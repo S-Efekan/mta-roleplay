@@ -1006,8 +1006,13 @@ function Player:payDay()
 	--Outgoing
 	local temp_bank_money = self:getBankMoney() + income
 
+	-- Araç vergisi oynanan saate değil haftaya bağlı: 600 $ / araç, son ödemeden 7 gün sonra ilk maaş gününde.
+	local vehiclesTaxAmount
 	outgoing_vehicles, vehiclesTaxAmount = self:calcVehiclesTax()
+	local lastVehicleTax = self:getPermitValue("aracVergisi") or 0
+	if outgoing_vehicles > 0 and time.timestamp - lastVehicleTax < 7 * 86400 then outgoing_vehicles = 0 end
 	if outgoing_vehicles > 0 then
+		self:setPermit("aracVergisi", time.timestamp)
 		self:addPaydayText("outgoing", _("Fahrzeugsteuer", self), outgoing_vehicles)
 		self:transferBankMoney({BankServer.get("server.vehicle_tax"), nil, nil, true}, outgoing_vehicles, _("Fahrzeugsteuer", self), "Vehicle", "Tax", {silent = true, allowNegative = true})
 		temp_bank_money = temp_bank_money - outgoing_vehicles
@@ -1087,7 +1092,7 @@ function Player:calcVehiclesTax()
 	local amount = 0
 	for key, vehicle in pairs(self:getVehicles()) do
 		if vehicle:getTax() > 0 and not vehicle:isPremiumVehicle() and not vehicle:isUnregistered()  then
-			tax = tax + vehicle:getTax()
+			tax = tax + VEHICLE_TAX
 			amount = amount + 1
 		end
 	end

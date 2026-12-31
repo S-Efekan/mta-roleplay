@@ -6,8 +6,6 @@
 -- *
 -- ****************************************************************************
 JobLogistician = inherit(Job)
-local MONEY_PER_TRANSPORT_MIN = 520*2 --// default 200
-local MONEY_PER_TRANSPORT_MAX = 1020*2 --// default 500
 
 function JobLogistician:constructor()
 	Job.constructor(self)
@@ -41,10 +39,6 @@ function JobLogistician:constructor()
 		spawner:disable()
 	end
 
-	self:changeLoan()
-
-	GlobalTimer:getSingleton():registerEvent(bind(self.changeLoan, self), "Logistic Job Loan Change", nil, nil, 00) -- Every Hour
-
 end
 
 function JobLogistician:start(player)
@@ -59,10 +53,6 @@ function JobLogistician:checkRequirements(player)
 		return false
 	end
 	return true
-end
-
-function JobLogistician:changeLoan()
-	self.m_MoneyPerTransport = math.random(MONEY_PER_TRANSPORT_MIN, MONEY_PER_TRANSPORT_MAX)
 end
 
 function JobLogistician:stop(player)
@@ -135,12 +125,16 @@ function JobLogistician:onMarkerHit(hitElement, dim)
 					if source == hitElement:getData("Logistician:TargetMarker") then
 						crane:dropContainer(veh, hitElement,
 						function()
-							local duration = getRealTime().timestamp - hitElement.m_LastJobAction
-							hitElement.m_LastJobAction = getRealTime().timestamp
-							outputDebug(getDistanceBetweenPoints3D(hitElement:getData("Logistician:LastCrane").m_Object:getPosition(), crane.m_Object:getPosition()))
-							StatisticsLogger:getSingleton():addJobLog(hitElement, "jobLogistician", duration, self.m_MoneyPerTransport * JOB_PAY_MULTIPLICATOR, nil, nil, math.floor(10*JOB_EXTRA_POINT_FACTOR), nil)
-							self.m_BankAccount:transferMoney({hitElement, true}, self.m_MoneyPerTransport * JOB_PAY_MULTIPLICATOR, "Logistiker Job", "Job", "Logistician")
-							hitElement:givePoints(math.floor(10*JOB_EXTRA_POINT_FACTOR))
+							if not isElement(hitElement) or not isElement(veh) or hitElement:getJob() ~= self then return end
+							local from = hitElement:getData("Logistician:LastCrane")
+							local distance = getDistanceBetweenPoints3D(from.m_StartX, from.m_StartY, from.m_StartZ, crane.m_StartX, crane.m_StartY, crane.m_StartZ)
+							-- Yarısı yükün dengesi, yarısı aracın sağlamlığı
+							local health = math.max(0, math.min(1, (veh:getHealth() - 250) / 750))
+							local score = ((hitElement.m_CargoScore or 0.5) + health) / 2
+							local special = hitElement.m_CargoSpecial
+							self:pay(hitElement, {score = score, factor = math.max(0.5, math.min(1.35, distance / 3650)) * (special and special.factor or 1), reason = special and "Sefer: " .. special.name or "Sefer"}, "jobLogistician", 10)
+							hitElement.m_CargoScore, hitElement.m_CargoSpecial = nil, nil
+							Market.supply("elektronik", 6, "sf")
 						end)
 					else
 						hitElement:sendError(_("Du bist am falschen Kran!", hitElement))
@@ -150,6 +144,13 @@ function JobLogistician:onMarkerHit(hitElement, dim)
 						hitElement:sendInfo(_("Der Kran ist aktuell beschäftigt! Bitte warte einen kleinen Moment!", hitElement))
 					else
 						crane:loadContainer(veh, hitElement)
+						hitElement.m_CargoScore, hitElement.m_CargoSpecial = nil, PlayerEconomy.rollSpecial(hitElement, "kamyoncu")
+						if hitElement.m_CargoSpecial then
+							hitElement:sendInfo(("%s: bu sefer x%s öder, ama yük daha zor."):format(hitElement.m_CargoSpecial.name, hitElement.m_CargoSpecial.text))
+						end
+						JobMinigame:getSingleton():start(hitElement, "yuk", {title = "Yükü yerleştir", hint = "Ağırlığı kasanın ortasında tut", job = "kamyoncu", difficulty = hitElement.m_CargoSpecial and 4 or 3}, function(player, score)
+							player.m_CargoScore = score
+						end)
 						local target = self:getRandomTargetMarker(source)
 						self:setNewDestination(hitElement, target, crane)
 					end

@@ -12,8 +12,8 @@ function FishingRod:constructor(fishingRod, fishingRodName, baitName, accessorie
 	self.Sound = SoundManager:new("files/audio/Fishing")
 	self.Random = Randomizer:new()
 
-	self.m_minFishingBiteTime = 600
-	self.m_maxFishingBiteTime = 30000 - FISHING_RODS[fishingRodName].biteTimeReduction - FISHING_BAITS[baitName].biteTimeReduction - FISHING_ACCESSORIES[accessorieName].biteTimeReduction
+	self.m_minFishingBiteTime = 3000
+	self:updateBiteTime(fishingRodName, baitName, accessorieName)
 	self.m_minTimeToNibble = 340
 	self.m_maxTimeToNibble = 800
 	self.m_isCasting = true
@@ -80,8 +80,14 @@ function FishingRod:reset()
 	self.m_PowerProgress = 0
 end
 
+-- Bekleme 3-12 saniye; iyi ekipman üst sınırı 6 saniyeye kadar indirir.
+function FishingRod:updateBiteTime(fishingRodName, baitName, accessorieName)
+	local reduction = FISHING_RODS[fishingRodName].biteTimeReduction + FISHING_BAITS[baitName].biteTimeReduction + FISHING_ACCESSORIES[accessorieName].biteTimeReduction
+	self.m_maxFishingBiteTime = math.max(6000, 12000 - reduction * 0.35)
+end
+
 function FishingRod:updateEquipments(baitName, accessorieName)
-	self.m_maxFishingBiteTime = 30000 - FISHING_RODS[self.m_FishingRodName].biteTimeReduction - FISHING_BAITS[baitName].biteTimeReduction - FISHING_ACCESSORIES[accessorieName].biteTimeReduction
+	self:updateBiteTime(self.m_FishingRodName, baitName, accessorieName)
 	self.m_RenderBobber = FISHING_ACCESSORIES[accessorieName].renderBobber
 end
 

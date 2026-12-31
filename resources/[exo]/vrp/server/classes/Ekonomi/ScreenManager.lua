@@ -20,9 +20,34 @@ function ScreenManager:constructor()
 end
 
 function ScreenManager:open(player, kind, data, handler)
+	handler = handler or function() end
+	if type(data.sekmeler) == "table" and type(data.sekmeler[1]) == "table" then
+		handler = self:applyTabs(player, kind, data, handler)
+	end
 	self.m_Handlers[player] = self.m_Handlers[player] or {}
-	self.m_Handlers[player][data.ad] = handler or function() end
+	self.m_Handlers[player][data.ad] = handler
 	player:triggerEvent("screenOpen", kind, data)
+end
+
+-- Sekmeli liste: sekmeler = {{ad =, satirlar =, tuslar =, miktar =, bos =}, ...}. Ekrana sekme adları ve açık sekmenin
+-- içeriği gider; ekran "sekme" eylemiyle (veri.sekme = sıra ya da ad) başka sekme isteyebilir.
+function ScreenManager:applyTabs(player, kind, data, handler)
+	local tabs = data.sekmeler
+	data.sekmeler = {}
+	for i, tab in ipairs(tabs) do data.sekmeler[i] = tab.ad end
+	local function show(index)
+		data.sekme = index
+		data.satirlar, data.tuslar, data.miktar, data.bos = tabs[index].satirlar, tabs[index].tuslar, tabs[index].miktar, tabs[index].bos
+	end
+	show(tabs[data.sekme] and data.sekme or 1)
+	return function(player, action, values)
+		if action ~= "sekme" then return handler(player, action, values) end
+		local index = tabs[tonumber(values.sekme)] and tonumber(values.sekme) or table.find(data.sekmeler, values.sekme)
+		if index then
+			show(index)
+			player:triggerEvent("screenOpen", kind, data)
+		end
+	end
 end
 
 function ScreenManager:close(player, name)

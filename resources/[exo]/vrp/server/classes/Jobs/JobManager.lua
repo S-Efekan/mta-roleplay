@@ -6,6 +6,8 @@
 -- *
 -- ****************************************************************************
 JobManager = inherit(Singleton)
+-- Aşağıdaki listeyle aynı sırada; JOBS tablosunun anahtarları
+JobManager.Keys = {"copcu", "supurge", "oduncu", "ciftci", "pizza", "helikopter", "kamyoncu", "forklift", "hazine", "madenci", "boksor", "taksi", "avci"}
 
 
 function JobManager:constructor()
@@ -23,9 +25,12 @@ function JobManager:constructor()
 		JobTreasureSeeker:new();
 		JobGravel:new();
 		JobBoxer:new();
+		JobTaxi:new();
+		JobHunter:new();
 	}
 	for k, v in ipairs(self.m_Jobs) do
 		v:setId(k)
+		v.m_Key = v.m_Key or JobManager.Keys[k]
 	end
 
 	addEvent("jobAccepted", true)
@@ -101,6 +106,7 @@ function JobManager:Event_jobAccepted(jobId)
 	if not job then return end
 
 	-- Check requirements
+	if not job:meetsRequirements(client) then return end
 	if job.checkRequirements and not job:checkRequirements(client) then
 		return
 	end
