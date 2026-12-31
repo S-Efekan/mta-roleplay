@@ -190,7 +190,7 @@ g.PY = lua.table_from({
     "dxDrawRectangle": dikdortgen, "dxDrawImage": resim, "dxDrawImageSection": parca, "dxDrawText": yaz, "dxDrawLine": cizgi, "dxSetRenderTarget": yuzey,
     "dxCreateFont": yazi_ac, "dxCreateRenderTarget": lambda w, h, *_: yeni(resim=Image.new("RGBA", (max(1, int(w)), max(1, int(h))), (0, 0, 0, 0))),
     "dxCreateTexture": lambda d, *_: yeni(resim=dosya(d.replace(":vrp/", ""))  if (KOK / d.replace(":vrp/", "")).exists() else Image.new("RGBA", (8, 8))),
-    "dxGetTextWidth": lambda m, o=1, f="default", *_: tip(f)[0].getlength(str(m)) * (o or 1),
+    "dxGetTextWidth": lambda m, o=1, f="default", *_: max(tip(f)[0].getlength(s) for s in str(m).split("\n")) * (o or 1),
     "dxGetFontHeight": lambda o=1, f="default": tip(f)[1] * (o or 1),
     "guiGetScreenSize": lambda: (EN, BOY), "getTickCount": lambda: zaman[0],
     "fileExists": lambda y: (KOK / str(y).replace(":vrp/", "")).exists(), "hata": lambda s: hatalar.append(s),
@@ -225,6 +225,6 @@ if len(sys.argv) > 2:
         Path(sys.argv[2]).write_text(json.dumps(kayitlar, ensure_ascii=False), encoding="utf8")
     else:
         ekran.convert("RGB").save(sys.argv[2])
-    for h in hatalar[kac:kac + 12]:
+    for h in list(dict.fromkeys(hatalar[kac:]))[:20]:
         print("  ", h.strip()[:900])
 sys.exit(1 if hatalar else 0)

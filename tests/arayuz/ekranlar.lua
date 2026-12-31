@@ -27,6 +27,8 @@ function getElementModel() return 101 end
 function getPedWeapon(_, yuva) return ({[0] = 0, [1] = 0, [2] = 24, [4] = 29})[yuva or 2] or 0 end
 function getPedTotalAmmo(_, yuva) return yuva == 2 and 42 or 180 end
 function getPedWeaponSlot() return 2 end
+function getPedRotation() return 0 end
+function getElementData(_, k) return ({playingTimeGroup = 10})[k] or false end
 function getPedAmmoInClip() return 7 end
 
 local sync = {CharName = "Kemal Aksoy", JobXP = PY.json({balikci = 5200, taksi = 900, pizza = 140}), CharIdentity = PY.json({ad = "Kemal", soyad = "Aksoy", yil = 1994, yer = "Los Santos", cinsiyet = "Erkek"}), BlackMoney = 1200, PhoneNumber = 555342}
@@ -126,3 +128,53 @@ adim("gosterge", function()
 end)
 adim("harita", function() Sehir.ac() end)
 kapat()
+
+-- Eylemler: her ekranın her düğmesine basılmış gibi. Resim çekilmez, yalnız hata aranır.
+local function zaman(ms) for i = 1, ms / 250 do saat = saat + 250 ZamanIlerle(saat) end end
+local function dene(ac, ad, liste)
+	for _, e in ipairs(liste) do
+		if acik ~= ad then ac() end
+		adim("", function() sec(ad, e[1], e[2]) end)
+		zaman(500)
+	end
+	kapat()
+	zaman(500)
+end
+local yanimda = YeniEl("player")
+Envanter.yakindaki = function() return yanimda end
+dene(AnaMenu.ac, "menu", {{"eylem", {sayfa = "araclar", is = "goster", id = 1}}, {"eylem", {sayfa = "araclar", is = "garaj", id = 1}}, {"eylem", {sayfa = "araclar", is = "park", id = 1}}, {"eylem", {sayfa = "mulkler", is = "goster", id = "ev12"}},
+	{"eylem", {sayfa = "mulkler", is = "garaj"}}, {"eylem", {sayfa = "meslek", is = "yukselt", id = "arac"}}, {"eylem", {sayfa = "uyelik", is = "birak"}}, {"eylem", {sayfa = "islerim", is = "defter"}}, {"eylem", {sayfa = "ayarlar", is = "sohbet", deger = false}},
+	{"eylem", {sayfa = "yardim", is = "ac", id = "rehber"}}, {"eylem", {sayfa = "yardim", is = "ac", id = "destek"}}, {"ayar", {olcek = 1}}})
+dene(Envanter.ac, "envanter", {{"kullan", {id = "silah2"}}, {"kullan", {id = "Essen:1"}}, {"birak", {id = "Items:2"}}, {"ikinci", {id = "Items:1"}}, {"ver", {id = "Items:2"}}})
+sec("esyaver", "gonder", {adet = 1, fiyat = 100})
+kapat()
+dene(Telefon.ac, "telefon", {{"ara", {no = 555118}}, {"bitir"}, {"mesaj", {no = 555118, metin = "Geliyorum"}}, {"okundu", {no = 555118}}, {"kisiekle"}, {"kisisil", {no = 555118}}, {"para", {no = 555118, ad = "Ferit"}}, {"taksi", {id = 9}}, {"taksi", {durak = true}},
+	{"ilanver"}, {"ilansil", {id = 4}}, {"acil", {birim = "polis"}}, {"ayar", {ad = "zil", deger = false}}, {"ayar", {ad = "acik", deger = true}}, {"konum"}})
+adim("", function()
+	yanimda.getPublicSync = function(_, k) return k == "PhoneNumber" and 555118 or "Ferit Solmaz" end
+	yanimda.getModel = function() return 101 end
+	Telefon.aramaOlayi("gelen", yanimda, false, true)
+	Telefon.ac()
+	sec("telefon", "cevapla")
+	Telefon.aramaOlayi("kapandi", yanimda)
+	Telefon.davet("Polis", "Polis seni davet etti.", function() end, function() end)
+	sec("telefon", "davet", {id = 1, kabul = true})
+	Tetik("telefon:taksionay", {x = 1500, y = -1700, yer = "Verdant Bluffs", ucret = 672})
+	sec("telefon.taksi", "evet")
+	Tetik("telefon:yolculuk", "Verdant Bluffs", 6000)
+	Tetik("telefon:parageldi", 555118, 500)
+	Tetik("telefon:okunmamis", 3)
+end)
+kapat() zaman(10000)
+dene(Destek.ac, "destek", {{"yeni"}, {"kapat", {id = "3"}}, {"cevapla", {id = "3"}}})
+dene(Sehir.ac, "sehir", {{"yol", {x = 1500, y = -1700}}, {"yolsil"}, {"goster", {id = "Banka", gizli = true}}})
+adim("", function()
+	Tetik("cuzdan:belge", "Ferit Solmaz", {tur = "kimlik", ad = "Ferit", soyad = "Solmaz"})
+	Karakter.Acik = false
+	Tetik("karakter:durum", false)
+	zaman(2000)
+	for _, e in ipairs({{"gorunus", {skin = 24}}, {"adim", {adim = 2, yuruyus = 121}}, {"yuruyus", {id = 122}}, {"cevir", {x = 20}}, {"adim", {adim = 3}}, {"yarat", {ad = "Kemal"}}}) do sec("karakter", e[1], e[2]) end
+	Tetik("onClientPreRender", 16)
+	Tetik("karakter:durum", true)
+	zaman(3000)
+end)
