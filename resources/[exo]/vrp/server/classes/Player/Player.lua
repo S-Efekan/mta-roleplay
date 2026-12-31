@@ -1549,7 +1549,7 @@ function Player:meChat(system, ...)
 	local playersToSend = self:getPlayersInChatRange( 1 )
 	local systemText = ""
 	local receivedPlayers = {}
-	local message = ("%s %s"):format(self:getName(), text)
+	local message = ("%s %s"):format(self:getCharacterName(), text)
 	if system == true then systemText = "★" end
 	for index = 1,#playersToSend do
 		outputChatBox(("%s %s"):format(systemText, message), playersToSend[index], 255,105,180)

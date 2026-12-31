@@ -8,6 +8,7 @@
 Job = inherit(Singleton)
 
 function Job:constructor(skin, posX, posY, posZ, rotZ, blipPath, blipColor, headerImage, name, description, lexiconPage, tutorial)
+	name = (name:gsub("^Meslek: ", "")) -- "Job: " ön eki çeviride "Meslek: " olur
 	-- Create the customblip
 	self.m_Blip = Blip:new(blipPath, posX, posY,500)
 	self.m_Blip:setDisplayText(name, BLIP_CATEGORY.Job)
@@ -29,16 +30,12 @@ end
 
 function Job:onPedClick()
 	local jobGUI = JobGUI:getSingleton()
+	jobGUI:setJob(self)
 	jobGUI:setDescription(self.m_Description)
 	jobGUI:setHeaderImage(self.m_HeaderImage)
 	jobGUI:setAcceptCallback(bind(Job.acceptHandler, self))
 	jobGUI:setDeclineCallback(bind(Job.declineHandler, self))
-	jobGUI:setInfoCallback(bind(Job.InfoMessage, self, self.m_Name, self.m_Description, self.m_LexiconPage, self.m_Tutorial))
 	jobGUI:open()
-end
-
-function Job:InfoMessage(name, description, lexiconPage, tutorial)
-	HelpGUI:getSingleton():openLexiconPage(lexiconPage)
 end
 
 function Job:acceptHandler()

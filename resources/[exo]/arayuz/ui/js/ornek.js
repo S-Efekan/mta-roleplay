@@ -4,31 +4,44 @@
   const O = window.Ornek = {};
   O.ben = { ad: 'Kemal', soyad: 'Aksoy', yil: 1996, yer: 0, yuz: 101 };
   O.telefon = () => ({
-    saat: '18:24', tarih: 'Perşembe, 31 Aralık', banka: 38650, konum: 'Idlewood',
-    rehber: [{ ad: 'Ferit Solmaz', no: '555 0131' }, { ad: 'Nermin Duru', no: '555 0142' }, { ad: 'Rıfat Kolcu', no: '555 0187' }, { ad: 'Dr. Selin Arda', no: '555 0119' }, { ad: 'Emlakçı Cemal', no: '555 0164' }],
+    saat: '18:24', tarih: 'Perşembe', banka: 38650, no: 384017,
+    rehber: [{ ad: 'Ferit Solmaz', no: 550131 }, { ad: 'Nermin Duru', no: 550142 }, { ad: 'Rıfat Kolcu', no: 550187 }, { ad: 'Dr. Selin Arda', no: 550119 }], kurumlar: [{ ad: 'Los Santos Emniyeti', no: 110 }, { ad: 'Araç Kurtarma', no: 319 }],
     mesajlar: [
-      { kim: 'Ferit Solmaz', saat: '18:20', yeni: true, y: [[0, 'Araç garajda, plakasını söktüm.'], [1, 'Alıcı hazır mı?'], [0, 'Gece ikide Willowfield köprüsünün altında.']] },
-      { kim: 'Rıfat Kolcu', saat: '16:05', yeni: true, y: [[0, 'Limanda kontrol var, bugün mal geçirme.']] },
-      { kim: 'Emlakçı Cemal', saat: 'dün', y: [[0, 'Ganton’daki ev boşaldı. Bakmak ister misin?']] }],
-    taksiler: [{ ad: 'Halil Demir', sure: '2 dk', not: 'Oyuncu' }, { ad: 'Durak taksisi', sure: '5 dk', not: 'NPC' }],
-    ilanlar: [{ b: 'Satılık Sultan', m: ['Motor 3. seviye', '64.000 $'], no: '555 0131' }, { b: 'Şoför aranıyor', m: ['Taksi durağı, Idlewood'], no: '555 0100' }, { b: 'Satılık ev, Ganton', m: ['2 oda', '62.000 $'], no: '555 0164' }],
-    haller: [{ ad: 'Blueberry', ne: '40 dk', fiyat: ['Sebze 14', 'Et 31', 'Kahve 58', '40 dk önce'] }, { ad: 'LS limanı', ne: '2 sa', fiyat: ['Sebze 21', 'Balık 26', 'Kahve 52', '2 saat önce'] }],
-    yerler: [{ ad: 'Garaj, Idlewood', m: '400 m' }, { ad: 'All Saints Hastanesi', m: '1,9 km' }, { ad: 'LS limanı', m: '2,4 km' }, { ad: 'Emniyet, Pershing Square', m: '1,2 km' }],
-    haberler: [{ b: 'Ganton’da silahlı çatışma', m: ['İki çete Grove Street’te karşı karşıya geldi.', 'Polis bölgeyi kapattı.'] }, { b: 'Willowfield’da yarış', m: ['Kazanana 25.000 $.', 'Gece birde başlıyor.'] }],
-    hareketler: [['Araç satışı', 14500], ['Garaj kirası', -600], ['Benzin', -84], ['Ferit Solmaz', -500]],
-    ayar: { ses: true, titresim: true, gizli: false }
+      { no: 550131, saat: '18:20', yeni: true, y: [[0, 'Araç garajda, plakasını söktüm.'], [1, 'Alıcı hazır mı?'], [0, 'Gece ikide Willowfield köprüsünün altında.']] },
+      { no: 550187, saat: '16:05', yeni: true, y: [[0, 'Limanda kontrol var, bugün mal geçirme.']] },
+      { no: 550164, saat: 'dün', y: [[0, 'Ganton’daki ev boşaldı. Bakmak ister misin?']] }],
+    davetler: [{ id: 1, ad: 'Emniyet Müdürlüğü', metin: 'Emniyet Müdürlüğü seni kadrosuna davet ediyor.' }],
+    taksiler: [{ id: 4, ad: 'Halil Demir', sure: '2 dk' }],
+    ilanlar: [{ id: 1, b: 'Satılık Sultan', m: ['Motor 3. seviye, 64.000 $'], no: 550131 }, { id: 2, b: 'Şoför aranıyor', m: ['Taksi durağı, Idlewood'], no: 550100 }, { id: 3, b: 'Satılık ev, Ganton', m: ['2 oda, 62.000 $'], no: 384017, benim: true }],
+    haller: [{ ad: 'Blueberry', ne: '40 dk', fiyat: [['Sebze', 14.2], ['Et', 31], ['Kahve', 58.5]] }, { ad: 'LS limanı', ne: '2 sa', fiyat: [['Sebze', 21], ['Balık', 26.4], ['Kahve', 52]] }],
+    haberler: [{ m: 'Los Santos Bankası soyuluyor, bölgeden uzak durun.', ne: '3 dk' }, { m: 'Hapishanedeki kaçış girişimi önlendi.', ne: '1 sa' }],
+    hareketler: [['Araç satışı', 14500], ['Garaj kirası', -600], ['Benzin', -84], ['Telefondan havale', -500]],
+    ayar: { acik: true, zil: true }
   });
+  O.arama = (hal) => ({ ...O.telefon(), arama: { kim: 'Nermin Duru', yuz: 141, hal: hal || 'geliyor' } });
   O.kartlar = [
     { tur: 'kimlik', no: 'SA 0147', ad: 'Kemal', soyad: 'Aksoy', dogum: '1996', memleket: 'Los Santos', yuz: 101 },
     { tur: 'ehliyet', no: 'LS 20418', ad: 'Kemal', soyad: 'Aksoy', yuz: 101, verilis: '12 Aralık', puan: 20, siniflar: ['B', 'Taksi'] },
     { tur: 'ruhsat', kisa: 'Silah ruhsatı', baslik: 'Silah Ruhsatı', kurum: 'Los Santos Emniyeti', no: 'S-0318', ad: 'Kemal', soyad: 'Aksoy', verilis: '18 Aralık', yerler: 'Tabanca' },
     { tur: 'banka', no: '5012 •••• •••• 0147', ad: 'Kemal', soyad: 'Aksoy' }];
+  O.karakter = () => ({ no: 'SA 0000 0147', yil: [1946, 2008], yerler: ['Los Santos', 'San Fierro', 'Las Venturas', 'Blueberry', 'Angel Pine', 'Fort Carson', 'Liberty City', 'Vice City'],
+    gorunus: [{ cinsiyet: 'Erkek', gruplar: [{ ad: 'Sokak', skin: [7, 21, 22, 24, 25, 28, 29, 30, 47, 48, 66, 67, 143, 170, 176, 180, 184, 185, 188, 202, 206] }, { ad: 'Günlük', skin: [1, 2, 14, 15, 20, 35, 36, 37, 44, 46, 59, 60, 72, 98, 101, 128, 182, 183, 186, 217] }, { ad: 'Takım elbise', skin: [17, 57, 147, 187, 223, 227, 228] }, { ad: 'Kasaba', skin: [32, 33, 34, 50, 132, 133] }, { ad: 'Yaşlı', skin: [43, 49, 58, 62] }] },
+      { cinsiyet: 'Kadın', gruplar: [{ ad: 'Sokak', skin: [13, 41, 55, 69, 190, 195, 207, 226, 193] }, { ad: 'Günlük', skin: [40, 56, 93, 151, 157, 191, 192, 198, 201] }, { ad: 'Şık', skin: [9, 12, 76, 91, 141, 148] }] }],
+    yuruyus: [['Sıradan', 'Erkek'], ['Mahalle', 'Erkek'], ['Kendinden emin', 'Erkek'], ['Yorgun', 'Erkek'], ['Sıradan', 'Kadın'], ['Aceleci', 'Kadın'], ['Kendinden emin', 'Kadın']].map((y, i) => ({ id: 118 + i, ad: y[0], cinsiyet: y[1] })) });
+  O.sehir = () => { const R = '../../vrp/files/images/Radar/Blips/', b = (id, ad, resim, renk, yerler) => ({ id, ad, resim: R + resim, renk, yerler });
+    return { ben: { x: 2090, y: -1790, yon: 40 }, hedef: { x: 1480, y: -1772 }, mesafe: 812, rota: [[2090, -1790], [2080, -1752], [1960, -1752], [1824, -1752], [1690, -1735], [1530, -1732], [1480, -1772]],
+      alanlar: [[2222, -1722, 410, 220, '#6b3fa0'], [1812, -1525, 260, 410, '#2f9a50']], gruplar: [
+        { ad: 'İşler', satirlar: [b('is1', 'Lojistik deposu', 'Logistician.png', '#ffb834', [[2206, -2238, 'Willowfield'], [-2100, 208, 'Doherty']]), b('is2', 'Taksi durağı', 'Marker.png', '#ffd23c', [[1752, -1894, 'El Corona']]), b('is3', 'Balıkçı iskelesi', 'Fishing.png', '#4a97ff', [[393, -2070, 'Santa Maria Beach'], [2940, -2050, 'Playa del Seville']])] },
+        { ad: 'Kurumlar', satirlar: [b('k1', 'Belediye', 'Stadthalle.png', '#ffffff', [[1480, -1772, 'Commerce']]), b('k2', 'Polis merkezi', 'Police.png', '#4a97ff', [[1555, -1675, 'Pershing Square'], [-1605, 711, 'Downtown'], [2290, 2430, 'Emerald Isle']]), b('k3', 'Hastane', 'Rescue.png', '#f0523f', [[1172, -1323, 'Market'], [2034, -1402, 'Jefferson'], [-2655, 640, 'Santa Flora']])] },
+        { ad: 'Araç', satirlar: [b('a1', 'Benzinlik', 'Fuelstation.png', '#2fb39a', [[1941, -1773, 'Idlewood'], [1004, -939, 'Temple'], [-90, -1169, 'Flint County'], [655, -565, 'Dillimore'], [2115, 920, 'Pilgrim'], [-1676, 414, 'Easter Basin']]), b('a2', 'Tamirci', 'PayNSpray.png', '#c9ced3', [[2065, -1831, 'Idlewood'], [1025, -1024, 'Temple'], [487, -1741, 'Santa Maria Beach']]), { ...b('a3', 'Otopark', 'Parking.png', '#ffffff', [[1700, -1100, 'Mulholland']]), gizli: true }] },
+        { ad: 'Dükkânlar', satirlar: [b('d1', 'Silahçı', 'AmmuNation.png', '#ffffff', [[1368, -1280, 'Market'], [2400, -1982, 'Willowfield']]), b('d2', 'Kıyafetçi', 'Skinshop.png', '#d88bd0', [[2244, -1665, 'Ganton'], [499, -1360, 'Rodeo']]), b('d3', 'Pizzacı', 'Pizza.png', '#ff8a3c', [[2105, -1806, 'Idlewood']])] }] }; };
   O.cuzdan = () => ({ nakit: 12480, yakin: 'Nermin Duru', kartlar: O.kartlar });
   O.envanter = () => ({
+    yakin: 'Nermin Duru', doluluk: [['Yiyecek', 6, 15], ['Eşya', 9, 20]],
     goz: [
       { ad: 'Üstümde', tur: 'canta', sinir: 30, esya: [
-        { ad: 'Telefon', ik: 'telefon', kg: .2, adet: 1, not: 'U tuşuyla açılır.' }, { ad: 'Colt 45', ik: 'tabanca', kg: 1.1, adet: 1, kullan: 'Eline al', not: 'Ruhsatlı.' }, { ad: '9 mm mermi', ik: 'mermi', kg: .01, adet: 51, not: 'Colt 45 ve Tec-9 için.' },
-        { ad: 'Garaj anahtarı', ik: 'anahtar', kg: .1, adet: 2, not: 'Birine verirsen garaja girebilir.' }, { ad: 'Hamburger', ik: 'yemek', kg: .4, adet: 3, kullan: 'Ye', tuketilir: 1, not: 'Canını biraz artırır.' },
+        { ad: 'Telefon', ik: 'telefon', kg: .2, adet: 1, not: 'U tuşuyla açılır.' }, { ad: 'Colt 45', ik: 'tabanca', kg: 1.1, adet: 1, kullan: 'Eline al', ikinci: 'Bırak', saglam: .7, not: 'Ruhsatlı.' }, { ad: '9 mm mermi', ik: 'mermi', kg: .01, adet: 51, not: 'Colt 45 ve Tec-9 için.' },
+        { ad: 'Garaj anahtarı', ik: 'anahtar', kg: .1, adet: 2, not: 'Birine verirsen garaja girebilir.' }, { ad: 'Hamburger', ik: 'yemek', kg: .4, adet: 3, kullan: 'Ye', tuketilir: 1, verilir: 1, not: 'Canını biraz artırır.' },
         { ad: 'Su', ik: 'su', kg: .5, adet: 2, kullan: 'İç', tuketilir: 1, not: 'Koşu gücünü yeniler.' }, { ad: 'Sargı bezi', ik: 'sargi', kg: .1, adet: 4, kullan: 'Sar', tuketilir: 1, not: 'Kanamayı durdurur.' },
         { ad: 'Maymuncuk', ik: 'maymuncuk', kg: .1, adet: 2, not: 'Üstünde bulunursa suçtur.' }, { ad: 'Kolye', ik: 'mucevher', kg: .1, adet: 1, calinti: 18, not: 'Rehinciye satılır.' }] },
       { ad: 'Bagaj, 34 KA 187', tur: 'bagaj', sinir: 200, esya: [

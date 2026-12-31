@@ -75,6 +75,7 @@ function HUDSpeedo:draw()
 		self:hide()
 		return
 	end
+	if Gosterge.Acik then return end -- hizi, yakiti ve lambalari arayuz cizer
 	local vehicleType = getVehicleType(vehicle)
 	local handbrake = getElementData( vehicle, "Handbrake" )
 	local speed = vehicle:getSpeed()

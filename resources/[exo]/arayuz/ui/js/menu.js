@@ -1,4 +1,5 @@
 /* F1 ana menü. Sayfaları oyun modu verir (vrp: AnaMenu.sayfaEkle), burada yalnız çizilir.
+   secenekler: [{ ad, is, deger }] açma kapama satırı, tur: 'dugme' ise Enter ile açılan satır
    ac('menu', { ad, yuz, unvan, nakit, banka, kara, sayfa, sayfalar: [{ ad, baslik, tur }] })
    Sayfa açılınca gonder('menu', 'sayfa', { sayfa }), cevabı guncelle('menu', { sayfa, veri }) */
 (function () {
@@ -13,7 +14,7 @@
   const AY = [
     { k: 'olcek', ad: 'Gösterge boyutu', d: [80, 90, 100, 110, 120], y: x => '%' + x }, { k: 'sohbet', ad: 'Sohbet yazısı', d: [85, 100, 115, 130], y: x => '%' + x }, { k: 'sayi', ad: 'Can ve zırhı sayıyla göster' }, { k: 'levha', ad: 'Semt adını büyük göster' }, { k: 'hareket', ad: 'Arayüz hareketleri' }, { k: 'desen', ad: 'Renk körlüğü desenleri' }];
   const ayarlar = () => AY.concat(M.v.secenekler || []);
-  function degistir(d) { const a = ayarlar()[M.a]; if (!a) return; if (a.is) { A.gonder('menu', 'eylem', { sayfa: 'ayarlar', is: a.is, deger: !a.deger }); a.deger = !a.deger; return; } A.ayarla({ [a.k]: a.d ? a.d[A.dongu(a.d.indexOf(A.ayarlar[a.k]) + d, a.d.length)] : !A.ayarlar[a.k] }); A.gonder('menu', 'ayar', A.ayarlar); }
+  function degistir(d) { const a = ayarlar()[M.a]; if (!a) return; if (a.is) { if (a.tur !== 'dugme') a.deger = !a.deger; else if (d < 0) return; A.gonder('menu', 'eylem', { sayfa: 'ayarlar', is: a.is, deger: !!a.deger }); return; } A.ayarla({ [a.k]: a.d ? a.d[A.dongu(a.d.indexOf(A.ayarlar[a.k]) + d, a.d.length)] : !A.ayarlar[a.k] }); A.gonder('menu', 'ayar', A.ayarlar); }
 
   const TUS = [['Her yerde', [['F1', 'Ana menü'], ['Tab', 'Envanter'], ['F2', 'Cüzdan'], ['U', 'Telefon'], ['F11', 'Harita'], ['T', 'Sohbet'], ['Y', 'Sesli konuşma']]], ['Araçta', [['X', 'Motor'], ['L', 'Far'], ['M', 'Kemer'], ['G', 'El freni']]]];
   const isaret = (m, it) => '<i class="mis" style="left:' + ((m.x + 3000) / 60) + '%;top:' + ((3000 - m.y) / 60) + '%;--r:' + ({ ev: 'var(--yesil)', arac: 'var(--mavi)', ben: '#fff' }[m.tur] || 'var(--sari)') + '">' + (m.ad ? '<span style="margin-top:' + it * .73 + 'rem">' + e(m.ad) + '</span>' : '') + '</i>';
@@ -21,10 +22,11 @@
   function isaretler(l) { const k = []; return l.slice().sort((a, b) => b.y - a.y).map(m => { const x = (m.x + 3000) / 60, y = (3000 - m.y) / 60; let z = y; k.forEach(q => { if (Math.abs(q[0] - x) < 26 && z < q[1] + 3.6) z = q[1] + 3.6; }); k.push([x, z]); return isaret(m, z - y); }).join(''); }
   function icerik() {
     const x = s(), d = v();
-    if (x.tur === 'ayarlar') return '<div class="mic dar"><div class="lst">' + ayarlar().map((a, i) => { const y = a.is ? a.deger : A.ayarlar[a.k]; return A.alan(a.ad, a.y ? e(a.y(y)) : y ? 'Açık' : 'Kapalı', i === M.a, 'ayar:' + i, true); }).join('') + '</div></div>';
+    if (x.tur === 'ayarlar') return '<div class="mic dar"><div class="lst">' + ayarlar().map((a, i) => { const y = a.is ? a.deger : A.ayarlar[a.k]; return A.alan(a.ad, a.tur === 'dugme' ? 'Aç' : a.y ? e(a.y(y)) : y ? 'Açık' : 'Kapalı', i === M.a, 'ayar:' + i, a.tur !== 'dugme'); }).join('') + '</div></div>';
     if (x.tur === 'tuslar') return '<div class="mic tsl">' + (d && d.tuslar || TUS).map(g => '<div><h3>' + e(g[0]) + '</h3>' + g[1].map(t => '<p><kbd>' + e(t[0]) + '</kbd><span>' + e(t[1]) + '</span></p>').join('') + '</div>').join('') + '</div>';
     if (!d) return '<div class="mic"><div class="bos">Yükleniyor…</div></div>';
     if (x.tur === 'genel') return '<div class="mic gnl"><div>' + (d.xp ? '<div class="kt">' + P.cubuk(d.xp.ad, d.xp.oran, d.xp.yazi) + '</div>' : '') + '<div>' + P.degerler(d.degerler || []) + '</div>' + (d.hatirlat && d.hatirlat.length ? '<div><h3>Yapılacaklar</h3>' + P.degerler(d.hatirlat) + '</div>' : '') + '</div><div class="mhrt"><img src="' + (A.haritaYolu || '../harita/genel.png') + '" alt="">' + isaretler(d.isaretler || []) + '</div></div>';
+    if (!M.L.genis()) return '<div class="mic dar">' + M.L.ciz() + '</div>'; // ayrıntısı olmayan liste tek sütun
     return '<div class="mic ikili" style="--s:78rem;--d:1fr">' + M.L.ciz() + '<div class="yn">' + M.L.yan() + '</div></div>';
   }
   A.ekran('menu', {

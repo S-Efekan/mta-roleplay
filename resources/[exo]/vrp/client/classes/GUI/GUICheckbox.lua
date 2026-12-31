@@ -33,10 +33,10 @@ function GUICheckbox:drawThis()
 	local primary = Color.changeAlpha(Color.Primary, self:getAlpha())
 	local accent = Color.changeAlpha(Color.Accent, self:getAlpha())
 
-	dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Height, self.m_Height, self.m_Enabled and primary or primaryNc)
+	dxKutu(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Height, self.m_Height, self.m_Enabled and primaryNc or primary, 5)
 
 	local w, h = self.m_CheckedButton:getSize()
-	dxDrawRectangle(self.m_AbsoluteX + self.m_Height/2 - w/2, self.m_AbsoluteY + self.m_Height/2 - h/2, w, h, self.m_Enabled and accent or lightGrey)
+	if w > 1 then dxKutu(self.m_AbsoluteX + self.m_Height/2 - w/2, self.m_AbsoluteY + self.m_Height/2 - h/2, w, h, self.m_Enabled and accent or lightGrey, 4) end
 
 	dxDrawText(self:getText(), self.m_AbsoluteX + self.m_Height + GUI_CHECKBOX_TEXT_MARGIN, self.m_AbsoluteY, self.m_AbsoluteX + self.m_Width - GUI_CHECKBOX_TEXT_MARGIN, self.m_AbsoluteY + self.m_Height, self:getColor(), self:getFontSize(), self:getFont(), "left", "center", false, true, false, false, true)
 	dxSetBlendMode("blend")
@@ -60,7 +60,7 @@ function GUICheckbox:setChecked(checked)
 	checkArgs("GUICheckbox:setChecked", "boolean")
 	self.m_Checked = checked
 
-	local size = self.m_Checked and self.m_Height - 4 or 0
+	local size = self.m_Checked and self.m_Height - 8 or 0
 	Animation.Size:new(self.m_CheckedButton, 150, size, size, "OutQuad")
 
 	self:anyChange()

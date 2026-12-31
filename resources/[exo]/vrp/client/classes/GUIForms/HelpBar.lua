@@ -14,16 +14,13 @@ function HelpBar:constructor()
 
 	self.m_Enabled = core:get("HUD", "showHelpBar", true)
 
-	self.m_Icon = GUIImage:new(0, 0, self.m_Width, self.m_Height, "files/images/GUI/HelpIcon.png", self)
+	self.m_Icon = GUIButton:new(0, 0, self.m_Width, self.m_Height, "?", self):setFont(VRPFont(40, Fonts.Baslik)):setBarEnabled(false):setBackgroundColor(Color.Panel)
 	self.m_Icon.onLeftClick = bind(self.HelpIcon_Click, self)
 	self.m_Icon.onHover = function ()
 		if self.m_BlinkTimer and isTimer(self.m_BlinkTimer) then
 			killTimer(self.m_BlinkTimer)
 		end
-
-		self.m_Icon:setColor(Color.Yellow)
 	end
-	self.m_Icon.onUnhover = function () self.m_Icon:setColor(Color.White) end
 
 	self.m_Visible = false
 end
@@ -42,8 +39,6 @@ function HelpBar:fadeIn()
 	self.m_Visible = true
 	self.m_Icon:setPosition(self.m_Width, 0)
 	Animation.Move:new(self.m_Icon, 500, 0, 0)
-
-	self.m_Icon.onUnhover()
 end
 
 function HelpBar:fadeOut()
@@ -58,6 +53,7 @@ function HelpBar:fadeOut()
 end
 
 function HelpBar:setLexiconPage(url)
+	if not HelpGUI.konuVarMi(url) then url = nil end
 	self.m_LexiconUrl = url
 	if self.m_Visible and not url then
 		self:fadeOut()

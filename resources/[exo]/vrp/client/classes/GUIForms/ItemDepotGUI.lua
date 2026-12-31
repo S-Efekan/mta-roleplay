@@ -14,7 +14,7 @@ function ItemDepotGUI:constructor(element)
     GUIForm.constructor(self, screenWidth/2-620/2, screenHeight/2-400/2, 620, 400, true, false, element)
 
     self.ms_SlotsSettings = {
-        ["item"] = {["color"] = Color.Accent, ["btnColor"] = Color.Blue, ["emptyText"] = _"Kein Item"}
+        ["item"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Kein Item"}
     }
 
     self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Item Depot", true, true, self)
@@ -43,7 +43,7 @@ function ItemDepotGUI:constructor(element)
     self:addSlot(5, 320, 250)
     self:addSlot(6, 470, 250)
 
-    self.m_ToDepot = GUIButton:new(275, 70, 30, 250, ">>", self.m_Window):setBackgroundColor(Color.Accent):setFontSize(1)
+    self.m_ToDepot = GUIButton:new(275, 70, 30, 250, FontAwesomeSymbols.Right, self.m_Window):setFont(FontAwesome(15)):setFontSize(1):setBarEnabled(false):setBackgroundColor(Color.Accent)
     self.m_ToDepot:setEnabled(false)
 
     self.m_ToDepot.onLeftClick = function() self:toDepot() end
@@ -56,12 +56,12 @@ end
 function ItemDepotGUI:addSlot(id, posX, posY)
     self.m_ItemSlots[id] = {}
 
-    self.m_ItemSlots[id].Rectangle = GUIRectangle:new(posX, posY, 140, 70, self.ms_SlotsSettings["item"].color, self.m_Window)
-    self.m_ItemSlots[id].RectangleImage = GUIRectangle:new(posX+5, posY+10, 50, 50, tocolor(0,0,0,200), self.m_Window)
+    self.m_ItemSlots[id].Rectangle = GUIRectangle:new(posX, posY, 140, 70, self.ms_SlotsSettings["item"].color, self.m_Window):setKose(6)
+    self.m_ItemSlots[id].RectangleImage = GUIRectangle:new(posX+5, posY+10, 50, 50, Color.Ic, self.m_Window):setKose(5)
     self.m_ItemSlots[id].Image = GUIImage:new(posX+10, posY+15, 40, 40, "files/images/Other/noImg.png", self.m_Window)
     self.m_ItemSlots[id].Label = GUILabel:new(posX+60, posY+5, 70, 20, self.ms_SlotsSettings["item"].emptyText, self.m_Window):setFontSize(1)
     self.m_ItemSlots[id].Amount = GUILabel:new(posX+60, posY+25, 70, 20, "", self.m_Window):setFontSize(1)
-    self.m_ItemSlots[id].TakeButton = GUIButton:new(posX+60, posY+45, 70, 20, "<<", self.m_Window):setFontSize(1):setBackgroundColor(self.ms_SlotsSettings["item"].btnColor)
+    self.m_ItemSlots[id].TakeButton = GUIButton:new(posX+60, posY+45, 70, 20, "Al", self.m_Window):setBackgroundColor(self.ms_SlotsSettings["item"].btnColor)
     self.m_ItemSlots[id].TakeButton:setEnabled(false)
     self.m_ItemSlots[id].TakeButton.onLeftClick = function() self:fromDepot(id) end
 end

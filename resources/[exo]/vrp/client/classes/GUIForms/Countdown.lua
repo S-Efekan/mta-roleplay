@@ -15,15 +15,13 @@ function Countdown:constructor(seconds, title)
 		return
 	end
 
-	local offset = Countdown.getCurrentCountdowns()*90
-	GUIForm.constructor(self, screenWidth/2-187/2, 60+offset, 187, 90, false)
+	local offset = Countdown.getCurrentCountdowns()*84
+	GUIForm.constructor(self, screenWidth/2-100, 60+offset, 200, 76, false)
 	self.m_Title = title
 	self.m_StartTick = getTickCount()
-	self.m_Rect = GUIRectangle:new(0, 0, self.m_Width, self.m_Height, tocolor(0, 0, 0, 125), self)
-	self.m_Text = GUILabel:new(0, 0, self.m_Width, 30, self.m_Title, self):setColor(Color.Red):setFont(VRPFont(self.m_Height*0.4)):setAlignX("center")
-	self.m_Background = GUIImage:new(10, 30, self.m_Width-20, 60, "files/images/Other/Countdown.png", self)
-	self.m_MinutesLabel = GUILabel:new(14, 14, 60, 20, "", self.m_Background):setAlignX("center"):setAlignY("center"):setFont(VRPFont(self.m_Height*0.52))
-	self.m_SecondLabel = GUILabel:new(95, 14, 60, 20, "", self.m_Background):setAlignX("center"):setAlignY("center"):setFont(VRPFont(self.m_Height*0.52))
+	self.m_Rect = GUIRectangle:new(0, 0, self.m_Width, self.m_Height, Color.Panel, self):setKose(8)
+	self.m_Text = GUILabel:new(8, 6, self.m_Width-16, 24, self.m_Title, self):setColor(Color.Soluk):setFont(VRPFont(24)):setAlignX("center")
+	self.m_TimeLabel = GUILabel:new(0, 28, self.m_Width, 42, "", self):setAlign("center", "center"):setFont(VRPFont(54, Fonts.Baslik))
 
 	self.m_Seconds = seconds
 	self:updateTime()
@@ -41,20 +39,13 @@ function Countdown:destructor()
 end
 
 function Countdown:updateTime()
-	if localPlayer.m_PaydayShowing then
-		self:setVisible(false)
-	else
-		self:setVisible(true)
-	end
-
 	local elapsedSecs = math.floor((getTickCount() - self.m_StartTick)/1000)
 	local secsTotal = self.m_Seconds - elapsedSecs
 
 	local mins = string.format("%02.f", math.floor(secsTotal/60)) or "0";
 	local secs = string.format("%02.f", math.floor(secsTotal - mins *60)) or "0";
 
-	self.m_MinutesLabel:setText(mins)
-	self.m_SecondLabel:setText(secs)
+	self.m_TimeLabel:setText(mins..":"..secs):setColor(secsTotal <= 10 and Color.Red or Color.Yazi)
 
 	if secsTotal <= 0 then
 		delete(self)

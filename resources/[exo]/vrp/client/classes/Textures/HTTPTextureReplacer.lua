@@ -49,8 +49,8 @@ end
 
 function HTTPTextureReplacer:load()
 	if not fileExists(HTTPTextureReplacer.ClientPath:format(self.m_PixelFileName)) then
-		self:addToQueue()
-		return TextureReplacer.Status.DELAYED
+		-- Pakette olmayan resim indirilmez: eXo'nun resim sunucusu bizde yok, imgur da her oyuncudan izin ister. Nesne kendi kaplamasıyla kalır.
+		return TextureReplacer.Status.FAILURE
 	else
 		self.m_Texture = TextureCache.getCached(HTTPTextureReplacer.ClientPath:format(self.m_PixelFileName), self)
 		return self:attach()

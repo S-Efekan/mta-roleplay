@@ -201,7 +201,7 @@ end
 -- F1 menüsü varsa çete sayfasını ekler
 function UnderworldClient:addMenuPage()
 	if not AnaMenu or not AnaMenu.sayfaEkle then return end
-	AnaMenu.sayfaEkle({ad = "yeralti", baslik = "Yeraltı", ik = "cete", sira = 30,
+	AnaMenu.sayfaEkle({ad = "yeralti", baslik = "Yeraltı", ik = "cete", sira = 30, gorunur = function() return self.m_State and true or false end,
 		veri = function(ver)
 			local state, rows = self.m_State, {}
 			if state then

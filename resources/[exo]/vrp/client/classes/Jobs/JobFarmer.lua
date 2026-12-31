@@ -19,7 +19,7 @@ function JobFarmer:constructor()
 	SpeakBubble3D:new(self.m_Ped2, _("Job: %s", self.m_Name), _"Für einen Job klicke mich an!")
 
 	self.m_Blip2 = Blip:new("Farmer.png", -19.04, 1175.55, 500)
-	self.m_Blip2:setDisplayText(_(HelpTextTitles.Jobs.Farmer):gsub("Job: ", ""), BLIP_CATEGORY.Job)
+	self.m_Blip2:setDisplayText(self.m_Name, BLIP_CATEGORY.Job)
 	self.m_Blip2:setOptionalColor({117, 93, 65})
 
 	self:setJobLevel(JOB_LEVEL_FARMER)

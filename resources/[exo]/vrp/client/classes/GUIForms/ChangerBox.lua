@@ -8,18 +8,18 @@
 ChangerBox = inherit(GUIForm)
 
 function ChangerBox:constructor(title, text, items, callback)
-	GUIForm.constructor(self, screenWidth/2 - screenWidth*0.4/2, screenHeight/2 - screenHeight*0.18/2, screenWidth*0.4, screenHeight*0.18)
+	GUIForm.constructor(self, screenWidth/2 - 240, screenHeight/2 - 90, 480, 180)
 
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, title, true, true, self)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.22, self.m_Width*0.98, self.m_Height*0.17, text, self.m_Window)
-	self.m_Changer = GUIChanger:new(self.m_Width*0.01, self.m_Height*0.4, self.m_Width*0.98, self.m_Height*0.2, self.m_Window)
+	GUILabel:new(16, 42, 448, 28, text, self.m_Window):setFont(VRPFont(25))
+	self.m_Changer = GUIChanger:new(16, 78, 448, 34, self.m_Window)
 	local item
 	self.m_itemTable = {}
 	for index, v in pairs(items) do
 		item = self.m_Changer:addItem(v)
 		self.m_itemTable[v] = index
 	end
-	self.m_SubmitButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.7, self.m_Width*0.35, self.m_Height*0.2, _"Bestätigen", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_SubmitButton = GUIButton:new(16, 128, 218, 36, _"Bestätigen", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Green):setBarEnabled(true)
 
 	self.m_SubmitButton.onLeftClick = function()
 		if callback then

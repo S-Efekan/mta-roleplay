@@ -77,7 +77,7 @@ function Nametag:draw()
 						end
 					end
 					if bLineOfSight and not smokeHit or localPlayer:getPrivateSync("isSpecting") then
-						local drawName = getPlayerName(player)
+						local drawName = Karakter.adi(player)
 						local isAdmin = false
 						local adminColor = Color.Accent
 						if player.getPublicSync and player:getPublicSync("supportMode") or player:getPublicSync("ticketsupportMode") then

@@ -90,7 +90,7 @@
       if (/^[1-9]$/.test(tus)) return sec(+tus - 1);
       if (tus === 'Backspace' || tus === 'Escape') { A.gosterge({ hedef: null }); A.gonder('hedef', 'vazgec'); return true; }
     }
-    return A.genelTus ? A.genelTus(tus) : false;
+    return false;
   };
 
   A.gosterge = function (yeni) {
@@ -107,7 +107,6 @@
     satirlar.forEach(s => { const d = document.createElement('div'); d.className = 'fis ' + (s[1] < 0 ? 'eksi' : 'arti'); d.innerHTML = '<b>' + e(A.para(s[1], true)) + '</b> ' + e(s[0]); y.append(d); setTimeout(() => d.remove(), 5500); });
     while (y.children.length > 4) y.firstChild.remove();
   };
-  A.hedefYer = (x, y) => { const h = q('.g-hedef'); if (D.hedef) { D.hedef.x = x; D.hedef.y = y; } if (h) { h.style.left = x + '%'; h.style.top = y + '%'; } };
   A.radar = el => { const r = q('.g-radar'); r.innerHTML = ''; if (el) r.append(el); };
   A.gostergeGizle = g => k.classList.toggle('gizli', !!g);
 })();

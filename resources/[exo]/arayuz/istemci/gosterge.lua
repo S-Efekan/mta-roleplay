@@ -1,6 +1,6 @@
--- Sürekli görünen gösterge: can, zırh, para, saat, yer levhası, araç.
+-- Sürekli görünen gösterge: can, zırh, nefes, saat, yer levhası, araç.
 -- Kendi kendine açılmaz; exports.arayuz:gostergeAc(true) ya da /arayuz gosterge ile açılır.
--- eXo'nun parası MTA'nın parasından ayrıdır: oyun modu exports.arayuz:gosterge({nakit = ...}) yollarsa o geçerli olur.
+-- Para, silah, aranma gibi oyun moduna ait bilgileri vrp yollar (client/classes/Arayuz/Gosterge.lua).
 
 local gonderilen, zamanlayici, haric = {}, nil, {}
 local yer = {ad = nil, aday = nil, sayac = 0}
@@ -14,21 +14,9 @@ local function degisen(yeni)
 	return var and fark or nil
 end
 
--- Yalnız oyuncunun kendi katmanındakiler sayılır: şehirdeki levha yeraltındakileri ele vermez
-local function nufus(ad)
-	local n = 0
-	for _, p in ipairs(getElementsByType("player")) do
-		if getElementDimension(p) == getElementDimension(localPlayer) then
-			local x, y, z = getElementPosition(p)
-			if getZoneName(x, y, z) == ad then n = n + 1 end
-		end
-	end
-	return n
-end
-
 local function yerBilgisi(yeni)
-	if getElementInterior(localPlayer) ~= 0 then return end
-	local x, y, z = getElementPosition(localPlayer)
+	if getElementInterior(kisi()) ~= 0 then return end
+	local x, y, z = getElementPosition(kisi())
 	local ad = getZoneName(x, y, z)
 	if ad == "Unknown" or ad == yer.ad then yer.aday = nil return end
 	-- Sınırda gidip gelirken levha yanıp sönmesin: 1,5 saniye içeride kalmak gerekir
@@ -36,24 +24,35 @@ local function yerBilgisi(yeni)
 	yer.sayac = yer.sayac + 1
 	if yer.sayac < 6 then return end
 	yer.ad, yer.aday = ad, nil
-	yeni.yer = {ad = ad, sehir = getZoneName(x, y, z, true), nufus = nufus(ad), rakim = math.max(0, math.floor(z))}
+	yeni.yer = {ad = ad, sehir = getZoneName(x, y, z, true)}
 end
 
+local function sinyal(a)
+	local sol, sag = getElementData(a, "i:left"), getElementData(a, "i:right")
+	return sol and sag and "warn" or sol and "sol" or sag and "sag" or ""
+end
 local function aracBilgisi(yeni)
-	local a = getPedOccupiedVehicle(localPlayer)
-	if not a then yeni.arac = false return end
+	local a = getPedOccupiedVehicle(kisi())
+	if not a or getPedOccupiedVehicleSeat(kisi()) ~= 0 then yeni.arac = false return end
 	local vx, vy, vz = getElementVelocity(a)
 	yeni.arac = {
-		hiz = math.floor((vx * vx + vy * vy + vz * vz) ^ 0.5 * 180 + 0.5),
+		hiz = math.floor((vx * vx + vy * vy + vz * vz) ^ 0.5 * 195 + 0.5),
 		yakit = math.floor(tonumber(getElementData(a, "fuel")) or 100),
 		km = math.floor((tonumber(getElementData(a, "mileage")) or 0) / 100) / 10,
-		vites = getVehicleCurrentGear(a),
-		kemer = getElementData(localPlayer, "isBuckeled") and true or false,
+		kemer = getElementData(kisi(), "isBuckeled") and true or getVehicleType(a) ~= "Automobile" or not getVehicleEngineState(a),
 		far = getVehicleOverrideLights(a) == 2,
-		elfreni = getPedControlState(localPlayer, "handbrake"),
+		elfreni = getElementData(a, "Handbrake") and true or isElementFrozen(a) or getPedControlState(localPlayer, "handbrake"),
 		ariza = getElementHealth(a) < 400,
-		sinyal = getElementData(a, "sinyal") or ""
+		motor = getVehicleEngineState(a),
+		sinyal = sinyal(a)
 	}
+end
+
+-- Suyun altında kalan nefes, yüzde olarak. Havuzda gezince ve ciğer geliştikçe sınır büyür.
+local function nefes()
+	if not isElementInWater(kisi()) then return 100 end
+	local en_cok = 1000 + getPedStat(kisi(), 22) * 1.5 + getPedStat(kisi(), 225) * 1.5
+	return math.min(100, math.ceil(getPedOxygenLevel(kisi()) / en_cok * 100))
 end
 
 local tur = 0
@@ -63,8 +62,9 @@ local function tazele()
 	aracBilgisi(yeni)
 	if tur % 3 == 1 then
 		local s, d = getTime()
-		yeni.can = math.floor(getElementHealth(localPlayer))
-		yeni.zirh = math.floor(getPedArmor(localPlayer))
+		yeni.can = math.ceil(getElementHealth(kisi()))
+		yeni.zirh = math.floor(getPedArmor(kisi()))
+		yeni.nefes = nefes()
 		yeni.saat = ("%02d:%02d"):format(s, d)
 		if not getResourceFromName("vrp") then yeni.nakit = getPlayerMoney() end
 		yerBilgisi(yeni)
@@ -86,9 +86,6 @@ function gostergeAc(acik, disarida)
 	end
 	return gostergeAcAsil(acik, not haric.harita)
 end
-
-addEventHandler("onClientPlayerVoiceStart", root, function() gosterge({konusan = getPlayerName(source)}) end)
-addEventHandler("onClientPlayerVoiceStop", root, function() gosterge({konusan = false}) end)
 
 -- /arayuz            ekranların listesi
 -- /arayuz telefon    ekranı örnek veriyle açar

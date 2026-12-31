@@ -273,6 +273,8 @@ function PlayerManager:startPaydayDebug(player)
 end
 
 function PlayerManager:breakingNews(text, ...)
+	local ok, haber = pcall(string.format, text, ...)
+	Telefon:getSingleton():haber(ok and haber or text)
 	for k, v in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
 		local textFinish = _(text, v, ...)
 		v:triggerEvent("breakingNews", textFinish, "Breaking News")
@@ -550,7 +552,7 @@ function PlayerManager:playerChat(message, messageType)
 			local receivedPlayers = {}
 			for index = 1, #playersToSend do
 				if not source:getPublicSync("supportMode") then
-					outputChatBox(("%s sagt: %s"):format(getPlayerName(source), message), playersToSend[index], 220, 220, 220)
+					outputChatBox(("%s sagt: %s"):format(source:getCharacterName(), message), playersToSend[index], 220, 220, 220)
 				else
 					outputChatBox(("(%s) %s sagt: %s"):format(RANKSCOREBOARD[source:getRank() or 3] or "Admin", getPlayerName(source), message), playersToSend[index], 58, 186, 242)
 				end
@@ -562,14 +564,14 @@ function PlayerManager:playerChat(message, messageType)
 			FactionState:getSingleton():addBugLog(source, "sagt", message)
 		else
 			-- Send handy message
-			outputChatBox(_("%s (Handy) sagt: %s", phonePartner, getPlayerName(source), message), phonePartner, 0, 255, 0)
-			outputChatBox(_("%s (Handy) sagt: %s", source, getPlayerName(source), message), source, 0, 255, 0)
+			outputChatBox(_("%s (Handy) sagt: %s", phonePartner, source:getCharacterName(), message), phonePartner, 0, 255, 0)
+			outputChatBox(_("%s (Handy) sagt: %s", source, source:getCharacterName(), message), source, 0, 255, 0)
 			StatisticsLogger:getSingleton():addChatLog(source, "phone", message, {phonePartner})
 			local receivedPlayers = {}
 			for index = 1, #playersToSend do
 				if playersToSend[index] ~= source then
 					if not source:getPublicSync("supportMode") then
-						outputChatBox(("%s (Handy) sagt: %s"):format(getPlayerName(source), message), playersToSend[index], 220, 220, 220)
+						outputChatBox(("%s (Handy) sagt: %s"):format(source:getCharacterName(), message), playersToSend[index], 220, 220, 220)
 					else
 						outputChatBox(("(%s) %s (Handy) sagt: %s"):format(RANKSCOREBOARD[source:getRank() or 3] or "Admin", getPlayerName(source), message), playersToSend[index], 58, 186, 242)
 					end
@@ -637,7 +639,7 @@ function PlayerManager:Command_playerScream(source , cmd, ...)
 		if success then return true end -- cancel screaming if megaphone succeeds
 	end
 	for index = 1,#playersToSend do
-		outputChatBox(("%s schreit: %s"):format(getPlayerName(source), text), playersToSend[index], 240, 240, 240)
+		outputChatBox(("%s schreit: %s"):format(source:getCharacterName(), text), playersToSend[index], 240, 240, 240)
 		if playersToSend[index] ~= source then
             receivedPlayers[#receivedPlayers+1] = playersToSend[index]
         end
@@ -664,7 +666,7 @@ function PlayerManager:Command_playerWhisper(source , cmd, ...)
 	local playersToSend = source:getPlayersInChatRange(0)
 	local receivedPlayers = {}
 	for index = 1,#playersToSend do
-		outputChatBox(("%s flüstert: %s"):format(getPlayerName(source), text), playersToSend[index], 140, 140, 140)
+		outputChatBox(("%s flüstert: %s"):format(source:getCharacterName(), text), playersToSend[index], 140, 140, 140)
 		if playersToSend[index] ~= source then
 			receivedPlayers[#receivedPlayers+1] = playersToSend[index]
 		end

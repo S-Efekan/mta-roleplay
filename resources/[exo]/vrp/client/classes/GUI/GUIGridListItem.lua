@@ -61,7 +61,7 @@ end
 function GUIGridListItem:setClickable(state)
 	self.m_Clickable = state
 
-	self:setColor(state and Color.White or Color.Accent)
+	self:setColor(state and Color.White or Color.Soluk)
 	return self
 end
 
@@ -72,7 +72,10 @@ end
 function GUIGridListItem:drawThis()
 	dxSetBlendMode("modulate_add")
 
-	if self.m_BackgroundColor then
+	local secili = self.m_BackgroundColor == Color.Secili
+	if secili then
+		dxKutu(self.m_AbsoluteX + 3, self.m_AbsoluteY + 1, self.m_Width - 6, self.m_Height - 2, self.m_BackgroundColor, 5)
+	elseif self.m_BackgroundColor then
 		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_BackgroundColor)
 	end
 
@@ -84,7 +87,7 @@ function GUIGridListItem:drawThis()
 		else
 			local font = self.m_Columns[columnIndex].font and getVRPFont(self.m_Columns[columnIndex].font) or self:getFont()
 			local fontSize = self.m_Columns[columnIndex].fontSize or self:getFontSize()
-			dxDrawText(self.m_Columns[columnIndex].text, self.m_AbsoluteX + currentXPos + 4, self.m_AbsoluteY, self.m_AbsoluteX + currentXPos + columnWidth*self.m_Width - 4, self.m_AbsoluteY + self.m_Height, self.m_Columns[columnIndex].color or self.m_Color, fontSize, font, self.m_Columns[columnIndex].alignX, "center")
+			dxDrawText(self.m_Columns[columnIndex].text, self.m_AbsoluteX + currentXPos + 10, self.m_AbsoluteY, self.m_AbsoluteX + currentXPos + columnWidth*self.m_Width - 4, self.m_AbsoluteY + self.m_Height, secili and Color.SeciliYazi or self.m_Columns[columnIndex].color or self.m_Color, fontSize, font, self.m_Columns[columnIndex].alignX, "center")
 		end
 		currentXPos = currentXPos + columnWidth*self.m_Width + 5
 	end

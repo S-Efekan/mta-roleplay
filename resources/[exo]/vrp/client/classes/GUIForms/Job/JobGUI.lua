@@ -2,7 +2,7 @@
 -- *
 -- *  PROJECT:     vRoleplay
 -- *  FILE:        client/classes/GUIForms/JobGUI.lua
--- *  PURPOSE:     Job GUI class
+-- *  PURPOSE:     Job GUI
 -- *
 -- ****************************************************************************
 JobGUI = inherit(GUIForm)
@@ -11,24 +11,26 @@ inherit(Singleton, JobGUI)
 function JobGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-300, screenHeight/2-230, 600, 460)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "JobGUI", false, false, self)
-	self.m_Header = GUIImage:new(30, 30, 540, 135, "files/images/Jobs/HeaderTrashman.png", self)
-	self.m_InfoLabel = GUILabel:new(30, 180, 540, 200, LOREM_IPSUM, self)
-	self.m_InfoLabel:setFont(VRPFont(20))
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Meslek", true, true, self)
+	self.m_Header = GUIImage:new(16, 46, 568, 138, "files/images/Jobs/HeaderTrashman.png", self.m_Window)
+	self.m_InfoArea = GUIScrollableText:new(16, 200, 568, 190, "", 23, self.m_Window)
 
-	self.m_AcceptButton = GUIButton:new(50, 400, 210, 35, _"Akzeptieren", self)
-	self.m_AcceptButton:setBackgroundColor(Color.Green):setFont(VRPFont(28)):setFontSize(1)
+	self.m_AcceptButton = GUIButton:new(16, 408, 276, 36, "İşe başla", self.m_Window):setFont(VRPFont(27)):setBarEnabled(false):setBackgroundColor(Color.Secili):setColor(Color.SeciliYazi)
 	self.m_AcceptButton.onLeftClick = bind(self.AcceptButton_Click, self)
-	self.m_DeclineButton = GUIButton:new(340, 400, 210, 35, _"Ablehnen / Kündigen", self)
-	self.m_DeclineButton:setBackgroundColor(Color.Red):setFont(VRPFont(28)):setFontSize(1)
+	self.m_DeclineButton = GUIButton:new(308, 408, 276, 36, "Vazgeç", self.m_Window):setFont(VRPFont(27))
 	self.m_DeclineButton.onLeftClick = bind(self.DeclineButton_Click, self)
-	self.m_InfoButton = GUIButton:new(300-(35/2), 400, 35, 35, _"i", self)
-	self.m_InfoButton:setBackgroundColor(Color.Blue):setFont(VRPFont(28)):setFontSize(1.5)
-	self.m_InfoButton.onLeftClick = bind(self.InfoButton_Click, self)
+end
+
+-- Çalıştığı mesleğe bakıyorsa düğmeler işten ayrılmaya döner
+function JobGUI:setJob(job)
+	local calisiyor = localPlayer:getJob() == job
+	self.m_Window:setTitleBarText(job:getName())
+	self.m_AcceptButton:setText(calisiyor and "Çalışmaya devam et" or "İşe başla")
+	self.m_DeclineButton:setText(calisiyor and "İşten ayrıl" or "Vazgeç"):setBackgroundColor(calisiyor and Color.Red or Color.Accent)
 end
 
 function JobGUI:setDescription(text)
-	self.m_InfoLabel:setText(text)
+	self.m_InfoArea:setText(metniDuzle(text))
 end
 
 function JobGUI:setHeaderImage(imgPath)
@@ -43,11 +45,6 @@ function JobGUI:setDeclineCallback(func)
 	self.m_DeclineCallback = func
 end
 
-
-function JobGUI:setInfoCallback(func)
-	self.m_InfoCallback = func
-end
-
 function JobGUI:AcceptButton_Click()
 	if self.m_AcceptCallback then
 		self.m_AcceptCallback()
@@ -58,13 +55,6 @@ end
 function JobGUI:DeclineButton_Click()
 	if self.m_DeclineCallback then
 		self.m_DeclineCallback()
-	end
-	self:close()
-end
-
-function JobGUI:InfoButton_Click()
-	if self.m_InfoCallback then
-		self.m_InfoCallback()
 	end
 	self:close()
 end

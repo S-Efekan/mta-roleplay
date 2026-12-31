@@ -16,7 +16,6 @@ function Core:constructor()
 		InfluxLogging:new()
 	end
 	Cursor = GUICursor:new()
-	self.m_WhitelistChecker = setTimer(bind(self.checkDomainsWhitelist, self), 1000, 0)
 
 	-- Dosyalar meta.xml'deki <file> kayıtlarıyla MTA tarafından indirilir ve bu script
 	-- ancak indirme bitince çalışır. eXo'nun dış indirme sunucuları kullanılmaz.
@@ -49,9 +48,7 @@ function Core:ready() --onClientResourceStart
 	localPlayer:setLocale("de") -- kaynak metin dili; oyuncunun gördüğü Türkçe TR tablosundan gelir
 	triggerServerEvent("playerLocale", localPlayer, localPlayer:getLocale())
 
-	-- Request Browser Domains
-	Admin:new()
-	Browser.requestDomains(DOMAINS, false, self.m_BrowserWhitelistResponse)
+	Admin:new() -- uzak site izni girişte sorulmaz; görsel indirileceği an HTTPProvider sorar
 	DxHelper:new()
 	TranslationManager:new()
 	MTAFixes:new()
@@ -227,9 +224,9 @@ function Core:afterLogin()
 	addCommandHandler("self", function() KeyBinds:getSingleton():selfMenu() end)
 	addCommandHandler("fraktion", function() if localPlayer:getFaction() then FactionGUI:getSingleton():open() end end)
 	addCommandHandler("unternehmen", function() if localPlayer:getCompany() then CompanyGUI:getSingleton():open() end end)
-	addCommandHandler("report", function() TicketGUI:getSingleton():open() end)
-	addCommandHandler("tickets", function() TicketGUI:getSingleton():open() end)
-	addCommandHandler("bug", function() TicketGUI:getSingleton():open() end)
+	addCommandHandler("report", function() Destek.ac() end)
+	addCommandHandler("tickets", function() Destek.ac() end)
+	addCommandHandler("bug", function() Destek.ac() end)
 	--addCommandHandler("paintjob", function() PaintjobPreviewGUI:getSingleton():open() end)
 
 	for index, object in pairs(getElementsByType("object")) do -- Make ATM´s unbreakable
@@ -257,16 +254,6 @@ function Core:onWebSessionCreated() -- this gets called from LocalPlayer when th
 	Phone:new()
 	Phone:getSingleton():close()
 	showChat(true)
-end
-
-function Core:checkDomainsWhitelist()
-	for k, v in pairs(DOMAINS) do
-		if Browser.isDomainBlocked(v) then
-			Browser.requestDomains(DOMAINS, false, checkRequest)
-			return
-		end
-	end
-	killTimer(self.m_WhitelistChecker)
 end
 
 function Core:destructor()

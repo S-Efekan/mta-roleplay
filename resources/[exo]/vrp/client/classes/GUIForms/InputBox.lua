@@ -7,18 +7,23 @@
 -- ****************************************************************************
 InputBox = inherit(GUIForm)
 
+-- Uzun metin sığsın diye pencereye eklenecek satır
+function InputBox.ekSatir(text)
+	return math.max(0, math.ceil(textHeight(tostring(text or ""), 460, getVRPFont(VRPFont(24)), 1) / 40) - 1)
+end
+
 function InputBox:constructor(title, text, callback, integerOnly, offsetY)
-	local offsetY = offsetY or 0
+	local offsetY = math.max(offsetY or 0, InputBox.ekSatir(text))
 
 	GUIWindow.updateGrid()
-	self.m_Width = grid("x", 21)
+	self.m_Width = grid("x", 13)
 	self.m_Height = grid("y", 4 + offsetY)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, title, true, true, self)
 
-	self.m_Label = GUIGridLabel:new(1, 1, 20, 1 + offsetY, text, self.m_Window)
-	self.m_EditBox = GUIGridEdit:new(1, 2 + offsetY, 20, 1, self.m_Window)
+	self.m_Label = GUIGridLabel:new(1, 1, 12, 1 + offsetY, text, self.m_Window)
+	self.m_EditBox = GUIGridEdit:new(1, 2 + offsetY, 12, 1, self.m_Window)
 	if integerOnly then	self.m_EditBox:setNumeric(true, true) end
 
 	self.m_SubmitButton = GUIGridButton:new(1, 3 + offsetY, 7, 1, _"Bestätigen", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
@@ -66,17 +71,17 @@ addEventHandler("inputBox", root,
 InputBoxWithCheckbox = inherit(GUIForm)
 
 function InputBoxWithCheckbox:constructor(title, text, textCheckbox ,callback, integerOnly, offsetY)
-	local offsetY = offsetY or 0
+	local offsetY = math.max(offsetY or 0, InputBox.ekSatir(text))
 
 	GUIWindow.updateGrid()
-	self.m_Width = grid("x", 21)
+	self.m_Width = grid("x", 13)
 	self.m_Height = grid("y", 4 + offsetY)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, title, true, true, self)
 
-	self.m_Label = GUIGridLabel:new(1, 1, 20, 1 + offsetY, text, self.m_Window)
-	self.m_EditBox = GUIGridEdit:new(1, 2 + offsetY, 20, 1, self.m_Window)
+	self.m_Label = GUIGridLabel:new(1, 1, 12, 1 + offsetY, text, self.m_Window)
+	self.m_EditBox = GUIGridEdit:new(1, 2 + offsetY, 12, 1, self.m_Window)
 	if integerOnly then	self.m_EditBox:setNumeric(true, true) end
 
 	self.m_Checkbox = GUIGridCheckbox:new(8, 3 + offsetY, 1, 1, _(textCheckbox), self.m_Window)

@@ -12,12 +12,12 @@ inherit(GUIColorable, GUIChanger)
 function GUIChanger:constructor(posX, posY, width, height, parent)
 	GUIElement.constructor(self, posX, posY, width, height, parent)
 	GUIFontContainer.constructor(self, "", 1, VRPFont(height*.9))
-	GUIColorable.constructor(self, Color.White, Color.PrimaryNoClick)
+	GUIColorable.constructor(self, Color.White, Color.Satir)
 
 	self.m_Items = {}
 	self.m_CurrentItem = 1
 
-	self.m_LeftButton = GUIRectangle:new(2, 2, self.m_Height - 4, self.m_Height - 4, Color.Accent, self)
+	self.m_LeftButton = GUIRectangle:new(2, 2, self.m_Height - 4, self.m_Height - 4, Color.Dugme, self)
 	self.m_LeftButton.onHover =
 		function()
 			self.m_LeftLabel:setColor(Color.Black)
@@ -28,7 +28,7 @@ function GUIChanger:constructor(posX, posY, width, height, parent)
 	self.m_LeftButton.onUnhover =
 		function()
 			self.m_LeftLabel:setColor(Color.White)
-			self.m_LeftButton:setColor(self.m_AlternateColor or Color.Accent)
+			self.m_LeftButton:setColor(self.m_AlternateColor or Color.Dugme)
 			Animation.Move:new(self.m_LeftButton, 150, 2, 2, "OutQuad")
 			Animation.Size:new(self.m_LeftButton, 150, self.m_Height - 4, self.m_Height - 4, "OutQuad")
 		end
@@ -41,7 +41,7 @@ function GUIChanger:constructor(posX, posY, width, height, parent)
 			self:setIndex(self.m_CurrentItem)
 		end
 
-	self.m_RightButton = GUIRectangle:new(self.m_Width - self.m_Height + 2, 2, self.m_Height - 4, self.m_Height - 4, Color.Accent, self)
+	self.m_RightButton = GUIRectangle:new(self.m_Width - self.m_Height + 2, 2, self.m_Height - 4, self.m_Height - 4, Color.Dugme, self)
 	self.m_RightButton.onHover =
 		function()
 			self.m_RightLabel:setColor(Color.Black)
@@ -52,7 +52,7 @@ function GUIChanger:constructor(posX, posY, width, height, parent)
 	self.m_RightButton.onUnhover =
 		function()
 			self.m_RightLabel:setColor(Color.White)
-			self.m_RightButton:setColor(self.m_AlternateColor or Color.Accent)
+			self.m_RightButton:setColor(self.m_AlternateColor or Color.Dugme)
 			Animation.Move:new(self.m_RightButton, 150, self.m_Width - self.m_Height + 2, 2, "OutQuad")
 			Animation.Size:new(self.m_RightButton, 150, self.m_Height - 4, self.m_Height - 4, "OutQuad")
 		end

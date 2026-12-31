@@ -17,12 +17,14 @@ function GUITabPanel:addTab(tabName, small)
 	local height = small and 20 or 30
 	local tabButton = GUIButton:new(#self.m_Tabs * 110, 0, 110, height, tabName or "", self):setBarEnabled(false)
 
-	tabButton:setColor(Color.White)
-	tabButton:setBackgroundColor(Color.Primary)
+	tabButton:setColor(Color.Soluk)
+	tabButton:setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Clear):setHoverColor(Color.White)
+	self.m_TabHeight = height
 	tabButton:setFontSize(1)
-	tabButton:setFont(VRPFont(25))
+	tabButton:setFont(VRPFont(small and 23 or 25))
+	if small then tabButton:setAlign("center", "top") end
 
-	local tabStripe = GUIRectangle:new(0, height-2, 110, 2, Color.Clear, tabButton)
+	local tabStripe = GUIRectangle:new(0, height-(small and 2 or 3), 110, small and 2 or 3, Color.Clear, tabButton)
 
 	local id = #self.m_Tabs+1
 	tabButton.onLeftClick = function()
@@ -38,16 +40,14 @@ function GUITabPanel:addTab(tabName, small)
 	else
 		self.m_CurrentTab = 1
 		tabStripe:setColor(Color.Accent)
+		tabButton:setColor(Color.White)
 	end
 
 	self.m_Tabs[id].setEnabled = function(instance, enabled)
 		instance.TabButton:setEnabled(enabled, true)
 		if enabled then
 			if self.m_Tabs[self.m_CurrentTab] ~= instance then
-				instance.TabButton:setBackgroundColor(Color.Grey)
-			else
-				instance.TabButton:setColor(Color.Grey)
-				instance.TabButton:setBackgroundColor(Color.Accent)
+				instance.TabButton:setColor(Color.Soluk)
 			end
 		end
 	end
@@ -65,7 +65,11 @@ end
 
 function GUITabPanel:drawThis()
 	-- Draw the background
-	dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, tocolor(0, 0, 0, 150) --[[tocolor(255, 255, 255, 40)]])
+	-- Pencerenin içindeyken zemini pencere çizer
+	if not instanceof(self.m_Parent, GUIWindow) and not instanceof(self.m_Parent, GUITabPanel) then
+		dxKutu(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, Color.Panel, 8)
+	end
+	dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY + (self.m_TabHeight or 30) - 1, self.m_Width, 1, Color.Cizgi)
 end
 
 function GUITabPanel:forceTab(tabId)
@@ -76,8 +80,10 @@ function GUITabPanel:forceTab(tabId)
 	for k, v in pairs(self.m_Tabs) do
 		if k == tabId then -- set active
 			v.TabAccentStripe:setColor(Color.Accent)
+			v.TabButton:setColor(Color.White)
 		else -- set inactive
 			v.TabAccentStripe:setColor(Color.Clear)
+			v.TabButton:setColor(Color.Soluk)
 		end
 	end
 

@@ -75,6 +75,7 @@ function AppDashboard:refreshNotifications()
 end
 
 function AppDashboard:addNotification(title, text, type, acceptHandler, declineHandler)
+	if type == NOTIFICATION_TYPE_INVATION and Arayuz.hazir() then return Telefon.davet(title, text, acceptHandler, declineHandler) end
 	if not self.m_Notifications[type] then return false end
 	table.insert(self.m_Notifications[type], {title = title, text = text, acceptHandler = acceptHandler, declineHandler = declineHandler, type = type})
 

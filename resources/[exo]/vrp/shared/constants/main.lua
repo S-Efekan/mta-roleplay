@@ -15,7 +15,6 @@ INGAME_WEB_PATH = "https://web.invalid"
 PICUPLOAD_PATH = "https://web.invalid"
 
 
-DOMAINS = {"i.imgur.com"}
 FORUM_MAX_CONNECTION_ATTEMPTS = 4
 
 -- LEVELS

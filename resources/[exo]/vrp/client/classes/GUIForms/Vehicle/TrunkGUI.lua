@@ -14,8 +14,8 @@ function TrunkGUI:constructor(vehicle)
     GUIForm.constructor(self, screenWidth/2-620/2, screenHeight/2-400/2, 620, 400, true, false, vehicle, 5)
 
     self.ms_SlotsSettings = {
-        ["item"] = {["color"] = Color.Accent, ["btnColor"] = Color.Blue, ["emptyText"] = _"Kein Item"},
-        ["weapon"] = {["color"] = Color.Orange, ["btnColor"] = Color.Red, ["emptyText"] = _"Keine Waffe"}
+        ["item"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Kein Item"},
+        ["weapon"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Keine Waffe"}
     }
 
     self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeug-Kofferraum", true, true, self)
@@ -92,12 +92,12 @@ function TrunkGUI:addSlot(type, id, posX, posY)
         tableName = self.m_WeaponSlots[id]
     end
 
-    tableName.Rectangle = GUIRectangle:new(posX, posY, 140, 70, self.ms_SlotsSettings[type].color, self.m_Window)
-    tableName.RectangleImage = GUIRectangle:new(posX+5, posY+10, 50, 50, tocolor(0,0,0,200), self.m_Window)
+    tableName.Rectangle = GUIRectangle:new(posX, posY, 140, 70, self.ms_SlotsSettings[type].color, self.m_Window):setKose(6)
+    tableName.RectangleImage = GUIRectangle:new(posX+5, posY+10, 50, 50, Color.Ic, self.m_Window):setKose(5)
     tableName.Image = GUIImage:new(posX+10, posY+15, 40, 40, "files/images/Other/noImg.png", self.m_Window)
     tableName.Label = GUILabel:new(posX+60, posY+5, 70, 20, self.ms_SlotsSettings[type].emptyText, self.m_Window):setFontSize(1)
     tableName.Amount = GUILabel:new(posX+60, posY+25, 70, 20, "", self.m_Window):setFontSize(1)
-    tableName.TakeButton = GUIButton:new(posX+60, posY+45, 70, 20, "<<", self.m_Window):setFontSize(1):setBackgroundColor(self.ms_SlotsSettings[type].btnColor)
+    tableName.TakeButton = GUIButton:new(posX+60, posY+45, 70, 20, "Al", self.m_Window):setBackgroundColor(self.ms_SlotsSettings[type].btnColor)
     tableName.TakeButton:setEnabled(false)
     tableName.TakeButton.onLeftClick = function() self:fromTrunk(type, id) end
 end

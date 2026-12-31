@@ -24,6 +24,21 @@ function GPS:startNavigationTo(position, isRecalculate, soundDisabled)
 		self:stopNavigation()
 	end
 
+	-- arayuz calisiyorsa yolu istemci hesaplar, harita cizer
+	if Arayuz.hazir() then
+		if not position then return end
+		self.m_Destination = position
+		self.m_Active = true
+		Arayuz.cagir("haritaYol", position.x, position.y)
+		self.m_ArrivalTimer = setTimer(function()
+			if localPlayer:getInterior() == 0 and getDistanceBetweenPoints2D(localPlayer.position.x, localPlayer.position.y, position.x, position.y) < 20 then
+				self:stopNavigation()
+				Arayuz.bildirim("Hedefe vardın.", "iyi")
+			end
+		end, 500, 0)
+		return
+	end
+
 	-- Disable navigation for the circle radar
 	if HUDRadar:getSingleton():getDesignSet() == RadarDesign.Default then
 		ShortMessage:new(_"Das GPS wird vom runden Radar nicht unterstützt! Bitte wechsle das Design", _"Navigation")
@@ -60,6 +75,11 @@ end
 function GPS:stopNavigation()
 	if not self.m_Active then
 		return
+	end
+
+	if isTimer(self.m_ArrivalTimer) then
+		killTimer(self.m_ArrivalTimer)
+		Arayuz.cagir("haritaYol")
 	end
 
 	-- Remove route from the radar

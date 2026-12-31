@@ -6,6 +6,7 @@
 -- *
 -- ****************************************************************************
 ToastInfo = inherit(ToastMessage)
+ToastInfo.m_ArayuzTur = "bilgi"
 
 function ToastInfo:getImagePath()
 	return "files/images/MessageBoxes/Toast/info.png"

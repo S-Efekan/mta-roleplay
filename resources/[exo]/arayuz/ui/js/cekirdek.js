@@ -2,7 +2,7 @@
    Aynı dosya hem MTA'daki tarayıcıda hem prototip sayfasında çalışır. */
 (function () {
   'use strict';
-  const A = window.Arayuz = { ekranlar: {}, acik: null, sahne: null };
+  const A = window.Arayuz = { ekranlar: {}, acik: null };
 
   A.e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   A.sayi = n => String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -15,10 +15,9 @@
   const OK = { ArrowUp: 'M12 5v14M6 11l6-6 6 6', ArrowDown: 'M12 5v14M6 13l6 6 6-6', ArrowLeft: 'M5 12h14M11 6l-6 6 6 6', ArrowRight: 'M5 12h14M13 6l6 6-6 6' };
   A.ok = (k, c) => '<svg class="' + (c || 'im') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + OK[k] + '"/></svg>';
 
-  /* Oyuna haber ver. MTA'da mta.triggerEvent vardır; senaryo oynarken sahne cevaplar. */
+  /* Oyuna haber ver. MTA'da mta.triggerEvent vardır. */
   A.gonder = function (ekran, eylem, veri) {
     if (window.mta && mta.triggerEvent) mta.triggerEvent('arayuz:eylem', ekran, eylem, JSON.stringify(veri || {}));
-    if (A.sahne) A.sahne(ekran, eylem, veri || {});
   };
 
   const AD = { ' ': 'Boşluk', Backspace: 'Geri', Escape: 'Esc' };
@@ -66,7 +65,7 @@
   A.bildirim = function (m, tur) {
     const y = document.getElementById('bildirim'), d = document.createElement('div'); d.textContent = m;
     d.style.setProperty('--r', { iyi: 'var(--yesil)', kotu: 'var(--kirmizi)', uyari: 'var(--sari)', bilgi: 'var(--mavi)' }[tur] || 'var(--soluk)');
-    y.append(d); while (y.children.length > 3) y.firstChild.remove(); setTimeout(() => d.remove(), 5000);
+    y.append(d); while (y.children.length > 3) y.firstChild.remove(); setTimeout(() => d.remove(), Math.max(5000, m.length * 75));
   };
   /* Kişisel ayarlar: F1 menüsünden değişir, istemci saklar */
   A.ayarlar = { olcek: 100, sohbet: 100, sayi: false, levha: true, hareket: true, desen: false };
@@ -109,7 +108,7 @@
     if (A.gostergeSerit) A.gostergeSerit();
     yaziAyar();
   };
-  A.guncelle = function (ad, veri) { if (!A.acik || ad !== A.acik && ad !== A.kimlik()) return; const t = A.ekranlar[A.acik]; if (t.guncelle) { t.guncelle(veri); A.tazele(); } };
+  A.guncelle = function (ad, veri) { if (!A.acik || ad !== A.acik && ad !== A.kimlik()) return; const t = A.ekranlar[A.acik]; if (t.guncelle && t.guncelle(veri) !== false) A.tazele(); }; /* false: ekran kendini yerinde yeniledi */
 
   A.tazele = function () {
     const t = A.ekranlar[A.acik]; if (!t) return;
@@ -118,7 +117,7 @@
     s.innerHTML = t.ciz();
     kayan.forEach(([k, y]) => { const x = s.querySelector('[data-kay="' + k + '"]'); if (x) x.scrollTop = y; });
     const g = s.querySelector('[data-gor]'); if (g) g.scrollIntoView({ block: 'nearest' });
-    A.seritCiz(t.tuslar ? t.tuslar() : []);
+    A.seritCiz(t.tuslar ? t.tuslar() : [], t.ekTus && t.ekTus());
     if (t.ciz2) t.ciz2(s);
     yaziAyar();
   };

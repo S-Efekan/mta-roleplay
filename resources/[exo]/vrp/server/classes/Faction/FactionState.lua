@@ -1767,7 +1767,7 @@ function FactionState:Event_acceptShowLicense(player, target)
 			player:sendInfo(("Kimlik: %s, ehliyeti geçerli."):format(fake.name))
 		end
 	else
-		player:triggerEvent("showIDCard", target)
+		Cuzdan:getSingleton():belgeGoster(target, player)
 	end
 	target:meChat(true, _("nickt.", target))
 	player:meChat(true, _("sieht sich den Führerschein von %s an.", player, target:getName()))

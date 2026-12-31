@@ -14,7 +14,7 @@ function GunBoxGUI:constructor(gunBoxObject)
     GUIForm.constructor(self, screenWidth/2-620/2, screenHeight/2-400/2, 620, 400, true, false, gunBoxObject)
 
     self.ms_SlotsSettings = {
-        ["weapon"] = {["color"] = Color.Orange, ["btnColor"] = Color.Red, ["emptyText"] = _"Keine Waffe"}
+        ["weapon"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Keine Waffe"}
     }
 
     self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Waffenbox", true, true, self)
@@ -53,12 +53,12 @@ end
 
 function GunBoxGUI:addSlot(id, posX, posY)
     self.m_WeaponSlots[id] = {}
-    self.m_WeaponSlots[id].Rectangle = GUIRectangle:new(posX, posY, 140, 70, self.ms_SlotsSettings["weapon"].color, self.m_Window)
-    self.m_WeaponSlots[id].RectangleImage = GUIRectangle:new(posX+5, posY+10, 50, 50, tocolor(0,0,0,200), self.m_Window)
+    self.m_WeaponSlots[id].Rectangle = GUIRectangle:new(posX, posY, 140, 70, self.ms_SlotsSettings["weapon"].color, self.m_Window):setKose(6)
+    self.m_WeaponSlots[id].RectangleImage = GUIRectangle:new(posX+5, posY+10, 50, 50, Color.Ic, self.m_Window):setKose(5)
     self.m_WeaponSlots[id].Image = GUIImage:new(posX+10, posY+15, 40, 40, "files/images/Other/noImg.png", self.m_Window)
     self.m_WeaponSlots[id].Label = GUILabel:new(posX+60, posY+5, 70, 20, self.ms_SlotsSettings["weapon"].emptyText, self.m_Window):setFontSize(1)
     self.m_WeaponSlots[id].Amount = GUILabel:new(posX+60, posY+25, 70, 20, "", self.m_Window):setFontSize(1)
-    self.m_WeaponSlots[id].TakeButton = GUIButton:new(posX+60, posY+45, 70, 20, FontAwesomeSymbols.Left, self.m_Window):setFont(FontAwesome(15)):setFontSize(1):setBackgroundColor(self.ms_SlotsSettings["weapon"].btnColor)
+    self.m_WeaponSlots[id].TakeButton = GUIButton:new(posX+60, posY+45, 70, 20, "Al", self.m_Window):setBackgroundColor(self.ms_SlotsSettings["weapon"].btnColor)
     self.m_WeaponSlots[id].TakeButton:setEnabled(false)
     self.m_WeaponSlots[id].TakeButton.onLeftClick = function() self:fromBox(id) end
 

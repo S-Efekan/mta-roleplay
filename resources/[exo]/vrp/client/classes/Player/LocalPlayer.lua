@@ -454,6 +454,7 @@ function LocalPlayer:Event_playerWasted(arrestedOnWaste)
 	HUDRadar:getSingleton():hide()
 	HUDUI:getSingleton():hide()
 	Phone:getSingleton():close()
+	Arayuz.kapat("telefon")
 	showChat(false)
 	self.m_Death = true
 	triggerServerEvent("Event_setPlayerWasted", self)

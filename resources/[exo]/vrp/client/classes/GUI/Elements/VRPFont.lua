@@ -7,6 +7,9 @@
 -- ****************************************************************************
 
 Fonts = {
+	Barlow = "files/fonts/Barlow.ttf",								-- eXo pencerelerinin yazısı
+	Barlow_Bold = "files/fonts/Barlow-Bold.ttf",
+	Baslik = "files/fonts/BarlowCondensed.ttf",						-- Pencere başlığı
 	FontAwesome = "files/fonts/FontAwesome6.1.0.otf",				-- Icons
 	EkMukta = "files/fonts/EkMukta.ttf",							-- Main font
 	EkMukta_Bold = "files/fonts/EkMukta-Bold.ttf",					-- Toast messages
@@ -23,9 +26,12 @@ Fonts = {
 	Rage = "files/fonts/rage.ttf",									-- Vehicle radio
 }
 
+-- MTA yazıyı satır yüksekliğine göre büyütür. Barlow'un satırı EkMukta'dan kısa olduğu için aynı sayı daha iri harf verir.
+local OLCEK = {[Fonts.Barlow] = 0.77, [Fonts.Barlow_Bold] = 0.77, [Fonts.Baslik] = 0.8}
+
 -- This rescales our font to look good on a certain pixel height
 function VRPFont(height, font, bold)
-	return {font or Fonts.EkMukta, math.floor(height/1.6), bold}
+	return {(font == nil or font == Fonts.EkMukta) and Fonts.Barlow or font == Fonts.EkMukta_Bold and Fonts.Barlow_Bold or font, math.floor(height/1.6), bold}
 end
 
 function FontAwesome(height)
@@ -39,13 +45,13 @@ function getVRPFont(fontData)
 	local bold = fontData[3]
 
 	local fontsize = height + (bold and 10000 or 0)
-	font = font or Fonts.EkMukta
+	font = font or Fonts.Barlow
 
 	if not VRPFonts[font] then
 		VRPFonts[font] = {}
 	end
 	if not VRPFonts[font][fontsize] then
-		VRPFonts[font][fontsize] = dxCreateFont(font, fontsize - (bold and 10000 or 0), bold)
+		VRPFonts[font][fontsize] = dxCreateFont(font, math.max(5, math.floor(height * (OLCEK[font] or 1) + 0.5)), bold)
 	end
 
 	VRPFonts[font][fontsize].lastUsed = getTickCount()
@@ -89,8 +95,9 @@ FontAwesomeSymbols = {
 	Book = "",
 	Player = "",
 	Play = "",
+	Stop = "",
 	Group = "",
-	Dollar = "",
+	Dollar = "$",
 	Money = "",
 	Info = "",
 	Question = "?",

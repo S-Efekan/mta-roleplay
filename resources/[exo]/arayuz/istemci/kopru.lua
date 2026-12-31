@@ -8,12 +8,12 @@
 --   exports.arayuz:bildirim("Araç çekildi.", "iyi" / "kotu" / "uyari" / "bilgi")
 -- Oyuncunun yaptığı her iş "onArayuz" olayıyla döner: (ad, eylem, veri). Kapanınca eylem "kapandi" olur.
 -- liste, form, onay ve oyun ekranlarında ad, veri.ad içindeki addır.
--- Örnek veriyle oynarken (deneme, senaryo) olaylar "onArayuzDeneme" adıyla gelir, gerçek sistemlere hiç uğramaz.
+-- `/arayuz <ekran>` ile açılan örnek ekranın olayları "onArayuzDeneme" adıyla gelir, gerçek sistemlere hiç uğramaz.
 
 local GENISLIK, YUKSEKLIK = guiGetScreenSize()
 local tarayici, hazir = nil, false
 local kuyruk = {}
-local durum = {ekran = nil, deneme = false, senaryo = false, gizli = false, harita = true, yazi = false, tuslar = {}, gosterge = false, fare = false, haritali = true, masada = false}
+local durum = {ekran = nil, deneme = false, gizli = false, harita = true, yazi = false, tuslar = {}, gosterge = false, fare = false, haritali = true, masada = false}
 local tutulan = {} -- basılıyken arayüze giden tuşlar; bırakma olayı da oraya gitsin
 
 addEvent("onArayuz", false)
@@ -58,7 +58,7 @@ end
 local OYUNLAR = {balik = true, odun = true, maden = true, av = true, tarla = true, firin = true, yuk = true, siparis = true, kilit = true, kablo = true, isi = true, muhur = true, cizgi = true}
 function ac(ekran, veri)
 	if ekran == "oyun" and not (type(veri) == "table" and OYUNLAR[veri.tur]) then return false end
-	durum.deneme, durum.senaryo = false, false
+	durum.deneme = false
 	return gonder("ac", ekran, veri or {})
 end
 -- ad verilirse yalnız o ekran açıksa kapanır
@@ -74,9 +74,6 @@ function sohbet(metin, tur) return gonder("sohbet", metin, tur or "") end
 function fis(satirlar) return gonder("fis", satirlar) end
 function acikEkran() return durum.ekran end
 function deneme(ekran) durum.deneme = true return gonder("deneme", ekran) end
--- Deneme turu: "liste", "sonraki", "onceki" ya da sahne adı
-function senaryo(ad) durum.deneme, durum.senaryo = true, true return gonder("senaryo", ad) end
-function hedefYer(x, y) return gonder("hedefYer", x, y) end
 -- Dosyalar çağıran resource'un meta.xml'inde <file> olarak durmalı
 function ekranYukle(dosyalar)
 	if not sourceResource or type(dosyalar) ~= "table" then return false end
@@ -169,7 +166,6 @@ addEventHandler("onClientKey", root, function(dugme, basili)
 		if tutulan[k] then tutulan[k] = nil gonder("tus", k, false) end
 		return
 	end
-	if durum.senaryo and (k == "F3" or k == "F6") then return end -- arayuz-deneme: yer listesi, fotoğraf turu
 	if durum.tuslar[k] or (durum.masada and not OYUNUN[k]) then
 		tutulan[k] = true
 		gonder("tus", k, true)

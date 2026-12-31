@@ -9,7 +9,7 @@ RadioGUI = inherit(GUIForm)
 inherit(Singleton, RadioGUI)
 
 function RadioGUI:constructor()
-	GUIForm.constructor(self, screenWidth/2-(screenWidth*0.28)/2 / ASPECT_RATIO_MULTIPLIER, 0, screenWidth*0.28 / ASPECT_RATIO_MULTIPLIER, screenHeight*0.19, false, true)
+	GUIForm.constructor(self, screenWidth/2-220, 20, 440, 48, false, true)
 
 	self.m_CurrentStation = 0
 	self.m_ControlEnabled = true
@@ -19,13 +19,16 @@ function RadioGUI:constructor()
 	setRadioChannel(0)
 	addEventHandler("onClientPlayerRadioSwitch", root, cancelEvent)
 
-	self.m_Background = GUIImage:new(0, 0, self.m_Width, self.m_Height, "files/images/Radio/radio_bg.png", self)
-	self.m_Last = GUIImage:new(self.m_Width*0.02, self.m_Height*0.10, self.m_Width*0.11, self.m_Height*0.29, "files/images/Radio/sound_back.png", self.m_Background)
-	self.m_Next = GUIImage:new(self.m_Width*0.87, self.m_Height*0.10, self.m_Width*0.11, self.m_Height*0.29, "files/images/Radio/sound_next.png", self.m_Background)
-	self.m_VolumeUp = GUIImage:new(self.m_Width*0.76, self.m_Height*0.24, self.m_Width*0.09, self.m_Height*0.23, "files/images/Radio/sound_normal.png", self.m_Background)
-	self.m_VolumeDown = GUIImage:new(self.m_Width*0.16, self.m_Height*0.24, self.m_Width*0.09, self.m_Height*0.23, "files/images/Radio/sound_down.png", self.m_Background)
-	self.m_ToggleSound = GUIImage:new(self.m_Width*0.44, self.m_Height*0.06, self.m_Width*0.12, self.m_Height*0.31, "files/images/Radio/sound_stop.png", self.m_Background)
-	self.m_Radioname = GUILabel:new(self.m_Width*0.06, self.m_Height*0.53, self.m_Width*0.88, self.m_Height*0.20, "", self.m_Background):setFont(VRPFont(self.m_Height*0.2, Fonts.Rage)):setAlign("center", "center")
+	self.m_Background = GUIRectangle:new(0, 0, self.m_Width, self.m_Height, Color.Panel, self):setKose(8)
+	local function dugme(x, simge)
+		return GUIButton:new(x, 6, 36, 36, simge, self.m_Background):setFont(FontAwesome(30)):setFontSize(1):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Dugme):setHoverColor(Color.White)
+	end
+	self.m_Last = dugme(6, FontAwesomeSymbols.Left)
+	self.m_ToggleSound = dugme(44, FontAwesomeSymbols.Stop)
+	self.m_VolumeDown = dugme(322, FontAwesomeSymbols.SoundOff)
+	self.m_VolumeUp = dugme(360, FontAwesomeSymbols.SoundOn)
+	self.m_Next = dugme(398, FontAwesomeSymbols.Right)
+	self.m_Radioname = GUILabel:new(86, 0, 230, self.m_Height, "", self.m_Background):setFont(VRPFont(32, Fonts.Baslik)):setAlign("center", "center"):setMultiline(false)
 
 	-- Add click events
 	self.m_Last.onLeftClick = function() self:previousStation() end
@@ -95,8 +98,8 @@ function RadioGUI:setRadioStation(station)
 			stopSound(self.m_Sound)
 			self.m_Sound = nil
 		end
-		self.m_Radioname:setText(_"Radio off")
-		self.m_ToggleSound:setImage("files/images/Radio/sound_play.png")
+		self.m_Radioname:setText("Radyo kapalı")
+		self.m_ToggleSound:setText(FontAwesomeSymbols.Play)
 		return true
 	end
 
@@ -113,16 +116,16 @@ function RadioGUI:setRadioStation(station)
 		self.m_Sound = playSound(radioUrl)
 		if self.m_Sound then
 			self.m_Radioname:setText(radioName)
-			self.m_ToggleSound:setImage("files/images/Radio/sound_stop.png")
+			self.m_ToggleSound:setText(FontAwesomeSymbols.Stop)
 		else
-			self.m_Radioname:setText(_("Unable to play the radio stream. Please try again later."))
+			self.m_Radioname:setText("Bu kanal şu an açılmıyor")
 		end
 	else
 		removeEventHandler("onClientPlayerRadioSwitch", root, cancelEvent)
 		setRadioChannel(radioUrl)
 		addEventHandler("onClientPlayerRadioSwitch", root, cancelEvent)
-		self.m_Radioname:setText("[GTA] "..radioName)
-		self.m_ToggleSound:setImage("files/images/Radio/sound_stop.png")
+		self.m_Radioname:setText(radioName)
+		self.m_ToggleSound:setText(FontAwesomeSymbols.Stop)
 	end
 
 	return true
@@ -207,10 +210,10 @@ end
 function RadioGUI:toggle()
 	if self.m_Sound then
 		self:setRadioStation(0)
-		self.m_ToggleSound:setImage("files/images/Radio/sound_play.png")
+		self.m_ToggleSound:setText(FontAwesomeSymbols.Play)
 	else
 		self:setRadioStation(1)
-		self.m_ToggleSound:setImage("files/images/Radio/sound_stop.png")
+		self.m_ToggleSound:setText(FontAwesomeSymbols.Stop)
 	end
 end
 
