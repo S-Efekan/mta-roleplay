@@ -255,7 +255,7 @@ function FactionState:Event_OnConfirmSelfArrest()
 	bailcosts = BAIL_PRICES[wantedLevel]
 	client:setJailBail(bailcosts)
 	StatisticsLogger:getSingleton():addArrestLog(client, wantedLevel, jailTime, client, bailcosts)
-	self:sendMessage("Der Spieler "..client:getName().." hat sich gestellt!", 0, 0,200)
+	self:sendMessage(client:getName().." teslim oldu!", 0, 0,200)
 end
 
 function FactionState:loadLSPD(factionId)
@@ -583,7 +583,7 @@ function FactionState:Command_uncuff( source, cmd, target )
 								if source:isFactionDuty() then
 									if targetPlayer:isStateCuffed() then
 										self:uncuffPlayer(targetPlayer)
-										source:meChat(true,"nimmt die Handschellen von "..targetPlayer:getName().." ab!")
+										source:meChat(true,targetPlayer:getName().." adlı kişinin kelepçelerini çözüyor!")
 										targetPlayer:triggerEvent("updateCuffImage", false)
 									else
 										source:sendError("Der Spieler ist nicht gefesselt!")
@@ -1081,7 +1081,7 @@ function FactionState:Command_suspect(player,cmd,target,amount,...)
 						target:giveWanteds(amount)
 						outputChatBox(_("Verbrechen begangen: %s, %s Wanted/s, Gemeldet von: %s", target, reason,amount,player:getName()), target, 255, 255, 0 )
 						local msg = ("%s hat %s %d Wanted/s wegen %s gegeben!"):format(player:getName(),target:getName(),amount, reason)
-						player:getFaction():addLog(player, "Wanteds", "hat "..target:getName().." "..amount.." Wanteds wegen "..reason.." gegeben!")
+						player:getFaction():addLog(player, "Wanteds", target:getName().." adlı oyuncuya "..amount.." aranma verdi, sebep: "..reason)
 						self:sendMessage(msg, 255,0,0)
 						PoliceAnnouncements:getSingleton():triggerWantedSound(target, reason)
 						target.m_LastWantedsByReason[reason] = getTickCount()
@@ -1116,7 +1116,7 @@ function FactionState:Command_stvo(player, cmd, target, category, amount,...)
 						outputChatBox(_("Grund: %s", target, reason), target, 255, 255, 0 )
 
 						local msg = ("%s hat %s %d STVO-Punkt/e wegen %s gegeben!"):format(player:getName(),target:getName(),amount, reason)
-						player:getFaction():addLog(player, "STVO", "hat "..target:getName().." "..amount.." STVO-Punkte wegen "..reason.." gegeben!")
+						player:getFaction():addLog(player, "STVO", target:getName().." adlı oyuncuya "..amount.." trafik ceza puanı verdi, sebep: "..reason)
 						self:sendMessage(msg, 255,0,0)
 					else
 						player:sendError(_("Die Kategorie ist ungültig!", player))
@@ -1142,7 +1142,7 @@ function FactionState:Event_giveSTVO(target, category, amount, reason)
 			outputChatBox(_("Du hast %d STVO-Punkt/e von %s erhalten! Gesamt: %d", target, amount, client:getName(), newSTVO), target, 255, 255, 0)
 			outputChatBox(_("Grund: %s", target, reason), target, 255, 255, 0 )
 			local msg = ("%s hat %s %d STVO-Punkt/e wegen %s gegeben!"):format(client:getName(),target:getName(),amount, reason)
-			client:getFaction():addLog(client, "STVO", "hat "..target:getName().." "..amount.." STVO-Punkte wegen "..reason.." gegeben!")
+			client:getFaction():addLog(client, "STVO", target:getName().." adlı oyuncuya "..amount.." trafik ceza puanı verdi, sebep: "..reason)
 			self:sendMessage(msg, 255,0,0)
 		end
 	end
@@ -1157,7 +1157,7 @@ function FactionState:Event_setSTVO(target, category, amount, reason)
 			outputChatBox(_("%s hat deine STVO-Punkt/e auf %d gesetzt!", target, client:getName(), newSTVO), target, 255, 255, 0 )
 			outputChatBox(_("Grund: %s", target, reason), target, 255, 255, 0 )
 			local msg = ("%s hat die STVO-Punkte von %s auf %d gesetzt! Grund: %s"):format(client:getName(),target:getName(),amount, reason)
-			client:getFaction():addLog(client, "STVO", "die STVO-Punkte von "..target:getName().." auf "..amount.." gesetzt! Grund: "..reason.."!")
+			client:getFaction():addLog(client, "STVO", target:getName().." adlı oyuncunun trafik ceza puanını "..amount.." yaptı! Sebep: "..reason.."!")
 			self:sendMessage(msg, 255,0,0)
 		end
 	end
@@ -1308,7 +1308,7 @@ function FactionState:Event_JailPlayer(player, bail, CUTSCENE, police, force, pF
 					policeman:givePoints(wantedLevel)
 					PlayerManager:getSingleton():sendShortMessage(_("%s wurde soeben von %s für %d Minuten eingesperrt! Strafe: %d$", player, player:getName(), policeman:getName(), jailTime, factionBonus), "Staat")
 					StatisticsLogger:getSingleton():addArrestLog(player, wantedLevel, jailTime, policeman, bailcosts)
-					policeman:getFaction():addLog(policeman, "Knast", "hat "..player:getName().." für "..jailTime.."min. eingesperrt!")
+					policeman:getFaction():addLog(policeman, "Knast", player:getName().." adlı oyuncuyu "..jailTime.." dk. hapse attı!")
 					-- Give Achievements
 					if wantedLevel > 4 then
 						policeman:giveAchievement(48)
@@ -1500,7 +1500,7 @@ end
 function FactionState:freePlayer(player, prisonBreak)
 	if prisonBreak then
 		player:sendShortMessage("Du bist aus dem Gefängnis ausgebrochen!")
-		self:sendShortMessage(player:getName().." ist aus dem Gefängnis ausgebrochen!")
+		self:sendShortMessage(player:getName().." hapishaneden kaçtı!")
 	else
 
 		player:setInterior(10)
@@ -1716,7 +1716,7 @@ function FactionState:Event_giveWanteds(target, amount, reason)
 			target:giveWanteds(amount)
 			outputChatBox(_("Verbrechen begangen: %s, %s Wanted/s, Gemeldet von: %s", client, reason, amount, client:getName()), target, 255, 255, 0 )
 			local msg = ("%s hat %s %d Wanted/s wegen %s gegeben!"):format(client:getName(), target:getName(), amount, reason)
-			faction:addLog(client, "Wanteds", "hat "..target:getName().." "..amount.." Wanted/s gegeben! Grund: "..reason)
+			faction:addLog(client, "Wanteds", target:getName().." adlı oyuncuya "..amount.." aranma verdi! Sebep: "..reason)
 			PoliceAnnouncements:getSingleton():triggerWantedSound(target, reason)
 			self:sendMessage(msg, 255,0,0)
 		end
@@ -1730,7 +1730,7 @@ function FactionState:Event_clearWanteds(target)
 			target:takeWanteds(MAX_WANTED_LEVEL)
 			outputChatBox(_("Dir wurden alle Wanteds von %s erlassen", target, client:getName()), target, 255, 255, 0 )
 			local msg = ("%s hat %s alle Wanteds erlassen!"):format(client:getName(), target:getName())
-			faction:addLog(client, "Wanteds", "hat "..target:getName().." alle Wanteds erlassen!")
+			faction:addLog(client, "Wanteds", target:getName().." adlı oyuncunun tüm aranmasını sildi!")
 			self:sendMessage(msg, 255,0,0)
 		end
 	end
@@ -1985,7 +1985,7 @@ function FactionState:Event_freePlayer(target)
 				outputChatBox(_("Du wurdest von %s aus dem Knast entlassen!", target, client:getName()), target, 255, 255, 0 )
 				local msg = ("%s hat %s aus dem Knast entlassen!"):format(client:getName(), target:getName())
 				self:sendMessage(msg, 255,0,0)
-				faction:addLog(client, "Knast", "hat "..target:getName().." aus dem Knast entlassen!")
+				faction:addLog(client, "Knast", target:getName().." adlı oyuncuyu hapisten çıkardı!")
 				self:freePlayer(target)
 			else
 				client:sendError(_("Spieler nicht gefunden!", client))
@@ -2011,7 +2011,7 @@ function FactionState:addBugLog(player, func, msg)
 		if bugData["element"] and isElement(bugData["element"]) then
 			if (player:getPosition() - bugData["element"]:getPosition()).length < range then
 				if getTickCount() - self.m_Bugs[id]["lastMessage"] >= 300000 then
-					self:sendShortMessage("Wanze "..id.." hat etwas empfangen!\n(Drücke F4)")
+					self:sendShortMessage(id..". dinleme cihazı bir şey yakaladı!\n(F4'e bas)")
 				end
 
 				local logId = #self.m_Bugs[id]["log"]+1
@@ -2079,7 +2079,7 @@ function FactionState:Event_attachBug()
 		source.BugId = id
 		source:setData("Wanze", true, true)
 		client:triggerEvent("receiveBugs", self.m_Bugs)
-		self:sendShortMessage(client:getName().." hat Wanze "..id.." an ein/en "..typeName.." angebracht!")
+		self:sendShortMessage(client:getName().." "..id..". dinleme cihazını yerleştirdi, yer: "..typeName)
 	else
 		client:sendError(_("Alle verfügbaren Wanzen sind aktiv!", client))
 	end
@@ -2093,7 +2093,7 @@ function FactionState:Event_bugAction(action, id)
 				self.m_Bugs[id]["element"]:setData("Wanze", false, true)
 
 				self.m_Bugs[id] = {}
-				self:sendShortMessage(client:getName().." hat Wanze "..id.." deaktiviert!")
+				self:sendShortMessage(client:getName().." "..id..". dinleme cihazını kapattı!")
 			else
 				client:sendError(_("Du bist nicht berechtigt Wanzen zu deaktivieren", client))
 			end
@@ -2127,7 +2127,7 @@ function FactionState:Event_checkBug(element)
 			self.m_Bugs[id]["element"].BugId = nil
 			self.m_Bugs[id]["element"]:setData("Wanze", false, true)
 			self.m_Bugs[id] = {}
-			self:sendShortMessage("Wanze "..id.." wurde entdeckt und entfernt!")
+			self:sendShortMessage(id..". dinleme cihazı bulundu ve kaldırıldı!")
 			client:sendShortMessage(_("Oha! Ich habe eine Wanze von %s entfernt!", client, text))
 		else
 			client:sendShortMessage(_("Ich habe keine Wanze an %s gefunden!", client, text))

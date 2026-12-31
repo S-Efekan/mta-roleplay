@@ -54,6 +54,7 @@ function textHeight(text, lineWidth, font, size)
 	extend past the edge of the rectangle specified by the pRect parameter.
 	A carriage return/line feed sequence also breaks the line.
 	]]
+	text = turkce(text)
 	local start = 1
 	local height = dxGetFontHeight(size, font)
 	for pos = 1, text:len() do

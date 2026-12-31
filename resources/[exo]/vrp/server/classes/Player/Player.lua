@@ -358,7 +358,7 @@ function Player:buckleSeatBelt(vehicle)
 	end
 
 	if self.vehicle then
-		self:sendShortMessage(_("Du hast dich %sgeschnallt!", self, self.m_SeatBelt and "an" or "ab"))
+		self:sendShortMessage(_("Kemerini %s!", self, self.m_SeatBelt and "taktın" or "çıkardın"))
 	end
 end
 
@@ -616,6 +616,10 @@ function Player:clearReviveWeapons()
 end
 
 function Player:dropReviveMoney()
+	if self.m_DeathBlackMoneyDrop and self.m_DeathBlackMoneyDrop > 0 then
+		PickupMoney:new(self.position.x, self.position.y + 0.5, self.position.z, self.dimension, self.interior, self.m_DeathBlackMoneyDrop, true)
+		self.m_DeathBlackMoneyDrop = 0
+	end
 	if self.m_DeathMoneyDrop and self.m_DeathMoneyDrop > 0 then
 		PickupMoney:new(self.position.x, self.position.y, self.position.z, self.dimension, self.interior, self.m_DeathMoneyDrop)
 		self.m_DeathMoneyDrop = 0
@@ -993,73 +997,11 @@ function Player:payDay()
 	self.m_paydayTexts = {}
 
 	local income, outgoing, total = 0, 0, 0
-	local income_faction, income_company, income_group, income_interest = 0, 0, 0, 0
 	local outgoing_vehicles, outgoing_house = 0, 0
 	local points_total = 0
-	--Income:
-	if self:getFaction() then
-		income_faction = self:getFaction():paydayPlayer(self)
-		points_total = points_total + self:getFaction():getPlayerRank(self)
-		if income_faction > 0 then
-			self:getFaction():transferMoney({self, true, true}, income_faction, ("Lohn für %s"):format(self:getName()), "Faction", "Loan", {silent = true})
-			income = income + income_faction
-			self:addPaydayText("income", _("%s-Lohn", self, self:getFaction():getShortName()), income_faction)
-		end
-	end
-	if self:getCompany() then
-		income_company = self:getCompany():paydayPlayer(self)
-		points_total = points_total + self:getCompany():getPlayerRank(self)
-		if income_company > 0 then
-			income = income + income_company
-			self:getCompany():transferMoney({self, true, true}, income_company, ("Lohn für %s"):format(self:getName()), "Company", "Loan", {silent = true})
-			self:addPaydayText("income", _("%s-Lohn", self, self:getCompany():getShortName()), income_company)
-		end
-	end
-	if self:getGroup() then
-		income_group = self:getGroup():paydayPlayer(self)
-		points_total = points_total + self:getGroup():getPlayerRank(self)
-		if income_group > 0 then
-			income = income + income_group
-			self:getGroup():transferMoney({self, true, true}, income_group, ("Lohn für %s"):format(self:getName()), "Group", "Loan", {silent = true})
-			self:addPaydayText("income", _("%s-Lohn", self, self:getGroup():getName()), income_group)
-		end
-	end
 
-	if EVENT_HALLOWEEN and self.m_HalloweenPaydayBonus then
-		income = income + self.m_HalloweenPaydayBonus
-		BankServer.get("event.halloween"):transferMoney({self, true, true}, self.m_HalloweenPaydayBonus, "Halloween-Bonus", "Event", "HalloweenBonus", {silent = true})
-		self:addPaydayText("income", _("Halloween-Bonus", self), self.m_HalloweenPaydayBonus)
-	end
-
-	if EVENT_CHRISTMAS then
-		income = income + 200
-		BankServer.get("event.christmas"):transferMoney({self, true, true}, 200, "Weihnachtsgeld", "Event", "ChristmasBonus", {silent = true})
-		self:addPaydayText("income", _("Weihnachtsgeld", self), 200)
-
-		if self:getFaction() and not self:getFaction():isRescueFaction() and ChristmasTruckManager:getSingleton():getPresentsCount(self:getFaction()) then
-			local presentCount = ChristmasTruckManager:getSingleton():getPresentsCount(self:getFaction())
-			local presentMoney = presentCount * ChristmasTruckManager.MoneyBonusPerPresent
-			income = income + presentMoney
-			BankServer.get("event.christmas"):transferMoney({self, true, true}, presentMoney, "Weihnachtsbaum-Bonus", "Event", "ChristmasBonus", {silent = true})
-			self:addPaydayText("income", _("Weihnachtsbaum-Bonus", self), presentMoney)
-		end
-	end
-
-	income_interest = math.floor(self:getBankMoney()*0.01)
-	if income_interest > 1500 then income_interest = 1500 end
-	if income_interest > 0 then
-		income = income + income_interest
-		BankServer.get("server.bank"):transferMoney({self, true, true}, income_interest, "Bankzinsen", "Bank", "Interest", {silent = true})
-		self:addPaydayText("income", _("Bankzinsen", self), income_interest)
-		points_total = points_total + math.floor(income_interest/500)
-	end
-
-	--noob bonus
-	if self:getPlayTime() <= PAYDAY_NOOB_BONUS_MAX_PLAYTIME * 60 then
-		income = income + PAYDAY_NOOB_BONUS
-		BankServer.get("server.bank"):transferMoney({self, true, true}, PAYDAY_NOOB_BONUS, "Willkommens-Bonus", "Gameplay", "NoobBonus", {silent = true})
-		self:addPaydayText("income", _("Willkommens-Bonus", self), PAYDAY_NOOB_BONUS)
-	end
+	-- Geçen süre para kazandırmaz: eXo'nun birlik, şirket ve grup maaşı, banka faizi ve
+	-- yeni oyuncu bonusu kaldırıldı. Kazanç biten işten gelir (Player:payForJob).
 
 	--Outgoing
 	local temp_bank_money = self:getBankMoney() + income

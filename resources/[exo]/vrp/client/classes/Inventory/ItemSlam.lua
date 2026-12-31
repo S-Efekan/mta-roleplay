@@ -25,7 +25,7 @@ function ItemSlam:Event_Render( )
 		if obj and isElement(obj) and getElementData(obj, "detonatorSlam") then 
 			x,y,z = getElementPosition(obj) 
 			if getDistanceBetweenPoints3D( x, y, z, px, py, pz ) <= 20 then
-				_, _, rot = getElementRotation(obj)
+				rot = select(3, getElementRotation(obj))
 				x2,y2 = getPointFromDistanceRotation(x, y, 6, -rot-180)
 				vec3 = Vector3( x2 - x, y2 -y, z):getNormalized()*0.1
 				hit, hitx, hity, hitz, hitElement = processLineOfSight(	x+vec3.x, y+vec3.y, z, x2, y2, z, true, true, true, true, true, false, false, false, obj)

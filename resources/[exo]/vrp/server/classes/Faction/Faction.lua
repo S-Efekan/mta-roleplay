@@ -1081,7 +1081,7 @@ function Faction:storageWeapons(player, weapons)
 		wepaponsPut = true
 		textForPlayer = textForPlayer.."\n"..i
 		if v > 0 then
-			textForPlayer = textForPlayer.. " mit ".. v .. " Magazin(en)"
+			textForPlayer = textForPlayer.. " ve ".. v .. " şarjör"
 			self:addLog(player, "Waffenlager", ("hat ein/e(n) %s mit %s Magazin(en) in das Lager gelegt!"):format(i, v))
 		else
 			self:addLog(player, "Waffenlager", ("hat ein/e(n) %s in das Lager gelegt!"):format(i))

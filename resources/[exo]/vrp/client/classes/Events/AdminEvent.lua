@@ -18,7 +18,7 @@ function AdminEvent:sendAuctionData(data)
         local bids = ""
         for i = 1, (math.min(#data.bids, 5)) do
             local v = data.bids[i]
-            bids = bids .. "\n" .. toMoneyString(v[2]) .. " von " .. v[1]
+            bids = bids .. "\n" .. toMoneyString(v[2]) .. ", veren: " .. v[1]
         end
         self.m_AuctionMessage:setText(("Es wird %s versteigert, du kannst mit /bieten [Betrag] ein Gebot abgeben.\nAktuelle Gebote:%s"):format(data.name, bids))
         self.m_AuctionMessage.onLeftClick = function ()

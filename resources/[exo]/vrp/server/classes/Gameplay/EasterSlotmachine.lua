@@ -184,7 +184,7 @@ end
 function EasterSlotmachine:moveLever(player)
 	local x, y, z = getElementPosition(self.m_Objects.hebel)
 	local _, _, _, rx, ry, rz = getElementAttachedOffsets(self.m_Objects.hebel)
-	local _, _, rz = getElementRotation(self.m_Objects.slotmachine)
+	local rz = select(3, getElementRotation(self.m_Objects.slotmachine))
 	detachElements(self.m_Objects.hebel)
 
 	setElementPosition(self.m_Objects.hebel, x, y, z)
@@ -213,8 +213,8 @@ function EasterSlotmachine:spin(player)
 		local grad, icon = self:calculateSpin()
 		local x, y, z = getElementPosition(self.m_Objects.rolls[i])
 		local _, _, _, rx, ry, rz = getElementAttachedOffsets(self.m_Objects.rolls[i])
-		rx, _, _ = getElementRotation(self.m_Objects.rolls[i])
-		_, _, rz = getElementRotation(self.m_Objects.slotmachine)
+		rx = getElementRotation(self.m_Objects.rolls[i])
+		rz = select(3, getElementRotation(self.m_Objects.slotmachine))
 
 		if isElementAttached(self.m_Objects.rolls[i]) then
 			detachElements(self.m_Objects.rolls[i])
@@ -298,7 +298,7 @@ function EasterSlotmachine:giveWin(player, name, x, y, z)
 		}
 		local vehicleData = vehicles[math.random(1, 2)]
 
-		player:sendInfo("Du hast einen " .. vehicleData.name .. " gewonnen! Gückwunsch!")
+		player:sendInfo(vehicleData.name .. " kazandın! Tebrikler!")
 		local vehicle = VehicleManager:getSingleton():createNewVehicle(player, VehicleTypes.Player, vehicleData.id, vehicleData.spawnPosX, vehicleData.spawnPosY, vehicleData.spawnPosZ, vehicleData.spawnPosXR, vehicleData.spawnPosYR, vehicleData.spawnPosZR, 0, -1, -1, 0)
 		if vehicle then
 			warpPedIntoVehicle(player, vehicle)

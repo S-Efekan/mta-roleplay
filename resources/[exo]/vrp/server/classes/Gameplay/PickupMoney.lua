@@ -1,9 +1,10 @@
 PickupMoney = inherit(Object)
 PickupMoney.Map = { }
 
-function PickupMoney:constructor(x, y, z, dim, int, amount)
+function PickupMoney:constructor(x, y, z, dim, int, amount, black)
 	self.m_Entity = createPickup(x, y, z, 3, 1212, 0)
 	self.m_Money = amount
+	self.m_Black = black
 	self.m_Entity:setDimension(dim)
 	self.m_Entity:setInterior(int)
 
@@ -12,7 +13,11 @@ end
 
 function PickupMoney:pickup(player)
 	if player and isElement(player) then
-		if self.m_Money and self.m_Money > 0 then
+		if self.m_Money and self.m_Money > 0 and self.m_Black then
+			-- Üstüne sığmayan kısım yerde kalır.
+			self.m_Money = self.m_Money - player:giveBlackMoney(self.m_Money, "Yerden alındı")
+			if self.m_Money > 0 then return end
+		elseif self.m_Money and self.m_Money > 0 then
 			Guns:getSingleton().m_BankAccountServerCorpse:transferMoney(player, self.m_Money, "bei Leiche gefunden", "Player", "Corpse")
 			self.m_Money = 0
 		end

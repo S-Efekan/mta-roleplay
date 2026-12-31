@@ -183,7 +183,7 @@ function Slotmachine:moveLever(player)
 	local x, y, z = getElementPosition(self.m_Objects.hebel)
 	local _, _, _, rx, ry, rz = getElementAttachedOffsets(self.m_Objects.hebel)
 --	local rx, ry, rz = getElementRotation(cSetting["slotmachine_hebel"][id])
-	local _, _, rz = getElementRotation(self.m_Objects.slotmachine)
+	local rz = select(3, getElementRotation(self.m_Objects.slotmachine))
 	detachElements(self.m_Objects.hebel)
 
 	setElementPosition(self.m_Objects.hebel, x, y, z)
@@ -213,9 +213,9 @@ function Slotmachine:spin(player)
 		local x, y, z = getElementPosition(self.m_Objects.rolls[i])
 		local _, _, _, rx, ry, rz = getElementAttachedOffsets(self.m_Objects.rolls[i])
 		--if rx == 0 then
-		rx, _, _ = getElementRotation(self.m_Objects.rolls[i])
+		rx = getElementRotation(self.m_Objects.rolls[i])
 		--end
-		local _, _, rz = getElementRotation(self.m_Objects.slotmachine)
+		local rz = select(3, getElementRotation(self.m_Objects.slotmachine))
 		if isElementAttached(self.m_Objects.rolls[i]) then
 			detachElements(self.m_Objects.rolls[i])
 

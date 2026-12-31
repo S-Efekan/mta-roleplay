@@ -203,7 +203,7 @@ function PlayerManager:Event_OnDeathPedWasted( pPed )
 		if pPed and isElement(pPed) then
 			local owner = pPed.m_ExecutedPlayer
 			if owner then
-				client:meChat(true, "setzte "..getPlayerName(owner).." ein Ende!")
+				client:meChat(true, getPlayerName(owner).." adlı kişinin hayatına son verdi!")
 				setElementData(pPed, "NPC:isDyingPed", false)
 				owner:dropReviveWeapons()
 				owner:dropReviveMoney()
@@ -487,7 +487,7 @@ function PlayerManager:playerWasted(killer, killerWeapon, bodypart)
 						killer:givePoints(wantedLevel)
 						PlayerManager:getSingleton():sendShortMessage(_("%s wurde soeben von %s für %d Minuten eingesperrt! Strafe: %d$", client, client:getName(), killer:getName(), jailTime, factionBonus), "Staat")
 						StatisticsLogger:getSingleton():addArrestLog(client, wantedLevel, jailTime, killer, 0)
-						killer:getFaction():addLog(killer, "Knast", "hat "..client:getName().." für "..jailTime.."min. eingesperrt!")
+						killer:getFaction():addLog(killer, "Knast", client:getName().." adlı oyuncuyu "..jailTime.." dk. hapse attı!")
 						outputChatBox(_("Du hast den Spieler %s außer Gefecht gesetzt und er wird ins Gefängnis transportiert!", killer, getPlayerName(client)),killer,0,0,190)
 						-- Give Achievements
 						if wantedLevel > 4 then

@@ -84,7 +84,7 @@ function SkinSelectGUI:loadSkins()
 		if self.m_Edit then
 			local changer = GUIGridChanger:new(x, y + h - 1, w, 1, self.m_ScrollableArea)
 			for i = 0, (self.m_GroupType == "company" and 5 or 6) do
-				changer:addItem("Rang "..i)
+				changer:addItem("Rütbe "..i)
 			end
 			if self.m_GroupType == "faction" then
 				changer:addItem("Spezial")

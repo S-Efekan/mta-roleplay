@@ -18,7 +18,7 @@ function DutyGUI:constructor(isFaction, id, isOnDuty, specialSkin)
 end
 
 function DutyGUI:loadFactionItems(fac, isOnDuty, specialSkin)
-    self.m_Window:setTitleBarText("Ausrüstung ("..fac:getShortName()..")")
+    self.m_Window:setTitleBarText("Ekipman ("..fac:getShortName()..")")
     
     if isOnDuty then
         if fac:isStateFaction() then

@@ -227,7 +227,7 @@ function SkribbleLobby:addPlayer(player)
 	self.m_Players[player] = {points = 0, queued = true}
 	player.skribbleLobby = self
 
-	self:sendShortMessage(player:getName() .. " ist beigetreten!")
+	self:sendShortMessage(player:getName() .. " katıldı!")
 	self:syncLobbyInfos()
 
 	local playerCount = #self:getPlayers()
@@ -256,7 +256,7 @@ function SkribbleLobby:removePlayer(player)
 	self.m_Players[player] = nil
 	player.skribbleLobby = nil
 
-	self:sendShortMessage(player:getName() .. " hat die Lobby verlassen!")
+	self:sendShortMessage(player:getName() .. " odadan çıktı!")
 
 	local playerCount = #self:getPlayers()
 	if playerCount == 0 then
@@ -314,7 +314,7 @@ function SkribbleLobby:calculatePoints()
 end
 
 function SkribbleLobby:addHint()
-	local wordLength = self.m_GuessingWord.Word:len()
+	local wordLength = utfLen(self.m_GuessingWord.Word)
 	local randomHintIndex = math.random(1, wordLength)
 
 	while self.m_Hints[randomHintIndex] do

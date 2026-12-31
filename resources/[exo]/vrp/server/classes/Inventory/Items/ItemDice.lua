@@ -15,5 +15,5 @@ function ItemDice:destructor()
 end
 
 function ItemDice:use(player)
-	player:meChat(true, "würfelt eine "..math.random(1,6).."!")
+	player:meChat(true, "zar atıyor, gelen: "..math.random(1,6).."!")
 end
