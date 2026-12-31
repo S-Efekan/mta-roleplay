@@ -1,0 +1,24 @@
+<meta>
+	<info name="Arayüz" author="MTA Roleplay" type="script" version="0.1.0" description="Oyuncu arayüzü: gösterge, telefon, cüzdan, hal, terminal ve diğer ekranlar"/>
+	<min_mta_version client="1.6.0"/>
+	<oop>true</oop>
+
+	<script src="istemci/kopru.lua" type="client" cache="false"/>
+	<script src="istemci/gosterge.lua" type="client" cache="false"/>
+
+	<export function="ac" type="client"/>
+	<export function="kapat" type="client"/>
+	<export function="guncelle" type="client"/>
+	<export function="acikEkran" type="client"/>
+	<export function="gosterge" type="client"/>
+	<export function="gostergeAc" type="client"/>
+	<export function="sohbet" type="client"/>
+	<export function="fis" type="client"/>
+
+	<file src="ui/index.html"/>
+	<file src="ui/css/*.css"/>
+	<file src="ui/js/*.js"/>
+	<file src="ui/fontlar/*.woff2"/>
+	<file src="ui/fontlar/LISANSLAR.txt"/>
+	<file src="ui/resim/*.jpg"/>
+</meta>

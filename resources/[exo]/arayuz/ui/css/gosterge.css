@@ -1,0 +1,108 @@
+#gosterge{position:absolute;inset:0}
+#gosterge.gizli{display:none}
+.masada #gosterge .g-sag,.masada #gosterge .g-levha,.masada #gosterge .g-hedef,.masada #gosterge .g-ipucu,.masada #gosterge .g-radar,.masada #gosterge .g-govde,.masada #gosterge .g-yer,.masada #gosterge .g-aracyuva{visibility:hidden}
+/* Masadaki işteyken sohbetin yalnız son satırı kalır: konuşulanı kaçırmazsın, ekran da kalabalık olmaz */
+.masada .g-sohbet p:not(:last-of-type){display:none}
+.masada .g-sohbet{white-space:nowrap;z-index:2;width:auto}
+
+/* Radar çerçevesi: levha gibi içten beyaz çizgili. Haritayı oyun kendisi çizer. */
+.g-radar{position:absolute;left:2.4rem;bottom:2.4rem;width:40.8rem;height:24rem;border-radius:1.2rem;overflow:hidden;box-shadow:0 0 0 .3rem #0b0d0f}
+.g-radar::after{content:"";position:absolute;inset:.5rem;border:.2rem solid rgba(255,255,255,.92);border-radius:.8rem}
+.g-govde{position:absolute;left:44.4rem;bottom:2.4rem;height:24rem;display:flex;gap:.7rem;align-items:flex-end}
+.g-cubuk{position:relative;width:1.7rem;height:100%;background:rgba(11,13,15,.72);box-shadow:0 0 0 .2rem #0b0d0f;border-radius:.3rem}
+.g-cubuk b{position:absolute;left:.2rem;right:.2rem;bottom:.2rem;height:calc((100% - .4rem)*var(--v));background:var(--r);border-radius:.15rem;transition:height .25s}
+.g-cubuk::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0d0f,#0b0d0f) 0 25%/100% .2rem no-repeat,linear-gradient(#0b0d0f,#0b0d0f) 0 50%/100% .2rem no-repeat,linear-gradient(#0b0d0f,#0b0d0f) 0 75%/100% .2rem no-repeat}
+.g-cubuk .ik{position:absolute;left:50%;top:-3rem;width:2.3rem;height:2.3rem;transform:translateX(-50%);color:#fff;filter:drop-shadow(0 0 .1rem #000) drop-shadow(0 0 .15rem #000)}
+.g-cubuk.az b{animation:yanson .7s steps(2,jump-none) infinite}
+.g-cubuk.az::before{content:attr(data-v);position:absolute;left:50%;top:-6rem;transform:translateX(-50%);font-weight:800;font-size:2.4rem;text-shadow:.15rem 0 #0b0d0f,-.15rem 0 #0b0d0f,0 .15rem #0b0d0f,0 -.15rem #0b0d0f}
+@keyframes yanson{from{opacity:1}to{opacity:.35}}
+
+/* Yer levhası: bir semte girince belediye levhası gibi çıkar */
+.g-levha{position:absolute;left:2.4rem;bottom:28.4rem;min-width:29rem;padding:1.5rem 2.4rem 1.2rem;background:var(--levha);border-radius:1rem;box-shadow:inset 0 0 0 .4rem var(--levha),inset 0 0 0 .7rem #fff,0 0 0 .2rem #0b0d0f;text-align:center;transform-origin:0 100%;animation:levha .22s cubic-bezier(.2,.9,.3,1)}
+.g-levha strong{display:block;font-weight:800;font-size:3.8rem;line-height:1.1;letter-spacing:-.01em}
+.g-levha span{font-weight:700;font-size:2.1rem;margin:0 .9rem}
+.g-levha.yesil{background:var(--otoyol);box-shadow:inset 0 0 0 .4rem var(--otoyol),inset 0 0 0 .7rem #fff,0 0 0 .2rem #0b0d0f}
+@keyframes levha{from{transform:translateY(2rem) scaleY(.2);opacity:0}}
+.g-yer{position:absolute;left:2.6rem;bottom:27.4rem;font-weight:700;font-size:2.2rem}
+
+/* Sağ üst: para ve saat */
+.g-sag{position:absolute;right:3.6rem;top:2.6rem;width:36rem;display:flex;flex-direction:column;align-items:flex-end}
+.g-nakit{font-weight:800;font-size:4.6rem;line-height:1.05;letter-spacing:-.01em}
+.g-saat{font-weight:700;font-size:2.4rem;margin-bottom:1.6rem}
+.g-aranma{display:flex;height:3.4rem;margin-bottom:1.6rem;overflow:hidden;box-shadow:0 0 0 .2rem #0b0d0f;background:repeating-linear-gradient(-45deg,#f4b30f 0 1.6rem,#14171a 1.6rem 3.2rem)}
+.g-aranma b{background:#f4b30f;color:#14171a;font-weight:800;padding:.6rem 1.2rem 0;font-size:2rem;line-height:1.2;margin:0 2.6rem}
+
+/* Para hareketi: yazar kasa fişi basılır */
+.fis{width:32rem;color:#23262a;background:#f7f7f3 url(../resim/kagit.jpg);font-family:"Overpass Mono",monospace;font-size:1.9rem;line-height:1.35;font-weight:500;padding:1.4rem 1.6rem 2.2rem;margin-bottom:1.4rem;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/1.2rem 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/1.2rem 100%;overflow:hidden;animation:bas .7s steps(9)}
+.fis div{display:flex;justify-content:space-between;gap:1rem}
+.fis .top{border-top:.2rem dashed #6b6f73;margin-top:.6rem;padding-top:.6rem;font-weight:700;font-size:2.3rem}
+@keyframes bas{from{max-height:0;padding-top:0;padding-bottom:0}to{max-height:24rem}}
+
+/* Görev fişi: eldeki iş */
+.g-gorev{width:36rem;padding:1.6rem 1.8rem 1.6rem;background:#f5edc2 linear-gradient(transparent 95%,rgba(20,40,120,.16) 95%) 0 4.6rem/100% 3.4rem;color:#22262a;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.4);transform:rotate(.6deg)}
+.g-gorev h3{font-size:2.3rem;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.g-gorev h3 em{font-style:normal;font-family:"Overpass Mono";font-weight:700;font-size:2.4rem}
+.g-gorev h3 em.az{color:var(--dur)}
+.g-gorev li{list-style:none;font-family:Kalam;font-size:2.2rem;line-height:3.4rem;color:var(--murekkep);display:flex;justify-content:space-between}
+.g-gorev ul{margin:.3rem 0 0;padding:0}
+.g-gorev li.tamam span:first-child{position:relative}
+.g-gorev li.tamam span:first-child::after{content:"";position:absolute;left:-.4rem;right:-.6rem;top:52%;height:.25rem;background:var(--murekkep);transform:rotate(-1.4deg);border-radius:1rem}
+
+/* Sohbet */
+.g-sohbet{position:absolute;left:2.6rem;top:2.4rem;width:76rem;font-weight:600;font-size:2.1rem;line-height:1.42}
+.g-sohbet p{padding-left:0}
+.g-sohbet .s-me{color:#e9b7e0}.g-sohbet .s-do{color:#a9d6b4}.g-sohbet .s-ooc{color:#b9c0c6}.g-sohbet .s-tel{color:#ffe08a}.g-sohbet .s-yrd{color:#9fd0ff}
+.g-konusan{display:flex;align-items:center;gap:.6rem;margin-top:1rem;font-weight:700}
+.g-konusan .ik{width:2.4rem;height:2.4rem}
+
+/* Etkileşim: kişiye dönük yön levhaları */
+.g-hedef{position:absolute;display:flex;flex-direction:column;gap:.7rem;transform:translateY(-50%)}
+.g-hedef .kim{align-self:flex-start;margin-left:3rem;font-weight:800;font-size:2.6rem;line-height:1.1}
+.g-hedef .kim small{display:block;font-weight:600;font-size:1.8rem}
+#arayuz .yon{display:flex;align-items:stretch;height:5.2rem;min-width:33rem;color:#fff;font-weight:700;font-size:2.4rem;filter:drop-shadow(0 .4rem .4rem rgba(0,0,0,.35));animation:yon .16s cubic-bezier(.2,.9,.3,1) backwards}
+.yon svg{width:3.2rem;height:5.2rem;margin-right:-1px;flex:none}
+.yon>span{flex:1;display:flex;align-items:center;gap:1.2rem;background:var(--levha);border-radius:0 .7rem .7rem 0;padding:0 2rem 0 .4rem;box-shadow:inset 0 .35rem var(--levha),inset 0 .6rem #fff,inset 0 -.35rem var(--levha),inset 0 -.6rem #fff,inset -.35rem 0 var(--levha),inset -.6rem 0 #fff}
+.yon b{display:grid;place-items:center;width:3.2rem;height:3.2rem;background:#fff;color:var(--levha);border-radius:.4rem;font-weight:800;font-size:2.2rem;line-height:1;padding-top:.3rem}
+.yon.kapali{--levha:#5b6167}
+.yon small{margin-left:auto;font-size:1.7rem;font-weight:600;padding-left:1.6rem}
+#arayuz .yon:hover,#arayuz .yon.basik{--levha:#073573;transform:translateX(-.5rem)}
+@keyframes yon{from{transform:translateX(3rem);opacity:0}}
+
+.g-ipucu{position:absolute;left:50%;bottom:11rem;transform:translateX(-50%);display:flex;gap:1rem;align-items:center;font-weight:700;font-size:2.4rem;white-space:nowrap}
+
+/* Araç: eski kadran, yatay hız şeridi */
+.g-arac{position:absolute;left:50.6rem;bottom:2.4rem;width:68rem;height:17.4rem;border-radius:1.4rem;background:#1b1d1f;box-shadow:inset 0 0 0 .2rem #3b3f42,inset 0 0 0 .7rem #121314,0 0 0 .3rem #0b0d0f;padding:1.7rem 2.2rem;display:grid;grid-template-columns:12.6rem minmax(0,1fr);grid-template-rows:8.6rem 1fr;column-gap:1.6rem;color:#f2f0e6}
+.g-arac .hiz{font-weight:800;font-size:7.4rem;line-height:8.6rem;padding-top:.8rem;text-align:right;letter-spacing:-.03em}
+.g-arac .kad{position:relative;height:7.6rem;background:#0e0f10;border-radius:.5rem;box-shadow:inset 0 .2rem .6rem #000;overflow:hidden}
+.g-arac .kad svg{width:100%;height:100%}
+.g-arac .igne{position:absolute;top:0;bottom:0;left:calc(3.5% + 93%*var(--h));width:.4rem;margin-left:-.2rem;background:#ff4a2a;transition:left .12s linear}
+.g-arac .alt1{display:flex;align-items:center;justify-content:flex-end;font-weight:600;font-size:1.8rem;gap:1.2rem;color:#c9c6b8;white-space:nowrap}
+.g-arac .alt2{display:flex;align-items:center;justify-content:space-between}
+.g-arac .lamba{display:flex;gap:1rem}
+.g-arac .lamba .ik{width:2.7rem;height:2.7rem;color:#383c3f}
+.g-arac .yan{color:var(--c)!important}
+.g-arac .yak{display:flex;align-items:center;gap:.7rem;font-size:1.6rem;font-weight:700}
+.g-arac .yak i{position:relative;display:block;width:9.6rem;height:1.6rem;background:repeating-linear-gradient(90deg,#f2f0e6 0 .2rem,transparent .2rem calc((100% - .2rem)/4)) 0 100%/100% .8rem no-repeat,#0e0f10;border-bottom:.2rem solid #f2f0e6}
+.g-arac .yak i::after{content:"";position:absolute;top:-.3rem;bottom:-.2rem;left:calc(100%*var(--y));width:.4rem;margin-left:-.2rem;background:#ff4a2a}
+.g-arac .km{display:flex;background:#0a0a0a;padding:.2rem;border-radius:.3rem;font-family:"Overpass Mono";font-size:1.7rem;font-weight:600;gap:.15rem}
+.g-arac .km span{background:#1f2022;padding:.2rem .35rem 0;line-height:1.2}.g-arac .km span:last-child{background:#f2f0e6;color:#111}
+
+/* Taksimetre */
+.g-taksi{position:absolute;left:120.4rem;bottom:2.4rem;width:31rem;height:17.4rem;border-radius:1rem;background:#17181a;box-shadow:0 0 0 .3rem #0b0d0f,inset 0 0 0 .2rem #3b3f42;overflow:hidden}
+.g-taksi .dama{height:2rem;background:conic-gradient(#f4b30f 25%,#14171a 0 50%,#f4b30f 0 75%,#14171a 0) 0 0/2rem 2rem}
+.g-taksi .cam{margin:1.2rem 1.4rem .9rem;background:#160403;border-radius:.4rem;height:7.4rem;display:flex;align-items:center;justify-content:flex-end;padding:0 1.4rem;font-family:Yedi;font-size:4.8rem;color:#ff3a22;position:relative}
+.g-taksi .cam::before{content:"888.88";position:absolute;right:1.4rem;color:#35100b}
+.g-taksi .cam span{position:relative}
+.g-taksi .alt{display:flex;justify-content:space-between;padding:0 1.6rem;font-weight:700;font-size:1.9rem}
+.g-taksi .durum{color:#ff6a52}.g-taksi.dolu .durum{color:#8fd694}
+.g-taksi .tarife{color:#c9c6b8;font-weight:600}
+
+/* Ayarlardan gelen ölçekler */
+.g-radar,.g-govde,.g-aracyuva,.g-levha,.g-yer{zoom:var(--og,1)}
+.g-sag{zoom:var(--og,1)}
+.g-sohbet{zoom:var(--os,1)}
+.sayili .g-cubuk::before{content:attr(data-v);position:absolute;left:50%;top:-6rem;transform:translateX(-50%);font-weight:800;font-size:2.2rem;text-shadow:.15rem 0 #0b0d0f,-.15rem 0 #0b0d0f,0 .15rem #0b0d0f,0 -.15rem #0b0d0f}
+.desenli .g-cubuk:first-child b{background:repeating-linear-gradient(-45deg,var(--r) 0 .5rem,#7a1209 .5rem .8rem)}
+
+/* İnşada radarın yerinde kurulum kitapçığı durur */
+.insada .g-radar,.insada .g-govde,.insada .g-yer,.insada .g-yuva{visibility:hidden}

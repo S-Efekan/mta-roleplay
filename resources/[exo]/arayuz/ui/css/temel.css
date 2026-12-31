@@ -1,0 +1,66 @@
+/* Yazı tipleri: hepsi SIL OFL, dosyalar resource içinde (MTA'nın yerel tarayıcısı internete çıkamaz). */
+@font-face{font-family:Overpass;src:url(../fontlar/overpass.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Overpass;src:url(../fontlar/overpass-tr.woff2) format("woff2");font-weight:100 900;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:"Overpass Mono";src:url(../fontlar/overpass-mono.woff2) format("woff2");font-weight:300 700}
+@font-face{font-family:"Overpass Mono";src:url(../fontlar/overpass-mono-tr.woff2) format("woff2");font-weight:300 700;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Kalam;src:url(../fontlar/kalam-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Kalam;src:url(../fontlar/kalam-400-tr.woff2) format("woff2");font-weight:400;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Kalam;src:url(../fontlar/kalam-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Kalam;src:url(../fontlar/kalam-700-tr.woff2) format("woff2");font-weight:700;unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Sedgwick;src:url(../fontlar/sedgwick-ave-display.woff2) format("woff2")}
+@font-face{font-family:Sedgwick;src:url(../fontlar/sedgwick-ave-display-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Jersey;src:url(../fontlar/jersey-10.woff2) format("woff2")}
+@font-face{font-family:Jersey;src:url(../fontlar/jersey-10-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Terminal;src:url(../fontlar/vt323.woff2) format("woff2")}
+@font-face{font-family:Terminal;src:url(../fontlar/vt323-tr.woff2) format("woff2");unicode-range:U+011E-011F,U+0130,U+015E-015F}
+@font-face{font-family:Yedi;src:url(../fontlar/dseg7.woff2) format("woff2")}
+
+:root{
+  /* Trafik levhası renkleri: gösterge ve etkileşim */
+  --levha:#0a479b; --otoyol:#00623b; --dur:#c4211b; --uyari:#f4b30f;
+  --kara:#14171a; --ak:#fbfbf7; --murekkep:#1c3a92; --kursun:#4a4f55;
+  --sinir:2px;
+}
+#arayuz{position:absolute;inset:0;overflow:hidden;font-family:Overpass,sans-serif;font-size:2rem;line-height:1.25;color:var(--ak);-webkit-user-select:none;user-select:none;font-feature-settings:"tnum"}
+#arayuz *{box-sizing:border-box}
+#arayuz button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;cursor:pointer}
+#arayuz button:focus{outline:none}
+#arayuz button:focus-visible{outline:.3rem solid var(--uyari);outline-offset:.2rem}
+#arayuz h2,#arayuz h3,#arayuz p{margin:0}
+#arayuz svg{display:block}
+
+/* Oyunun üstünde duran yazı: SA'nın kendi göstergesi gibi kontur, kutu yok */
+.kontur{color:#fff;text-shadow:.15rem 0 #0b0d0f,-.15rem 0 #0b0d0f,0 .15rem #0b0d0f,0 -.15rem #0b0d0f,.11rem .11rem #0b0d0f,-.11rem .11rem #0b0d0f,.11rem -.11rem #0b0d0f,-.11rem -.11rem #0b0d0f}
+
+/* Uzun konuşma satırlarında kontur ince kalır, renkli yazı okunur */
+.kontur.ince{text-shadow:.12rem .12rem #0b0d0f,-.08rem .08rem #0b0d0f,.08rem -.08rem #0b0d0f,-.08rem -.08rem #0b0d0f,0 0 .4rem rgba(0,0,0,.55)}
+
+/* Ekranın iki yeri var: elde (sağ alt) ve masada (orta) */
+.ekran{position:absolute}
+.ekran.masa{inset:0;display:grid;place-items:center;padding-bottom:7.4rem;background:rgba(9,11,13,.46)}
+.ekran.el{right:5rem;bottom:0}
+.ekran.tam{inset:0}
+.ekran.masa.ilk>*{animation:masaya .2s cubic-bezier(.2,.8,.3,1)}
+.ekran.el.ilk>*{animation:eline .26s cubic-bezier(.2,.85,.3,1)}
+@keyframes masaya{from{transform:translateY(5rem);opacity:0}}
+@keyframes eline{from{transform:translateY(46rem)}}
+
+/* Tuş şeridi: her ekranda aynı yerde, aynı sırada */
+#serit{position:absolute;left:50%;bottom:2.4rem;transform:translateX(-50%);display:flex;gap:2.8rem;align-items:center;white-space:nowrap;font-size:2.1rem;font-weight:700}
+#serit:empty{display:none}
+.elde #serit{left:44%}
+.aracta #serit{left:auto;right:3.6rem;transform:none}
+#serit i{font-style:normal}
+#serit .is{display:flex;align-items:center;gap:.7rem}
+#arayuz .tus{display:inline-grid;place-items:center;min-width:3.4rem;height:3.4rem;padding:.2rem .9rem 0;border-radius:.5rem;background:#fff;color:#0b0d0f;font-weight:800;font-size:1.9rem;line-height:1;text-shadow:none;box-shadow:0 .35rem 0 #8d9296,0 .35rem 0 .15rem #0b0d0f,0 0 0 .15rem #0b0d0f;position:relative;overflow:hidden}
+#arayuz .tus:active,#arayuz .tus.basik{transform:translateY(.25rem);box-shadow:0 .1rem 0 #8d9296,0 .1rem 0 .15rem #0b0d0f,0 0 0 .15rem #0b0d0f}
+#arayuz .tus.tut::before{content:"";position:absolute;inset:0;background:var(--uyari);transform-origin:0 0;transform:scaleX(var(--p,0))}
+#arayuz .tus.tut i{position:relative;font-style:normal}
+.tut-not{font-size:1.7rem;font-weight:600;opacity:.9}
+
+.para{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#arayuz *,#arayuz *::before{animation:none!important;transition:none!important}}
+.az-hareket *,.az-hareket *::before{animation:none!important;transition:none!important}
+
+#arayuz #yazi{position:absolute;left:50%;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;pointer-events:none}
+.im{width:2.3rem;height:2.3rem;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}

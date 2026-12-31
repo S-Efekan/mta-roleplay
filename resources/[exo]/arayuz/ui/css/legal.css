@@ -1,0 +1,128 @@
+/* ---- İş panosu ---- */
+.pano{display:grid;grid-template-columns:112rem 46rem;gap:3.4rem;align-items:center}
+.pano .cam{background:#2f5a4b;border-radius:.6rem;box-shadow:inset 0 0 0 1.4rem #a7adaf,inset 0 0 0 1.6rem #6d7476,inset 0 1.8rem 2.4rem rgba(0,0,0,.4),0 1.4rem 4.4rem rgba(0,0,0,.5);padding:3rem 3.4rem 3.6rem;height:88rem}
+.pano h2{color:#fff;font-weight:800;font-size:3rem;display:flex;justify-content:space-between;align-items:baseline;padding:.6rem .4rem 0}.pano h2 span{font-size:2.1rem;font-weight:600}
+.pano .ilanlar{display:grid;grid-template-columns:repeat(5,1fr);gap:2.6rem 2rem;margin-top:2.2rem}
+#arayuz .ilan{position:relative;height:35.4rem;background:var(--k,#fafaf6);color:#1f2428;padding:3.2rem 1.2rem 0;text-align:center;transform:rotate(var(--d,0deg));box-shadow:0 .5rem 1rem rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center}
+.ilan::before,.buyuk-ilan::before{content:"";position:absolute;left:50%;top:1rem;width:1.7rem;height:1.7rem;margin-left:-.85rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#d23a2a 26% 60%,#8f1f14);box-shadow:.2rem .4rem .4rem rgba(0,0,0,.4)}
+.ilan strong{font-weight:800;font-size:2.7rem;line-height:1.05}
+.ilan .ik{width:6.4rem;height:6.4rem;margin:1.4rem 0 1.2rem}
+.ilan .u{font-weight:800;font-size:3rem;line-height:1}.ilan .u small{display:block;font-weight:600;font-size:1.7rem;margin-top:.3rem}
+.ilan .s{margin-top:1.3rem;font-size:1.75rem;font-weight:500;line-height:1.2;color:#3f454b}
+.serler{position:absolute;left:0;right:0;bottom:0;height:7rem;display:flex;border-top:.15rem dashed #8d9296}
+.serler i{flex:1;border-right:.15rem solid #8d9296;font-style:normal;font-family:"Overpass Mono";font-weight:600;font-size:1.35rem;writing-mode:vertical-rl;display:grid;place-items:center}
+.serler i:last-child{border:0}.serler i.kopuk{visibility:hidden}
+#arayuz .ilan.sec{box-shadow:0 0 0 .5rem var(--uyari),0 .8rem 1.6rem rgba(0,0,0,.45);z-index:1}
+#arayuz .ilan.eksik{background:#cfd2cd}.ilan.eksik strong,.ilan.eksik .u,.ilan.eksik .ik{color:#4a4f55}
+.ilan .kase{position:absolute;left:-.4rem;right:-.4rem;top:21.8rem;transform:rotate(-7deg);border:.35rem solid var(--dur);color:var(--dur);font-weight:800;font-size:1.9rem;padding:.5rem .3rem .2rem;line-height:1.1}
+.buyuk-ilan{position:relative;background:#fafaf6 url(../resim/kagit.jpg);color:#1f2428;padding:5rem 3.4rem 13rem;height:78rem;box-shadow:0 1.6rem 4.4rem rgba(0,0,0,.5);transform:rotate(.7deg)}
+.buyuk-ilan h3{font-weight:800;font-size:5rem;line-height:1}
+#arayuz .buyuk-ilan .ozet{font-size:2.25rem;line-height:1.4;font-weight:500;margin-top:1.4rem;min-height:9.6rem}.buyuk-ilan .bik{width:15rem;height:15rem;margin:.4rem 0 2.2rem}
+#arayuz .buyuk-ilan .kaz{display:flex;align-items:baseline;gap:1rem;margin:1.6rem 0 1.4rem;font-weight:800;font-size:5.6rem;line-height:1}.buyuk-ilan .kaz small{font-size:2rem;font-weight:600}
+.buyuk-ilan li{list-style:none;display:grid;grid-template-columns:3.4rem 1fr;font-size:2.1rem;font-weight:600;line-height:1.3;padding:.8rem 0;border-top:.15rem solid #c5c9cc}.buyuk-ilan ul{margin:0;padding:0}
+.buyuk-ilan li b{font-family:Kalam;font-size:3rem;line-height:.9;color:var(--murekkep)}.buyuk-ilan li.yok b{color:var(--dur)}
+.buyuk-ilan li small{display:block;font-weight:500;font-size:1.9rem;color:#4a4f55}
+.buyuk-ilan .serler{height:11rem}.buyuk-ilan .serler i{font-size:1.8rem}
+.buyuk-ilan .serler i.kopan{animation:kop .5s ease-in forwards}
+@keyframes kop{30%{transform:rotate(9deg) translateY(1rem)}100%{transform:rotate(24deg) translate(3rem,26rem);opacity:0}}
+
+/* ---- Hal ve fiyat defteri ---- */
+.hal{display:grid;grid-template-columns:86rem 80rem;gap:2.6rem;align-items:center}
+.tezgah{background:#2e6b3a repeating-linear-gradient(92deg,rgba(0,0,0,.13) 0 .25rem,transparent .25rem .5rem,rgba(255,255,255,.05) .5rem .7rem);border-radius:.6rem;box-shadow:inset 0 0 0 1.2rem #8a5b36,inset 0 0 0 1.4rem #5d3a20,0 1.4rem 4.4rem rgba(0,0,0,.5);padding:2.8rem 3rem 2.6rem;height:90rem;position:relative}
+.tezgah h2{color:#fff;font-weight:800;font-size:3rem;padding:.4rem .4rem 0;display:flex;justify-content:space-between;align-items:baseline}.tezgah h2 span{font-weight:600;font-size:2.1rem}
+.etler{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 1.6rem;margin-top:1.8rem}
+#arayuz .etiket{position:relative;height:12.6rem;padding:1.4rem 1.7rem 1.1rem;color:#f7f5ea;font-family:Kalam;text-align:left;background:#17191a;--t:1.2rem;-webkit-mask:radial-gradient(circle at 50% 50%,#000 .82rem,#0000 .86rem) 0 0/1.44rem 1.44rem,linear-gradient(#000,#000) 50%/calc(100% - 1.5rem) calc(100% - 1.5rem) no-repeat;mask:radial-gradient(circle at 50% 50%,#000 .82rem,#0000 .86rem) 0 0/1.44rem 1.44rem,linear-gradient(#000,#000) 50%/calc(100% - 1.5rem) calc(100% - 1.5rem) no-repeat;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;gap:0 .6rem}
+.etiket b{font-weight:700;font-size:2.7rem;line-height:1;grid-area:1/1}
+.etiket .f{font-weight:700;font-size:5.4rem;line-height:.8;color:#ffd23a;text-align:right;grid-area:1/2/3;align-self:center;margin-top:.6rem}
+.etiket small{grid-area:2/1;font-size:1.9rem;line-height:1.15;color:#dfe3dc;white-space:nowrap}
+#arayuz .etiket.sec{background:#0b4a9e}
+.etiket.bende::after{content:attr(data-b);position:absolute;right:1.6rem;top:1.3rem;font-family:Overpass;font-weight:800;font-size:1.7rem;color:#fff}
+.ayrac{grid-column:1/-1;color:#eaf3e6;font-weight:700;font-size:2.1rem;padding:.2rem .4rem 0;line-height:1}
+.pusula{position:absolute;left:3rem;right:3rem;bottom:2.6rem;height:11.6rem;background:#fafaf6 url(../resim/kagit.jpg);color:#1f2428;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:0 2.6rem;box-shadow:0 .4rem 1rem rgba(0,0,0,.35)}
+.pusula p{font-family:Kalam;font-size:2.5rem;color:var(--murekkep);line-height:1.25}
+.pusula .mik{display:flex;align-items:center;gap:1.4rem;font-weight:800;font-size:4.2rem}
+#arayuz .pusula .mik button{width:5rem;height:5rem;background:#1f2428;color:#fff;border-radius:.6rem;text-align:center;font-size:3.4rem;line-height:1}
+.pusula .tp{text-align:right;font-weight:800;font-size:3.8rem;line-height:1}.pusula .tp small{display:block;font-weight:600;font-size:1.9rem;margin-top:.6rem}
+
+.defter{position:relative;height:90rem;background-color:#fbfbf4;background-image:linear-gradient(rgba(84,122,190,.28) .12rem,transparent .12rem),linear-gradient(90deg,rgba(84,122,190,.28) .12rem,transparent .12rem);background-size:3.6rem 3.6rem;background-position:0 1rem;border-radius:.4rem 1rem 1rem .4rem;box-shadow:.5rem .5rem 0 #e9e9df,.7rem .7rem 0 #b9b9ae,1rem 1rem 0 #f1f1e8,0 1.8rem 4.6rem rgba(0,0,0,.5);transform:rotate(1deg);font-family:Kalam;color:var(--murekkep);padding:5.8rem 2.6rem 0 6.4rem}
+.defter::before{content:"";position:absolute;left:1.2rem;top:2rem;bottom:2rem;width:3rem;background:radial-gradient(circle at 2.1rem 1.8rem,#3a3d40 0 .62rem,transparent .66rem) 0 0/3rem 3.6rem,linear-gradient(transparent 1.4rem,#9aa0a4 1.4rem 1.65rem,#e4e7e8 1.65rem 1.95rem,#7f858a 1.95rem 2.2rem,transparent 2.2rem) -1rem 0/3rem 3.6rem}
+.defter::after{content:"";position:absolute;left:5.2rem;top:0;bottom:0;width:.2rem;background:rgba(214,64,64,.55)}
+.defter h2{font-weight:700;font-size:3.4rem;line-height:3.6rem;margin-top:-1.6rem!important;margin-bottom:1.2rem!important}
+.defter table{border-collapse:collapse;width:100%;table-layout:fixed}
+.defter th{font-weight:700;font-size:2.1rem;line-height:2.4rem;text-align:right;padding:0 .4rem .2rem 0;vertical-align:bottom;height:5.4rem}.defter th small{display:block;font-weight:400;font-size:1.8rem;line-height:1.9rem}
+.defter th:first-child,.defter td:first-child{text-align:left;width:17rem}
+.defter td{height:3.6rem;padding:.6rem .4rem 0 0;font-size:2.7rem;line-height:3rem;text-align:right;white-space:nowrap}
+.defter td:first-child{font-size:2.4rem}
+.defter tr.sec{background:rgba(255,226,60,.5)}
+.defter td span{position:relative;padding:0 .5rem}
+.defter .enk::after,.defter .ucz::after{content:"";position:absolute;left:-.3rem;right:-.3rem;top:-.2rem;bottom:.1rem;border:.28rem solid #cf2a22;border-radius:50%/60%;transform:rotate(-4deg)}
+.defter .ucz::after{border:0;border-bottom:.3rem solid #1f7a3c;border-radius:0;transform:rotate(-1.5deg)}
+.defter .yeni td:last-child{animation:yaz .3s backwards}
+.defter .yaz span{animation:yaz .35s steps(6) backwards;display:inline-block}
+@keyframes yaz{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.defter .hesap{display:grid;grid-template-columns:1fr 27rem;gap:2rem;margin-top:3.4rem;font-size:2.7rem;line-height:3.6rem}
+.defter .hesap .tt{text-align:right;font-weight:400}.defter .hesap .tt div{display:flex;justify-content:space-between}
+.defter .hesap .tt .cz{border-top:.28rem solid var(--murekkep);margin-top:.5rem;padding-top:.3rem;font-weight:700;font-size:3.4rem}
+.defter .hesap .tt .zarar{color:#cf2a22}
+.defter .hesap p{font-size:2.5rem;line-height:3.6rem}
+
+/* ---- Lokanta ---- */
+.lok{display:grid;grid-template-columns:62rem 58rem 38rem;gap:3rem;align-items:start;padding:3.6rem 3.8rem;background:url(../resim/ahsap.jpg) 0 0/174rem;border-radius:1rem;box-shadow:inset 0 0 0 .3rem #3f2614,0 1.6rem 5rem rgba(0,0,0,.55);height:79.6rem}
+.tahta{background:#23302b;box-shadow:0 0 0 1.4rem #6d472a,0 0 0 1.6rem #3f2614,inset 0 0 3rem rgba(0,0,0,.4);margin:1.6rem;padding:2.4rem 2.6rem;color:#f4f2e6;font-family:Kalam;height:69.2rem}
+.tahta h2{font-weight:700;font-size:4rem;line-height:1;margin-bottom:1.6rem!important;display:flex;justify-content:space-between;align-items:baseline}.tahta h2 small{font-size:2.1rem;font-weight:400}
+#arayuz .yemek{display:grid;grid-template-columns:1fr auto;width:100%;padding:1.6rem 1.2rem .8rem;border-bottom:.2rem dashed rgba(244,242,230,.25);line-height:1.1}
+.yemek b{font-weight:700;font-size:3rem}.yemek .f{font-weight:700;font-size:3.6rem;color:#ffe27a;display:flex;gap:1rem;align-items:center;white-space:nowrap}
+.yemek small{font-size:2rem;color:#cfd8cf;grid-column:1/-1}
+#arayuz .yemek.sec{background:rgba(255,255,255,.12)}
+.tahta .tah{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;font-size:2.1rem;line-height:1.2}.tahta .tah b{display:block;font-size:4rem;line-height:1;color:#fff}
+.kiler{display:flex;flex-direction:column}
+.kiler h2,.zrap h2{font-weight:800;font-size:2.8rem;color:#fff;padding:.4rem 0 1.2rem}
+#arayuz .raf{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.4rem;background:#f1ead6;color:#22262a;border-radius:.4rem;padding:1.2rem 1.6rem 1rem;margin-bottom:1.2rem;width:100%;box-shadow:0 .7rem 0 #b99a6c,0 .8rem 1rem rgba(0,0,0,.4);text-align:left}
+.raf b{font-weight:800;font-size:2.5rem}.raf .kac{font-weight:800;font-size:2.5rem;text-align:right}
+.raf .yig{display:flex;gap:.35rem;height:1.6rem}.raf .yig i{width:1.5rem;background:#5d7f4c;border-radius:.2rem}.raf .yig i.y{background:none;box-shadow:inset 0 0 0 .15rem #b9b19a}.raf.az .yig i:not(.y){background:var(--dur)}
+.raf .ne{font-size:1.9rem;font-weight:600;text-align:right;white-space:nowrap}.raf.az .ne{color:var(--dur);font-weight:800}
+.raf .sip{grid-column:1/-1;font-size:1.9rem;font-weight:600;color:#3f454b;border-top:.15rem solid #cfc5a8;padding-top:.6rem;margin-top:.4rem;display:flex;justify-content:space-between}
+#arayuz .raf.sec{box-shadow:0 0 0 .45rem var(--uyari),0 .8rem 1rem rgba(0,0,0,.4)}
+.zrap .kagit{background:#f8f8f4 url(../resim/kagit.jpg);color:#24282b;font-family:"Overpass Mono";font-size:1.95rem;line-height:1.5;font-weight:500;padding:2.4rem 2.2rem 3.4rem;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/1.4rem 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/1.4rem 100%}
+.zrap .kagit div{display:flex;justify-content:space-between;gap:1rem;white-space:nowrap}
+.zrap .kagit .or{justify-content:center;text-align:center;font-weight:700;font-size:2.2rem;line-height:1.3}
+.zrap .kagit hr{border:0;border-top:.2rem dashed #6b6f73;margin:1.1rem 0}
+.zrap .kagit .bu{font-weight:700;font-size:3rem;line-height:1.3}
+.zrap .yazarkasa{height:7rem;background:#3a3f43;border-radius:1rem 1rem .3rem .3rem;box-shadow:inset 0 -1.4rem 0 #24282b,inset 0 .3rem 0 #5a6166;position:relative;z-index:1;margin-bottom:-1.6rem}
+
+/* ---- Emlakçı vitrini ve tapu ---- */
+.emlak{display:grid;grid-template-columns:repeat(3,46rem);gap:3.4rem;align-items:start}
+#arayuz .afis{position:relative;background:#f6c512;color:#14171a;padding:2.2rem 2.4rem .6rem;text-align:left;box-shadow:0 1rem 3rem rgba(0,0,0,.45);display:block;width:100%}
+.afis::before,.afis::after{content:"";position:absolute;top:-6rem;width:.2rem;height:6rem;background:rgba(255,255,255,.55)}.afis::before{left:6rem}.afis::after{right:6rem}
+.afis .bas{font-weight:900;font-size:7.4rem;line-height:.95;letter-spacing:-.03em;display:block;padding-top:.6rem}
+#arayuz .afis.kira{background:#fafaf6}.afis.kira .bas{color:var(--dur)}
+.afis .res{height:22rem;background:#cfe0e6;margin:1.2rem 0 1.4rem;overflow:hidden}.afis .res svg{width:100%;height:100%}
+.afis .yer{font-weight:800;font-size:3.1rem;line-height:1.1}.afis .fy{font-weight:900;font-size:5rem;line-height:1.1;margin:.6rem 0 .8rem;white-space:nowrap;display:block}
+.afis .oz{display:block;font-weight:600;font-size:2.05rem;line-height:1.45;border-top:.3rem solid #14171a;padding-top:1rem;min-height:14rem}
+#arayuz .afis.sec{box-shadow:0 0 0 .6rem #fff,0 0 0 1.1rem #14171a,0 1rem 3rem rgba(0,0,0,.45)}
+.belge{padding:5rem 6rem 4rem;width:92rem}
+.tapu{border:0;background-color:#f3f6ee}
+.tapu::before{content:"";position:absolute;inset:1.8rem;border:.9rem double #2f6d52;pointer-events:none}
+.tapu .gil{position:absolute;left:14%;top:18%;width:72%;height:60%;opacity:.35}
+.tapu h2{font-weight:800;font-size:4.6rem;text-align:center;line-height:1.1;padding-top:1.4rem;position:relative}.tapu h2 small{display:block;font-size:2.1rem;font-weight:600}
+.tapu dl{position:relative;display:grid;grid-template-columns:21rem 1fr 14rem 1fr;margin:3rem 1.4rem 0;font-size:2.2rem;font-weight:600;gap:0}
+.tapu dt,.tapu dd{margin:0;padding:1.1rem 1rem .8rem;border-bottom:.15rem solid #9db5a4}.tapu dt{color:#3d5a4a}.tapu dd{font-weight:800;white-space:nowrap}.tapu dd.gen{grid-column:2/-1}
+.tapu .bed{position:relative;display:flex;justify-content:space-between;margin:2rem 2.4rem 0;font-size:2.2rem;font-weight:600}.tapu .bed b{font-size:4.2rem;font-weight:800;line-height:1}
+.tapu .alt{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin:3.6rem 2.4rem 1.6rem;font-size:2rem;font-weight:600}.tapu .alt div{border-top:.2rem solid #22262a;padding-top:.8rem;margin-top:8rem;position:relative}
+.imzayeri{position:absolute;left:0;top:-9rem;width:34rem;height:10rem;overflow:visible}
+.imzayeri path{fill:none;stroke:var(--murekkep);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+
+/* ---- İnşa ---- */
+.insa{position:absolute;inset:0}
+.insa svg.zemin{position:absolute;inset:0;width:100%;height:100%}
+.insa .kitapcik{position:absolute;left:3.6rem;bottom:3.6rem;width:42rem;background:#fafaf6;color:#14171a;padding:2rem 2.2rem 1.8rem;box-shadow:0 1rem 3rem rgba(0,0,0,.45);transform:rotate(-.8deg)}
+.insa .kitapcik h2{font-weight:900;font-size:3.4rem;line-height:1}.insa .kitapcik .cz{height:21rem;margin:1.2rem 0;border:.25rem solid #14171a}
+.insa .kitapcik .cz svg{width:100%;height:100%}
+.insa .kitapcik p{display:flex;justify-content:space-between;font-weight:700;font-size:2.2rem;line-height:1.5}
+.insa .kitapcik h2{display:flex;justify-content:space-between}.insa .kitapcik h2 span{font-weight:800}
+
+.insa .hayalet-yer{position:absolute;inset:0}.insa .hayalet-yer svg{width:100%;height:100%}
+.elde-defter{width:80rem;transform-origin:100% 100%;transform:scale(.82) translateY(4rem)}
+
+.tapu .muhur{left:auto;right:4.6rem;top:3.6rem;bottom:auto;width:14.4rem;height:14.4rem;font-size:2rem}
+.insada #serit{left:57%}
