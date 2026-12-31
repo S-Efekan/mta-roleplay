@@ -12,6 +12,10 @@
 	<export function="acikEkran" type="client"/>
 	<export function="gosterge" type="client"/>
 	<export function="gostergeAc" type="client"/>
+	<export function="senaryo" type="client"/>
+	<export function="hedefYer" type="client"/>
+	<export function="gizle" type="client"/>
+	<export function="masadaMi" type="client"/>
 	<export function="sohbet" type="client"/>
 	<export function="fis" type="client"/>
 

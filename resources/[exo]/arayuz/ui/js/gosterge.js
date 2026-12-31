@@ -112,6 +112,8 @@
     const y = q('.g-fisler'); y.prepend(d); while (y.children.length > 2) y.lastChild.remove();
     setTimeout(() => d.remove(), 6500);
   };
+  /* Etkileşim levhası, oyunda konuşulan kişinin başını izler */
+  A.hedefYer = (x, y) => { const h = q('.g-hedef'); if (D.hedef) { D.hedef.x = x; D.hedef.y = y; } if (h) { h.style.left = x + '%'; h.style.top = y + '%'; } };
   A.radar = el => { const r = q('.g-radar'); r.innerHTML = ''; if (el) r.append(el); };
   A.gostergeGizle = g => k.classList.toggle('gizli', !!g);
 })();

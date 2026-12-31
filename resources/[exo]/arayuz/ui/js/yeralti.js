@@ -79,6 +79,7 @@
     return o;
   }
   function tarama(d, s) { const r = tohum(s + 9), k = nokta(d), x0 = Math.min(...k.map(q => q[0])), x1 = Math.max(...k.map(q => q[0])), y0 = Math.min(...k.map(q => q[1])), y1 = Math.max(...k.map(q => q[1])), h = y1 - y0; let o = ''; for (let x = x0 - h * .7; x < x1; x += 23 + r() * 5) o += 'M' + (x + r() * 6).toFixed(0) + ' ' + (y1 + 6) + 'L' + (x + h * .7 + r() * 10).toFixed(0) + ' ' + (y0 - 6); return o; }
+  A.kalem = kalem; A.tohum = tohum;
   const M = { v: null, i: 0, ilan: null };
   const bol = () => M.v.bolgeler[M.i];
   function sartlar() {

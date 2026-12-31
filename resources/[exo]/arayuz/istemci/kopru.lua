@@ -4,14 +4,16 @@
 --   exports.arayuz:guncelle("sinav", veri)  açık ekrana veri yollar
 --   exports.arayuz:gosterge({nakit = 500})  göstergeyi değiştirir
 -- Oyuncunun yaptığı her iş "onArayuz" olayıyla döner: (ekran, eylem, veri).
+-- Örnek veriyle oynarken (deneme, senaryo) olaylar "onArayuzDeneme" adıyla gelir, gerçek sistemlere hiç uğramaz.
 
 local GENISLIK, YUKSEKLIK = guiGetScreenSize()
 local tarayici, hazir = nil, false
 local kuyruk = {}
-local durum = {ekran = nil, deneme = false, yazi = false, tuslar = {}, gosterge = false, fare = false}
+local durum = {ekran = nil, deneme = false, senaryo = false, gizli = false, yazi = false, tuslar = {}, gosterge = false, fare = false}
 local tutulan = {} -- basılıyken arayüze giden tuşlar; bırakma olayı da oraya gitsin
 
 addEvent("onArayuz", false)
+addEvent("onArayuzDeneme", false)
 addEvent("arayuz:eylem", false)
 
 local function calistir(ad, veri)
@@ -38,7 +40,7 @@ end
 local function fareAyari(ac)
 	if durum.fare == ac then return end
 	durum.fare = ac
-	showCursor(ac, false)
+	showCursor(ac, ac) -- masadayken fare tıklaması ve yürüme oyuna gitmez
 end
 
 local function yaziAyari(ac)
@@ -49,15 +51,18 @@ local function yaziAyari(ac)
 end
 
 -- ---- Dışarıya açık fonksiyonlar ----
-function ac(ekran, veri) durum.deneme = false return gonder("ac", ekran, veri or {}) end
+function ac(ekran, veri) durum.deneme, durum.senaryo = false, false return gonder("ac", ekran, veri or {}) end
 function kapat() return gonder("kapat") end
 function guncelle(ekran, veri) return gonder("guncelle", ekran, veri or {}) end
 function gosterge(yeni) return gonder("gosterge", yeni) end
 function sohbet(metin, tur) return gonder("sohbet", metin, tur or "") end
 function fis(satirlar) return gonder("fis", satirlar) end
 function acikEkran() return durum.ekran end
--- Örnek veriyle açılan ekranın olayları dışarı verilmez: /arayuz atm yazan kimse para çekemez
 function deneme(ekran) durum.deneme = true return gonder("deneme", ekran) end
+-- Deneme turu: "liste", "sonraki", "onceki" ya da sahne adı
+function senaryo(ad) durum.deneme, durum.senaryo = true, true return gonder("senaryo", ad) end
+function hedefYer(x, y) return gonder("hedefYer", x, y) end
+function gizle(gizli) durum.gizli = gizli and true or false end
 function gostergeAc(acik)
 	durum.gosterge = acik and true or false
 	calismaAyari()
@@ -66,6 +71,8 @@ end
 
 -- ---- Sayfadan gelenler ----
 local MASA_DISI = {telefon = true, defter = true, cuzdan = true, insa = true} -- yürümeye ve etrafa bakmaya devam edilir
+
+function masadaMi() return durum.ekran and not MASA_DISI[durum.ekran] or false end
 
 local ic = {
 	hazir = function()
@@ -79,6 +86,7 @@ local ic = {
 		durum.tuslar = {}
 		for _, k in ipairs(v.tuslar or {}) do durum.tuslar[k] = true end
 	end,
+	hata = function(v) outputDebugString("arayuz sayfası: " .. tostring(v.m), 1) end,
 	yok = function(v) outputChatBox("Ekranlar: " .. table.concat(v.ekranlar or {}, ", ")) end
 }
 
@@ -99,8 +107,7 @@ addEventHandler("arayuz:eylem", root, function(ekran, eylem, json)
 		yaziAyari(false)
 		calismaAyari()
 	end
-	if not durum.deneme then triggerEvent("onArayuz", resourceRoot, ekran, eylem, veri) end
-	if eylem == "kapandi" and not veri.sessiz then durum.deneme = false end
+	triggerEvent(durum.deneme and "onArayuzDeneme" or "onArayuz", resourceRoot, ekran, eylem, veri)
 end)
 
 -- ---- Tuşlar ----
@@ -134,6 +141,7 @@ addEventHandler("onClientKey", root, function(dugme, basili)
 		return
 	end
 	local masada = durum.ekran and not MASA_DISI[durum.ekran]
+	if durum.senaryo and (k == "F3" or k == "F6") then return end -- arayuz-deneme: yer listesi, fotoğraf turu
 	if durum.tuslar[k] or (masada and not OYUNUN[k]) then
 		tutulan[k] = true
 		gonder("tus", k, true)
@@ -156,7 +164,7 @@ end)
 
 -- ---- Çizim ----
 addEventHandler("onClientRender", root, function()
-	if not hazir or not (durum.ekran or durum.gosterge) or isPlayerMapVisible() then return end
+	if not hazir or not (durum.ekran or durum.gosterge) or durum.gizli or isPlayerMapVisible() then return end
 	-- Tarayıcı görüntüsü ön çarpımlı alfa taşır; "add" olmazsa gölgeler ve yarı saydam yerler koyu çıkar
 	dxSetBlendMode("add")
 	dxDrawImage(0, 0, GENISLIK, YUKSEKLIK, tarayici)

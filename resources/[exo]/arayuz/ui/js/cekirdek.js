@@ -14,10 +14,10 @@
   /* Elle atılmış onay ve çarpı: yazı tipinde olmadığı için çizim */
   A.im = t => '<svg class="im" viewBox="0 0 24 24"><path d="' + (t ? 'M2 13q4 2 6 8Q12 10 22 3' : 'M4 4q8 7 16 17M20 3Q12 11 4 20') + '"/></svg>';
 
-  /* Oyuna haber ver. MTA'da mta.triggerEvent vardır; prototipte sahne cevaplar. */
+  /* Oyuna haber ver. MTA'da mta.triggerEvent vardır; senaryo oynarken sahne cevaplar. */
   A.gonder = function (ekran, eylem, veri) {
     if (window.mta && mta.triggerEvent) mta.triggerEvent('arayuz:eylem', ekran, eylem, JSON.stringify(veri || {}));
-    else if (A.sahne) A.sahne(ekran, eylem, veri || {});
+    if (A.sahne) A.sahne(ekran, eylem, veri || {});
   };
 
   const AD = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', ' ': 'Boşluk', Backspace: 'Backspace' };

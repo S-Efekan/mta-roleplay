@@ -113,7 +113,14 @@ n = len(olaylar)
 eylem("atm", "acildi")
 eylem("atm", "cek", {"tutar": 10000})
 eylem("atm", "kapandi", {"sessiz": False})
-assert len(olaylar) == n, "deneme ekranının olayı dışarı sızdı"
+assert all(o[0] == "onArayuzDeneme" for o in olaylar[n:]) and len(olaylar) == n + 3, "deneme ekranının olayı gerçek olay adıyla çıktı"
+g.senaryo("sokak")
+eylem("isler", "acildi")
+assert not tus("F3") and not tus("F6") and tus("F4"), "deneme turunun tuşları arayüzde takılmamalı"
+eylem("isler", "kapandi", {"sessiz": False})
+g.ac("hal")
+eylem("hal", "al", {"mal": "Un"})
+assert olaylar[-1][0] == "onArayuz", "gerçek ekran açılınca olaylar yine gerçek adıyla çıkmalı"
 
 komut["arayuz"]("arayuz", "gosterge")
 n = len(js)

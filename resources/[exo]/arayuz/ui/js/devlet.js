@@ -86,6 +86,29 @@
   function gec(s) { T.s = s; T.i = 0; T.yazi = ''; T.sonuc = null; }
   function kes() { T.makbuz = { kime: T.kime.ad, plaka: (T.v.araclar.find(x => x.sahip === T.kime.ad) || {}).plaka || '', satir: [...T.ceza].sort().map(i => T.v.cezalar[i]), top: [...T.ceza].reduce((a, i) => a + T.v.cezalar[i][1], 0) }; A.gonder('gbt', 'ceza', { kime: T.kime.ad, maddeler: [...T.ceza].map(i => T.v.cezalar[i][0]) }); }
 
+  /* ==== KİMLİK KONTROLÜ ==== kart polisin elinde: ışığa tut, fotoğrafı yokla, merkeze sor, sonra karar ver */
+  const N = { v: null, i: 0, bak: {}, bekle: 0, son: '' };
+  const kisi = () => N.v.kisiler[N.i], BAK = [['isik', 'Işığa tut'], ['foto', 'Fotoğrafı yokla'], ['merkez', 'Merkeze sor']];
+  function bak(k) {
+    if (N.bak[k]) return; const x = kisi();
+    if (k !== 'merkez') { N.bak[k] = x[k]; return; }
+    N.bak.merkez = { m: 'Merkez bakıyor…' }; A.gonder('kontrol', 'sor', { no: x.kart.no }); clearTimeout(N.bekle);
+    N.bekle = setTimeout(() => { N.bak.merkez = x.merkez; if (A.acik === 'kontrol') A.tazele(); }, 1600);
+  }
+  function karar(al) { const x = kisi(), dogru = al === !!x.sahte; clearTimeout(N.bekle); A.gonder('kontrol', al ? 'gozalti' : 'ver', { kim: x.kart.ad + ' ' + x.kart.soyad, dogru }); N.son = al ? (dogru ? x.kart.ad + ' ' + x.kart.soyad + ' diye biri yok. Sahte belge, 15 dk.' : 'Kart gerçekti. Şikâyet dosyana işlendi.') : dogru ? 'Sorun yoktu, yoluna gitti.' : 'Kart sahteydi, elinden kaçtı.'; if (N.i < N.v.kisiler.length - 1) { N.i++; N.bak = {}; } else A.kapat(); }
+  A.ekran('kontrol', {
+    ac(v) { N.v = v; N.i = 0; N.bak = {}; N.son = ''; },
+    kapan() { clearTimeout(N.bekle); },
+    ciz() {
+      const x = kisi(), b = N.bak;
+      return '<div class="kontrol"><div class="elkart ' + (b.isik ? 'isikta ' : '') + (b.foto && b.foto.kotu ? 'kalkik' : '') + '" data-kisi="' + N.i + '">' + A.kart({ tur: 'kimlik', ...x.kart }) + (b.isik ? '<svg class="filigran" viewBox="0 0 600 378" aria-hidden="true">' + (b.isik.kotu ? '' : '<g fill="none" stroke="#fffbd0" stroke-width="5"><circle cx="438" cy="196" r="92"/><circle cx="438" cy="196" r="78"/></g><path fill="#fffbd0" d="M438 132l15 43 45 1-36 28 13 44-37-26-37 26 13-44-36-28 45-1z"/>') + '</svg>' : '') + '</div>' +
+        '<div class="notdef"><h2>' + e(N.v.yer) + '</h2><p class="esk">' + e(x.eskal) + '</p><ol>' + BAK.map((q, i) => '<li><button data-e="bak:' + q[0] + '"><kbd>' + (i + 1) + '</kbd><span><b>' + q[1] + '</b>' + (b[q[0]] ? '<em class="' + (b[q[0]].kotu ? 'kotu' : '') + '">' + e(b[q[0]].m) + '</em>' : '') + '</span></button></li>').join('') + '</ol><p class="son">' + e(N.son) + '</p></div></div>';
+    },
+    tuslar: () => [{ k: ['1'], y: '1–3', e: 'Kontrol et' }, { k: ['Enter'], e: 'Geri ver' }, { k: ['k'], e: 'Sahte belgeden gözaltı', tut: 1000, is: () => karar(true) }, { k: ['Backspace'], e: 'Bırak' }],
+    tus(k) { if (/^[1-3]$/.test(k)) { bak(BAK[k - 1][0]); return true; } if (k === 'Enter') { karar(false); return true; } return false; },
+    tikla(is, a) { bak(a); }
+  });
+
   /* ==== HASTA KARTI ==== afet etiketi: yara yara gez, çantadan doğru malzemeyi sırayla kullan */
   const K = { v: null, i: 0, uyar: '', bant: null, sayac: 0 };
   const YER = { bas: [100, 32], gogus: [112, 104], karin: [98, 158], solkol: [168, 128], sagkol: [32, 128], solbacak: [124, 262], sagbacak: [76, 262] };

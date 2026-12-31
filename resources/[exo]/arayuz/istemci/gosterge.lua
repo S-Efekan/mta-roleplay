@@ -2,14 +2,14 @@
 -- Kendi kendine açılmaz; exports.arayuz:gostergeAc(true) ya da /arayuz gosterge ile açılır.
 -- eXo'nun parası MTA'nın parasından ayrıdır: oyun modu exports.arayuz:gosterge({nakit = ...}) yollarsa o geçerli olur.
 
-local gonderilen, zamanlayici = {}, nil
+local gonderilen, zamanlayici, haric = {}, nil, {}
 local yer = {ad = nil, aday = nil, sayac = 0}
 
 local function degisen(yeni)
 	local fark, var = {}, false
 	for k, v in pairs(yeni) do
 		local iz = type(v) == "table" and toJSON(v, true) or tostring(v)
-		if gonderilen[k] ~= iz then gonderilen[k] = iz fark[k] = v var = true end
+		if gonderilen[k] ~= iz and not haric[k] then gonderilen[k] = iz fark[k] = v var = true end
 	end
 	return var and fark or nil
 end
@@ -74,9 +74,11 @@ local function tazele()
 end
 
 local gostergeAcAsil = gostergeAc
-function gostergeAc(acik)
+-- disarida: Lua'nın karışmayacağı anahtarlar, örneğin {nakit = true}. Yeniden çağırmak her şeyi baştan yollar.
+function gostergeAc(acik, disarida)
+	haric = disarida or {}
+	gonderilen, yer = {}, {sayac = 0}
 	if acik and not zamanlayici then
-		gonderilen, yer = {}, {sayac = 0}
 		zamanlayici = setTimer(tazele, 100, 0)
 	elseif not acik and zamanlayici then
 		killTimer(zamanlayici)

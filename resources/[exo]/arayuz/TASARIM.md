@@ -51,7 +51,7 @@ end)
 
 ## Sınırlar
 
-- Oyun içinde denenmedi. Köprü taklit MTA fonksiyonlarıyla (`tests/arayuz`), resource gerçek 1.6 sunucusunda açılarak denendi.
+- Oyun içinde henüz denenmedi. Denemek için `ARAYUZU-DENE.bat`: `arayuz-deneme` resource’u ekranları San Andreas’ın gerçek yerlerinde gezdirir, görüntüleri `goruntu/`, hataları `gunluk.txt` içine yazar. Senaryolar `ui/js/senaryo.js` içinde, prototiple ortaktır; olayları `onArayuzDeneme` adıyla gelir. Köprü taklit MTA fonksiyonlarıyla (`tests/arayuz`), resource gerçek 1.6 sunucusunda açılarak denendi.
 - Radarın haritasını eXo çizer; arayüz yalnız çerçeveyi koyar.
 - Sohbet şimdilik MTA'nın kendi kutusunda kalır.
 - Escape art arda iptal edilemez, ikinci basış MTA menüsünü açar. Kapatma tuşu bu yüzden Backspace.

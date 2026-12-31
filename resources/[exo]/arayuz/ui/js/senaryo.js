@@ -1,7 +1,79 @@
+/* Senaryolar: sunucu bağlı değilken ekranları örnek veriyle oynatır.
+   Tarayıcıdaki prototip ve oyundaki arayuz-deneme aynı dosyayı kullanır. Dünyayı kuran taraf A.ortam'dır:
+   { oyunda, sahne(ad, tanim), arka(ad), radar(yon, zemin) } */
+(function () {
+  'use strict';
+  const A = Arayuz, O = Ornek, $ = s => document.querySelector(s);
+  const SOHBET = [{ m: 'Nermin Duru: Usta, akşama kuru fasulye yetişir mi?' }, { m: '* Kemal Aksoy kasadaki deftere göz atar.', t: 'me' }, { m: 'Kemal Aksoy: Yetişir de un bitiyor. Hale çıkmam lazım.' }, { m: 'Sokakta köfte kokusu var. ((Nermin Duru))', t: 'do' }];
+  const SAAT = { sokak: '18:24', yol: '18:31', taksi: '22:10', polis: '19:36', gece: '02:14', hal: '07:40', lokanta: '12:50', yeralti: '21:10', daire: '10:15', kaza: '18:52', ic: '16:05' };
+  const temel = () => ({ can: 86, zirh: 0, nakit: 12480, saat: SAAT[S.arka], gun: S.arka === 'gece' ? 'Cuma' : 'Perşembe', aranma: 0, konusan: null, sohbet: SOHBET, gorev: null, arac: null, taksi: null, hedef: null, ipucu: null, yer: { ad: 'Idlewood', sehir: 'Los Santos', levha: false } });
+  const NERMIN = { x: 71.5, y: 47, kim: 'nermin', ad: 'Nermin Duru', alt: 'Garson, Aksoy Lokantası', secenek: [{ e: 'Kimliğini göster', is: 'kimlik' }, { e: 'Para ver', is: 'para' }, { e: 'Eşya ver', is: 'esya' }, { e: 'Numaranı ver', is: 'numara' }, { e: 'Üstünü ara', is: 'ara', kapali: 'polis yetkisi' }] };
+  let S = null, sayac = [];
+  const her = (ms, f) => sayac.push(setInterval(f, ms)), sonra = (ms, f) => sayac.push(setTimeout(f, ms));
+
+  const sahneler = window.Sahneler = {
+    nufus: { g: 'Herkes', a: 'Kimlik çıkar', arka: 'daire', odak: [.1, .9], kur() { A.gosterge({ ...temel(), nakit: 0, sohbet: [], yer: null }); A.ac('nufus', { ...O.ben }); } },
+    sokak: { g: 'Herkes', a: 'Sokakta', arka: 'sokak', odak: [.5, 1], kur() {
+      A.gosterge({ ...temel(), yer: { ad: 'Idlewood', sehir: 'Los Santos', nufus: 34, rakim: 13 }, gorev: { baslik: 'Pazar listesi', satirlar: [{ m: 'Un, 40 birim', d: '18 $ altı' }, { m: 'Sebze, 30 birim', tamam: true }, { m: 'Et, 20 birim', d: '' }] }, hedef: NERMIN, ipucu: SOKAK }); } },
+    telefon: { g: 'Herkes', a: 'Telefon', arka: 'sokak', odak: [.7, 1], kur() { A.gosterge({ ...temel() }); A.ac('telefon', O.telefon()); } },
+    cuzdan: { g: 'Herkes', a: 'Cüzdan', arka: 'sokak', odak: [.58, 1], kur() { A.gosterge(temel()); A.ac('cuzdan', O.cuzdan()); } },
+    envanter: { g: 'Herkes', a: 'Envanter ve bagaj', arka: 'sokak', odak: [.08, .92], kur() { A.gosterge(temel()); A.ac('envanter', O.envanter()); } },
+    atm: { g: 'Herkes', a: 'Bankamatik', arka: 'sokak', odak: [.24, .76], kur() { A.gosterge(temel()); A.ac('atm', O.atm()); } },
+    arac: { g: 'Herkes', a: 'Araçta', arka: 'yol', odak: [0, .62], kur() {
+      const a = { hiz: 72, yakit: 61, km: 82417.3, vites: 4, kemer: true, far: true, elfreni: false, ariza: false, sinyal: '' };
+      A.gosterge({ ...temel(), can: 86, zirh: 40, arac: A.ortam.oyunda ? A.durum.arac : a, sohbet: [], yer: { ad: 'Glen Park', sehir: 'Los Santos', nufus: 18, rakim: 25 }, ipucu: [{ k: ['m'], e: 'Kemer' }, { k: ['l'], e: 'Far' }, { k: ['g'], e: 'El freni' }] });
+      if (A.ortam.oyunda) return;
+      let t = 0; her(120, () => { t += .12; a.hiz = 74 + Math.sin(t * .7) * 13 + Math.sin(t * 2.1) * 2; a.vites = a.hiz > 70 ? 4 : 3; a.km += a.hiz / 30000; A.gosterge({ arac: a }); }); S.arac = a; } },
+    yarali: { g: 'Herkes', a: 'Yaralı', arka: 'kaza', odak: [.22, .78], kur() { A.gosterge({ ...temel(), can: 6, sohbet: [{ m: '* Kemal Aksoy yerde, sol bacağından kan geliyor.', t: 'me' }] }); A.ac('yarali', O.yarali()); } },
+    yardim: { g: 'Herkes', a: 'Tuşlar ve ayarlar', arka: 'sokak', odak: [.08, .92], kur() { A.gosterge(temel()); A.ac('yardim', O.tuslar()); } }
+  };
+  const SOKAK = [{ k: ['e'], e: 'Etkileşim' }, { k: ['u'], e: 'Telefon' }, { k: ['i'], e: 'Envanter' }, { k: ['F2'], e: 'Cüzdan' }];
+  A.senaryo = { temel, O, her, sonra, sahneler, git, SOKAK, durum: () => S };
+
+  /* Ekran açık değilken çalışan genel tuşlar */
+  A.genelTus = k => {
+    if (S.tus && S.tus(k)) return true;
+    if (A.ortam.oyunda && A.durum.arac && /^[mlg,.]$/.test(k)) { A.gonder('senaryo', 'tus', { tus: k }); return true; }
+    if (S.arac) { const a = S.arac; if (k === 'm') a.kemer = !a.kemer; else if (k === 'l') a.far = !a.far; else if (k === 'g') a.elfreni = !a.elfreni; else if (k === ',') a.sinyal = a.sinyal === 'sol' ? '' : 'sol'; else if (k === '.') a.sinyal = a.sinyal === 'sag' ? '' : 'sag'; else if (k !== 'u' && k !== 'F1') return false; if (!/u|F1/.test(k)) return true; }
+    if (k === 'e' && S.ad === 'sokak') { A.gosterge({ hedef: A.durum.hedef ? null : NERMIN }); return true; }
+    const ek = { u: ['telefon', O.telefon], i: ['envanter', O.envanter], F2: ['cuzdan', () => ({ ...O.cuzdan(), nakit: A.durum.nakit })], F1: ['yardim', O.tuslar] }[k];
+    if (ek) { A.gosterge({ hedef: null }); A.ac(ek[0], ek[1]()); return true; }
+    return false;
+  };
+
+  const BEN = 'Kemal Aksoy';
+  A.sahne = (ekran, eylem, v) => {
+    const para = (n, ne) => { A.gosterge({ nakit: A.durum.nakit + n }); A.fis([[ne, n]]); };
+    if (S && S.olay && S.olay(ekran, eylem, v) === true) return;
+    const is = ekran + '.' + eylem;
+    if (is === 'hedef.kimlik') { A.gosterge({ hedef: null }); A.ac('cuzdan', O.cuzdan()); }
+    if (is === 'hedef.para') { A.gosterge({ hedef: null }); para(-200, 'Nermin Duru'); A.sohbet('* ' + BEN + ' Nermin Duru’ya biraz para uzatır.', 'me'); }
+    if (is === 'hedef.esya') { A.gosterge({ hedef: null }); A.ac('envanter', O.envanter()); }
+    if (is === 'hedef.numara') { A.gosterge({ hedef: null }); A.sohbet('Nermin Duru rehberine eklendi.', 'tel'); }
+    if (is === 'cuzdan.goster') A.sohbet('* ' + BEN + ' ' + { kimlik: 'kimliğini', ehliyet: 'ehliyetini', ruhsat: 'ruhsatını', banka: 'banka kartını' }[v.kart] + ' uzatır.', 'me');
+    if (is === 'atm.cek') { A.gosterge({ nakit: A.durum.nakit + v.tutar }); } if (is === 'atm.yatir') A.gosterge({ nakit: A.durum.nakit - v.tutar });
+    if (is === 'envanter.kullan') A.sohbet('* ' + BEN + ' ' + { Hamburger: 'hamburgerinden ısırır.', Su: 'şişeyi başına diker.', 'Sargı bezi': 'yarasını sarar.' }[v.ad], 'me');
+    if (is === 'telefon.yol') A.ortam.radar(true);
+    if (is === 'nufus.basla') git('sokak');
+    if (is === 'yarali.pes') { git('sokak'); para(-500, 'Hastane masrafı'); }
+    if (is === 'yarali.bagir') A.sohbet(BEN + ' (bağırır): Yardım edin!');
+    if (S && eylem === 'kapandi' && !v.sessiz) A.gosterge({ ipucu: S.ipucu || SOKAK });
+  };
+
+  function git(ad) {
+    const s = sahneler[ad]; if (!s) return false;
+    sayac.forEach(x => { clearInterval(x); clearTimeout(x); }); sayac = [];
+    A.kapat(true); A.gosterge({ gurultu: null, savas: null, hedef: null, gorev: null }); S = { ad, ...s };
+    A.ortam.sahne(ad, s); const f = document.querySelector('.g-fisler'); if (f) f.innerHTML = '';
+    S.kur(); if (A.ortam.kuruldu) A.ortam.kuruldu(ad, S);
+    return true;
+  }
+})();
+
 /* Legal, devlet ve yeraltı sahneleri. Oyunun yapacağı işi burada küçük bir senaryo yapar. */
 (function () {
   'use strict';
-  const A = Arayuz, { temel, O, her, sonra, sahneler, radar, git, SOKAK, durum } = A.prototip;
+  const A = Arayuz, { temel, O, her, sonra, sahneler, git, SOKAK, durum } = A.senaryo;
   const BEN = 'Kemal Aksoy';
   const nakit = (n, ne) => { A.gosterge({ nakit: A.durum.nakit + n }); A.fis([[ne, n]]); };
 
@@ -9,18 +81,19 @@
   sahneler.isler = { g: 'Legal', a: 'İş panosu', arka: 'sokak', odak: [.08, .92],
     kur() { A.gosterge({ ...temel(), sohbet: [] }); A.ac('isler', O.isler()); },
     olay(ek, ey, v) {
-      if (ek === 'isler' && ey === 'basla') { A.radar(radar(true)); A.gosterge({ gorev: { baslik: v.is, satirlar: [{ m: 'Şerit telefona kaydedildi' }, { m: 'İş yerine git', d: '1,1 km' }] } }); }
-      if (ek === 'isler' && ey === 'sart') { A.kapat(); A.radar(radar(true)); A.gosterge({ gorev: { baslik: v.is, satirlar: [{ m: v.sart }, { m: 'Yeri haritada', d: '1,9 km' }] } }); }
+      if (ek === 'isler' && ey === 'basla') { A.ortam.radar(true); A.gosterge({ gorev: { baslik: v.is, satirlar: [{ m: 'Şerit telefona kaydedildi' }, { m: 'İş yerine git', d: '1,1 km' }] } }); }
+      if (ek === 'isler' && ey === 'sart') { A.kapat(); A.ortam.radar(true); A.gosterge({ gorev: { baslik: v.is, satirlar: [{ m: v.sart }, { m: 'Yeri haritada', d: '1,9 km' }] } }); }
     } };
 
   const YOLCU = 'Selma Tok';
   sahneler.taksi = { g: 'Legal', a: 'Taksi', arka: 'taksi', odak: [0, .66], ipucu: [{ k: ['h'], e: 'Taksimetreyi aç' }],
     kur() {
       const S = durum(), a = { hiz: 0, yakit: 48, km: 214063.2, vites: 1, kemer: true, far: true, elfreni: false, ariza: false, sinyal: '' }, t = S.t = { dolu: false, tutar: 0, not: 'Gece' };
-      S.arac = a;
-      A.gosterge({ ...temel(), arac: a, taksi: t, konusan: YOLCU, sohbet: [{ m: '* ' + YOLCU + ' arka koltuğa oturur.', t: 'me' }, { m: YOLCU + ': All Saints’e, acelem var.' }], gorev: { baslik: 'Yolcu', satirlar: [{ m: YOLCU, d: 'oyuncu' }, { m: 'All Saints Hastanesi', d: '1,9 km' }, { m: 'Tahminî ücret', d: '190 $' }] }, ipucu: S.ipucu });
-      A.radar(radar(true)); let z = 0;
+      if (!A.ortam.oyunda) S.arac = a;
+      A.gosterge({ ...temel(), arac: A.ortam.oyunda ? A.durum.arac : a, taksi: t, konusan: YOLCU, sohbet: [{ m: '* ' + YOLCU + ' arka koltuğa oturur.', t: 'me' }, { m: YOLCU + ': All Saints’e, acelem var.' }], gorev: { baslik: 'Yolcu', satirlar: [{ m: YOLCU, d: 'oyuncu' }, { m: 'All Saints Hastanesi', d: '1,9 km' }, { m: 'Tahminî ücret', d: '190 $' }] }, ipucu: S.ipucu });
+      A.ortam.radar(true); let z = 0;
       her(120, () => {
+        if (A.ortam.oyunda) { if (t.dolu) { t.tutar += (A.durum.arac ? A.durum.arac.hiz : 0) / 160; A.gosterge({ taksi: t }); } return; }
         z += .12; const h = t.dolu ? 58 + Math.sin(z) * 9 : 0; a.hiz += (h - a.hiz) * .12; a.vites = a.hiz > 50 ? 3 : a.hiz > 20 ? 2 : 1; a.km += a.hiz / 30000;
         if (t.dolu) t.tutar += a.hiz / 160; A.gosterge({ arac: a });
       });
@@ -46,7 +119,7 @@
     kur() { A.gosterge({ ...temel(), sohbet: [] }); A.ac('emlak', O.emlak()); },
     olay(ek, ey, v) {
       if (ek === 'emlak' && ey === 'satinal') { A.fis([['Banka, ' + v.yer, -v.tutar]]); }
-      if (ek === 'emlak' && ey === 'gez') { A.radar(radar(true)); A.sohbet('Emlak, Cemal Bey: Kapıda bekliyorum.', 'tel'); A.gosterge({ gorev: { baslik: 'Ev gezme', satirlar: [{ m: v.yer, d: '0,8 km' }] } }); }
+      if (ek === 'emlak' && ey === 'gez') { A.ortam.radar(true); A.sohbet('Emlak, Cemal Bey: Kapıda bekliyorum.', 'tel'); A.gosterge({ gorev: { baslik: 'Ev gezme', satirlar: [{ m: v.yer, d: '0,8 km' }] } }); }
     } };
 
   /* İnşa hayaleti: oyunda parçayı oyunun kendisi çizer, burada sahnenin kamerasıyla aynı izdüşüm kullanılır */
@@ -71,7 +144,7 @@
   sahneler.insa = { g: 'Legal', a: 'Evini döşe', arka: 'ic', odak: [.02, .98],
     kur() { kondu.length = 0; A.gosterge({ ...temel(), sohbet: [], yer: { ad: 'Ganton, 4 numara', levha: false } }); A.ac('insa', O.insa()); },
     ipucu: [{ k: ['b'], e: 'İnşaya devam et' }], tus(k) { if (k === 'b') { A.ac('insa', O.insa()); return true; } return false; },
-    olay(ek, ey, v) { if (ek === 'insa' && ey === 'koy') { kondu.push({ c: v.cisim, x: v.x, z: v.z, aci: v.aci }); A.insa.x = v.x > 1.5 ? .5 : v.x + 1.6; A.insa.z = Math.max(-3, v.z - 1); nakit(-v.tutar, v.ad.charAt(0) + v.ad.slice(1).toLocaleLowerCase('tr')); } } };
+    olay(ek, ey, v) { if (ek === 'insa' && ey === 'koy') { kondu.push({ c: v.cisim, x: v.x, z: v.z, aci: v.aci }); A.insa.x = v.x > 1.5 ? .5 : v.x + 1.6; A.insa.z = Math.max(-3, v.z - 1); if (A.ortam.oyunda) A.gonder('insa', 'tasi', { x: A.insa.x, z: A.insa.z }); nakit(-v.tutar, v.ad.charAt(0) + v.ad.slice(1).toLocaleLowerCase('tr')); } } };
 
   /* ---- Devlet ---- */
   sahneler.sinav = { g: 'Devlet', a: 'Polis sınavı', arka: 'daire', odak: [.09, .91],
@@ -83,14 +156,14 @@
     ipucu: [{ k: ['F4'], e: 'Terminal' }, { k: ['z'], e: 'Tepe lambası' }], tus(k) { if (k === 'F4') { A.ac('gbt', O.gbt()); return true; } return k === 'z'; },
     olay(ek, ey, v) {
       if (ek === 'gbt' && ey === 'ver') A.sohbet('* Sevgi Karaca makbuzu koparıp ' + v.kime + ' adlı sürücüye uzatır.', 'me');
-      if (ek === 'gbt' && ey === 'ustlen') { A.radar(radar(true)); A.gosterge({ gorev: { baslik: '112 ihbarı', satirlar: [{ m: v.ne }, { m: v.yer, d: v.uzak }] } }); A.sohbet('[Telsiz] Ekip 34: İhbarı aldım, gidiyorum.', 'tel'); }
+      if (ek === 'gbt' && ey === 'ustlen') { A.ortam.radar(true); A.gosterge({ gorev: { baslik: '112 ihbarı', satirlar: [{ m: v.ne }, { m: v.yer, d: v.uzak }] } }); A.sohbet('[Telsiz] Ekip 34: İhbarı aldım, gidiyorum.', 'tel'); }
     } };
   sahneler.hasta = { g: 'Devlet', a: 'Yaralıya müdahale', arka: 'kaza', odak: [.12, .88],
     kur() { A.gosterge({ ...temel(), can: 100, nakit: 5240, sohbet: [] }); A.ac('hasta', O.hasta()); },
-    olay(ek, ey, v) { if (ek === 'hasta' && ey === 'tasi') { A.radar(radar(true)); A.sohbet('* Selin Arda sedyeyi ambulansa kaldırır.', 'me'); A.gosterge({ gorev: { baslik: 'Hasta araçta', sure: 240, satirlar: [{ m: v.kim }, { m: 'All Saints Hastanesi', d: '2,3 km' }] } }); } } };
+    olay(ek, ey, v) { if (ek === 'hasta' && ey === 'tasi') { A.ortam.radar(true); A.sohbet('* Selin Arda sedyeyi ambulansa kaldırır.', 'me'); A.gosterge({ gorev: { baslik: 'Hasta araçta', sure: 240, satirlar: [{ m: v.kim }, { m: 'All Saints Hastanesi', d: '2,3 km' }] } }); } } };
 
   /* ---- Yeraltı ---- */
-  const arka = ad => { document.querySelector('#arka').src = 'sahne/' + ad + '.jpg'; };
+  const arka = ad => A.ortam.arka(ad);
   const EV = [{ e: 'Televizyonu sök', is: 'tv', g: .36, m: 'Televizyon, 14 kg', d: 'ağır, araca' }, { e: 'Çekmeceleri ara', is: 'cekmece', g: .12, m: 'Kolye, 2 saat' }, { e: 'Kasayı zorla', is: 'kasa', g: .46, m: 'Nakit', d: '1.900 $' }, { e: 'Sessizce bekle', is: 'bekle', g: -.22 }];
   sahneler.soygun = { g: 'Yeraltı', a: 'Ev soygunu', arka: 'gece', odak: [.22, .78], zemin: '#3a4034',
     kur() {
@@ -138,4 +211,28 @@
     kur() { A.gosterge({ ...temel(), nakit: 41300, sohbet: [], yer: { ad: 'Yeraltı', levha: false } }); A.ac('cete', O.cete()); }, ipucu: [{ k: ['j'], e: 'Bölge haritası' }],
     tus(k) { if (k === 'j') { A.ac('harita', O.harita()); return true; } return false; },
     olay(ek, ey, v) { if (ek === 'cete' && ey === 'kur') { nakit(-v.tutar, v.ad + ' kasası'); } } };
+})();
+
+/* Oyundaki sahne listesi: yol levhası */
+(function () {
+  'use strict';
+  const A = Arayuz, Z = { i: 0, l: [] };
+  A.ekran('secme', {
+    ac(v) { Z.l = Object.entries(Sahneler).map(([ad, s]) => ({ ad, g: s.g, a: s.a })); const d = A.senaryo.durum(); Z.i = Math.max(0, Z.l.findIndex(x => x.ad === (v.ad || d && d.ad))); },
+    ciz() {
+      const g = []; Z.l.forEach((x, i) => { let k = g.find(q => q.g === x.g); if (!k) g.push(k = { g: x.g, l: [] }); k.l.push([x, i]); });
+      return '<div class="secme"><h2>Nereye gidiyoruz?</h2><div>' + g.map(k => '<section><h3>' + A.e(k.g) + '</h3>' + k.l.map(([x, i]) => '<button data-e="git:' + i + '" class="' + (i === Z.i ? 'sec' : '') + '">' + A.e(x.a) + '</button>').join('') + '</section>').join('') + '</div></div>';
+    },
+    tuslar: () => [{ k: ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'], e: 'Seç' }, { k: ['Enter'], e: 'Oraya git' }, { k: ['Backspace'], e: 'Kapat' }],
+    tus(k) {
+      const n = Z.l.length, x = Z.l[Z.i], gr = [...new Set(Z.l.map(q => q.g))];
+      if (k === 'ArrowUp' || k === 'ArrowDown') { Z.i = A.dongu(Z.i + (k === 'ArrowUp' ? -1 : 1), n); return true; }
+      if (k === 'ArrowLeft' || k === 'ArrowRight') { const g = gr[A.dongu(gr.indexOf(x.g) + (k === 'ArrowLeft' ? -1 : 1), gr.length)], s = Z.l.filter(q => q.g === x.g).indexOf(x), l = Z.l.filter(q => q.g === g); Z.i = Z.l.indexOf(l[Math.min(s, l.length - 1)]); return true; }
+      if (k === 'Enter') { A.senaryo.git(x.ad); return true; }
+      return false;
+    },
+    tikla(is, a) { A.senaryo.git(Z.l[+a].ad); }
+  });
+  A.gostergeEk('sahneadi', s => s ? '<p class="sahneadi kontur ince">' + A.e(s) + '<span>F3 yer listesi, Page Down sonraki yer</span></p>' : '');
+  A.senaryo.yan = d => { const l = Object.keys(Sahneler), s = A.senaryo.durum(); A.senaryo.git(l[A.dongu((s ? l.indexOf(s.ad) : -1) + d, l.length)]); };
 })();
