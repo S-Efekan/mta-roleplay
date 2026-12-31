@@ -24,7 +24,7 @@
   }
   A.ekran('oyun', {
     yer: 'oyna', elle: 1, kimlik: () => G.v && G.v.ad || 'oyun', uygun: v => !!TUR[v.tur],
-    ac(v) { cancelAnimationFrame(G.raf); const k = A.sinir(((+v.zorluk || 1) - 1) / 4, 0, 1); Object.assign(G, { v, k, t: 0, bitti: null, son: performance.now(), id: G.id + 1 }); G.o = TUR[v.tur](k, v); G.sure = +v.sure || G.o.sure || 0; G.raf = requestAnimationFrame(dongu); },
+    ac(v) { cancelAnimationFrame(G.raf); const k = A.sinir(((+v.zorluk || 1) - 1) / 4, 0, 1); Object.assign(G, { v, k, t: 0, bitti: null, son: performance.now(), id: G.id + 1 }); G.o = TUR[v.tur](k, v); G.sure = v.tur === 'balik' ? 0 : +v.sure || G.o.sure || 0; G.raf = requestAnimationFrame(dongu); },
     kapan() { cancelAnimationFrame(G.raf); if (G.bitti == null) { G.bitti = 0; A.gonder(G.v.ad || 'oyun', 'bitti', { puan: 0, basari: false }); } },
     ciz: () => '<div class="pn oy" style="width:' + (G.o.en || 74) + 'rem">' + P.bas(G.v.baslik || G.o.ad, G.v.metin || G.o.metin, G.sure ? ['Süre', Math.ceil(G.sure - G.t) + ' sn'] : '') + '<div class="oya">' + G.o.ciz() + (G.bitti != null ? '<div class="oson ' + (G.bitti > 0 ? 'iyi' : 'kot') + '"><b>' + (G.bitti > 0 ? '%' + Math.round(G.bitti * 100) : 'Olmadı') + '</b></div>' : '') + '</div></div>',
     ciz2(s) { if (G.o.bagla) G.o.bagla(s.querySelector('.oya')); G.o.kare(0); },
@@ -37,17 +37,18 @@
   const tikla = o => { o.bagla = el => el.addEventListener('pointerdown', ev => { ev.preventDefault(); o.tus(' '); const u = () => { removeEventListener('pointerup', u); if (o.birak) o.birak(' '); }; addEventListener('pointerup', u); }); return o; };
   const cizgi = (a, b, x) => '<div class="ray"><i class="ys" style="left:' + a * 100 + '%;width:' + (b - a) * 100 + '%"></i><i class="im2" style="left:' + (x || 0) * 100 + '%"></i></div>';
 
-  /* ---- Balık: vuruşu yakala, sonra balığı yeşil alanda tut ---- */
-  TUR.balik = k => {
-    const boy = .34 - k * .14, o = { ad: 'Balık tut', en: 60, faz: 0, bek: r(1.2, 3), y: .1, h: 0, b: .3, hed: .5, dg: 0, dol: .35, ic: 0, top: 0, bas: false,
+  /* ---- Balık: vuruşu yakala, sonra balığı yeşil alanda tut ----
+     v.sure: kusursuz çekişin saniyesi (büyük balık uzun sürer), v.agirlik 1-5: ağır balık alanı daha sert terk eder */
+  TUR.balik = (k, v) => {
+    const boy = .34 - k * .14, hiz = v.sure > 0 ? .65 / v.sure : .2, kac = Math.max(.07, hiz * (.85 + k * .3)), ag = 1 + (A.sinir(+v.agirlik || 1, 1, 5) - 1) * .12, o = { ad: 'Balık tut', en: 60, faz: 0, bek: r(1.2, 3), y: .1, h: 0, b: .3, hed: .5, dg: 0, dol: .35, ic: 0, top: 0, bas: false,
       tus(x) { if (x !== ' ') return; if (o.faz === 0) { hata(); o.bek += .8; return; } if (o.faz === 1) { o.faz = 2; A.tazele(); return; } o.bas = true; }, birak() { o.bas = false; },
       ciz: () => o.faz < 2 ? '<p class="bym">' + (o.faz ? 'Şimdi bas!' : 'Bekle, vurunca bas…') + '</p>' : '<div class="blk"><div class="dik"><i class="ys"></i>' + A.ikon('balik') + '</div><div class="blg2"><p>Balığı yeşil alanda tut. Basılı tutunca alan yükselir.</p>' + P.cubuk('Yakalama', o.dol, '', 'yesil') + '</div></div>',
       tuslar: () => BAS(o.faz < 2 ? 'Çek' : 'Yükselt'),
       kare(d) {
         if (o.faz < 2) { o.bek -= d; if (o.faz === 0 && o.bek <= 0) { o.faz = 1; o.bek = 1.1 - k * .4; A.tazele(); parla('dogru'); } else if (o.faz === 1 && o.bek <= 0) bitir(0); return; }
         o.h += (o.bas ? 2.1 : -1.9) * d; o.y += o.h * d; if (o.y < 0) { o.y = 0; o.h = Math.max(0, -o.h * .3); } if (o.y > 1 - boy) { o.y = 1 - boy; o.h = 0; }
-        o.dg -= d; if (o.dg <= 0) { o.hed = r(.04, .96); o.dg = r(.5, 1.5 - k * .6); } o.b += A.sinir(o.hed - o.b, -1, 1) * d * (1.5 + k * 2);
-        const ic = o.b >= o.y && o.b <= o.y + boy; if (d) { o.top += d; if (ic) o.ic += d; o.dol = A.sinir(o.dol + (ic ? .2 : -.17 - k * .06) * d, 0, 1); }
+        o.dg -= d; if (o.dg <= 0) { o.hed = r(.04, .96); o.dg = r(.5, 1.5 - k * .6); } o.b += A.sinir(o.hed - o.b, -1, 1) * d * (1.5 + k * 2) * ag;
+        const ic = o.b >= o.y && o.b <= o.y + boy; if (d) { o.top += d; if (ic) o.ic += d; o.dol = A.sinir(o.dol + (ic ? hiz : -kac) * d, 0, 1); }
         const s = $('.dik .ys'); if (s) { s.style.cssText = 'bottom:' + o.y * 100 + '%;height:' + boy * 100 + '%'; s.classList.toggle('dis', !ic); $('.dik .ik').style.bottom = 'calc(' + o.b * 100 + '% - 1.6rem)'; $('.cb').style.setProperty('--v', o.dol); }
         if (o.dol >= 1) bitir(.4 + .6 * o.ic / o.top); else if (o.dol <= 0) bitir(0);
       } }; return tikla(o); };

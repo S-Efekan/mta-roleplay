@@ -7,7 +7,7 @@
     /* Pencere başlığı: sağ, [küçük yazı, büyük değer] ya da düz yazı */
     bas: (b, alt, sag) => '<header class="bs"><div><h2>' + e(b) + '</h2>' + (alt ? '<p>' + e(alt) + '</p>' : '') + '</div>' + (sag ? '<div class="sg">' + (Array.isArray(sag) ? e(sag[0]) + '<b>' + e(sag[1]) + '</b>' : e(sag)) + '</div>' : '') + '</header>',
     sekme: (l, i, is) => !l || l.length < 2 ? '' : '<nav class="sek">' + l.map((s, n) => '<button class="' + (n === i ? 'ac' : '') + '" data-e="' + (is || 'sekme') + ':' + n + '">' + e(s) + '</button>').join('') + '</nav>',
-    satir: (x, sec, ey) => '<button class="st' + (sec ? ' sec' : '') + (x.kapali ? ' kpl' : '') + (x.alt || x.kapali ? '' : ' tekk') + '" data-e="' + ey + '"' + (sec ? ' data-gor' : '') + '>' + (x.yuz != null ? '<span class="fto">' + A.yuzResmi(x.yuz) + '</span>' : x.ik ? ik(x.ik) : '<span></span>') +
+    satir: (x, sec, ey) => '<button class="st' + (sec ? ' sec' : '') + (x.kapali || x.soluk ? ' kpl' : '') + (x.alt || x.kapali ? '' : ' tekk') + '" data-e="' + ey + '"' + (sec ? ' data-gor' : '') + '>' + (x.yuz != null ? '<span class="fto">' + A.yuzResmi(x.yuz) + '</span>' : x.ik ? ik(x.ik) : '<span></span>') +
       '<span><b>' + e(x.ad) + '</b>' + (x.kapali || x.alt ? '<small>' + e(x.kapali || x.alt) + '</small>' : '') + '</span><em class="' + (x.renk ? 'r-' + e(x.renk) : '') + '">' + e(x.sag || '') + (x.sagAlt ? '<small>' + e(x.sagAlt) + '</small>' : '') + '</em></button>',
     degerler: l => '<dl class="dl">' + l.map(x => '<dt>' + e(x[0]) + '</dt><dd class="' + (x[2] ? 'r-' + e(x[2]) : '') + '">' + e(x[1]) + '</dd>').join('') + '</dl>',
     cubuk: (ad, v, yazi, renk) => '<div class="cbk"><div><span>' + e(ad) + '</span><span>' + e(yazi || '') + '</span></div>' + P.ince(v, renk) + '</div>',
@@ -52,7 +52,7 @@
     };
     L.sekmeAc = i => { L.sekme = i; L.i = 0; bildir('sekme', { sekme: i + 1 }); };
     L.tikla = (is, a) => { if (is === 'satir') { if (L.i === +a) L.tus('Enter'); else L.i = +a; } if (is === 'sekme') L.sekmeAc(+a); if (is === 'az') L.tus('ArrowLeft'); if (is === 'cok') L.tus('ArrowRight'); };
-    L.guncelle = y => { const id = L.simdi() && L.simdi().id; L.v = Object.assign(L.v, y); const j = secilir().findIndex(x => x.id === id); L.i = j >= 0 ? j : A.sinir(L.i, 0, Math.max(0, secilir().length - 1)); if (L.v.miktar) L.adet = A.sinir(L.adet, L.v.miktar[0], L.v.miktar[1]); };
+    L.guncelle = (y, eski) => { const id = eski != null ? eski : L.simdi() && L.simdi().id; L.v = Object.assign(L.v, y); const j = secilir().findIndex(x => x.id === id); L.i = j >= 0 ? j : A.sinir(L.i, 0, Math.max(0, secilir().length - 1)); if (L.v.miktar) L.adet = A.sinir(L.adet, L.v.miktar[0], L.v.miktar[1]); };
     return L;
   };
 
@@ -66,7 +66,8 @@
   let G = null;
   A.ekran('liste', {
     yer: () => G.v.yer === 'orta' ? 'masa' : 'sag', kimlik: () => G && G.v.ad,
-    ac(v) { sureKur(v); G = A.Liste(v, (is, d) => A.gonder(G.v.ad || 'liste', is, d)); },
+    /* Aynı liste yenileniyorsa (sekme değişti, bir şey alındı) seçili satır korunur */
+    ac(v, ayni) { const o = ayni && G && (v.sekme || 1) === G.sekme + 1 ? G : null; sureKur(v); G = A.Liste(v, (is, d) => A.gonder(G.v.ad || 'liste', is, d)); if (o) { G.i = o.i; G.adet = o.adet; const x = o.simdi(); G.guncelle({}, x && x.id); } },
     guncelle(v) { sureKur(v); G.guncelle(v); },
     ciz() {
       const v = G.v, gen = G.genis(), orta = v.yer === 'orta';

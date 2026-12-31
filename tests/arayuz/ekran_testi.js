@@ -25,6 +25,8 @@ const ADRES = 'file://' + yol.resolve(__dirname, '../../resources/[exo]/arayuz/u
   ok('form: kimlikli seçenek, geri sayım, açık kalma', (await son('devlet', 'gonder')).suc === 'b' && /0:(30|29)/.test(await yazi('.sy')) && await S(() => Arayuz.acik === 'form'));
   await S(() => { olay.length = 0; Kopru('ac', ['liste', { ad: 'devlet', yer: 'orta', satirlar: [], tuslar: [{ k: 'Enter', e: 'Al', is: 'al' }, { k: 'Backspace', e: 'Geri', is: 'geri', bos: true }] }]); }); await bas('Enter'); await bas('Backspace');
   ok('aynı adla açınca kapandı denmiyor; boş listede Geri çalışıyor', await S(() => olay.map(x => x[1]).join() === 'acildi,geri')); await bas('Escape'); ok('Esc kapatır', !!await son('devlet', 'kapandi'));
+  await S(() => { const v = s => ({ ad: 'hal', sekmeler: ['Al', 'Sat'], sekme: s, satirlar: [{ id: 'a' + s, ad: 'A' }, { id: 'b' + s, ad: 'B', soluk: true }], tuslar: [{ e: 'Seç', is: 'sec' }] }); window.halAc = s => { Kopru('ac', ['liste', v(s)]); }; halAc(1); }); await bas('ArrowDown'); await S(() => halAc(1)); await bas('Enter'); const s1 = await son('hal', 'sec'); await bas('e'); const s2 = await son('hal', 'sekme'); await S(() => halAc(2)); await bas('Enter');
+  ok('liste: yenilenince seçim kalır, sekme sahibine sorulur', s1.id === 'b1' && s2.sekme === 2 && (await son('hal', 'sec')).id === 'a2');
   await ac('onay'); await bas('Enter', 1000); ok('onay: önce cevap', !!await son('deneme', 'evet') && (await son('deneme', 'kapandi')).cevap === true);
   await ac('telefon'); await dizi(['1', '1', '2', 'Enter', 'Enter']); ok('telefon: 112 polis', (await son('telefon', 'acil')).birim === 'polis');
   await ac('envanter'); await dizi(['ArrowRight', 'e']); ok('envanter: kullan', (await son('envanter', 'kullan')).ad === 'Colt 45'); await bas('Tab'); ok('envanter: Tab kapatır', await S(() => !Arayuz.acik));
@@ -39,7 +41,7 @@ const ADRES = 'file://' + yol.resolve(__dirname, '../../resources/[exo]/arayuz/u
 
   // Minigame botu: göstergeyi ekrandan okur, doğru anda basar
   const bot = tur => S(tur => new Promise(bit => {
-    olay.length = 0; Kopru('ac', ['oyun', { ad: 'mg', tur, zorluk: 1 }]); const $ = s => document.querySelector('.e-oyun ' + s), $$ = s => [...document.querySelectorAll('.e-oyun ' + s)], r = x => x.getBoundingClientRect(), t0 = performance.now();
+    olay.length = 0; Kopru('ac', ['oyun', { ad: 'mg', tur, zorluk: 1, sure: tur === 'balik' ? 6 : undefined, agirlik: 3 }]); const $ = s => document.querySelector('.e-oyun ' + s), $$ = s => [...document.querySelectorAll('.e-oyun ' + s)], r = x => x.getBoundingClientRect(), t0 = performance.now();
     const bas = k => { Kopru('tus', [k, true]); Kopru('tus', [k, false]); }, fare = (el, tip, x, y) => el.dispatchEvent(new PointerEvent(tip, { bubbles: true, clientX: x, clientY: y, button: 0 })); let once = 0, sira = null, basili = false;
     const ortada = (a, b, dik) => { const p = r(a), q = r(b); return dik ? p.top + p.height / 2 > q.top + 3 && p.top + p.height / 2 < q.bottom - 3 : p.left + p.width / 2 > q.left + 3 && p.left + p.width / 2 < q.right - 3; };
     const kare = () => {
