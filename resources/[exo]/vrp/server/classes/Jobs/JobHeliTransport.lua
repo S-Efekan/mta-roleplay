@@ -90,12 +90,9 @@ function JobHeliTransport:onPickupLoad()
 		self.m_PickupPos = vehicle:getPosition()
 		if client:getData("JobHeliTransport:Money") and client:getData("JobHeliTransport:Money") > 0 then
 			client:sendInfo(_("Dein Helikopter wurde wieder neu beladen.", client)) --TODO
-			local duration = getRealTime().timestamp - client.m_LastJobAction
-			client.m_LastJobAction = getRealTime().timestamp
-			StatisticsLogger:getSingleton():addJobLog(client, "jobHeliTransport", duration, client:getData("JobHeliTransport:Money") * JOB_PAY_MULTIPLICATOR, nil, nil, math.floor(10*JOB_EXTRA_POINT_FACTOR))
-			self.m_BankAccount:transferMoney({client, true}, client:getData("JobHeliTransport:Money") * JOB_PAY_MULTIPLICATOR, "Helitransport-Job", "Job", "HeliTransport")
+			local distance = client:getData("JobHeliTransport:Money")
 			client:setData("JobHeliTransport:Money", 0)
-			client:givePoints(math.floor(10*JOB_EXTRA_POINT_FACTOR))
+			self:pay(client, {factor = math.max(0.4, math.min(1.4, distance / 3000)), reason = "Kargo uçuşu"}, "jobHeliTransport", 10)
 		else
 			client:sendInfo(_("Ladung aufgenommen! Liefere Sie nun ab!", client))
 		end
@@ -111,7 +108,7 @@ function JobHeliTransport:onDelivery()
 		self.m_VehData[vehicle].package:setAlpha(0)
 		self.m_VehData[vehicle].load = false
 		local distance = getDistanceBetweenPoints3D(self.m_PickupPos, vehicle:getPosition())
-		client:setData("JobHeliTransport:Money", math.floor(distance/(3.489/2))) --// Default distance/8
+		client:setData("JobHeliTransport:Money", math.floor(distance)) -- metre; ödeme geri dönünce
 		client:sendInfo(_("Du hast die Ladung abgegeben! Flieg zurück und hole dir dein Geld ab!", client))
 		client:triggerEvent("jobHeliTransportCreateMarker", "pickup")
 		vehicle:setFuel(100)

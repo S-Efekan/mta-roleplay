@@ -141,6 +141,7 @@ function AtmManager:Event_onHackFail()
 end
 
 function AtmManager:onBombPlace(atm, bombArea, player)
+    if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return false end
     if self.m_AtmCooldowns[atm] then
         if getTickCount() - self.m_AtmCooldowns[atm] < AtmManager.Cooldown then
             player:sendError(_("Dieser Bankautomat wurde erst kürzlich sabotiert!", player))

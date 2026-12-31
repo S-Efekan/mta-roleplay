@@ -137,6 +137,7 @@ function Guns:Event_onClientDamage(target, weapon, bodypart, loss, isMelee)
 	if target:getData("RcVehicle") then 
 		return
 	end
+	if not self:isDamageBetweenAllowed(target, attacker) then return end
 	if weapon == 34 and bodypart == 9 then
 		if self:destroyProtectionHelmet(attacker, target) then
 			return
@@ -199,7 +200,7 @@ function Guns:Event_OnWasted(totalAmmo, killer, weapon, bodypart)
 		local inv = source:getInventory()
 		-- TAKE THE MONEY BRUHH
 
-		local money = source.m_SpawnedDead == 0 and math.floor(source:getMoney()*DEATH_MONEY_LOSS) or 0
+		local money = source.m_SpawnedDead == 0 and not source:isNewbieProtected() and math.floor(source:getMoney()*DEATH_MONEY_LOSS) or 0
 		if money > 0 then
 			source:transferMoney(self.m_BankAccountServerCorpse, money, "beim Tod verloren", "Player", "Corpse")
 			source.m_DeathMoneyDrop = money
@@ -321,6 +322,24 @@ function Guns:addGangwarDamage(target, attacker, damage)
 			end
 		end
 	end
+end
+
+-- Yeni oyuncu koruması iki yönlüdür: ilk 5 saatte ne vurulur ne vurur. Deathmatch ve görevdeki polis dışında kalır.
+function Guns:isDamageBetweenAllowed(target, attacker)
+	if target == attacker or target:getData("isInDeathMatch") or getElementType(target) ~= "player" or getElementType(attacker) ~= "player" then return true end
+	local text
+	if attacker:isNewbieProtected() then
+		text = "İlk 5 saatte kimseye zarar veremezsin."
+	elseif target:isNewbieProtected() and not (attacker:isFactionDuty() and attacker:getFaction():isStateFaction()) then
+		text = "Bu oyuncu yeni, ilk 5 saat koruması var."
+	else
+		return true
+	end
+	if (attacker.m_NewbieHint or 0) < getTickCount() then
+		attacker.m_NewbieHint = getTickCount() + 15000
+		attacker:sendWarning(text)
+	end
+	return false
 end
 
 function Guns:damagePlayer(player, loss, attacker, weapon, bodypart)

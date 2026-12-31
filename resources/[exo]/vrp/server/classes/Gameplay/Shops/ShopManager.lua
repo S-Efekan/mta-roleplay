@@ -78,6 +78,8 @@ function ShopManager:loadShops()
 			--sql:queryExec("UPDATE ??_shops SET Name = ? WHERE Id = ?", sql:getPrefix(), newName ,row.Id)
 			local instance = SHOP_TYPES[row.Type]["Class"]:new(row.Id, row.Name, Vector3(row.PosX, row.PosY, row.PosZ), row.Rot, SHOP_TYPES[row.Type], row.Dimension, row.RobAble, row.Money, row.LastRob, row.Owner, row.Price, row.OwnerType)
 			ShopManager.Map[row.Id] = instance
+			-- Yemek dükkânları şirkete değil, esnafa satılır (RestaurantManager).
+			if RESTAURANT_SHOP_TYPES[row.Type] then instance.m_RestaurantType, instance.m_BuyAble = row.Type, false end
 			if row.Blip and row.Blip ~= "" then
 				local b = instance:addBlip(row.Blip)
 				if row.Type == 1 then b:setOptionalColor({252,235,184}) end --Burger Shot

@@ -125,7 +125,7 @@ function DrivingSchool:Event_startTheory(ped)
 
 	QuestionBox:new(client, _("Möchtest du die Theorie-Prüfung starten? Kosten: 300$", client),
 		function(player)
-			if not player:transferMoney(self.m_BankAccountServer, 300, "Fahrschule Theorie", "Company", "License") then
+			if not Tour:getSingleton():isLicenseFree(player) and not player:transferMoney(self.m_BankAccountServer, 300, "Fahrschule Theorie", "Company", "License") then
 				player:sendError(_("Du hast nicht genug Geld dabei!", player))
 				return
 			end
@@ -158,7 +158,7 @@ function DrivingSchool:Event_startAutomaticTest(type)
 		return
 	end
 
-	local valid = {["car"]= true, ["bike"] = true }
+	local valid = {["car"]= true, ["bike"] = true, ["truck"] = true}
 	if not valid[type] then return end
 
 	if type == "car" and client.m_HasDrivingLicense then
@@ -171,13 +171,20 @@ function DrivingSchool:Event_startAutomaticTest(type)
 		return
 	end
 
+	if type == "truck" and (client.m_HasTruckLicense or not client.m_HasDrivingLicense) then
+		client:sendWarning(client.m_HasTruckLicense and "Ağır vasıta ehliyetin zaten var." or "Ağır vasıta için önce otomobil ehliyeti gerekiyor.")
+		return
+	end
+
 	QuestionBox:new(client, _("Möchtest du die automatische Fahrprüfung starten? Kosten: %s$", client, DrivingSchool.LicenseCosts[type]),
 		function(player, type)
-			if player:getMoney() <  DrivingSchool.LicenseCosts[type] then
-				player:sendError(_("Du hast nicht genug Geld dabei!", player))
-				return
+			if type ~= "car" or not Tour:getSingleton():isLicenseFree(player) then
+				if player:getMoney() <  DrivingSchool.LicenseCosts[type] then
+					player:sendError(_("Du hast nicht genug Geld dabei!", player))
+					return
+				end
+				player:transferMoney(self.m_BankAccountServer, DrivingSchool.LicenseCosts[type], ("%s-Prüfung"):format(DrivingSchool.TypeNames[type]), "Company", "License")
 			end
-			player:transferMoney(self.m_BankAccountServer, DrivingSchool.LicenseCosts[type], ("%s-Prüfung"):format(DrivingSchool.TypeNames[type]), "Company", "License")
 
 			player.m_AutoTestMode = type
 			self:startAutomaticTest(player, type)
@@ -234,7 +241,7 @@ function DrivingSchool:startAutomaticTest(player, type)
 		destroyElement(DrivingSchool.m_LessonVehicles[player])
 	end
 
-	local veh  = TemporaryVehicle.create(type == "car" and 410 or 586, 1761.76, -1687.31, 13.02, 180)
+	local veh  = TemporaryVehicle.create(({car = 410, bike = 586, truck = 499})[type], 1761.76, -1687.31, 13.02, 180)
 	veh:setColor(255, 255, 255)
 	veh.m_Driver = player
 	veh.m_CurrentNode = 1
@@ -357,11 +364,7 @@ function DrivingSchool:onHitRouteMarker()
 		else
 			veh.m_IsFinished = true
 			if getElementHealth(veh) >= 500 then
-				if veh.m_TestMode == "car" then
-					client.m_HasDrivingLicense = true
-				else
-					client.m_HasBikeLicense = true
-				end
+				self:setPlayerLicense(client, veh.m_TestMode, true)
 				outputChatBox(_("Du hast die Prüfung bestanden und dein Fahrzeug ist in einem ausreichenden Zustand!", client), client, 0, 200, 0)
 				if veh.m_NPC then
 					destroyElement(veh.m_NPC)
@@ -370,7 +373,6 @@ function DrivingSchool:onHitRouteMarker()
 				DrivingSchool.m_LessonVehicles[client] = nil
 				client:triggerEvent("DrivingLesson:endLesson")
 			else
-				client.m_HasDrivingLicense = false
 				outputChatBox(_("Da dein Fahrzeug zu beschädigt war hast du nicht bestanden!", client), client, 200, 0, 0)
 				if veh.m_NPC then
 					destroyElement(veh.m_NPC)

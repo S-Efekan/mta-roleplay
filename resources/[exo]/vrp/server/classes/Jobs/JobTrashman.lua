@@ -6,7 +6,6 @@
 -- *
 -- ****************************************************************************
 JobTrashman = inherit(Job)
-local MONEY_PER_CAN = 29*2 --// 15 default
 
 function JobTrashman:constructor()
 	Job.constructor(self)
@@ -104,21 +103,14 @@ function JobTrashman:dumpCans(hitElement, matchingDimension)
 			local numCans = hitElement:getData("Trashman:Cans")
 
 			if numCans and numCans > 0 then
-				local moneyAmount = numCans * MONEY_PER_CAN * JOB_PAY_MULTIPLICATOR
-				local duration = getRealTime().timestamp - hitElement.m_LastJobAction
-				local points = math.floor(math.ceil(numCans/3)*JOB_EXTRA_POINT_FACTOR)
-				hitElement.m_LastJobAction = getRealTime().timestamp
-				StatisticsLogger:getSingleton():addJobLog(hitElement, "jobTrashman", duration, moneyAmount, nil, nil, points, numCans)
-
-				self.m_BankAccount:transferMoney({hitElement, true}, moneyAmount, "Müll-Job", "Job", "Trashman")
-				hitElement:givePoints(points)
+				self:pay(hitElement, {count = numCans, reason = ("%d konteyner"):format(numCans)}, "jobTrashman", math.ceil(numCans / 3))
 
 				hitElement:setData("Trashman:Cans", 0)
 				hitElement:triggerEvent("trashcanReset")
 				QuestionBox:new(hitElement, _("Möchtest du weiter arbeiten?", hitElement), "JobTrashmanAgain", "JobTrashmanStop", false, false, hitElement)
 
 			else
-				hitElement:sendInfo(_("Du hast keinen Müll aufgeladen!", hitElement, moneyAmount))
+				hitElement:sendInfo(_("Du hast keinen Müll aufgeladen!", hitElement))
 			end
 		else
 			hitElement:sendError(_("Du musst im Müll-Fahrzeug sitzen!", hitElement))

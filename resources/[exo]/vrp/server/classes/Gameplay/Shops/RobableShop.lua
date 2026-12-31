@@ -88,6 +88,7 @@ function RobableShop:Ped_Targetted(ped, attacker)
 end
 
 function RobableShop:startRob(shop, attacker, ped)
+	if attacker:isNewbieProtected() then attacker:sendError("İlk 5 saatte suç işleyemezsin.") return end
 	if shop.m_Marker then
 		shop.m_Marker:setAlpha(0)
 	end

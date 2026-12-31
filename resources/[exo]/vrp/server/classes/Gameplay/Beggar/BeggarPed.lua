@@ -76,6 +76,7 @@ end
 
 function BeggarPed:rob(player)
 	if self.m_Despawning then return end
+	if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return end
 	if not self:isMoneyRobbable() then
 		player:sendMessage(_("#FE8A00%s: #FFFFFFIch wurde gerade erst ausgeraubt. Bei mir gibts nichts zu holen.", player, self.m_Name))
 		return

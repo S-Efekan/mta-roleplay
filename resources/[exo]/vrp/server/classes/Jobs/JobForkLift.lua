@@ -7,7 +7,6 @@
 -- ****************************************************************************
 JobForkLift = inherit(Job)
 
-local MONEY_PER_BOX = 55*2
 
 function JobForkLift:constructor()
 	Job.constructor(self)
@@ -49,15 +48,9 @@ end
 function JobForkLift:onBoxLoad(box)
 	if isElement(box) and table.find(self.m_Boxes, box) then
 		box:destroy()
-		local duration = getRealTime().timestamp - client.m_LastJobAction
-		local points
-		client.m_LastJobAction = getRealTime().timestamp
-		self.m_BankAccount:transferMoney({client, true}, MONEY_PER_BOX * JOB_PAY_MULTIPLICATOR, "Gabelstapler-Job", "Job", "ForkLift")
-		if chance(50) then
-			points = math.floor(1*JOB_EXTRA_POINT_FACTOR)
-			client:givePoints(points)
+		if self:cooldown(client, 4) then
+			self:pay(client, {reason = "Koli"}, "jobForkLift", chance(50) and 1 or 0)
 		end
-		StatisticsLogger:getSingleton():addJobLog(client, "jobForkLift", duration, MONEY_PER_BOX * JOB_PAY_MULTIPLICATOR, nil, nil, points)
 	end
 end
 

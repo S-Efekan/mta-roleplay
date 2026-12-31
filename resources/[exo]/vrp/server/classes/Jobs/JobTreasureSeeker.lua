@@ -83,15 +83,10 @@ function JobTreasureSeeker:onDeliveryHit(hitElement, dim)
 					if veh.Magnet.Object and isElement(veh.Magnet.Object) then
 						local model = veh.Magnet.Object:getModel()
 						if not self.m_TreasureTypes[model] then return end
-						local loan = math.random(self.m_TreasureTypes[model]["Min"], self.m_TreasureTypes[model]["Max"]) * JOB_PAY_MULTIPLICATOR
-						local duration = getRealTime().timestamp - hitElement.m_LastJobAction
-						local points = math.floor(5*JOB_EXTRA_POINT_FACTOR)
-						hitElement.m_LastJobAction = getRealTime().timestamp
-						StatisticsLogger:getSingleton():addJobLog(hitElement, "jobTreasureSeeker", duration, loan, nil, nil, points)
-						self.m_BankAccount:transferMoney({hitElement, true}, loan, "Schatzsucher-Job", "Job", "TreasureSeeker")  --// default loan not loan*2
+						local base = (self.m_TreasureTypes[model]["Min"] + self.m_TreasureTypes[model]["Max"]) / 2
+						local loan = self:pay(hitElement, {base = base, reason = "Hazine"}, "jobTreasureSeeker", 5)
 						hitElement:sendShortMessage(_("Du hast eine%s für %d$ verkauft!", hitElement, self.m_TreasureTypes[model]["Name"], loan))
 						hitElement:getOccupiedVehicle().Magnet.Object:destroy()
-						hitElement:givePoints(points)
 
 						self:loadTreasure(hitElement)
 					else

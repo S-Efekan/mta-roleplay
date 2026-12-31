@@ -153,6 +153,7 @@ function House:showGUI(player)
 end
 
 function House:breakHouse(player)
+	if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return end
 	if getRealTime().timestamp >= self.m_LastRobbed + ROB_DELAY then
 		if not HouseManager:getSingleton():isCharacterAllowedToRob(player) then
 			player:sendWarning(_("Du hast vor kurzem schon ein Haus ausgeraubt!", player))
@@ -247,6 +248,7 @@ function House:rentHouse(player)
 		if player:getId() ~= self.m_Owner then
 			self.m_Keys[player:getId()] = getRealTime().timestamp
 			player:sendSuccess(_("Du wurdest erfolgreich eingemietet", player))
+			RealEstate:getSingleton():payRentReferral(player, self.m_Id)
 			if #self.m_Garage > 0 then
 				for i, garage in pairs(self.m_Garage) do
 					player:triggerEvent("addGarageBlip", garage.m_Id, garage.m_GaragePosition.x, garage.m_GaragePosition.y)
@@ -425,6 +427,7 @@ function House:sellToPlayer(seller, buyer)
 		self.m_BankAccountServer2:transferMoney({"player", seller, true}, housePrice, "Haus-Verkauf", "House", "Sell")
 		self.m_BankAccount:transferMoney({"player", seller, true}, self.m_BankAccount:getMoney(), "Hauskasse", "House", "Sell")
 		buyer:transferBankMoney({"player", seller, true}, salePrice, "Haus-Kauf (Kaufpreis)", "House", "SellToPlayer")
+		self.m_KeepFurniture = true -- eşya evle birlikte yeni sahibine geçer
 		self:clearHouse()
 		self:buyHouse(buyer)
 
@@ -450,6 +453,8 @@ function House:clearHouse()
 	self.m_Keys = {}
 	self.m_Money = 0
 	self.m_BuyPrice = 0
+	if not self.m_KeepFurniture then Building:getSingleton():removeAll("house", self.m_Id) end
+	self.m_KeepFurniture = nil
 	self:setForSale(false, false)
 	if self.m_BankAccount:getMoney() > 0 then
 		self.m_BankAccount:transferMoney(self.m_BankAccountServer2, self.m_BankAccount:getMoney(), "Hausräumung", "House", "Cleared")
@@ -665,8 +670,8 @@ end
 
 function House:buyHouse(player)
 	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
-	if HouseManager:getSingleton():getPlayerHouse(player) then
-		player:sendWarning(_("Du hast bereits ein Haus!", player))
+	if #HouseManager:getSingleton():getPlayerHouses(player) >= HOUSE_LIMIT then
+		player:sendWarning(("En çok %d evin olabilir."):format(HOUSE_LIMIT))
 		return
 	end
 
@@ -684,6 +689,7 @@ function House:buyHouse(player)
 
 		player:transferBankMoney(self.m_BankAccountServer2, self.m_Price, "Haus-Kauf (Grundpreis)", "House", "Buy")
 		self.m_BuyPrice = self.m_Price
+		RealEstate:getSingleton():payReferral(player, self.m_Id, self.m_Price, self.m_BankAccountServer2)
 		self.m_Owner = player:getId()
 		self:updatePickup()
 		if self.m_IsInSkyscraper then
