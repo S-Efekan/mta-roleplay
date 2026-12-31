@@ -113,6 +113,12 @@ assert not tus("a") and len(js) == n and kayit["guiSetInputEnabled"][-1][0] is T
 eylem("gbt", "kapandi", {"sessiz": False})
 assert kayit["guiSetInputEnabled"][-1][0] is False
 
+g.ac("onay", lu({"ad": "sat"}))
+eylem("sat", "acildi", MASA)
+eylem("sat", "evet")
+eylem("sat", "kapandi", {"sessiz": True, "cevap": True})
+assert olaylar[-1][1][:2] == ["sat", "evet"] and g.acikEkran() is None, "cevaptan sonra ayrıca kapandi gitmemeli"
+
 komut["arayuz"]("arayuz", "atm")
 n = len(olaylar)
 eylem("atm", "acildi", MASA)

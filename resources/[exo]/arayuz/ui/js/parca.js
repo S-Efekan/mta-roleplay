@@ -39,7 +39,7 @@
     L.tuslar = () => {
       const x = L.simdi();
       return [secilir().length > 1 ? { k: ['ArrowUp', 'ArrowDown'], e: 'Seç' } : null, L.v.sekmeler && L.v.sekmeler.length > 1 ? { k: ['q', 'e'], e: 'Sekme' } : null, L.v.miktar && x ? { k: ['ArrowLeft', 'ArrowRight'], e: 'Miktar' } : null]
-        .concat(tuslar().filter(t => x || t.bosken).map(t => ({ k: [t.k], e: t.e, tut: t.tut, kapali: t.kapali || x && x.kapali && !t.hep, is: () => bildir(t.is, veri(x)) })));
+        .concat(tuslar().filter(t => x || t.bos).map(t => ({ k: [t.k], e: t.e, tut: t.tut, kapali: t.kapali || x && x.kapali && !t.bos, is: () => bildir(t.is, veri(x)) })));
     };
     L.tus = k => {
       const n = secilir().length, x = L.simdi();
@@ -47,7 +47,7 @@
       if ((k === 'q' || k === 'e') && L.v.sekmeler && L.v.sekmeler.length > 1) { L.sekmeAc(A.dongu(L.sekme + (k === 'q' ? -1 : 1), L.v.sekmeler.length)); return true; }
       if ((k === 'ArrowLeft' || k === 'ArrowRight') && L.v.miktar) { L.adet = A.sinir(L.adet + (k === 'ArrowLeft' ? -1 : 1) * (L.v.miktar[2] || 1), L.v.miktar[0], L.v.miktar[1]); return true; }
       const t = tuslar().find(q => q.k === k && !q.kapali);
-      if (t && !t.tut && (x || t.bosken) && !(x && x.kapali && !t.hep)) { bildir(t.is, veri(x)); return true; }
+      if (t && !t.tut && (x || t.bos) && !(x && x.kapali && !t.bos)) { bildir(t.is, veri(x)); return true; }
       return false;
     };
     L.sekmeAc = i => { L.sekme = i; L.i = 0; bildir('sekme', { sekme: i + 1 }); };
@@ -56,29 +56,37 @@
     return L;
   };
 
+  /* Süreli ekran: v.sure saniye. Süreyi sunucu da tutar, burada yalnız gösterilir */
+  let bitis = 0;
+  const sureKur = v => { if (v.sure) bitis = performance.now() + v.sure * 1000; };
+  const kalan = v => v.sure ? '<div class="sg sy">Kalan<b>' + A.sure((bitis - performance.now()) / 1000) + '</b></div>' : '';
+  setInterval(() => { const x = document.querySelector('.ekran .sy b'); if (x) { const s = (bitis - performance.now()) / 1000; x.textContent = A.sure(s); x.parentNode.classList.toggle('kotu', s < 10); } }, 250);
+  const basi = v => P.bas(v.baslik, v.alt, v.sag).replace('</header>', kalan(v) + '</header>');
+
   let G = null;
   A.ekran('liste', {
     yer: () => G.v.yer === 'orta' ? 'masa' : 'sag', kimlik: () => G && G.v.ad,
-    ac(v) { G = A.Liste(v, (is, d) => A.gonder(G.v.ad || 'liste', is, d)); },
-    guncelle(v) { G.guncelle(v); },
+    ac(v) { sureKur(v); G = A.Liste(v, (is, d) => A.gonder(G.v.ad || 'liste', is, d)); },
+    guncelle(v) { sureKur(v); G.guncelle(v); },
     ciz() {
       const v = G.v, gen = G.genis(), orta = v.yer === 'orta';
-      return '<div class="pn" style="' + (orta ? 'width:' + (gen ? 112 : v.en || 70) + 'rem;max-height:84rem' : '') + '">' + P.bas(v.baslik, v.alt, v.sag) + P.sekme(v.sekmeler, G.sekme) +
+      return '<div class="pn" style="' + (orta ? 'width:' + (gen ? 112 : v.en || 70) + 'rem;max-height:84rem' : '') + '">' + basi(v) + P.sekme(v.sekmeler, G.sekme) +
         (gen && orta ? '<div class="ikili" style="--s:64rem;--d:48rem">' + G.ciz() + '<div class="yn">' + G.yan() + '</div></div>' : G.ciz() + (gen || v.miktar ? '<div class="yn" style="padding:2rem 2.8rem 2.4rem;border-top:.1rem solid var(--cizgi);display:flex;flex-direction:column;gap:1.4rem">' + G.yan() + '</div>' : '')) + '</div>';
     },
-    tuslar: () => G.tuslar().concat({ k: ['Backspace'], e: G.v.geri || 'Kapat' }),
+    tuslar: () => { const l = G.tuslar(), var_ = l.some(t => t && t.k.includes('Backspace')); return l.concat({ k: [var_ ? 'Escape' : 'Backspace'], e: G.v.geri || 'Kapat' }); },
     tus: k => G.tus(k), tikla: (is, a) => G.tikla(is, a)
   });
 
-  /* ==== FORM ==== alanlar: { id, ad, tur: yazi | sayi | secim, deger, en_az, en_cok, adim, secenekler } */
-  const F = { v: null, i: 0 };
+  /* ==== FORM ==== alanlar: { id, ad, tur: yazi | sayi | secim, deger, en_az, en_cok, adim, secenekler }
+     secenekler: ['Satılık', ...] ya da [['id', 'Satılık'], ...]; cevapta yazı ya da id gelir */
+  const F = { v: null, i: 0 }, sid = s => Array.isArray(s) ? s[0] : s, sad = s => Array.isArray(s) ? s[1] : s;
   A.alan = (ad, deger, sec, ey, ok) => '<button class="al' + (sec ? ' sec' : '') + '" data-e="' + ey + '"><span>' + e(ad) + '</span><span>' + (ok ? A.ok('ArrowLeft', 'ok') : '') + '<span>' + deger + '</span>' + (ok ? A.ok('ArrowRight', 'ok') : '') + '</span></button>';
   const yazan = () => { const a = F.v.alanlar[F.i]; return !!a && (a.tur || 'yazi') === 'yazi'; };
   const eksik = () => F.v.alanlar.some(a => (a.tur || 'yazi') === 'yazi' && String(a.deger || '').trim().length < (a.en_az || 0));
   A.ekran('form', {
-    kimlik: () => F.v && F.v.ad, ac(v) { F.v = v; F.i = 0; v.alanlar.forEach(a => { if (a.tur === 'secim') a.deger = Math.max(0, a.secenekler.indexOf(a.deger)); else if (a.tur === 'sayi') a.deger = +a.deger || a.en_az || 0; else a.deger = a.deger || ''; }); },
+    kimlik: () => F.v && F.v.ad, ac(v) { sureKur(v); F.v = v; F.i = 0; v.alanlar.forEach(a => { if (a.tur === 'secim') { a.secenekler = a.secenekler || a.secenek || []; a.deger = Math.max(0, a.secenekler.findIndex(s => sid(s) === a.deger)); } else if (a.tur === 'sayi') a.deger = +a.deger || a.en_az || 0; else a.deger = a.deger || ''; }); },
     guncelle(v) { Object.assign(F.v, v); }, yaziyor: yazan,
-    ciz: () => '<div class="pn" style="width:' + (F.v.en || 72) + 'rem">' + P.bas(F.v.baslik, F.v.alt, F.v.sag) + '<div class="gv">' + F.v.alanlar.map((a, i) => { const s = i === F.i; return A.alan(a.ad, a.tur === 'secim' ? e(a.secenekler[a.deger]) : a.tur === 'sayi' ? (a.para ? A.para(a.deger) : A.sayi(a.deger)) : e(a.gizli ? '•'.repeat(a.deger.length) : a.deger) + (s ? '<i class="imlec"></i>' : ''), s, 'alan:' + i, a.tur === 'secim' || a.tur === 'sayi'); }).join('') + (F.v.not ? '<p class="nt" style="padding:1.6rem 1.8rem 0">' + e(F.v.not) + '</p>' : '') + (F.v.hata ? '<p class="kotu" style="padding:1.6rem 1.8rem 0">' + e(F.v.hata) + '</p>' : '') + '</div></div>',
+    ciz: () => '<div class="pn" style="width:' + (F.v.en || 72) + 'rem">' + basi(F.v) + '<div class="gv">' + (F.v.metin ? '<p style="padding:0 1.8rem 1.8rem">' + e(F.v.metin) + '</p>' : '') + F.v.alanlar.map((a, i) => { const s = i === F.i; return A.alan(a.ad, a.tur === 'secim' ? e(sad(a.secenekler[a.deger])) : a.tur === 'sayi' ? (a.para ? A.para(a.deger) : A.sayi(a.deger)) : e(a.gizli ? '•'.repeat(a.deger.length) : a.deger) + (s ? '<i class="imlec"></i>' : ''), s, 'alan:' + i, a.tur === 'secim' || a.tur === 'sayi'); }).join('') + (F.v.not ? '<p class="nt" style="padding:1.6rem 1.8rem 0">' + e(F.v.not) + '</p>' : '') + (F.v.hata ? '<p class="kotu" style="padding:1.6rem 1.8rem 0">' + e(F.v.hata) + '</p>' : '') + '</div></div>',
     tuslar: () => [{ k: ['ArrowUp', 'ArrowDown'], e: 'Satır', kapali: F.v.alanlar.length < 2 }, { k: ['ArrowLeft', 'ArrowRight'], e: 'Değiştir', kapali: yazan() }, { k: ['Enter'], e: F.v.gonder || 'Tamam', tut: F.v.tut, kapali: eksik(), is: yolla }, { k: ['Escape'], e: 'Vazgeç' }],
     tus(k) {
       const a = F.v.alanlar[F.i], n = F.v.alanlar.length;
@@ -91,14 +99,14 @@
     },
     tikla(is, a) { if (F.i === +a) this.tus('ArrowRight'); F.i = +a; }
   });
-  function yolla() { const d = {}; F.v.alanlar.forEach(a => { d[a.id] = a.tur === 'secim' ? a.secenekler[a.deger] : a.tur === 'sayi' ? Math.max(a.en_az || 0, a.deger) : a.deger.trim(); }); A.gonder(F.v.ad || 'form', 'gonder', d); if (!F.v.kalsin && A.acik === 'form') A.kapat(); }
+  function yolla() { const d = {}; F.v.alanlar.forEach(a => { d[a.id] = a.tur === 'secim' ? sid(a.secenekler[a.deger]) : a.tur === 'sayi' ? Math.max(a.en_az || 0, a.deger) : a.deger.trim(); }); A.gonder(F.v.ad || 'form', 'gonder', d); if (!F.v.kalsin && A.acik === 'form') A.kapat(true, 'cevap'); }
 
   /* ==== ONAY ==== */
   let O = null;
-  const cevap = c => { const ad = O.ad || 'onay', id = O.id; A.kapat(true); A.gonder(ad, c, { id }); };
+  const cevap = c => { const ad = O.ad || 'onay', id = O.id; A.gonder(ad, c, { id }); A.kapat(true, 'cevap'); };
   A.ekran('onay', {
-    kimlik: () => O && O.ad, ac(v) { O = v; },
-    ciz: () => '<div class="pn" style="width:' + (O.en || 60) + 'rem">' + P.bas(O.baslik) + '<div class="gv"><p>' + e(O.metin || '') + '</p>' + (O.degerler ? '<div style="margin-top:2rem">' + P.degerler(O.degerler) + '</div>' : '') + '</div></div>',
+    kimlik: () => O && O.ad, ac(v) { sureKur(v); O = v; },
+    ciz: () => '<div class="pn" style="width:' + (O.en || 60) + 'rem">' + basi(O) + '<div class="gv"><p>' + e(O.metin || '') + '</p>' + (O.degerler ? '<div style="margin-top:2rem">' + P.degerler(O.degerler) + '</div>' : '') + '</div></div>',
     tuslar: () => [{ k: ['Enter'], e: O.evet || 'Evet', tut: O.tut, is: () => cevap('evet') }, { k: ['Backspace'], e: O.hayir || 'Vazgeç' }],
     tus(k) { if (k === 'Enter') { cevap('evet'); return true; } if (k === 'Backspace' || k === 'Escape') { cevap('hayir'); return true; } return false; }
   });

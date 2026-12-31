@@ -130,9 +130,10 @@ addEventHandler("arayuz:eylem", root, function(ekran, eylem, json)
 		fareAyari(durum.masada)
 	elseif eylem == "kapandi" then
 		durum.ekran, durum.masada, durum.haritali = nil, false, true
-		fareAyari(false)
+		if not veri.devam then fareAyari(false) end -- yerine başka ekran açılıyorsa imleç yerinde kalır
 		yaziAyari(false)
 		calismaAyari()
+		if veri.cevap then return end -- cevap zaten gitti; "kapandi" yalnız cevapsız kapanınca söylenir
 	end
 	triggerEvent(durum.deneme and "onArayuzDeneme" or "onArayuz", resourceRoot, ekran, eylem, veri)
 end)

@@ -71,6 +71,8 @@
 #arayuz .st em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}
 #arayuz .st em small{font-weight:500}
 #arayuz .st:hover{background:var(--z2)}
+/* Lua'dan gelen uzun satır kesilmez, alta iner */
+#arayuz .e-liste .st b,#arayuz .e-liste .st small{white-space:normal}
 #arayuz .st.sec{background:var(--sec);color:var(--secyazi)}
 #arayuz .st.sec small,#arayuz .st.sec>.ik{color:var(--secsoluk)}
 #arayuz .st.sec .r-yesil{color:#1f7a35!important}#arayuz .st.sec .r-kirmizi{color:#c02a18!important}#arayuz .st.sec .r-sari{color:#8a5700!important}#arayuz .st.sec .r-mavi{color:#0d5fd0!important}

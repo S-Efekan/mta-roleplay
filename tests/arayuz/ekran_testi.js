@@ -21,7 +21,11 @@ const ADRES = 'file://' + yol.resolve(__dirname, '../../resources/[exo]/arayuz/u
   await ac('liste'); await bas('ArrowRight'); await bas('Enter', 1000); { const v = await son('deneme', 'al'); ok('liste: miktarla basılı tutarak al', v && v.id === 'colt' && v.miktar === 2 && v.sekme === 1); }
   await bas('e'); ok('liste: sekme', (await son('deneme', 'sekme')).sekme === 2); await bas('Backspace'); ok('liste: kapandı adı', !!await son('deneme', 'kapandi'));
   await ac('form'); await dizi('Işık'); await dizi(['ArrowDown', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'Enter']); { const v = await son('deneme', 'gonder'); ok('form: Türkçe yazı, sayı, seçim', v && v.baslik === 'Işık' && v.fiyat === 600 && v.tur === 'İş'); }
-  await ac('onay'); await bas('Enter', 1000); ok('onay: evet', !!await son('deneme', 'evet'));
+  await S(() => Kopru('ac', ['form', { ad: 'devlet', sure: 30, metin: 'Açıklama', alanlar: [{ id: 'suc', ad: 'Suç', tur: 'secim', secenek: [['a', 'Hız'], ['b', 'Kaçış']], deger: 'a' }], kalsin: true }])); await bas('ArrowRight'); await bas('Enter');
+  ok('form: kimlikli seçenek, geri sayım, açık kalma', (await son('devlet', 'gonder')).suc === 'b' && /0:(30|29)/.test(await yazi('.sy')) && await S(() => Arayuz.acik === 'form'));
+  await S(() => { olay.length = 0; Kopru('ac', ['liste', { ad: 'devlet', yer: 'orta', satirlar: [], tuslar: [{ k: 'Enter', e: 'Al', is: 'al' }, { k: 'Backspace', e: 'Geri', is: 'geri', bos: true }] }]); }); await bas('Enter'); await bas('Backspace');
+  ok('aynı adla açınca kapandı denmiyor; boş listede Geri çalışıyor', await S(() => olay.map(x => x[1]).join() === 'acildi,geri')); await bas('Escape'); ok('Esc kapatır', !!await son('devlet', 'kapandi'));
+  await ac('onay'); await bas('Enter', 1000); ok('onay: önce cevap', !!await son('deneme', 'evet') && (await son('deneme', 'kapandi')).cevap === true);
   await ac('telefon'); await dizi(['1', '1', '2', 'Enter', 'Enter']); ok('telefon: 112 polis', (await son('telefon', 'acil')).birim === 'polis');
   await ac('envanter'); await dizi(['ArrowRight', 'e']); ok('envanter: kullan', (await son('envanter', 'kullan')).ad === 'Colt 45'); await bas('Tab'); ok('envanter: Tab kapatır', await S(() => !Arayuz.acik));
   await ac('menu'); await dizi(['Tab', 'ArrowDown', 'Enter']); { const v = await son('menu', 'eylem'); ok('menü: ikinci araç haritada', v && v.sayfa === 'araclar' && v.id === 2 && v.is === 'konum'); } await dizi(['Tab', 'Tab', 'Tab', 'Tab', 'ArrowDown', 'ArrowDown', 'ArrowRight']); ok('menü: ayar', (await son('menu', 'ayar')).sayi === true); await bas('F1'); ok('menü: F1 kapatır', await S(() => !Arayuz.acik));
@@ -55,7 +59,7 @@ const ADRES = 'file://' + yol.resolve(__dirname, '../../resources/[exo]/arayuz/u
       requestAnimationFrame(kare);
     }; requestAnimationFrame(kare);
   }), tur);
-  for (const tur of await S(() => Arayuz.oyunTurleri)) { let v = null; for (let i = 0; i < 2 && !(v && v.puan > .4); i++) { v = await bot(tur); await p.waitForTimeout(950); } ok('oyun ' + tur + ' ' + (v ? v.puan : 'bitmedi'), v && v.puan > .4); }
+  if (!process.env.OYUNSUZ) for (const tur of await S(() => Arayuz.oyunTurleri)) { let v = null; for (let i = 0; i < 2 && !(v && v.puan > .4); i++) { v = await bot(tur); await p.waitForTimeout(950); } ok('oyun ' + tur + ' ' + (v ? v.puan : 'bitmedi'), v && v.puan > .4); }
   await S(() => { olay.length = 0; Kopru('ac', ['oyun', { ad: 'mg', tur: 'odun' }]); }); await bas('Escape'); { const v = await son('mg', 'bitti'); ok('oyun: Esc 0 puan', v && v.puan === 0 && !v.basari && await S(() => !Arayuz.acik && olay.at(-1)[1] === 'kapandi')); }
   console.log('sayfa hatası:', hatalar.length ? hatalar : 'yok'); await b.close(); if (hatalar.length || kotu) process.exit(1);
 })();

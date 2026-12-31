@@ -41,7 +41,11 @@ addEventHandler("onArayuz", root, function(ad, eylem, veri) end)
 ```
 
 - `ad`: liste, form, onay ve oyunda verdiğin ad, diğerlerinde ekranın adı.
-- `eylem`: tuşun `is` değeri; formda `gonder`, onayda `evet`, oyunda `bitti` (`veri.puan` 0-1, 0 başarısız), kapanınca hep `kapandi`.
+- `eylem`: tuşun `is` değeri; formda `gonder` (değerler `veri` içinde, alanın `id`siyle), onayda `evet` ya da `hayir`, oyunda `bitti` (`veri.puan` 0-1, 0 başarısız).
+- `kapandi`: ekran cevap verilmeden kapandı. `evet`, `gonder` ya da `bitti` ile biten ekran için ayrıca gelmez. Aynı `ad` ile yeniden açmak içeriği yeniler, `kapandi` göndermez.
+- Form gönderince kapanır; sunucunun cevabını bekleyecekse `kalsin = true` ver, `guncelle(ad, {hata = "..."})` ile hatayı yaz, `kapat(ad)` ile kapat.
+- `secim` alanında `secenekler = {"Satılık", "İş"}` ya da `{{"satilik", "Satılık"}, ...}`; ikincisinde cevapta kimlik gelir.
+- Tuşta `bos = true`: satır seçili olmasa da çalışır. `sure = 30`: başlıkta geri sayım (süreyi yine sunucu tutar).
 - Bilinmeyen oyun türünde `ac` `false` döner. Türler: `balik odun maden av tarla firin yuk siparis kilit kablo isi muhur cizgi`.
 - `kapat(ad)` yalnız o ekran açıksa kapatır.
 - Ekrandan gelen hiçbir değere güvenilmez; tutarı, yetkiyi, süreyi sunucu denetler. Yeraltı verisi yalnız görmesi gereken oyuncuya gönderilir.

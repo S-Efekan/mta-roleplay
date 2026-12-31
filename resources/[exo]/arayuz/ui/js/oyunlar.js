@@ -14,7 +14,7 @@
   function bitir(puan) {
     if (G.bitti != null) return; puan = Math.round(A.sinir(puan || 0, 0, 1) * 100) / 100; G.bitti = puan; const id = G.id, ad = G.v.ad || 'oyun';
     A.gonder(ad, 'bitti', { puan, basari: puan > 0 }); if (A.acik !== 'oyun' || G.id !== id) return; A.tazele();
-    setTimeout(() => { if (A.acik === 'oyun' && G.id === id) A.kapat(); }, 900);
+    setTimeout(() => { if (A.acik === 'oyun' && G.id === id) A.kapat(true, 'cevap'); }, 900);
   }
   const hata = () => { parla('yanlis'); A.gonder(G.v.ad || 'oyun', 'hata', {}); };
   function dongu(t) {

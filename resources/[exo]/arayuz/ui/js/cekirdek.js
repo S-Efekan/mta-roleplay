@@ -81,7 +81,8 @@
   A.ac = function (ad, veri) {
     const t = A.ekranlar[ad];
     if (!t || t.uygun && !t.uygun(veri || {})) return false;
-    if (A.acik) A.kapat(true);
+    /* Aynı adla yeniden açmak içeriği yeniler: sahibine "kapandı" denmez */
+    if (A.acik) A.kapat(true, A.kimlik() === (t.kimlik && veri && veri.ad || ad) ? 'yeni' : 'devam');
     A.acik = ad;
     if (t.ac) t.ac(veri || {});
     const yer = typeof t.yer === 'function' ? t.yer() : t.yer || 'masa';
@@ -95,14 +96,15 @@
   };
   /* Lua'dan açılan genel ekranlar (liste, form…) olaylarda kendi adlarıyla konuşur */
   A.kimlik = () => { const t = A.ekranlar[A.acik]; return t && t.kimlik && t.kimlik() || A.acik; };
-  A.kapat = function (sessiz) {
+  /* neden: 'cevap' oyuncu işi bitirdi, kapanışı ayrıca haber verilmez; 'devam' yerine başka ekran açılıyor */
+  A.kapat = function (sessiz, neden) {
     if (!A.acik) return;
     const ad = A.acik, t = A.ekranlar[ad], kim = A.kimlik();
     A.acik = null; tut = null;
     if (t.kapan) t.kapan();
     govde.innerHTML = ''; serit.innerHTML = '';
     document.documentElement.classList.remove('masada', 'tamda', 'elde', 'sagda', 'insada');
-    A.gonder(kim, 'kapandi', { sessiz: !!sessiz });
+    if (neden !== 'yeni') A.gonder(kim, 'kapandi', { sessiz: !!sessiz, cevap: neden === 'cevap', devam: neden === 'devam' });
     if (A.gostergeSerit) A.gostergeSerit();
     yaziAyar();
   };
