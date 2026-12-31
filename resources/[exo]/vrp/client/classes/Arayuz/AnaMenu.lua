@@ -371,7 +371,7 @@ end})
 local YARDIM = {
 	{"tanitim", "Tanıtımı yeniden izle", "Şehri ve tarafları anlatan sinematik", function() GirisSinematigi:getSingleton():baslat() end},
 	{"rehber", "Rehber", "Banka, kimlik, firma ve mesleklerin kısa anlatımı", function() HelpGUI:getSingleton():open() end},
-	{"destek", "Destek talebi", "Sorunu yetkililere yaz", function() TicketGUI:getSingleton():open() end},
+	{"destek", "Destek talebi", "Sorunu yetkililere yaz", function() Destek.ac() end},
 	{"basarim", "Başarımlar", "Kazandıkların ve kalanlar", function() AchievementGUI:getSingleton():open() end},
 	{"uyari", "Uyarılarım", "Yönetimden aldığın uyarılar", function() WarnManagement:new(localPlayer:getName()) end},
 	{"esya", "Yere koyduğun eşyalar", "Dünyada duran eşyalarının listesi", function() triggerServerEvent("requestWorldItemListOfOwner", localPlayer, localPlayer:getPrivateSync("Id"), "player") end},

@@ -176,12 +176,8 @@ function KeyBinds:selfMenu()
 		FactionGUI:getSingleton():close()
 	elseif GroupGUI:getSingleton():isVisible() then
 		GroupGUI:getSingleton():close()
-	elseif TicketGUI:getSingleton():isVisible() then
-		TicketGUI:getSingleton():close()
 	elseif AdminGUI:getSingleton():isVisible() then
 		AdminGUI:getSingleton():close()
-	elseif MigratorPanel:getSingleton():isVisible() then
-		MigratorPanel:getSingleton():close()
 	elseif KeyBindings:getSingleton():isVisible() then
 		KeyBindings:getSingleton():close()
 	]]

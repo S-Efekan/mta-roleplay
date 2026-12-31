@@ -111,9 +111,9 @@
 .sartl small{display:block;color:var(--soluk);font-size:1.75rem}
 
 /* Form alanı */
-#arayuz .al{display:grid;grid-template-columns:20rem 1fr;align-items:center;width:100%;min-height:6rem;padding:0 1.8rem;border-radius:.6rem;gap:2rem}
+#arayuz .al{display:grid;grid-template-columns:20rem 1fr;align-items:center;width:100%;min-height:6rem;padding:.9rem 1.8rem;border-radius:.6rem;gap:2rem}
 #arayuz .al>span:first-child{color:var(--soluk)}
-#arayuz .al>span:last-child{font-weight:600;font-size:2.2rem;display:flex;justify-content:flex-end;align-items:center;gap:1.4rem;min-height:3rem}
+#arayuz .al>span:last-child{overflow-wrap:anywhere;text-align:right;font-weight:600;font-size:2.2rem;display:flex;justify-content:flex-end;align-items:center;gap:1.4rem;min-height:3rem}
 #arayuz .al.sec{background:var(--sec);color:var(--secyazi)}
 #arayuz .al.sec>span:first-child{color:var(--secsoluk)}
 #arayuz .al .ok{color:var(--secsoluk);width:1.4rem;height:1.4rem}

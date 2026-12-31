@@ -225,9 +225,9 @@ function Core:afterLogin()
 	addCommandHandler("self", function() KeyBinds:getSingleton():selfMenu() end)
 	addCommandHandler("fraktion", function() if localPlayer:getFaction() then FactionGUI:getSingleton():open() end end)
 	addCommandHandler("unternehmen", function() if localPlayer:getCompany() then CompanyGUI:getSingleton():open() end end)
-	addCommandHandler("report", function() TicketGUI:getSingleton():open() end)
-	addCommandHandler("tickets", function() TicketGUI:getSingleton():open() end)
-	addCommandHandler("bug", function() TicketGUI:getSingleton():open() end)
+	addCommandHandler("report", function() Destek.ac() end)
+	addCommandHandler("tickets", function() Destek.ac() end)
+	addCommandHandler("bug", function() Destek.ac() end)
 	--addCommandHandler("paintjob", function() PaintjobPreviewGUI:getSingleton():open() end)
 
 	for index, object in pairs(getElementsByType("object")) do -- Make ATM´s unbreakable

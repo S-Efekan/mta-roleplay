@@ -432,7 +432,7 @@ end
 
 function SelfGUI:TicketButton_Click()
 	self:close()
-	TicketGUI:getSingleton():open()
+	Destek.ac()
 end
 
 function SelfGUI:AdminButton_Click()
