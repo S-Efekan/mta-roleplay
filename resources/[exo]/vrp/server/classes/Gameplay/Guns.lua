@@ -199,10 +199,14 @@ function Guns:Event_OnWasted(totalAmmo, killer, weapon, bodypart)
 		local inv = source:getInventory()
 		-- TAKE THE MONEY BRUHH
 
-		local money = source.m_SpawnedDead == 0 and math.floor(source:getMoney()*0.25) or 0
+		local money = source.m_SpawnedDead == 0 and math.floor(source:getMoney()*DEATH_MONEY_LOSS) or 0
 		if money > 0 then
 			source:transferMoney(self.m_BankAccountServerCorpse, money, "beim Tod verloren", "Player", "Corpse")
 			source.m_DeathMoneyDrop = money
+		end
+		local blackMoney = source.m_SpawnedDead == 0 and math.floor(source:getBlackMoney()*DEATH_MONEY_LOSS) or 0
+		if blackMoney > 0 and source:takeBlackMoney(blackMoney, "Ölünce düştü") then
+			source.m_DeathBlackMoneyDrop = blackMoney
 		end
 
 		if bodypart == 9 and (weapon == 24 or weapon == 25 or weapon == 26 or weapon ==27 or weapon == 33 or weapon == 34) then

@@ -87,6 +87,8 @@ function DatabasePlayer:load(sync)
 		self:updateAchievements({[0] = false}) -- Dummy element, otherwise the JSON string is built wrong
 	end
 
+	self:loadEconomy(sync)
+
 	self.m_SavedPosition = Vector3(row.PosX, row.PosY, row.PosZ)
 	self.m_SavedInterior = row.Interior
 	self.m_SavedDimension = row.Dimension
@@ -186,6 +188,7 @@ function DatabasePlayer:save()
 	end
 	if self.m_LoggedIn then
 		self:saveStatistics()
+		self:saveEconomy()
 
 		if self.m_BankAccount then
 			self.m_BankAccount:save()
