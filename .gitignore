@@ -1,0 +1,7 @@
+config.ini
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+resources/\[exo\]/vrp/vrp.data
+resources/\[exo\]/vrp/vrp.list
