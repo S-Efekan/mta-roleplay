@@ -153,7 +153,7 @@ function DeathmatchLobby:addPlayer(player)
 	self:respawnPlayer(player)
 	player.deathmatchLobby = self
 	player:setTakeWeaponsOnLogin(true)
-	self:sendShortMessage(player:getName().." ist beigetreten!")
+	self:sendShortMessage(player:getName().." katıldı!")
 	
 	addEventHandler("onElementDimensionChange", player, self.m_DimOrIntChangeBind)
 	addEventHandler("onElementInteriorChange", player, self.m_DimOrIntChangeBind)
@@ -234,7 +234,7 @@ function DeathmatchLobby:removePlayer(player, isServerStop)
 		toggleAllControls(player, true)
 
 		if not isServerStop then
-			self:sendShortMessage(player:getName().." hat die Lobby verlassen!")
+			self:sendShortMessage(player:getName().." odadan çıktı!")
 			player:sendShortMessage(_("Du hast die Lobby verlassen!", player), "Deathmatch-Lobby", {255, 125, 0})
 		end
 	end

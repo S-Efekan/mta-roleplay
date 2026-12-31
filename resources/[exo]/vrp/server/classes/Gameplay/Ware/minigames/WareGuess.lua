@@ -86,7 +86,7 @@ function WareGuess:onChat(player, text, type)
 		return
 	end
 	self.m_Numbers[player] = tonumber(text)
-	outputChatBox("#ffffffDeine Antwort: "..tonumber(text).." #00ff00Richtig ist "..self.m_RightAnswer.."!", player, 0, 255, 0, true)
+	outputChatBox("#ffffffCevabın: "..tonumber(text).." #00ff00Doğrusu: "..self.m_RightAnswer.."!", player, 0, 255, 0, true)
 	return true
 end
 

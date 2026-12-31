@@ -225,7 +225,7 @@ function GroupManager:Event_Create(name, type)
 		group:addPlayer(client, GroupRank.Leader)
 		client:transferMoney(self.m_BankAccountServer, GROUP_CREATE_COSTS, "Firmen/Gang Gründung", "Group", "Creation")
 		client:sendSuccess(_("Herzlichen Glückwunsch! Du bist nun Leiter der %s %s", client, type, name))
-		group:addLog(client, "Gang/Firma", "hat die "..type.." "..name.." erstellt!")
+		group:addLog(client, "Gang/Firma", name.." grubunu kurdu ("..type..")!")
 		self:sendInfosToClient(client)
 
 		self:addActiveGroup(group)
@@ -243,7 +243,7 @@ function GroupManager:Event_Quit()
 		return
 	end
 	group:sendMessage(_("%s hat soeben eure %s verlassen!", client, getPlayerName(client), group:getType()))
-	group:addLog(client, "Gang/Firma", "hat die "..group:getType().." verlassen!")
+	group:addLog(client, "Gang/Firma", "ayrıldı ("..group:getType()..")!")
 	group:removePlayer(client)
 
 	if #group:getOnlinePlayers() == 0 then
@@ -292,9 +292,9 @@ function GroupManager:Event_Delete()
 
 		group:transferMoney({"player", playerId, true}, amount, "Gang/Firmen Auflösung", "Group", "Delete")
 	end
-	group:addLog(client, "Gang/Firma", "hat die "..group:getType().." gelöscht!")
+	group:addLog(client, "Gang/Firma", "grubu sildi ("..group:getType()..")!")
 
-	client:sendShortMessage(_("Deine "..group:getType().." wurde soeben gelöscht", client))
+	client:sendShortMessage(_("Grubun az önce silindi ("..group:getType()..")", client))
 
 	self:removeActiveGroup(group)
 	group:purge()
@@ -312,7 +312,7 @@ function GroupManager:Event_Deposit(amount)
 	end
 
 	client:transferMoney(group, amount, "Firmen/Gang Einzahlung", "Group", "Deposit")
-	group:addLog(client, "Kasse", "hat "..toMoneyString(amount).." in die Kasse gelegt!")
+	group:addLog(client, "Kasse", toMoneyString(amount).." kasaya koydu!")
 	self:sendInfosToClient(client)
 	self:sendMoneyToClient(client)
 end
@@ -334,7 +334,7 @@ function GroupManager:Event_Withdraw(amount)
 	end
 
 	group:transferMoney(client, amount, "Firmen/Gang Auszahlung", "Group", "Deposit")
-	group:addLog(client, "Kasse", "hat "..toMoneyString(amount).." aus der Kasse genommen!")
+	group:addLog(client, "Kasse", toMoneyString(amount).." kasadan aldı!")
 
 	self:sendInfosToClient(client)
 	self:sendMoneyToClient(client)
@@ -359,7 +359,7 @@ function GroupManager:Event_AddPlayer(player)
 	if not group:isPlayerMember(player) then
 		if not group:hasInvitation(player) then
 			group:invitePlayer(player)
-			group:addLog(client, "Gang/Firma", "hat den Spieler "..player:getName().." in die "..group:getType().." eingeladen!")
+			group:addLog(client, "Gang/Firma", player:getName().." adlı oyuncuyu davet etti ("..group:getType()..")!")
 		else
 			client:sendError(_("Dieser Benutzer hat bereits eine Einladung!", client))
 		end
@@ -392,7 +392,7 @@ function GroupManager:Event_DeleteMember(playerId)
 	end
 
 	group:removePlayer(playerId)
-	group:addLog(client, "Gang/Firma", "hat den Spieler "..Account.getNameFromId(playerId).." aus der "..group:getType().." geworfen!")
+	group:addLog(client, "Gang/Firma", Account.getNameFromId(playerId).." adlı oyuncuyu attı ("..group:getType()..")!")
 
 	self:sendInfosToClient(client)
 end
@@ -409,7 +409,7 @@ function GroupManager:Event_InvitationAccept(groupId)
 			group:addPlayer(client)
 			group:removeInvitation(client)
 			group:sendMessage(_("%s ist soeben der %s beigetreten!", client, getPlayerName(client), group:getType()),200,200,200)
-			group:addLog(client, "Gang/Firma", "ist der "..group:getType().." beigetreten!")
+			group:addLog(client, "Gang/Firma", "katıldı ("..group:getType()..")!")
 			self:sendInfosToClient(client)
 		else
 			client:sendError(_("Du bist bereits in einer Firma/Gang!", client))
@@ -461,7 +461,7 @@ function GroupManager:Event_RankUp(playerId)
 	if group:getPlayerRank(playerId) < GroupRank.Leader then
 		if group:getPlayerRank(playerId) < group:getPlayerRank(client:getId()) then
 			group:setPlayerRank(playerId, group:getPlayerRank(playerId) + 1)
-			group:addLog(client, "Gang/Firma", "hat den Spieler "..Account.getNameFromId(playerId).." auf Rang "..group:getPlayerRank(playerId).." befördert!")
+			group:addLog(client, "Gang/Firma", Account.getNameFromId(playerId).." adlı oyuncuyu "..group:getPlayerRank(playerId)..". rütbeye yükseltti!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
 				player:sendShortMessage(_("Du wurdest von %s auf Rang %d befördert!", player, client:getName(), group:getPlayerRank(playerId)), group:getName())
@@ -505,7 +505,7 @@ function GroupManager:Event_RankDown(playerId)
 	if group:getPlayerRank(playerId)-1 >= GroupRank.Normal then
 		if group:getPlayerRank(client:getId()) == GroupRank.Leader or group:getPlayerRank(playerId) < group:getPlayerRank(client:getId()) then
 			group:setPlayerRank(playerId, group:getPlayerRank(playerId) - 1)
-			group:addLog(client, "Gang/Firma", "hat den Spieler "..Account.getNameFromId(playerId).." auf Rang "..group:getPlayerRank(playerId).." degradiert!")
+			group:addLog(client, "Gang/Firma", Account.getNameFromId(playerId).." adlı oyuncuyu "..group:getPlayerRank(playerId)..". rütbeye düşürdü!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
 				player:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, client:getName(), group:getPlayerRank(playerId)), group:getName())
@@ -572,7 +572,7 @@ function GroupManager:Event_ChangeName(name)
 	if group:setName(name) then
 		client:transferMoney(self.m_BankAccountServer, GROUP_RENAME_COSTS, "Firmen/Gang Änderung", "Group", "Rename")
 		client:sendSuccess(_("Deine %s heißt nun\n%s!", client, group:getType(), group:getName()))
-		group:addLog(client, "Gang/Firma", "hat die "..group:getType().." in "..group:getName().." umbenannt!")
+		group:addLog(client, "Gang/Firma", "grubun adını değiştirdi, yeni ad: "..group:getName())
 
 		self:sendInfosToClient(client)
 	else
@@ -611,7 +611,7 @@ function GroupManager:Event_SaveRank(rank,name,loan)
 
 		group:saveRankSettings()
 		client:sendInfo(_("Die Einstellungen für Rang "..rank.." wurden gespeichert!", client))
-		group:addLog(client, "Gang/Firma", "hat die Einstellungen für Rang "..rank.." geändert!")
+		group:addLog(client, "Gang/Firma", rank..". rütbenin ayarlarını değiştirdi!")
 		group:updateRankNameSync()
 		self:sendInfosToClient(client)
 	end
@@ -627,7 +627,7 @@ function GroupManager:Event_ConvertVehicle(veh)
 						local status, newVeh = GroupVehicle.convertVehicle(veh, group)
 						if status then
 							client:sendInfo(_("Das Fahrzeug ist nun im Besitz der Firma/Gang!", client))
-							group:addLog(client, "Fahrzeuge", "hat das Fahrzeug "..newVeh.getNameFromModel(newVeh:getModel()).." hinzugefügt!")
+							group:addLog(client, "Fahrzeuge", newVeh.getNameFromModel(newVeh:getModel()).." aracını ekledi!")
 							group.m_VehiclesSpawned = true
 							self:sendInfosToClient(client)
 						else
@@ -683,7 +683,7 @@ function GroupManager:Event_RemoveVehicle(veh)
 		local status, newVeh = PermanentVehicle.convertVehicle(veh, client, group)
 		if status then
 			client:sendInfo(_("Das Fahrzeug ist nun in deinem Besitz!", client))
-			group:addLog(client, "Fahrzeuge", "hat das Fahrzeug "..newVeh.getNameFromModel(newVeh:getModel()).." entfernt!")
+			group:addLog(client, "Fahrzeuge", newVeh.getNameFromModel(newVeh:getModel()).." aracını çıkardı!")
 			self:sendInfosToClient(client)
 		else
 			client:sendError(_("Das Fahrzeug ist in Benutzung oder dein Maximaler Fahrzeug-Slot ist erreicht!", client))
@@ -725,7 +725,7 @@ function GroupManager:Event_SetVehicleForSale(amount)
 		if getVehicleEngineState(source) then
 			source:setEngineState(false)
 		end
-		group:addLog(client, "Fahrzeugverkauf", "hat das Fahrzeug "..source.getNameFromModel(source:getModel()).." um "..amount.." angeboten!")
+		group:addLog(client, "Fahrzeugverkauf", source.getNameFromModel(source:getModel()).." aracını "..amount.."$ fiyatla satışa çıkardı!")
 		client:sendInfo(_("Du hast das Fahrzeug für %d$ angeboten!", client, amount))
 		source:setForSale(true, tonumber(amount))
 	end
@@ -772,7 +772,7 @@ function GroupManager:Event_SetVehicleForRent(amount)
 		if getVehicleEngineState(source) then
 			source:setEngineState(false)
 		end
-		group:addLog(client, "Fahrzeugverleih", "hat das Fahrzeug "..source.getNameFromModel(source:getModel()).." für "..amount.."$ pro Stunde zum Mieten angeboten!")
+		group:addLog(client, "Fahrzeugverleih", source.getNameFromModel(source:getModel()).." aracını saatlik "..amount.."$ ücretle kiraya çıkardı!")
 		client:sendInfo(_("Du hast das Fahrzeug für %d$ pro Stunde angeboten!", client, amount))
 		source:setForRent(true, tonumber(amount))
 	end
@@ -833,7 +833,7 @@ function GroupManager:Event_ChangeType()
 	local newType = oldType == "Firma" and "Gang" or "Firma"
 	group:transferMoney(self.m_BankAccountServer, 20000, "Typ Änderung", "Group", "TypeChange")
 	group:setType(newType)
-	group:addLog(client, "Gang/Firma", "hat die "..oldType.." in eine "..newType.." umgewandelt!")
+	group:addLog(client, "Gang/Firma", "grup türünü değiştirdi: "..oldType..", yeni: "..newType)
 	group:sendShortMessage(_("%s hat deine %s in eine %s umgewandelt!", client, client:getName(), oldType, newType))
 	self:sendInfosToClient(client)
 

@@ -410,7 +410,7 @@ function ItemEntrance:Event_onNearbyCommand( source, cmd)
 			else 
 				house = "Keins"
 			end
-			outputChatBox(" #ID "..obj:getObject().Id.." Model: "..obj:getObject():getModel().." Haus-ID: "..house.." Distanz: "..dist , source, 244, 182, 66)
+			outputChatBox(" #ID "..obj:getObject().Id.." Model: "..obj:getObject():getModel().." Ev ID: "..house.." Distanz: "..dist , source, 244, 182, 66)
 		end
 	end
 	if count == 0 then outputChatBox(" Keine in der Nähe",  source, 244, 182, 66) end

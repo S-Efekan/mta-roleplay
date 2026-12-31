@@ -153,7 +153,7 @@ function GangwarPickGUI:writeMessage()
                     end
                 end
             else 
-                text = text .. "\n • Keiner eingeteilt! (Alle machen mit)"
+                text = text .. "\n • Kimse seçilmedi! (Herkes katılır)"
             end
         end
         self.m_PickMessage:setText(_("%s", text))

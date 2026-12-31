@@ -406,7 +406,7 @@ function FactionEvil:Event_SuccessRaid(target)
 	local money = target:getMoney()
 	if money > 750 then money = 750 end
 	if money > 0 then
-		client:meChat(true,"überfällt "..target:getName().." erfolgreich!")
+		client:meChat(true,target:getName().." adlı kişiyi soyuyor!")
 		target:meChat(true, _("wurde erfolgreich von %s überfallen!", target, client:getName()))
 		target:transferMoney(client, money, "Überfall", "Faction", "Robbery")
 		client:triggerEvent("CountdownStop", "Überfallen in", 15)

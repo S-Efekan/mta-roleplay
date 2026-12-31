@@ -247,7 +247,7 @@ function SkribbleGUI:updateInfos(state, players, currentDrawing, currentRound, r
 end
 
 function SkribbleGUI:updateGuessingWordLabel()
-	local wordLength = self.m_GuessingWord.Word:len()
+	local wordLength = utfLen(self.m_GuessingWord.Word)
 
 	if table.size(self.m_Hints) == 0 then
 		self.m_GuessingWordLabel:setText(("_ "):rep(wordLength))

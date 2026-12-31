@@ -120,7 +120,7 @@ function CompanyManager:Event_companyDeposit(amount)
     if not amount then return end
 
 	if client:transferMoney(company, amount, "Unternehmen-Einlage", "Company", "Deposit") then
-		company:addLog(client, "Kasse", "hat "..toMoneyString(amount).." in die Kasse gelegt!")
+		company:addLog(client, "Kasse", toMoneyString(amount).." kasaya koydu!")
 		self:sendInfosToClient(client)
 		company:refreshBankAccountGUI(client)
 	else
@@ -140,7 +140,7 @@ function CompanyManager:Event_companyWithdraw(amount)
 	end
 
 	if company:transferMoney(client, amount, "Unternehmen-Auslage", "Company", "Withdraw") then
-		company:addLog(client, "Kasse", "hat "..toMoneyString(amount).." aus der Kasse genommen!")
+		company:addLog(client, "Kasse", toMoneyString(amount).." kasadan aldı!")
 		self:sendInfosToClient(client)
 		company:refreshBankAccountGUI(client)
 	else
@@ -167,7 +167,7 @@ function CompanyManager:Event_companyAddPlayer(player)
 	if not company:isPlayerMember(player) then
 		if not company:hasInvitation(player) then
 			company:invitePlayer(player)
-            company:addLog(client, "Unternehmen", "hat den Spieler "..player:getName().." in das Unternehmen eingeladen!")
+            company:addLog(client, "Unternehmen", player:getName().." adlı oyuncuyu şirkete davet etti!")
 		else
 			client:sendError(_("Dieser Benutzer hat bereits eine Einladung!", client))
 		end
@@ -209,7 +209,7 @@ function CompanyManager:Event_companyDeleteMember(playerId, reasonInternaly, rea
 
 	company:removePlayer(playerId)
 
-    company:addLog(client, "Unternehmen", "hat den Spieler "..Account.getNameFromId(playerId).." aus dem Unternehmen geworfen!")
+    company:addLog(client, "Unternehmen", Account.getNameFromId(playerId).." adlı oyuncuyu şirketten attı!")
 
 	self:sendInfosToClient(client)
 	Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(playerId)
@@ -295,7 +295,7 @@ function CompanyManager:Event_companyRankUp(playerId, leaderSwitch)
 
 			company:setPlayerRank(playerId, company:getPlayerRank(playerId) + 1)
 			HistoryPlayer:getSingleton():setHighestRank(playerId, company:getPlayerRank(playerId), company.m_Id, "company")
-			company:addLog(client, "Unternehmen", "hat den Spieler "..Account.getNameFromId(playerId).." auf Rang "..company:getPlayerRank(playerId).." befördert!")
+			company:addLog(client, "Unternehmen", Account.getNameFromId(playerId).." adlı oyuncuyu "..company:getPlayerRank(playerId)..". rütbeye yükseltti!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
 				player:sendShortMessage(_("Du wurdest von %s auf Rang %d befördert!", player, client:getName(), company:getPlayerRank(playerId)), company:getName())
@@ -342,7 +342,7 @@ function CompanyManager:Event_companyRankDown(playerId)
 		if company:getPlayerRank(playerId) <= company:getPlayerRank(client) then
 			HistoryPlayer:getSingleton():setHighestRank(playerId, company:getPlayerRank(playerId), company.m_Id, "company")
 			company:setPlayerRank(playerId, company:getPlayerRank(playerId) - 1)
-			company:addLog(client, "Unternehmen", "hat den Spieler "..Account.getNameFromId(playerId).." auf Rang "..company:getPlayerRank(playerId).." degradiert!")
+			company:addLog(client, "Unternehmen", Account.getNameFromId(playerId).." adlı oyuncuyu "..company:getPlayerRank(playerId)..". rütbeye düşürdü!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
 				player:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, client:getName(), company:getPlayerRank(playerId), company:getName()))
@@ -363,7 +363,7 @@ function CompanyManager:switchLeaders(oldLeader, newLeader)
 			local company = oldLeader:getCompany()
 			
 			company:setPlayerRank(oldLeader, company:getPlayerRank(oldLeader) - 1)
-			company:addLog(newLeader, "Unternehmen", "hat den Spieler "..oldLeader:getName().." auf Rang "..company:getPlayerRank(oldLeader).." degradiert!")
+			company:addLog(newLeader, "Unternehmen", oldLeader:getName().." adlı oyuncuyu "..company:getPlayerRank(oldLeader)..". rütbeye düşürdü!")
 
 			if isElement(oldLeader) then
 				oldLeader:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, Account.getNameFromId(newLeader), company:getPlayerRank(oldLeader)), company:getName())
@@ -411,7 +411,7 @@ function CompanyManager:Event_companySaveRank(rank,loan)
 					company:setRankLoan(rank,loan)
 					company:save()
 					client:sendInfo(_("Die Einstellungen für Rang %d wurden gespeichert!", client, rank))
-					company:addLog(client, "Unternehmen", "hat die Einstellungen für Rang "..rank.." geändert!")
+					company:addLog(client, "Unternehmen", rank..". rütbenin ayarlarını değiştirdi!")
 				else
 					client:sendError(_("Du kannst das Gehalt von dem Rang nicht verändern!", client))
 				end
