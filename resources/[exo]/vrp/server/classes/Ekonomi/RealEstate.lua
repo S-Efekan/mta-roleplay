@@ -13,8 +13,10 @@ function RealEstate:constructor()
 	self.m_Referrals = {}	-- [oyuncu id] = {house, realtor, time}
 	self.m_RentPaid = {}
 	for _, row in ipairs(sql:queryFetch("SELECT * FROM ??_plots", sql:getPrefix())) do
-		if PLOTS[row.Id] then self:createPlot(row.Id, row.OwnerId, row.Wood, fromJSON(row.Friends)) end
+		if PLOTS[row.Id] then self:createPlot(row.Id, row.OwnerId, row.Wood, fromJSON(row.Friends), row.Base) end
 	end
+
+	self:loadListings()
 
 	Building:getSingleton():addArea("plot", function(id)
 		local plot, position = self.m_Plots[id], PLOTS[id]
@@ -37,10 +39,12 @@ end
 
 -- Arsa ---------------------------------------------------------------------------
 
-function RealEstate:createPlot(id, ownerId, wood, friends)
-	local plot = {Id = id, OwnerId = ownerId, Wood = wood, Friends = friends}
+function RealEstate:createPlot(id, ownerId, wood, friends, base)
+	local plot = {Id = id, OwnerId = ownerId, Wood = wood, Friends = friends, Base = base or nil}
 	plot.save = function()
 		sql:queryExec("INSERT INTO ??_plots (Id, OwnerId, Wood, Friends) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE OwnerId = VALUES(OwnerId), Wood = VALUES(Wood), Friends = VALUES(Friends)", sql:getPrefix(), id, plot.OwnerId, plot.Wood, toJSON(plot.Friends, true))
+		if plot.Base then sql:queryExec("UPDATE ??_plots SET Base = ? WHERE Id = ?", sql:getPrefix(), plot.Base, id)
+		else sql:queryExec("UPDATE ??_plots SET Base = NULL WHERE Id = ?", sql:getPrefix(), id) end
 	end
 	self.m_Plots[id] = plot
 	return plot
@@ -72,6 +76,7 @@ function RealEstate:buyPlot(player, id)
 end
 
 function RealEstate:clearPlot(id)
+	self:removeListing("plot", id)
 	self:emptyPlotHouse(id)
 	Building:getSingleton():removeAll("plotHouse", id)
 	Building:getSingleton():removeAll("plot", id)
@@ -108,6 +113,15 @@ function RealEstate:onPlotObject(player, object)
 	local plot = self.m_Plots[object.m_Build.owner]
 	if not plot or player.vehicle and not object.m_Build.part.gate then return end
 	if not self:canEnterPlot(player, plot) then player:sendError("Kilitli.") return end
+	if object.m_Build.part.door then
+		-- Menteşesinden 90 derece açılır, yeniden tıklanınca kapanır.
+		if (object.m_DoorTime or 0) > getTickCount() then return end
+		object.m_DoorTime = getTickCount() + 700
+		object.m_DoorOpen = not object.m_DoorOpen
+		local position = object:getPosition()
+		moveObject(object, 600, position.x, position.y, position.z, 0, 0, object.m_DoorOpen and 90 or -90)
+		return
+	end
 	if object.m_Build.part.gate then
 		-- Kapı yere iner, dört saniye sonra geri çıkar.
 		if object.m_GateTimer then return end
@@ -181,6 +195,7 @@ function RealEstate:open(player, tab)
 	ScreenManager:getSingleton():open(player, "liste", {ad = "emlak", yer = "orta", baslik = "Emlak bürosu", sekme = tab, sekmeler = {
 		{ad = "Arsalar", satirlar = plots, tuslar = {{k = "Enter", e = "Seç", is = "sec"}}},
 		{ad = "Satılık evler", satirlar = houses, tuslar = {{k = "Enter", e = "Yol göster", is = "sec"}}, bos = "Satılık ev yok."},
+		{ad = "İş yerleri", satirlar = self:getListingRows(player), tuslar = {{k = "Enter", e = "Seç", is = "sec"}}, bos = "Satılık iş yeri yok."},
 		{ad = "Emlakçılık", satirlar = work, tuslar = {{k = "Enter", e = "Seç", is = "sec"}}, bos = "Müşteri almak için emlakçı lisansı gerekiyor."}}},
 		function(player, action, data)
 			if action == "sec" and ServiceNPC.isNear(player, self.m_Npc) then self:onSelect(player, tostring(data.id)) end
@@ -219,9 +234,11 @@ function RealEstate:onSelect(player, id)
 		self:open(player)
 	elseif kind == "is" then
 		self:startClient(player, player.m_RealtorOffers and player.m_RealtorOffers.list[number])
+	elseif number and #kind >= 4 and table.find({"sat", "geri", "ilan", "yer"}, kind:sub(1, -2)) then
+		self:onListingSelect(player, kind, number)
 	elseif kind == "birak" then
 		self:endClient(player)
-		self:open(player, 3)
+		self:open(player, 4)
 	end
 end
 

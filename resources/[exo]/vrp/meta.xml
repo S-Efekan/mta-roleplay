@@ -628,6 +628,7 @@
 	<script src="server/migrations/Migration_20261231_1720_lokantalar.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1730_insa.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1740_isletmeler.lua" type="server"/>
+	<script src="server/migrations/Migration_20261231_1750_ev_parcalari.lua" type="server"/>
 	<script src="server/classes/Ekonomi/PlayerEconomy.lua" type="server"/>
 	<script src="server/classes/Ekonomi/ScreenManager.lua" type="server"/>
 	<script src="server/classes/Ekonomi/JobMinigame.lua" type="server"/>
@@ -641,6 +642,8 @@
 	<script src="server/classes/Ekonomi/Building.lua" type="server"/>
 	<script src="server/classes/Ekonomi/RealEstate.lua" type="server"/>
 	<script src="server/classes/Ekonomi/Mastery.lua" type="server"/>
+	<script src="server/classes/Ekonomi/MasteryOps.lua" type="server"/>
+	<script src="server/classes/Ekonomi/Listings.lua" type="server"/>
 	<script src="server/classes/Jobs/JobTaxi.lua" type="server"/>
 	<script src="server/classes/Jobs/JobHunter.lua" type="server"/>
 	<script src="client/classes/Ekonomi/ScreenManager.lua" type="client"/>
@@ -1602,6 +1605,9 @@
 	<script src="client/classes/Ekonomi/BusinessPage.lua" type="client"/>
 	<script src="client/classes/Jobs/JobTaxi.lua" type="client"/>
 	<script src="client/classes/Jobs/JobHunter.lua" type="client"/>
+	<file src="files/models/yapi/*.dff"/>
+	<file src="files/models/yapi/*.col"/>
+	<file src="files/models/yapi/yapi.txd"/>
 	<!-- /Ekonomi ve legal meslekler (istemci) -->
 	<!-- Devlet: polis, jandarma, sağlık, hapis -->
 	<script src="server/constants/devletNoktalar.lua" type="server"/>

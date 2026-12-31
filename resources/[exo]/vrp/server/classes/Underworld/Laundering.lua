@@ -28,7 +28,7 @@ end
 function Laundering:getFrontLimit(player)
 	if not RestaurantManager or not RestaurantManager.getDailyTurnover then return end
 	local turnover = RestaurantManager:getSingleton():getDailyTurnover(player)
-	if not turnover then return end
+	if not turnover or (turnover <= 0 and #RestaurantManager:getSingleton():getOwned(player:getId()) == 0) then return end
 	return math.max(0, math.floor(turnover * LAUNDER_FRONT_SHARE) - Illegal.dailyCount(player, "paravan"))
 end
 

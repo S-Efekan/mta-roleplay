@@ -364,9 +364,155 @@ EkonomiTest.add("usta işletmesi", function()
 	PlayerEconomy.workDone(boss, "taksi", 9000)
 	check("sözleşme günde bir", business.till == till)
 	check("ekranlar", pcall(mastery.open, mastery, boss) and pcall(mastery.openFounding, mastery, worker) and pcall(mastery.open, mastery, worker))
+	-- Özel iş: 17.000 $ ekip kazancı en çok 8 hak biriktirir
+	check("iş hakkı birikti", business.tokens == 8)
+	local ok = mastery:startOp(boss, business)
+	check("tek taksi, ikinci iş yok", ok and not mastery:startOp(boss, business) and business.tokens == 7)
+	till = business.till
+	business.jobs[1] = 0
+	mastery:minute()
+	check("durak taksisi döndü", #business.jobs == 0 and business.till >= till + 300 and business.till <= till + 700)
+	check("ikinci taksi", mastery:buyUnit(boss, business) and business.units == 2 and mastery:getRefund(business) == math.floor(business.till) + 44000)
+	mastery:save(business)
+	local saved = fromJSON(sql:queryFetchSingle("SELECT Data FROM ??_master_business WHERE OwnerId = 900009", sql:getPrefix()).Data)
+	check("özel işler kaydedildi", saved.ops.units == 2 and saved.ops.tokens == 7)
+	check("özel iş ekranı", pcall(mastery.openOps, mastery, boss, business))
 	business.lastWork = 0
 	mastery:hourly()
 	check("14 gün boş kalınca kapandı", not mastery.m_Businesses[900009] and not mastery.m_Workers[900010])
+end)
+
+EkonomiTest.add("işletmelerin özel işleri", function()
+	local mastery, manager, estate = Mastery:getSingleton(), RestaurantManager:getSingleton(), RealEstate:getSingleton()
+	for _, id in ipairs{900020, 900021, 900022} do if mastery.m_Businesses[id] then mastery:close(mastery.m_Businesses[id]) end end
+	local bank, now = BankServer.get("server.bank"), getRealTime().timestamp
+	local function boss(id, job)
+		local p = EkonomiTest.player(id)
+		bank:transferMoney({p, true}, 200000, "deneme", "x", "y")
+		p.m_JobXP = {[job] = 3600}
+		return p, mastery:found(p, job)
+	end
+	local names = {}
+	for job, op in pairs(MASTER_OPS) do
+		local value = 0
+		for good, range in pairs(op.goods or {}) do value = value + (range[1] + range[2]) / 2 * MARKET_GOODS[good].base * MARKET_SELL_RATIO * (1 - MASTER_SALE_FREIGHT) end
+		if op.pay then value = (op.pay[1] + op.pay[2]) / 2 * (op.chance or 100) / 100 end
+		if value - op.cost < 150 or value - op.cost > 500 then table.insert(names, ("%s %d"):format(job, value - op.cost)) end
+	end
+	check("iş başına net 150-500 $ " .. table.concat(names, ", "), #names == 0)
+
+	local sailor, fleet = boss(900020, "balikci")
+	fleet.tokens = 3
+	check("tekne açıldı", mastery:startOp(sailor, fleet) and isElement(mastery.m_Scenes.balikci[1]))
+	fleet.jobs[1] = 0
+	mastery:minute()
+	check("balık depoda, tekne kalktı", fleet.goods.balik >= 15 and fleet.goods.balik <= 35 and not isElement(mastery.m_Scenes.balikci[1]))
+	-- Sözleşme: lokantanın siparişi depodan karşılanır
+	local shop
+	for id, other in pairs(ShopManager.Map) do if RESTAURANT_SHOP_TYPES[other.m_RestaurantType or 0] and not RESTAURANT_EXCLUDED[id] and not manager:getFromShop(other) then shop = other break end end
+	local cook = EkonomiTest.player(900023)
+	bank:transferMoney({cook, true}, 200000, "deneme", "x", "y")
+	local r = manager:buy(cook, shop)
+	cook:transferBankMoney(r:getTill(), 5000, "deneme", "x", "y")
+	r.m_Standing = {balik = {amount = 10, price = 35}}
+	manager:placeOrders(r)
+	local stock, till = fleet.goods.balik, fleet.till
+	fleet.supply = true
+	mastery:supplyRestaurants(fleet)
+	check("lokantaya 10 balık", r:getStock("balik") == 10 and fleet.goods.balik == stock - 10 and fleet.till == till + 350 and r:getTill():getMoney() == 4650)
+	till = fleet.till
+	local price = mastery:sellGoods(sailor, fleet, "balik", "lv")
+	check("hale toplu satış", price > 0 and fleet.till == till + price and fleet.goods.balik == 0)
+	fleet.goods.balik = 299
+	fleet.jobs[1] = 0
+	mastery:minute()
+	check("depo 300'de dolar", fleet.goods.balik == 300)
+
+	-- Pizzacının kuryesi sahibin lokantasından satar
+	local pizza = {owner = cook:getId(), job = "pizza"}
+	till = r:getTill():getMoney()
+	local bill = mastery:deliverFromRestaurant(pizza)
+	check("kurye lokantadan sattı", bill and bill > 0 and r:getTill():getMoney() == till + math.floor(bill * (1 - JOB_INCOME_TAX)) and r:getDailyTurnover() == bill)
+	check("paravan sınırı gerçek cirodan", Laundering:getSingleton():getFrontLimit(cook) == math.floor(bill * LAUNDER_FRONT_SHARE) and not Laundering:getSingleton():getFrontLimit(sailor))
+
+	-- Kereste fabrikası arsa inşaatına satar
+	local _, mill = boss(900021, "oduncu")
+	mill.goods.kereste, till = 50, mill.till
+	check("fabrikadan kereste", mastery:getAvailable("kereste", 20) == 20 and mastery:takeGoods("kereste", 20, 480) and mill.goods.kereste == 30 and math.floor(mill.till - till + 0.5) == 480)
+	mastery:close(mill)
+
+	-- Uzun dönem taşıma
+	local driver, freight = boss(900021, "kamyoncu")
+	check("taşıma alındı", mastery:startLong(driver, freight) and not mastery:startLong(driver, freight))
+	for i = 1, 15 do PlayerEconomy.workDone(driver, "kamyoncu", 10) end
+	check("15 sefer: ödül ve teminat", not freight.long and freight.till == 6000)
+	mastery:startLong(driver, freight)
+	freight.long[2] = 0
+	mastery:minute()
+	check("süresi geçen taşıma", not freight.long and freight.till == 6000)
+	mastery:close(freight)
+
+	-- Emlak ofisi portföyünden iş yeri satışı
+	local agent, office = boss(900022, "emlakci")
+	check("danışman sınırı 3", mastery:getWorkerLimit(office) == 3)
+	estate:addListing("restaurant", shop:getId(), 50000, agent:getId())
+	local buyer = EkonomiTest.player(900024)
+	bank:transferMoney({buyer, true}, 200000, "deneme", "x", "y")
+	check("kendi mekânını alamaz", not estate:buyListing(cook, "restaurant", shop:getId(), 50000))
+	check("fiyat değiştiyse almaz", not estate:buyListing(buyer, "restaurant", shop:getId(), 40000))
+	local get = DatabasePlayer.get
+	DatabasePlayer.get = function(id) if id == cook:getId() then return cook, false elseif id == agent:getId() then return agent, false end return get(id) end
+	local before = buyer:getBankMoney()
+	check("iş yeri satıldı", estate:buyListing(buyer, "restaurant", shop:getId(), 50000) and r:isOwner(buyer) and before - buyer:getBankMoney() == 50000 and office.till == 1500)
+	check("ciro yeni sahibe geçmedi", r:getDailyTurnover() == 0 and #manager:getOwned(cook:getId()) == 0)
+	-- Arsa ilanı: devlet payı %5
+	if estate.m_Plots[7] then estate:clearPlot(7) end
+	estate:createPlot(7, cook:getId(), 0, {}).save()
+	estate:addListing("plot", 7, 60000)
+	check("ilan satırları", #estate:getListingRows(buyer) > 0 and #estate:getProperties(cook:getId()) == 1)
+	before = cook.m_BankAccount and cook:getBankMoney()
+	check("arsa satıldı", estate:buyListing(buyer, "plot", 7, 60000) and estate.m_Plots[7].OwnerId == buyer:getId() and not estate.m_Listings.plot[7])
+	check("satıcıya 57.000 $", cook:getBankMoney() - before == 57000)
+	DatabasePlayer.get = get
+	estate:clearPlot(7)
+	manager:close(r)
+	mastery:close(office)
+	mastery:close(fleet)
+end)
+
+EkonomiTest.add("parça parça ev", function()
+	local estate, building = RealEstate:getSingleton(), Building:getSingleton()
+	local p, c = EkonomiTest.player(900025), PLOTS[6]
+	BankServer.get("server.bank"):transferMoney({p, true}, 100000, "deneme", "x", "y")
+	if estate.m_Plots[6] then estate:clearPlot(6) end
+	estate:createPlot(6, p:getId(), 500, {}).save()
+	p.getPosition = function() return Vector3(c.x, c.y, c.z) end
+	local editing, area = {type = "plot", id = 6}, building:getArea("plot", 6)
+	local model = {}
+	for _, part in ipairs(BUILD_PARTS) do if part.module then model[part.module] = part.model end end
+	local function place(name, x, y, z, rotation) return building:place(p, editing, area, model[name], c.x + x, c.y + y, c.z + (z or 0), rotation or 0) end
+	local function at(object, x, y, z)
+		local position = object and object:getPosition()
+		return position and math.abs(position.x - c.x - x) < 0.01 and math.abs(position.y - c.y - y) < 0.01 and math.abs(position.z - c.z - z) < 0.01
+	end
+	check("temelsiz duvar yok", not place("duvar_tugla", 0, 2))
+	check("temel ızgaraya oturur", at(place("temel", 0.9, -1.2, 0.5), 0, 0, 0.5))
+	check("aynı yere ikinci temel yok", not place("temel", 1, 1, 0.5))
+	check("yan temel aynı yükseklikte", at(place("temel", 4.4, 0, 3), 4, 0, 0.5))
+	check("duvar kenara oturur", at(place("kapili_tugla", 0.5, -1.7, 0.7), 0, -2, 0.5))
+	check("yan duvar", at(place("duvar_tugla", -1.6, 0.4, 0.7, 80), -2, 0, 0.5))
+	check("üst kat 3,2 m yukarıda", at(place("kat", 0, 0, 3.4), 0, 0, 3.7))
+	check("eğimli çatı", at(place("egimli_cati", 0, 0, 7), 0, 0, 6.9))
+	local door = place("kapi", 0, -2, 0.7)
+	check("kapı boşluğa oturur", at(door, -0.52, -2, 0.5))
+	estate:onPlotObject(p, door)
+	check("kapı açıldı", door.m_DoorOpen)
+	check("kereste depodan", area.plot.Wood == 500 - 8 - 8 - 4)
+	building:remove(p, door)
+	check("yükseklik kaydedildi", math.abs(sql:queryFetchSingle("SELECT Base FROM ??_plots WHERE Id = 6", sql:getPrefix()).Base - c.z - 0.5) < 0.01)
+	while building:countObjects("plot", 6) > 0 do building:remove(p, building:getObjects("plot", 6)[1]) end
+	check("ev kalkınca yükseklik sıfırlandı", not area.plot.Base)
+	estate:clearPlot(6)
 end)
 
 EkonomiTest.add("yeni oyuncu turu ve koruma", function()
