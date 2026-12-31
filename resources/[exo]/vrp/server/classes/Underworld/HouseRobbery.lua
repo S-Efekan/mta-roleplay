@@ -20,6 +20,11 @@ HouseRobbery.FENCES = {
 }
 HouseRobbery.SMALL = {"kol saati", "altın yüzük", "dizüstü bilgisayar", "telefon", "tablet", "kolye", "fotoğraf makinesi", "nakit zarfı"}
 
+-- Sahipsiz evde eXo 0 tutar, Lua'da 0 doğru sayılır
+local function ownerOf(house)
+	return tonumber(house.m_Owner) and house.m_Owner > 0 and house.m_Owner or nil
+end
+
 function HouseRobbery:constructor()
 	self.m_Robberies, self.m_Robbed = {}, {}
 	setTimer(bind(self.pulse, self), 1000, 0)
@@ -58,9 +63,9 @@ function HouseRobbery:getProblem(house, player)
 	if (self.m_Robbed[house] or 0) > Illegal.now() then return "Bu ev yeni soyuldu, sokak hareketli." end
 	if (player.m_HouseRobWait or 0) > Illegal.now() then return ("%d dakika sonra yeniden soyabilirsin."):format(math.ceil((player.m_HouseRobWait - Illegal.now()) / 60)) end
 	if #self:getTeam(house) < 2 then return "Kapıda en az iki kişi olmalı." end
-	if house.m_Owner then
+	if ownerOf(house) then
 		if Illegal.police() < 2 then return "Oyuncu evi için en az 2 polis oyunda olmalı." end
-		if not Illegal.isVictimAvailable(house.m_Owner) then return "Sahibi uzun süredir yok, evde bir şey kalmamış." end
+		if not Illegal.isVictimAvailable(ownerOf(house)) then return "Sahibi uzun süredir yok, evde bir şey kalmamış." end
 		if self:getSecurity(house).LastRob + HouseRobbery.OWNER_WAIT > Illegal.now() then return "Bu ev son 7 günde soyulmuş." end
 	end
 end
@@ -71,8 +76,8 @@ function HouseRobbery:tryRob(house, player)
 	local watched = player.m_WatchedHouse == house and (player.m_WatchedUntil or 0) > Illegal.now()
 	local info = {}
 	if watched then
-		local owner = house.m_Owner and Player.getFromId(house.m_Owner)
-		info = {{"Ev", house.m_Owner and "Oyuncu evi" or "Boş ev"}, {"Sahibi", house.m_Owner and (owner and house.m_PlayersInterior[owner] and "İçeride" or "Dışarıda") or "Yok"},
+		local owner = ownerOf(house) and Player.getFromId(ownerOf(house))
+		info = {{"Ev", ownerOf(house) and "Oyuncu evi" or "Boş ev"}, {"Sahibi", ownerOf(house) and (owner and house.m_PlayersInterior[owner] and "İçeride" or "Dışarıda") or "Yok"},
 			{"Alarm", self:getSecurity(house).Alarm == 1 and "Var" or "Yok"}, {"Kapıda", ("%d kişi"):format(#self:getTeam(house))}}
 	end
 	IllegalMenu.open(player, {baslik = "Ev", alt = "Soygun", satirlar = {
@@ -90,7 +95,7 @@ function HouseRobbery:tryRob(house, player)
 		end
 		local again = self:getProblem(house, p)
 		if again then return p:sendError(again) end
-		Illegal.minigame(p, "kilit", "Kapı kilidi", "Çizgi yeşildeyken boşluğa bas.", house.m_Owner and 4 or 3, function(picker, score, success)
+		Illegal.minigame(p, "kilit", "Kapı kilidi", "Çizgi yeşildeyken boşluğa bas.", ownerOf(house) and 4 or 3, function(picker, score, success)
 			local late = self:getProblem(house, picker)
 			if late then return picker:sendError(late) end
 			if not success then
@@ -111,18 +116,18 @@ end
 function HouseRobbery:begin(house, leader, score)
 	local team = self:getTeam(house)
 	local police = Illegal.police()
-	local average = house.m_Owner and HouseRobbery.PLAYER_LOOT or HouseRobbery.NPC_LOOT * (police == 0 and 0.5 or 1)
+	local average = ownerOf(house) and HouseRobbery.PLAYER_LOOT or HouseRobbery.NPC_LOOT * (police == 0 and 0.5 or 1)
 	local rob = {house = house, team = {}, noise = 0, finds = 0, spots = {}, start = Illegal.now(), loot = average * Illegal.lootFactor(leader, score)}
 	self.m_Robberies[house] = rob
 	house.m_LockStatus = false
-	if house.m_Owner then
+	if ownerOf(house) then
 		local security = self:getSecurity(house)
 		security.LastRob = Illegal.now()
 		self:saveSecurity(security)
 		rob.security = security
 		if security.Alarm == 1 then
 			rob.alarmAt = Illegal.now() + 90
-			Illegal.tell(house.m_Owner, "Evinin alarmı çalıyor!")
+			Illegal.tell(ownerOf(house), "Evinin alarmı çalıyor!")
 		end
 	end
 	for _, player in ipairs(team) do
@@ -183,7 +188,7 @@ function HouseRobbery:robMoney(rob, player)
 		bank:transferMoney(account, math.floor(amount * HouseRobbery.INSURANCE_SHARE), "Ev sigortası", "House", "Insurance")
 		text = text .. " Sigorta yüzde 80'ini karşıladı."
 	end
-	Illegal.tell(rob.house.m_Owner, text)
+	Illegal.tell(ownerOf(rob.house), text)
 end
 
 function HouseRobbery:alarm(rob, reason)
@@ -227,7 +232,7 @@ end
 function HouseRobbery:finish(house, rob)
 	self.m_Robberies[house] = nil
 	self.m_Robbed[house] = Illegal.now() + HouseRobbery.HOUSE_WAIT
-	if house.m_Owner and house:isLockable() then house.m_LockStatus = true end
+	if ownerOf(house) and house:isLockable() then house.m_LockStatus = true end
 	for player in pairs(rob.team) do
 		if isElement(player) then
 			player:triggerEvent("robNoise", false)

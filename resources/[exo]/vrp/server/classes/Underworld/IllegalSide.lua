@@ -25,7 +25,7 @@ function IllegalSide:constructor()
 		self.m_Data[source] = nil
 	end)
 	addEventHandler("onPlayerWasted", root, function() self:endCourier(source, "Paketi kaybettin.") end)
-	Illegal.onUse(20, bind(self.useCourier, self))
+	Illegal.onUse(4, bind(self.useCourier, self))
 	for _, b in ipairs(IllegalSide.BROKERS) do
 		IllegalNpc.create(b[1], b[2], b[3], b[4], b[5], b[6], 0, false, bind(self.openBroker, self))
 	end

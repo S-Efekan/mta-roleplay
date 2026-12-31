@@ -97,6 +97,12 @@ function UnderworldClient:pulse()
 	self.m_Hint = false
 	if isPedDead(localPlayer) or getElementInterior(localPlayer) ~= 0 then return end
 	local px, py, pz = getElementPosition(localPlayer)
+	for _, ped in ipairs(getElementsByType("ped", root, true)) do
+		if getElementData(ped, "IllegalNpc") and getElementDimension(ped) == getElementDimension(localPlayer) then
+			local x, y, z = getElementPosition(ped)
+			if getDistanceBetweenPoints3D(px, py, pz, x, y, z) < 2.5 then self.m_Hint = "Konuş" return end
+		end
+	end
 	local state = self.m_State
 	if state then
 		for _, gate in ipairs(state.gates or {}) do
@@ -115,12 +121,6 @@ function UnderworldClient:pulse()
 	if inside and not getPedOccupiedVehicle(localPlayer) then
 		local wall = self.m_Walls:getNear(px, py, pz)
 		if wall and state and state.gang then self.m_Hint = "Duvarı boya" return end
-	end
-	for _, ped in ipairs(getElementsByType("ped", root, true)) do
-		if getElementData(ped, "IllegalNpc") and getElementDimension(ped) == getElementDimension(localPlayer) then
-			local x, y, z = getElementPosition(ped)
-			if getDistanceBetweenPoints3D(px, py, pz, x, y, z) < 2.5 then self.m_Hint = "Konuş" return end
-		end
 	end
 end
 

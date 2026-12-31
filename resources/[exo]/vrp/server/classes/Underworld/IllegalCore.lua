@@ -297,7 +297,7 @@ function Illegal.initialize()
 	addRemoteEvents{"illegalUse"}
 	addEventHandler("illegalUse", root, function() if client then Illegal.use(client) end end)
 	Illegal.onUse(50, IllegalBag.use)
-	Illegal.onUse(80, IllegalNpc.use)
+	Illegal.onUse(5, IllegalNpc.use) -- bazı NPC'ler kapının dibinde durur
 	addEventHandler("onPlayerDamage", root, function(attacker)
 		if isElement(attacker) and getElementType(attacker) == "vehicle" then attacker = getVehicleOccupant(attacker) end
 		if isElement(attacker) and getElementType(attacker) == "player" and attacker ~= source then

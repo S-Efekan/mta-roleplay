@@ -115,7 +115,7 @@ function GangBase:openStash(player, group)
 		{id = "al", ad = "Kara para al", metin = "Miktar 1.000 $'ın katıdır.", kapali = not leader and "Yalnız lider ve yardımcısı alır." or nil},
 	}
 	for id, gun in pairs(guns) do
-		rows[#rows + 1] = {id = id, ad = gun[3], alt = "1 sandık", sag = ("Depoda %d"):format(data.Arms), kapali = data.Arms < 1 and "Depoda silah sandığı yok." or nil}
+		rows[#rows + 1] = {id = id, ad = gun[3], alt = "1 sandık", sag = ("Depoda %d"):format(data.Arms), enCok = 1, kapali = data.Arms < 1 and "Depoda silah sandığı yok." or nil}
 	end
 	IllegalMenu.open(player, {baslik = "Depo", alt = group:getName(), satirlar = rows, miktar = {1, 50}}, function(p, id, amount)
 		if Illegal.gangOf(p) ~= group or not self:isInside(p, data.Plot) then return end

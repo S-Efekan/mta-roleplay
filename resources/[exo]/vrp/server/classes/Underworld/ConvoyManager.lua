@@ -16,7 +16,7 @@ ConvoyManager.TYPES = {
 
 function ConvoyManager:constructor()
 	self.m_Wait = {}
-	Illegal.onUse(35, bind(self.use, self))
+	Illegal.onUse(3, bind(self.use, self)) -- teslim noktalarının bazısı yeraltı kapısıyla aynı yerde
 	setTimer(bind(self.pulse, self), 5000, 0)
 	IllegalNpc.create("Kaptan", 142, 2768.4, -1628.1, 12.2, 240, UNDERWORLD_DIMENSION, true, function(player)
 		IllegalMenu.open(player, {baslik = "Kaptan", alt = "Kaçakçılık", dugme = "Kabul et", satirlar = {{id = "kacak", ad = "Kaçakçılık seferi", alt = "3 kişi",
