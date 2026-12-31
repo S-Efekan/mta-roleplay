@@ -595,6 +595,20 @@
 	<script src="server/migrations/Migration_20230707_2322_game_db_data.lua" type="server"/>
 	<script src="server/migrations/Migration_20230708_2055_game_view.lua" type="server"/>
 
+	<!-- Arayüz: arayuz resource'una veri veren ve cevabını alan taraf -->
+	<script src="shared/constants/karakter.lua" type="shared"/>
+	<script src="server/migrations/Migration_20261231_1900_karakter.lua" type="server"/>
+	<script src="server/classes/Arayuz/Karakter.lua" type="server"/>
+	<script src="server/classes/Arayuz/AnaMenuVeri.lua" type="server"/>
+	<script src="server/classes/Arayuz/Cuzdan.lua" type="server"/>
+	<script src="client/classes/Arayuz/Arayuz.lua" type="client"/>
+	<script src="client/classes/Arayuz/Gosterge.lua" type="client"/>
+	<script src="client/classes/Arayuz/Karakter.lua" type="client"/>
+	<script src="client/classes/Arayuz/Envanter.lua" type="client"/>
+	<script src="client/classes/Arayuz/Cuzdan.lua" type="client"/>
+	<script src="client/classes/Arayuz/Sehir.lua" type="client"/>
+	<!-- /Arayüz (AnaMenu.lua sabitleri kullandığı için ekonomi bloğundan sonra) -->
+
 	<!-- Ekonomi ve legal meslekler -->
 	<script src="shared/constants/ekonomi.lua" type="shared"/>
 	<script src="shared/constants/addresses.lua" type="shared"/>
@@ -627,6 +641,7 @@
 	<script src="server/classes/Jobs/JobHunter.lua" type="server"/>
 	<script src="client/classes/Ekonomi/ScreenManager.lua" type="client"/>
 	<!-- /Ekonomi ve legal meslekler -->
+	<script src="client/classes/Arayuz/AnaMenu.lua" type="client"/>
 
 	<!-- İllegal taraf ve yeraltı -->
 	<script src="shared/constants/underworld.lua" type="shared"/>
@@ -3667,6 +3682,7 @@
 
 	<!-- Includes -->
 	<include resource="exo_maps" />
+	<include resource="arayuz" />
 	<include resource="bone_attach" />
 	<include resource="reload"/>
 	<include resource="helicopterrope" />

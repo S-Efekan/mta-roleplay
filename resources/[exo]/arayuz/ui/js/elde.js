@@ -8,8 +8,8 @@
     const al = (a, d) => '<div><dt>' + e(a) + '</dt><dd>' + (d === '' || d == null ? '&nbsp;' : e(d)) + '</dd></div>', ad = (k.ad || '') + ' ' + (k.soyad || '');
     const ust = (b, no) => '<header><b>' + e(b) + '</b><span>' + e(no || '') + '</span></header>';
     if (k.tur === 'kimlik') return '<div class="kart">' + ust('San Andreas Kimlik Kartı', k.no) + '<div class="ic">' + A.yuz(k.yuz, 15) + '<dl>' + al('Soyadı', k.soyad) + al('Adı', k.ad) + al('Doğum', k.dogum) + al('Doğum yeri', k.memleket) + '</dl></div></div>';
-    if (k.tur === 'ehliyet') return '<div class="kart ehl">' + ust('Sürücü Belgesi', k.no) + '<div class="ic">' + A.yuz(k.yuz, 15) + '<dl>' + al('Adı soyadı', ad) + al('Veriliş', k.verilis) + al('Ceza puanı', (k.puan || 0) + ' / 100') + '<div><dt>Sınıflar</dt><dd>' + e((k.siniflar || []).join(', ') || 'yok') + '</dd></div></dl></div></div>';
-    if (k.tur === 'ruhsat') return '<div class="kart ruh">' + ust(k.baslik, k.no) + '<div class="ic"><dl>' + al('Sahibi', ad) + al('Kurum', k.kurum) + al('Veriliş', k.verilis) + al('Geçerli yerler', k.yerler) + '</dl></div></div>';
+    if (k.tur === 'ehliyet') return '<div class="kart ehl">' + ust('Sürücü Belgesi', k.no) + '<div class="ic">' + A.yuz(k.yuz, 15) + '<dl>' + al('Adı soyadı', ad) + (k.verilis ? al('Veriliş', k.verilis) : '') + al('Ceza puanı', (k.puan || 0) + ' / ' + (k.enPuan || 100)) + '<div><dt>Sınıflar</dt><dd>' + e((k.siniflar || []).join(', ') || 'yok') + '</dd></div></dl></div></div>';
+    if (k.tur === 'ruhsat') return '<div class="kart ruh">' + ust(k.baslik, k.no) + '<div class="ic"><dl>' + al('Sahibi', ad) + al('Kurum', k.kurum) + (k.verilis ? al('Veriliş', k.verilis) : '') + al('Geçerli yerler', k.yerler) + '</dl></div></div>';
     return '<div class="kart bnk">' + ust('Banka Kartı', '') + '<div class="no">' + e(k.no) + '</div><footer>' + e(ad) + '</footer></div>';
   };
 
@@ -65,6 +65,7 @@
 
   /* ==== CÜZDAN ==== */
   const C = { v: null, i: 0, g: false }, KA = { kimlik: 'Kimlik kartı', ehliyet: 'Sürücü belgesi', banka: 'Banka kartı' };
+  const gosterilir = () => !!C.v.yakin && C.v.kartlar[C.i].tur !== 'banka';
   A.ekran('cuzdan', {
     yer: 'el',
     ac(v) { C.v = v; C.i = v.sec || 0; C.g = false; },
@@ -73,10 +74,10 @@
       const l = C.v.kartlar;
       return '<div class="pn czd">' + P.bas('Cüzdan', '', ['Üstünde', A.para(C.v.nakit)]) + '<div class="gv"><div class="' + (C.g ? 'veriliyor' : '') + '">' + (l[C.i] ? A.kart(l[C.i]) : '') + '</div></div><div class="lst">' + l.map((k, i) => P.satir({ ad: k.kisa || KA[k.tur] || k.baslik }, i === C.i, 'kart:' + i)).join('') + '</div></div>';
     },
-    tuslar: () => [{ k: ['ArrowUp', 'ArrowDown'], e: 'Kart' }, { k: ['e'], e: C.v.yakin ? 'Göster: ' + C.v.yakin : 'Yakında kimse yok', kapali: !C.v.yakin }, { k: ['Backspace'], e: 'Kapat' }],
+    tuslar: () => [{ k: ['ArrowUp', 'ArrowDown'], e: 'Kart' }, { k: ['e'], e: 'Göster: ' + C.v.yakin, kapali: !gosterilir() }, { k: ['Backspace'], e: 'Kapat' }],
     tus(k) {
-      if (k === 'ArrowLeft' || k === 'ArrowUp') C.i = A.dongu(C.i - 1, C.v.kartlar.length); else if (k === 'ArrowRight' || k === 'ArrowDown') C.i = A.dongu(C.i + 1, C.v.kartlar.length);
-      else if (k === 'e' || k === 'Enter') { if (C.v.yakin && !C.g) { C.g = true; A.gonder('cuzdan', 'goster', { kart: C.v.kartlar[C.i].tur, kime: C.v.yakin }); setTimeout(() => { C.g = false; if (A.acik === 'cuzdan') A.tazele(); }, 900); } }
+      if (k === 'F2') { A.kapat(); return true; } if (k === 'ArrowLeft' || k === 'ArrowUp') C.i = A.dongu(C.i - 1, C.v.kartlar.length); else if (k === 'ArrowRight' || k === 'ArrowDown') C.i = A.dongu(C.i + 1, C.v.kartlar.length);
+      else if (k === 'e' || k === 'Enter') { if (gosterilir() && !C.g) { C.g = true; A.gonder('cuzdan', 'goster', { kart: C.v.kartlar[C.i].tur, sira: C.i + 1, kime: C.v.yakin }); setTimeout(() => { C.g = false; if (A.acik === 'cuzdan') A.tazele(); }, 900); } }
       else return false; return true;
     },
     tikla(is, a) { C.i = +a; }
@@ -85,7 +86,8 @@
   let B = null;
   A.ekran('belge', { yer: 'el', ac(v) { B = v; }, ciz: () => '<div class="pn czd">' + P.bas(B.kim, 'belgesini gösteriyor') + '<div class="gv">' + A.kart(B.kart) + '</div></div>', tuslar: () => [{ k: ['Backspace'], e: 'Kapat' }], tus: () => false });
 
-  /* ==== ENVANTER ==== Tab açar, Tab kapatır. İkinci göz bagaj, kasa ya da yerdeki eşya olabilir. */
+  /* ==== ENVANTER ==== Tab açar, Tab kapatır. İkinci göz bagaj, kasa ya da yerdeki eşya olabilir.
+     doluluk: [[ad, dolu, sınır]], yakin: yanındaki kişi; eşyada saglam 0..1, ikinci: R tuşunun işi, verilir: G ile verilebilir. sunucu: true iken sayıları sunucu değiştirir */
   const N = { v: null, g: 0, i: 0, uyari: '' }, SU = 5;
   const agir = l => l.reduce((a, x) => a + (x.kg || 0) * x.adet, 0), kg = n => n.toFixed(1).replace('.', ',') + ' kg';
   const goz = () => N.v.goz[N.g], esya = () => goz().esya[N.i];
@@ -98,14 +100,16 @@
     N.i = A.sinir(N.i, 0, Math.max(0, s.length - 1));
   }
   const azalt = n => { if (N.v.sunucu) return; const l = goz().esya, x = l[N.i]; x.adet -= n; if (x.adet <= 0) l.splice(N.i, 1); N.i = A.sinir(N.i, 0, Math.max(0, l.length - 1)); };
+  function birak() { const x = esya(); if (x && !N.g && !x.birakilmaz) { A.gonder('envanter', 'birak', { id: x.id, ad: x.ad, adet: x.adet }); azalt(x.adet); } }
   A.ekran('envanter', {
     ac(v) { N.v = v; N.g = 0; N.i = 0; N.uyari = ''; },
-    guncelle(v) { Object.assign(N.v, v); N.g = Math.min(N.g, N.v.goz.length - 1); N.i = A.sinir(N.i, 0, Math.max(0, goz().esya.length - 1)); },
+    /* Seçili eşya bittiyse seçim yerinde kalır, bitmediyse eşyayı izler */
+    guncelle(v) { const x = esya(), id = x && x.id; Object.assign(N.v, v); N.g = Math.min(N.g, N.v.goz.length - 1); const l = goz().esya, j = id == null ? -1 : l.findIndex(q => q.id === id); N.i = j >= 0 ? j : A.sinir(N.i, 0, Math.max(0, l.length - 1)); },
     ciz() {
       const x = esya();
-      return '<div class="env">' + N.v.goz.map((g, gi) => { const a = agir(g.esya); return '<div class="pn" data-goz="' + gi + '">' + P.bas(g.ad, '', g.sinir ? kg(a) + ' / ' + g.sinir + ' kg' : '') + (g.sinir ? '<div style="padding:0 2.8rem 1.4rem">' + P.ince(a / g.sinir, a / g.sinir > .85 ? 'kirmizi' : '') + '</div>' : '') + '<div class="izg" data-kay="g' + gi + '">' +
-        g.esya.map((s, i) => '<button class="esy' + (gi === N.g && i === N.i ? ' sec" data-gor' : '"') + ' data-e="esya:' + gi + '-' + i + '" data-surukle="' + gi + '-' + i + '">' + (s.resim ? '<img src="' + e(s.resim) + '" alt="">' : ik(s.ik)) + '<span>' + e(s.ad) + '</span>' + (s.adet > 1 ? '<em>' + A.sayi(s.adet) + '</em>' : '') + (s.calinti ? '<i></i>' : '') + '</button>').join('') + Array(Math.max(0, (N.v.kare || 20) - g.esya.length)).fill('<div class="esy"></div>').join('') + '</div></div>'; }).join('') +
-        '<div class="pn blg">' + (x ? '<div><b>' + e(x.ad) + '</b><span>' + e([x.not, x.calinti ? 'Çalıntı, ' + x.calinti + ' saat daha aranır.' : ''].filter(Boolean).join(' ')) + '</span></div><span>' + (x.kg ? kg(x.kg * x.adet) : A.sayi(x.adet) + ' adet') + '</span>' : '<div><span>Boş.</span></div>') + (N.uyari ? '<span class="uy">' + e(N.uyari) + '</span>' : '') + '</div></div>';
+      return '<div class="env">' + N.v.goz.map((g, gi) => { const a = agir(g.esya); return '<div class="pn" data-goz="' + gi + '">' + P.bas(g.ad, '', g.sinir ? kg(a) + ' / ' + g.sinir + ' kg' : '') + (g.sinir ? '<div style="padding:0 2.8rem 1.4rem">' + P.ince(a / g.sinir, a / g.sinir > .85 ? 'kirmizi' : '') + '</div>' : '') + (gi === 0 && N.v.doluluk ? '<p class="dol">' + N.v.doluluk.filter(d => d[1]).map(d => '<span class="' + (d[1] >= d[2] ? 'r-kirmizi' : '') + '">' + e(d[0]) + ' ' + d[1] + '/' + d[2] + '</span>').join('') + '</p>' : '') + '<div class="izg" data-kay="g' + gi + '">' +
+        g.esya.map((s, i) => '<button class="esy' + (gi === N.g && i === N.i ? ' sec" data-gor' : '"') + ' data-e="esya:' + gi + '-' + i + '" data-surukle="' + gi + '-' + i + '">' + (s.resim ? '<img src="' + e(s.resim) + '" alt="">' : ik(s.ik)) + '<span>' + e(s.ad) + '</span>' + (s.adet > 1 ? '<em>' + A.sayi(s.adet) + '</em>' : '') + (s.calinti ? '<i></i>' : '') + (s.saglam != null ? P.ince(s.saglam, s.saglam < .25 ? 'kirmizi' : 'yesil') : '') + '</button>').join('') + Array(Math.max(0, (N.v.kare || 20) - g.esya.length)).fill('<div class="esy"></div>').join('') + '</div></div>'; }).join('') +
+        '<div class="pn blg">' + (x ? '<div><b>' + e(x.ad) + '</b><span>' + e([x.not, x.calinti ? 'Çalıntı, ' + x.calinti + ' saat daha aranır.' : ''].filter(Boolean).join(' ')) + '</span></div><span>' + (x.kg ? kg(x.kg * x.adet) : x.silah ? '' : A.sayi(x.adet) + ' adet') + '</span>' : '<div><span>Boş.</span></div>') + (N.uyari ? '<span class="uy">' + e(N.uyari) + '</span>' : '') + '</div></div>';
     },
     ciz2(s) {
       s.querySelectorAll('[data-surukle]').forEach(b => b.addEventListener('pointerdown', ev => {
@@ -115,14 +119,15 @@
         addEventListener('pointermove', m); addEventListener('pointerup', u);
       }));
     },
-    tuslar: () => { const x = esya(), iki = N.v.goz.length > 1; return [{ k: ['e'], e: x && x.kullan || 'Kullan', kapali: !x || !x.kullan || N.g > 0 }, iki ? { k: ['Enter'], e: N.g ? 'Al' : 'Koy', kapali: !x } : null, iki ? { k: ['t'], e: 'Bir tane', kapali: !x || x.adet < 2 } : null, { k: ['b'], e: 'Yere bırak', kapali: !x || N.g > 0 || x.birakilmaz }, { k: ['Tab'], e: 'Kapat' }]; },
+    tuslar: () => { const x = esya(), iki = N.v.goz.length > 1; return [{ k: ['e'], e: x && x.kullan || 'Kullan', kapali: !x || !x.kullan || N.g > 0 }, iki ? { k: ['Enter'], e: N.g ? 'Al' : 'Koy', kapali: !x } : null, iki ? { k: ['t'], e: 'Bir tane', kapali: !x || x.adet < 2 } : null, { k: ['r'], e: x && x.ikinci, kapali: !x || !x.ikinci }, { k: ['g'], e: 'Ver: ' + N.v.yakin, kapali: !x || !x.verilir || !N.v.yakin }, { k: ['b'], e: N.v.atilir || 'Yere bırak', tut: N.v.atilir ? 700 : 0, kapali: !x || N.g > 0 || x.birakilmaz, is: birak }, { k: ['Tab'], e: 'Kapat' }]; },
     tus(k) {
       const l = goz().esya, x = l[N.i], d = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -SU, ArrowDown: SU }[k], iki = N.v.goz.length > 1;
       if (d) { const y = N.i + d; N.uyari = ''; if (iki && k === 'ArrowRight' && !N.g && (N.i % SU === SU - 1 || y >= l.length)) { N.g = 1; N.i = A.sinir(N.i - N.i % SU, 0, Math.max(0, goz().esya.length - 1)); } else if (iki && k === 'ArrowLeft' && N.g && N.i % SU === 0) { N.g = 0; N.i = A.sinir(N.i + SU - 1, 0, Math.max(0, goz().esya.length - 1)); } else if (y >= 0 && y < l.length) N.i = y; return true; }
       if (k === 'Tab') { A.kapat(); return true; }
       if (k === 'Enter') { if (iki) tasi(); else if (x && x.kullan) this.tus('e'); return true; } if (k === 't') { tasi(true); return true; }
       if (k === 'e') { if (x && x.kullan && !N.g) { A.gonder('envanter', 'kullan', { id: x.id, ad: x.ad }); if (x.tuketilir) azalt(1); } return true; }
-      if (k === 'b') { if (x && !N.g && !x.birakilmaz) { A.gonder('envanter', 'birak', { id: x.id, ad: x.ad, adet: x.adet }); azalt(x.adet); } return true; }
+      if (k === 'r' || k === 'g') { if (x && (k === 'r' ? x.ikinci : x.verilir && N.v.yakin)) A.gonder('envanter', k === 'r' ? 'ikinci' : 'ver', { id: x.id, ad: x.ad }); return true; }
+      if (k === 'b') { if (!N.v.atilir) birak(); return true; }
       return false;
     },
     tikla(is, a) { const [g, i] = a.split('-').map(Number); if (N.g === g && N.i === i && Date.now() - (N.tik || 0) < 400) { N.tik = 0; this.tus(N.v.goz.length > 1 ? 'Enter' : 'e'); return; } N.tik = Date.now(); N.g = g; N.i = i; N.uyari = ''; }

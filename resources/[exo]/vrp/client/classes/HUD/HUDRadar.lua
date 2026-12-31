@@ -10,8 +10,10 @@ addRemoteEvents{ "HUDRadar:showRadar", "HUDRadar:hideRadar" }
 
 function HUDRadar:constructor()
 	self.m_ImageSize = 1536, 1536 --3072, 3072
-	self.m_Width, self.m_Height = 340*screenWidth/1600, 200*screenHeight/900
-	self.m_PosX, self.m_PosY = 20*screenWidth/1600, screenHeight - self.m_Height - 20*screenWidth/1600
+	-- arayuz'deki haritanin yeri ve boyu (ui/css/gosterge.css .g-radar); mesaj kutulari bunun ustune dizilir
+	local rem = math.min(screenWidth/192, screenHeight/108)
+	self.m_Width, self.m_Height = 44*rem, 25*rem
+	self.m_PosX, self.m_PosY = 2.4*rem, screenHeight - self.m_Height - 2.4*rem
 	self.m_RenderTargetAll = dxCreateRenderTarget(screenWidth, screenHeight, true)
 	self.m_Diagonal = math.sqrt(self.m_Width^2+self.m_Height^2)
 	self.m_DesignSet = tonumber(core:getConfig():get("HUD", "RadarDesign")) or RadarDesign.Monochrome
@@ -217,6 +219,7 @@ function HUDRadar:restore()
 end
 
 function HUDRadar:draw()
+	if Gosterge.Acik then return end -- haritayi arayuz cizer
 	if not self.m_Enabled or not self.m_Visible or self.m_DesignSet == RadarDesign.Default then
 		return
 	end
@@ -513,7 +516,7 @@ end
 function HUDRadar:getPosition()
 	if self.m_GWRadar and isPlayerHudComponentVisible("radar") then -- appropriate distance to default radar
 		return self.m_PosX, screenHeight - 300*screenWidth/1600
-	elseif not self.m_Enabled or not self.m_Visible or getElementInterior(localPlayer) ~= 0 then -- bottom
+	elseif not self.m_Enabled or not self.m_Visible or (getElementInterior(localPlayer) ~= 0 and not Gosterge.Harita) then -- bottom
 		return self.m_PosX, screenHeight
 	else -- position of radar
 		return self.m_PosX, self.m_PosY

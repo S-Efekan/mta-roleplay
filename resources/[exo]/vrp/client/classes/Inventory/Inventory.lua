@@ -75,7 +75,24 @@ function Inventory:Event_syncInventoryFromServer(bag, items)
 
 	self.m_Bag = bag
 	self.m_Items = items
+	if Arayuz.hazir() then return Envanter.tazele() end
 	self:loadItems()
+end
+
+-- Ekranı arayuz resource'u çizer (client/classes/Arayuz/Envanter.lua); o yoksa eXo'nun penceresi açılır
+function Inventory:show(...)
+	if not Arayuz.hazir() then return GUIForm.show(self, ...) end
+	self.Show = true
+	Envanter.ac()
+	return self
+end
+
+function Inventory:hide(...)
+	if Envanter.Acik then
+		Envanter.kapat()
+		return self
+	end
+	return GUIForm.hide(self, ...)
 end
 
 function Inventory:Event_loadPlayerInventarClient(slots, itemData)
@@ -88,6 +105,7 @@ function Inventory:Event_loadPlayerInventarClient(slots, itemData)
 end
 
 function Inventory:Event_forceInventoryRefresh(slots, itemData)
+	if Envanter.Acik then return triggerServerEvent("refreshInventory", localPlayer) end
 	self:hide()
 	self:show()
 end

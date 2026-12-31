@@ -14,6 +14,8 @@ function KeyBinds:constructor()
 	self.m_PolicePanel = bind(self.policePanel, self)
 	self.m_RadioCommunication = bind(self.radioCommunication, self)
 	self.m_SelfMenu = bind(self.selfMenu, self)
+	self.m_MainMenu = bind(self.mainMenu, self)
+	self.m_Wallet = bind(self.wallet, self)
 	self.m_ScoreboardTrigger = bind(self.scoreboardGUI, self)
 	self.m_CustomMap = bind(self.customMap, self)
 	self.m_Inventory = bind(self.inventory, self)
@@ -37,12 +39,14 @@ function KeyBinds:constructor()
 			["KeyTogglePhone"]			= {["defaultKey"] = "u", ["name"] = "Handy", ["func"] = self.m_TogglePhone};
 			["KeyTogglePolicePanel"]	= {["defaultKey"] = "F4", ["name"] = "Polizei-Computer", ["func"] = self.m_PolicePanel};
 			["KeyToggleRadioComm"]		= {["defaultKey"] = "F5", ["name"] = "Funkgerät (Staat)", ["func"] = self.m_RadioCommunication};
-			["KeyToggleSelfGUI"]		= {["defaultKey"] = "F2", ["name"] = "Self-Menü", ["func"] = self.m_SelfMenu};
-			["KeyToggleHelpGUI"]		= {["defaultKey"] = "F1", ["name"] = "Hilfe-Menü", ["func"] = self.m_HelpMenu};
+			["KeyToggleMainMenu"]		= {["defaultKey"] = "F1", ["name"] = "Ana menü", ["func"] = self.m_MainMenu};
+			["KeyToggleWallet"]			= {["defaultKey"] = "F2", ["name"] = "Cüzdan", ["func"] = self.m_Wallet};
+			["KeyToggleSelfGUI"]		= {["defaultKey"] = "N/A", ["name"] = "Self-Menü", ["func"] = self.m_SelfMenu};
+			["KeyToggleHelpGUI"]		= {["defaultKey"] = "N/A", ["name"] = "Hilfe-Menü", ["func"] = self.m_HelpMenu};
 			["KeyToggleAnimationMenu"]	= {["defaultKey"] = "F3", ["name"] = "Animations-Menü", ["func"] = self.m_AnimationMenu};
-			["KeyToggleScoreboard"]		= {["defaultKey"] = "TAB", ["name"] = "Spielerliste", ["func"] = self.m_ScoreboardTrigger, ["trigger"] = "both"};
+			["KeyToggleScoreboard"]		= {["defaultKey"] = "F7", ["name"] = "Spielerliste", ["func"] = self.m_ScoreboardTrigger, ["trigger"] = "both"};
 			["KeyToggleCustomMap"]		= {["defaultKey"] = "F11", ["name"] = "Karte", ["func"] = self.m_CustomMap};
-			["KeyToggleInventory"]		= {["defaultKey"] = "i", ["name"] = "Inventar", ["func"] = self.m_Inventory};
+			["KeyToggleInventory"]		= {["defaultKey"] = "tab", ["name"] = "Inventar", ["func"] = self.m_Inventory};
 			["KeyIndicatorLeft"]		= {["defaultKey"] = ",", ["name"] = "Blinker Links", ["func"] = function() Indicator:getSingleton():switchIndicatorState("left") end};
 			["KeyIndicatorRight"]		= {["defaultKey"] = ".", ["name"] = "Blinker Rechts", ["func"] = function() Indicator:getSingleton():switchIndicatorState("right") end};
 			["KeyIndicatorWarn"]		= {["defaultKey"] = "-", ["name"] = "Warnblinkanlage", ["func"] = function() Indicator:getSingleton():switchIndicatorState("warn") end};
@@ -140,6 +144,15 @@ end
 
 function KeyBinds:getBindsList(type)
 	return self.m_Keys[type]
+end
+
+-- F1 ve F2: arayuz çalışmıyorsa eXo'nun kendi menüsü açılır
+function KeyBinds:mainMenu()
+	if Arayuz.hazir() then AnaMenu.toggle() else self:selfMenu() end
+end
+
+function KeyBinds:wallet()
+	if Arayuz.hazir() then Cuzdan.toggle() end
 end
 
 function KeyBinds:inventory()

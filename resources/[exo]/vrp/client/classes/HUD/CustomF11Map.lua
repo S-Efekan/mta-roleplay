@@ -50,7 +50,7 @@ function CustomF11Map:enable()
 end
 
 function CustomF11Map:setCustomClickCallback(func)
-	outputDebug(func)
+	if Arayuz.hazir() then return Sehir.sec(func) end
 	if not self.m_CustomCallback then
 		self.m_CustomCallback = func
 		if not self.m_Visible then
@@ -63,6 +63,7 @@ end
 function CustomF11Map:toggle()
 	if not self.m_Enabled then return end
 	if isPedDead(localPlayer) then return end
+	if Arayuz.hazir() and not self.m_Visible then return Sehir.toggle() end
 
 	if not self.m_Visible then
 		self.m_Visible = true

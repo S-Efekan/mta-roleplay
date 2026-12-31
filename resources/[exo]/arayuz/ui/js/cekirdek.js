@@ -109,7 +109,7 @@
     if (A.gostergeSerit) A.gostergeSerit();
     yaziAyar();
   };
-  A.guncelle = function (ad, veri) { if (!A.acik || ad !== A.acik && ad !== A.kimlik()) return; const t = A.ekranlar[A.acik]; if (t.guncelle) { t.guncelle(veri); A.tazele(); } };
+  A.guncelle = function (ad, veri) { if (!A.acik || ad !== A.acik && ad !== A.kimlik()) return; const t = A.ekranlar[A.acik]; if (t.guncelle && t.guncelle(veri) !== false) A.tazele(); }; /* false: ekran kendini yerinde yeniledi */
 
   A.tazele = function () {
     const t = A.ekranlar[A.acik]; if (!t) return;

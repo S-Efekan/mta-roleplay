@@ -57,6 +57,11 @@ end
 function HUDUI:draw()
 	if not self.m_Enabled then return end
 	if not self.m_IsVisible then return end
+	if Gosterge.Acik then -- para, can ve silahi arayuz cizer
+		if self.m_RedDot == true then self:drawRedDot() end
+		if localPlayer:getPublicSync("AFK") == true then self:drawAFK() end
+		return
+	end
 	if DEBUG then ExecTimeRecorder:getSingleton():startRecording("UI/HUD_general") end
 	dxSetRenderTarget(self.m_RenderTarget, true)
 	dxSetBlendMode("modulate_add")

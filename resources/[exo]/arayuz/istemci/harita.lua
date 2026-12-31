@@ -159,6 +159,10 @@ function haritaYol(x, y)
 	rotaTazele()
 	return hedef and hedef.boy or false
 end
+-- F11 haritası için: {rota = {{x, y}, ...}, x, y, mesafe}, hedef yoksa false
+function haritaRota()
+	return hedef and {rota = rota or {}, x = hedef[1], y = hedef[2], mesafe = hedef.boy or false} or false
+end
 -- İç mekânda harita, girilen kapının yerini gösterir
 function haritaYeri(x, y) disarida = {x, y} return true end
 

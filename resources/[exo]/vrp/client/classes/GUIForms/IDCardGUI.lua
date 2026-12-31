@@ -109,5 +109,9 @@ function IDCardGUI:getSymbol(bool)
 end
 
 addEventHandler("showIDCard", root, function(target)
+	if not target and Arayuz.hazir() then
+		if Envanter.Acik then Envanter.kapat() end
+		return setTimer(Cuzdan.toggle, 200, 1)
+	end
 	IDCardGUI:new(target)
 end)

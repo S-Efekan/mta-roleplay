@@ -23,6 +23,7 @@
 	<export function="haritaAlan" type="client"/>
 	<export function="haritaYol" type="client"/>
 	<export function="haritaYeri" type="client"/>
+	<export function="haritaRota" type="client"/>
 	<export function="sohbet" type="client"/>
 	<export function="fis" type="client"/>
 	<export function="bildirim" type="client"/>
