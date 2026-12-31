@@ -50,7 +50,23 @@ addEventHandler("onArayuz", root, function(ad, eylem, veri) end)
 - `kapat(ad)` yalnız o ekran açıksa kapatır.
 - Ekrandan gelen hiçbir değere güvenilmez; tutarı, yetkiyi, süreyi sunucu denetler. Yeraltı verisi yalnız görmesi gereken oyuncuya gönderilir.
 
-F1 ana menüsüne sayfa eklemek için vrp istemcisinde `AnaMenu.sayfaEkle` kullanılır (`vrp/client/classes/Arayuz/AnaMenu.lua`).
+Satır simgesi `ik`, adları `ui/js/ikonlar.js` içinde; bilinmeyen ad boş çizilir, yeni gerekiyorsa oraya eklenir.
+
+## vrp'nin ekranları
+
+vrp içinde `exports.arayuz` yerine `Arayuz.ac(ekran, veri, dinleyen)` kullanılır (`vrp/client/classes/Arayuz/Arayuz.lua`): cevabı doğrudan dinleyene verir, `arayuz` kapalıysa hata vermez.
+
+| Ekran | Dosya | Tuş |
+| --- | --- | --- |
+| `menu` | `AnaMenu.lua`; sayfa eklemek için `AnaMenu.sayfaEkle`, `gorunur` `false` dönerse sekme çıkmaz | F1 |
+| `cuzdan`, `belge` | `Cuzdan.lua` | F2 |
+| `envanter` | `Envanter.lua` | Tab |
+| `sehir` | `Sehir.lua` | F11 |
+| `telefon` | `Telefon.lua` | U |
+| `karakter` | `Karakter.lua` | ilk giriş |
+| `destek` | `Destek.lua` | F1, Yardım |
+
+Bu tuşlar ayarlardan değişebilir. Tuş satırında yazmayan bir tuşu dinlemesi gereken ekran (telefonda rakamlar) onu `ekTus` ile bildirir. eXo'nun kalan pencereleri `vrp/client/classes/GUI/Tema.lua` ile aynı renk ve yazıyı alır; asıl düğme `:setBarEnabled(false):setBackgroundColor(Color.Secili):setColor(Color.SeciliYazi)`.
 
 ## MTA'nın tarayıcısı
 
@@ -59,10 +75,25 @@ F1 ana menüsüne sayfa eklemek için vrp istemcisinde `AnaMenu.sayfaEkle` kulla
 - Escape art arda iki kez iptal edilemez, ikinci basış oyunun menüsünü açar. Kapatma tuşu Backspace, Escape de çalışır.
 - Uzak adres yüklenmez; yazı ve görsel paketin içindedir.
 
-## Harita
+## Harita ve gösterge
 
 `harita/` altındaki döşemeleri, yol ağını ve genel haritayı `tools/harita_uret.py` üretir, simgeleri `tools/simge_uret.js`. `istemci/harita.lua` çizer.
 
+| Export | Ne yapar |
+| --- | --- |
+| `haritaIsaret({{tur, x, y, resim, renk, boy, hep, eleman, z}})` | Simgeler; `tur` `harita/simge` içindeki ad, `hep` olan uzaktayken kenarda durur, `eleman` verilirse yeri ondan okunur |
+| `haritaAlan({{x, y, en, boy, renk, yanip}})` | Bölge renkleri; `yanip` yanıp söner |
+| `haritaYol(x, y)` / `haritaYol()` | Yol tarifi; mesafeyi metre döndürür. Boş çağrı siler |
+| `haritaRota()` | `{rota, x, y, mesafe}` ya da `false` |
+| `haritaYeri(x, y)` | İç mekândayken haritada görünecek kapı |
+| `gostergeAc(acik, harita)`, `gostergeKisi(oyuncu)` | Göstergeyi açar; izlenen oyuncuyu gösterir |
+
 ## Sınama
 
-`node tests/arayuz/ekran_testi.js` bütün ekranları ve minigame'leri tarayıcıda oynar. `python tests/arayuz/kopru_testi.py` Lua köprüsünü taklit MTA ile dener. Oyunda `/arayuz <ekran>` örnek veriyle açar.
+- `node tests/arayuz/ekran_testi.js`: bütün ekranları ve minigame'leri tarayıcıda oynar.
+- `python3 tests/arayuz/kopru_testi.py`: Lua köprüsünü taklit MTA ile dener.
+- `python3 tests/arayuz/pencere_onizle.py`: vrp'nin bütün istemci dosyalarını yükler, `senaryo.lua cikti.png` verilirse eXo penceresini çizer.
+- `python3 tests/arayuz/pencere_onizle.py tests/arayuz/ekranlar.lua ekranlar.json`, ardından `node tests/arayuz/ekranlar.js ekranlar.json klasor`: istemci kodunu taklit oyuncuyla çalıştırır, her düğmeye basar, çıkan ekranların resmini alır.
+- Sunucuda `arayuztest` (`tests/arayuz_testi.lua`): karakter, cüzdan, menü, telefon, destek.
+
+Oyunda `/arayuz <ekran>` örnek veriyle açar.

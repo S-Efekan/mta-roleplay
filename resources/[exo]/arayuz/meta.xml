@@ -14,8 +14,6 @@
 	<export function="gosterge" type="client"/>
 	<export function="gostergeAc" type="client"/>
 	<export function="gostergeKisi" type="client"/>
-	<export function="senaryo" type="client"/>
-	<export function="hedefYer" type="client"/>
 	<export function="gizle" type="client"/>
 	<export function="masadaMi" type="client"/>
 	<export function="ekranYukle" type="client"/>

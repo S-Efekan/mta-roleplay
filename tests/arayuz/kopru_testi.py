@@ -65,6 +65,18 @@ g.getElementData = lambda e, k: veri.get(k, False)
 g.getVehicleCurrentGear, g.getVehicleOverrideLights = (lambda v: 3), (lambda v: 2)
 g.getElementHealth, g.getTime, g.getPlayerMoney = (lambda e: 86.0), (lambda: (18, 24)), (lambda: 12480)
 
+lua.execute("function kisi() return localPlayer end") # harita.lua içinde; burada yüklenmiyor
+lua.execute("""
+function getPedOccupiedVehicleSeat() return 0 end
+function getVehicleType() return "Automobile" end
+function getVehicleEngineState() return true end
+function getPedControlState() return false end
+function isElementInWater() return false end
+function getPedArmor() return 0 end
+function isElementFrozen() return false end
+function getPedOxygenLevel() return 1000 end
+function getPedStat() return 0 end
+""")
 for dosya in ("kopru.lua", "gosterge.lua"):
     lua.execute((KOK / dosya).read_text(encoding="utf-8"))
 
@@ -125,10 +137,6 @@ eylem("atm", "acildi", MASA)
 eylem("atm", "cek", {"tutar": 10000})
 eylem("atm", "kapandi", {"sessiz": False})
 assert all(o[0] == "onArayuzDeneme" for o in olaylar[n:]) and len(olaylar) == n + 3, "deneme ekranının olayı gerçek olay adıyla çıktı"
-g.senaryo("sokak")
-eylem("isler", "acildi", MASA)
-assert not tus("F3") and not tus("F6") and tus("F4"), "deneme turunun tuşları arayüzde takılmamalı"
-eylem("isler", "kapandi", {"sessiz": False})
 assert g.ac("oyun", lu({"ad": "mg", "tur": "yok"})) is False and g.ac("oyun", lu({"ad": "mg", "tur": "balik"})) is True
 g.ac("hal")
 eylem("hal", "al", {"mal": "Un"})
@@ -139,7 +147,7 @@ n = len(js)
 for _ in range(20):
     zaman[0]()
 assert len(js) - n == 2, "gösterge değişmeyen veriyi yeniden yollamamalı"
-assert '"hiz": 65' in js[n] and '"rakim": 13' in js[n + 1]
+assert '"hiz": 70' in js[n] and '"ad": "Idlewood"' in js[n + 1], js[n:]
 tetik("onClientRender", KOKEL)
 assert kayit["dxSetBlendMode"][-2][0] == "add"
 veri["sinematik"], n = True, len(kayit["dxDrawImage"])

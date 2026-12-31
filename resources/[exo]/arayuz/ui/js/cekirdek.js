@@ -2,7 +2,7 @@
    Aynı dosya hem MTA'daki tarayıcıda hem prototip sayfasında çalışır. */
 (function () {
   'use strict';
-  const A = window.Arayuz = { ekranlar: {}, acik: null, sahne: null };
+  const A = window.Arayuz = { ekranlar: {}, acik: null };
 
   A.e = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   A.sayi = n => String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, '.');
@@ -15,10 +15,9 @@
   const OK = { ArrowUp: 'M12 5v14M6 11l6-6 6 6', ArrowDown: 'M12 5v14M6 13l6 6 6-6', ArrowLeft: 'M5 12h14M11 6l-6 6 6 6', ArrowRight: 'M5 12h14M13 6l6 6-6 6' };
   A.ok = (k, c) => '<svg class="' + (c || 'im') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + OK[k] + '"/></svg>';
 
-  /* Oyuna haber ver. MTA'da mta.triggerEvent vardır; senaryo oynarken sahne cevaplar. */
+  /* Oyuna haber ver. MTA'da mta.triggerEvent vardır. */
   A.gonder = function (ekran, eylem, veri) {
     if (window.mta && mta.triggerEvent) mta.triggerEvent('arayuz:eylem', ekran, eylem, JSON.stringify(veri || {}));
-    if (A.sahne) A.sahne(ekran, eylem, veri || {});
   };
 
   const AD = { ' ': 'Boşluk', Backspace: 'Geri', Escape: 'Esc' };

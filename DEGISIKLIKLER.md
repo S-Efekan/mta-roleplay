@@ -41,7 +41,6 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Silah ve uyuşturucu kamyonu `ConvoyManager` | Birlik yerine çetelerin ve illegal sivillerin işi; eski sınıflar başlatılmaz |
 | Çeteye yalnız illegal taraf girer, ayrılan 7 gün bekler, kurucu en az 3 suç işi yapmış olur | Oyun dinamikleri tasarımı |
 | `arayuz` resource'u eklendi: bütün yeni ekranlar, gösterge, harita, minigame'ler | Efekan: basit, sade, modern arayüz. Kurallar ve kullanım `arayuz/TASARIM.md` içinde |
-| `arayuz-deneme` resource'u eklendi | Ekranları oyunun gerçek yerlerinde örnek veriyle gezdirir. Yalnız `mods/deathmatch/arayuz.conf` ile açılır, gerçek sunucuda başlamaz |
 | Bütün legal meslekler `payForJob` ile öder, minigame ve özel müşteri var | Taban ücret iş birimine bağlı; hız, minigame puanı, şans ve seviye çarpar |
 | Yeni meslekler: taksici (`JobTaxi`), avcı (`JobHunter`), tüccar, esnaf, emlakçı | NPC ve oyuncu müşteri, av bölgesi, toptan ticaret, lokanta, ev satışı |
 | Balıkçılık yeniden yazıldı (`Fishing`) | Türü ve fiyatı sunucu belirler (5 kademe), çekme minigame ile. eXo'da istemci belirliyordu |
@@ -61,6 +60,20 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Çiftçi tarla için günde 1.000 $ kira öder | Çiftlik ekibi ödemez |
 | Yeni oyuncu turu yeniden yazıldı (`Tour`), başlangıç parası 2.500 $ | Kural sınavı, ücretsiz ehliyet, 3 pizza, banka; toplam 1.000 $. eXo turu yaklaşık 17.000 $ veriyordu |
 | İlk 5 saat koruması iki yönlü (`Guns:isDamageBetweenAllowed`) | Yeni oyuncu vurulamaz, soyulamaz, suç işleyemez, ölünce nakdi düşmez. Görevdeki polis dışında |
+| Karakter yaratma (`Karakter`, tablo `vrp_character_identity`, seçenekler `shared/constants/karakter.lua`) | Ad, soyad, doğum, cinsiyet, görünüş, yürüyüş. Sohbet, isim etiketi ve belgeler hesap adını değil karakter adını yazar. Bir kez yaratılır |
+| F1 ana menüsü (`AnaMenu`, `AnaMenuVeri`) | Araçlar, mülkler, meslek, üyelikler, ayarlar. Başka sistem `AnaMenu.sayfaEkle` ile sayfa ekler. eXo'nun Self menüsü ve yardımı tuşsuz kaldı, ayarlardan tuş verilebilir |
+| Envanter Tab'da, oyuncu listesi F7'de, cüzdan F2'de | Tuşu daha önce elle değiştirmiş oyuncuda eski seçimi kalır |
+| Cüzdan ve kimlik (`Cuzdan`): vesikalık karakterin gerçek yüzü | `arayuz/ui/yuz` içinde 299 görünüşün oyundan alınmış yüzü. Kimlik gösterme `IDCardGUI` yerine bununla açılır |
+| Gösterge ve küçük harita `arayuz`dan (`Gosterge`) | `HUDUI`, `HUDRadar`, `HUDSpeedo` bilgiyi toplar ama çizmez. `arayuz` kapalıysa eXo'nunki geri gelir |
+| Yol tarifi istemcide hesaplanır (`GPS.lua`, `arayuz/istemci/harita.lua`) | eXo'nun ses dosyaları ve sunucu hesabı kullanılmaz |
+| F11 haritası (`Sehir`) | Gruplar, semt adları, tıklanan yere yol. Harita oyunun kendi yol verisinden çizildi (`tools/harita_uret.py`) |
+| Tek telefon (`Telefon`; tablolar `vrp_phone_messages`, `vrp_phone_ads`) | Rehber, yazışma, arama, taksi, ilan, 112, havale, hal fiyatları, davetler. eXo telefonundaki uygulamalar kapalı; `arayuz` yoksa eXo telefonu açılır |
+| Destek talebi oyun içinde (`Destek`, tablo `vrp_support`) | eXo'nunki kapanmış web panosuydu. `TicketGUI`, `MigratorPanel` ve yönetici panelinin web sekmesi silindi |
+| Yardım, kurallar ve meslek penceresi oyun içi metinlerle yeniden yazıldı (`HelpGUI`, `LoginGUI`, `JobGUI`) | Metinler web servisinden geliyordu |
+| eXo pencerelerinin görünüşü `Tema.lua` ve `Color.lua` içinde; yazı tipi Barlow | Yeni ekranlarla aynı dursun. Bilgi kutuları `arayuz` bildirimi olarak çıkar |
+| Maaş kutusu ve ayarı kaldırıldı | Saatlik maaş yok |
+| Girişte uzak site izni istenmez, dışarıdan kaplama indirilmez | eXo her saniye i.imgur.com izni soruyordu; adresler yabancı sunucudaydı |
+| `AppCall` döngüsündeki `_` ve `PhoneNumber.load` dönüşü düzeltildi | İkisi de eXo hatası: arama listesi açılmıyor, yeni numara `nil` dönüyordu |
 
 ## Ortak ekonomi arayüzü
 
@@ -101,7 +114,21 @@ Sabitler `shared/constants/devlet.lua`, kod `server/classes/Devlet`.
 
 ## Web servisi kaldırıldığı için boş kalan ekranlar
 
-Bilet/rapor penceresi, yardım sözlüğü, sunucu kuralları, telefonun mesaj ve banka dökümü uygulamaları, birlik kayıtları, GPS sesleri ve bazı müzikler. Bunların yerine kendi çözümümüz gerekecek.
+Telefonun banka dökümü, birlik kayıtları ve bazı müzikler. Destek, yardım, kurallar, telefon mesajları ve yol tarifi oyun içine alındı.
+
+## Oyuncu ekranlarının ortak arayüzü
+
+İstemci kodu `client/classes/Arayuz`, sunucu kodu `server/classes/Arayuz`, ekran biçimleri `arayuz/TASARIM.md`.
+
+| Çağrı | Ne yapar |
+| --- | --- |
+| `Arayuz.ac(ekran, veri, function(eylem, veri) end)` (istemci) | Ekran açar, cevabı getirir; `guncelle`, `kapat`, `bildirim`, `bosMu` da var |
+| `AnaMenu.sayfaEkle({ad, baslik, ik, sira, veri, eylem, gorunur})` (istemci) | F1 menüsüne sayfa ekler; `gorunur` `false` dönerse sekme çıkmaz |
+| `Telefon.davet(ad, metin, evet, hayir)` (istemci) | Telefona cevap bekleyen davet düşürür |
+| `player:getCharacterName()` / `Karakter.adi(player)` | Sunucuda / istemcide karakter adı |
+| `turkceOnce(a, b)` | Türkçe alfabeye göre sıralama |
+
+`_("…")` çağrılan blokta döngü değişkenine `_` adı verilirse çeviri fonksiyonu gölgelenir ve ekran açılmaz.
 
 ## İllegal taraf arayüzü
 

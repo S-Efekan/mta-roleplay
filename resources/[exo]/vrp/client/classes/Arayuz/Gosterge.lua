@@ -112,6 +112,10 @@ setTimer(function()
 	end
 end, 200, 0)
 
+-- Sesli konuşanın adı
+addEventHandler("onClientPlayerVoiceStart", root, function() Arayuz.cagir("gosterge", {konusan = Karakter.adi(source)}) end)
+addEventHandler("onClientPlayerVoiceStop", root, function() Arayuz.cagir("gosterge", {konusan = false}) end)
+
 -- arayuz yeniden başlatılırsa her şey baştan gider
 addEventHandler("onClientResourceStart", root, function(r)
 	if getResourceName(r) == "arayuz" then sonDurum = nil end

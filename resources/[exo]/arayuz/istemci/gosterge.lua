@@ -87,9 +87,6 @@ function gostergeAc(acik, disarida)
 	return gostergeAcAsil(acik, not haric.harita)
 end
 
-addEventHandler("onClientPlayerVoiceStart", root, function() gosterge({konusan = getPlayerName(source)}) end)
-addEventHandler("onClientPlayerVoiceStop", root, function() gosterge({konusan = false}) end)
-
 -- /arayuz            ekranların listesi
 -- /arayuz telefon    ekranı örnek veriyle açar
 -- /arayuz gosterge   göstergeyi açar, kapatır
