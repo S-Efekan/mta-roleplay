@@ -16,6 +16,7 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Çete: 5 kurucu, kişi başı 30.000 $ ve 15 saat | Oyun dinamikleri tasarımı |
 | Firma çeteye dönüştürülemez | Kuruluş şartı 20.000 $ ile atlanabiliyordu |
 | `/kaynak` komutu | AGPL-3.0 |
+| Giriş şifresi `mtaserver.conf` içinden gelir | eXo her açılışta şifreyi siliyordu; test sunucusu herkese açık kalırdı |
 
 ## Web servisi kaldırıldığı için boş kalan ekranlar
 

@@ -6,7 +6,7 @@ Multi Theft Auto: San Andreas 1.6 için roleplay sunucusu. [eXo vRoleplay](https
 | --- | --- |
 | `resources/[exo]/vrp` | Oyun modu (Lua) |
 | `resources/[exo]/[deps]`, `[maps]`, `[shader]` | Modun kullandığı yardımcı resource'lar |
-| `tools` | Windows kurulum betiği, veritabanı kullanıcısı |
+| `tools` | Windows ve Linux kurulum betikleri, veritabanı kullanıcısı |
 | `tests` | Gerçek sunucuda çalışan denemeler |
 | [DEGISIKLIKLER.md](DEGISIKLIKLER.md) | eXo'dan neyi neden değiştirdik, sırada ne var |
 
@@ -24,7 +24,21 @@ Multi Theft Auto: San Andreas 1.6 için roleplay sunucusu. [eXo vRoleplay](https
 
 Kodu güncellemek için 3. adımı tekrarla; `config.ini` korunur.
 
-Linux'ta 64 bit MTA sunucusunun MySQL modülü `libssl.so.1.1` ister. Yeni dağıtımlarda bu ayrıca kurulmalıdır.
+Sunucu normalde şifresiz açılır. Yalnız senin girmen için `mtaserver.conf` içindeki `<password>` alanını doldur.
+
+## Linux sunucuda kurulum
+
+Ubuntu 22.04+ veya Debian 12+, 64 bit. Repoyu sunucuya indirdikten sonra:
+
+```bash
+sudo ./tools/kur-linux.sh
+```
+
+MTA sunucusunu, MariaDB'yi ve oyun modunu `/opt/mta` altına kurar, şifreleri kendisi üretir, giriş şifresini en sonda yazar. Sunucu `mta` servisi olarak çalışır ve genel sunucu listesinde görünmez. Barındırma firmasının güvenlik duvarında 22003/udp ve 22005/tcp açık olmalı.
+
+- Güncelleme: `git pull`, sonra aynı komut. Önce veritabanını `/opt/mta/yedek` içine yedekler, şifreleri korur.
+- Sunucu konsoluna komut: `echo "refresh" | sudo tee /opt/mta/konsol`
+- Yönetici olmak: hesabı açıp oyundan çık, sonra `sudo mariadb vrp -e "UPDATE vrp_account SET Rank = 9 WHERE Name = 'hesap_adın';"`
 
 ## Lisans
 

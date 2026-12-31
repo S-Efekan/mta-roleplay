@@ -86,10 +86,6 @@ function Core:constructor()
 
 	ACLGroup.get("Admin"):addObject("resource.admin_exo")
 
-	if GIT_BRANCH == "release/production" then
-		setServerPassword()
-	end
-
 	addCommandHandler("servertime", function(p)
 		local time = getRealTime()
 		outputChatBox(("* Es ist %02d:%02d:%02d Uhr Serverzeit"):format(time.hour, time.minute, time.second), p, 255, 100, 100)
