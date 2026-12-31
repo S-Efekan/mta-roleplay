@@ -56,9 +56,10 @@ end
 addEventHandler("onArayuz", root, function(ad, eylem, veri)
 	if ad ~= AD or not acik or not acik.arayuz then return end
 	veri = type(veri) == "table" and veri or {}
-	-- Cevaptan sonra gelen kapandi yok sayılır; o sırada yeni ekran açılmış olabilir
-	if eylem == "hayir" or (eylem == "kapandi" and not veri.cevap) then return kapat(true) end
-	if eylem == "kapandi" or eylem == "acildi" then return end
+	-- acildi'den önce gelen kapandi bir önceki ekranındır, yenisini kapatmamalı
+	if eylem == "acildi" then acik.acildi = true return end
+	if eylem == "kapandi" and (veri.cevap or not acik.acildi) then return end
+	if eylem == "hayir" or eylem == "kapandi" then return kapat(true) end
 	if acik.tur == "liste" then
 		cevapla(eylem, veri.id)
 	elseif acik.tur == "form" and eylem == "gonder" then
@@ -153,8 +154,8 @@ end
 -------------------------------------------------------------------------------
 
 addEventHandler("devletEkranAc", root, function(no, tur, spec)
-	kapat(false)
 	local r = arayuz()
+	if r and acik and acik.arayuz then acik = nil else kapat(false) end		-- arayuz aynı adla açınca içeriği yeniler
 	acik = {no = no, tur = tur, spec = spec}
 	if r then
 		acik.arayuz = true
