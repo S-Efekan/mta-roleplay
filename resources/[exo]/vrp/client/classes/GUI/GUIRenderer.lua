@@ -104,6 +104,7 @@ function GUIRenderer.process3DMouse()
 end
 
 function GUIRenderer.drawAll()
+	if GirisSinematigi and GirisSinematigi.Oynuyor then return end
 	if DEBUG then ExecTimeRecorder:getSingleton():startRecording("UI/GUIRenderer") end
 	for i = 1, #GUIRenderer.cache do
 		GUIRenderer.cache[i]:draw()
