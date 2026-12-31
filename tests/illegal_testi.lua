@@ -434,6 +434,16 @@ local function run()
 			wash:openShark(p)
 			check("günlük sınır", row("tefeci").kapali ~= nil)
 			check("lokantasız paravan yok", row("paravan").kapali ~= nil)
+			if RestaurantManager then
+				local manager, clean = RestaurantManager:getSingleton(), p.clean
+				manager.getDailyTurnover = function() return 10000 end
+				wash:openShark(p) pick("paravan", 31)
+				check("cironun %30'undan fazlası aklanmaz", p.clean == clean and p:getBlackMoney() == 25000)
+				wash:openShark(p) pick("paravan", 30)
+				check("paravan: %20 kesinti ya da denetim", p:getBlackMoney() == 22000 and (p.clean == clean + 2400 or wash:isFrontClosed(p)))
+				manager.getDailyTurnover, p.clean, p.m_BlackMoney = nil, clean, 25000
+				wash:openShark(p)
+			end
 			pick("mal", 100)
 			check("faturasız mal", p.items["Faturasız mal"] == 100 and p:getBlackMoney() == 15000)
 			local w = Laundering.WHOLESALER
