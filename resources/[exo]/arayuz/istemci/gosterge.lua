@@ -74,7 +74,7 @@ local function tazele()
 end
 
 local gostergeAcAsil = gostergeAc
--- disarida: Lua'nın karışmayacağı anahtarlar, örneğin {nakit = true}. Yeniden çağırmak her şeyi baştan yollar.
+-- disarida: Lua'nın karışmayacağı anahtarlar, örneğin {nakit = true}; {harita = true} küçük haritayı da kapatır. Yeniden çağırmak her şeyi baştan yollar.
 function gostergeAc(acik, disarida)
 	haric = disarida or {}
 	gonderilen, yer = {}, {sayac = 0}
@@ -84,7 +84,7 @@ function gostergeAc(acik, disarida)
 		killTimer(zamanlayici)
 		zamanlayici = nil
 	end
-	return gostergeAcAsil(acik)
+	return gostergeAcAsil(acik, not haric.harita)
 end
 
 addEventHandler("onClientPlayerVoiceStart", root, function() gosterge({konusan = getPlayerName(source)}) end)

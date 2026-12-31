@@ -4,6 +4,7 @@
 	<oop>true</oop>
 
 	<script src="istemci/kopru.lua" type="client" cache="false"/>
+	<script src="istemci/harita.lua" type="client" cache="false"/>
 	<script src="istemci/gosterge.lua" type="client" cache="false"/>
 
 	<export function="ac" type="client"/>
@@ -16,6 +17,10 @@
 	<export function="hedefYer" type="client"/>
 	<export function="gizle" type="client"/>
 	<export function="masadaMi" type="client"/>
+	<export function="ekranYukle" type="client"/>
+	<export function="haritaIsaret" type="client"/>
+	<export function="haritaYol" type="client"/>
+	<export function="haritaYeri" type="client"/>
 	<export function="sohbet" type="client"/>
 	<export function="fis" type="client"/>
 
@@ -25,4 +30,8 @@
 	<file src="ui/fontlar/*.woff2"/>
 	<file src="ui/fontlar/LISANSLAR.txt"/>
 	<file src="ui/resim/*.jpg"/>
+	<file src="ui/yuz/*.webp"/>
+	<file src="harita/*.png"/>
+	<file src="harita/yollar.txt"/>
+	<file src="harita/simge/*.png"/>
 </meta>

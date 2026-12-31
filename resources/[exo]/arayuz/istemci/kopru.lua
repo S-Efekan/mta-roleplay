@@ -3,13 +3,14 @@
 --   exports.arayuz:ac("telefon", veri)      ekranı açar
 --   exports.arayuz:guncelle("sinav", veri)  açık ekrana veri yollar
 --   exports.arayuz:gosterge({nakit = 500})  göstergeyi değiştirir
+--   exports.arayuz:ekranYukle({"ui/x.js", "ui/x.css"})  çağıran resource'un kendi ekranını sayfaya ekler
 -- Oyuncunun yaptığı her iş "onArayuz" olayıyla döner: (ekran, eylem, veri).
 -- Örnek veriyle oynarken (deneme, senaryo) olaylar "onArayuzDeneme" adıyla gelir, gerçek sistemlere hiç uğramaz.
 
 local GENISLIK, YUKSEKLIK = guiGetScreenSize()
 local tarayici, hazir = nil, false
 local kuyruk = {}
-local durum = {ekran = nil, deneme = false, senaryo = false, gizli = false, yazi = false, tuslar = {}, gosterge = false, fare = false}
+local durum = {ekran = nil, deneme = false, senaryo = false, gizli = false, harita = true, yazi = false, tuslar = {}, gosterge = false, fare = false}
 local tutulan = {} -- basılıyken arayüze giden tuşlar; bırakma olayı da oraya gitsin
 
 addEvent("onArayuz", false)
@@ -62,9 +63,16 @@ function deneme(ekran) durum.deneme = true return gonder("deneme", ekran) end
 -- Deneme turu: "liste", "sonraki", "onceki" ya da sahne adı
 function senaryo(ad) durum.deneme, durum.senaryo = true, true return gonder("senaryo", ad) end
 function hedefYer(x, y) return gonder("hedefYer", x, y) end
+-- Dosyalar çağıran resource'un meta.xml'inde <file> olarak durmalı
+function ekranYukle(dosyalar)
+	if not sourceResource or type(dosyalar) ~= "table" then return false end
+	local l = {}
+	for i, d in ipairs(dosyalar) do l[i] = ("http://mta/%s/%s"):format(getResourceName(sourceResource), d) end
+	return gonder("yukle", l)
+end
 function gizle(gizli) durum.gizli = gizli and true or false end
-function gostergeAc(acik)
-	durum.gosterge = acik and true or false
+function gostergeAc(acik, harita)
+	durum.gosterge, durum.harita = acik and true or false, harita ~= false
 	calismaAyari()
 	return gonder("gostergeGizle", not durum.gosterge)
 end
@@ -73,6 +81,9 @@ end
 local MASA_DISI = {telefon = true, defter = true, cuzdan = true, insa = true} -- yürümeye ve etrafa bakmaya devam edilir
 
 function masadaMi() return durum.ekran and not MASA_DISI[durum.ekran] or false end
+function haritaGorunur()
+	return hazir and durum.gosterge and durum.harita and not durum.gizli and not masadaMi() and durum.ekran ~= "insa" and not isPlayerMapVisible()
+end
 
 local ic = {
 	hazir = function()
@@ -82,6 +93,7 @@ local ic = {
 		calismaAyari()
 	end,
 	yazi = function(v) yaziAyari(v.acik) end,
+	radar = function(v) haritaKutu(v) end,
 	tuslar = function(v)
 		durum.tuslar = {}
 		for _, k in ipairs(v.tuslar or {}) do durum.tuslar[k] = true end
