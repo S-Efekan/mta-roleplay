@@ -45,6 +45,9 @@ function TranslationManager:loadTranslation(locale, poFile)
 end
 
 function TranslationManager:translate(message, locale)
+	if TR[message] then
+		return TR[message]
+	end
 	if locale == "de" then
 		return message
 	end

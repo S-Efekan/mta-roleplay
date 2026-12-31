@@ -114,7 +114,7 @@ function Gangwar:onAreaPayday()
 				areaCounts[facObj] = count
 				amount = (count * (GANGWAR_PAYOUT_PER_PLAYER * #playersOnline)) + (GANGWAR_PAYOUT_PER_AREA * count)
 				self.m_BankAccountServer:transferMoney(facObj, amount+amount2, "Gangwar-Payday", "Faction", "Gangwar")
-				facObj:sendMessage("Gangwar-Payday: #FFFFFFEure Fraktion erhält: "..amount.." $ (Pro Online-Member:"..GANGWAR_PAYOUT_PER_PLAYER.." und Pro Gebiet: "..GANGWAR_PAYOUT_PER_AREA.."$)" , 0, 200, 0, true)
+				facObj:sendMessage("Çete savaşı geliri: #FFFFFFBirliğinizin aldığı: "..amount.." $ (Çevrimiçi üye başına: "..GANGWAR_PAYOUT_PER_PLAYER.." ve bölge başına: "..GANGWAR_PAYOUT_PER_AREA.."$)" , 0, 200, 0, true)
 			else
 				facObj:sendMessage("Gangwar Payday: Es sind nicht genügend Spieler online für den Gangwar-Payday!" , 200, 0, 0, true)
 			end
@@ -129,7 +129,7 @@ function Gangwar:onAreaPayday()
 				count = 0
 			end
 			amount2 = math.floor((1 - ( count/areasInTotal)) * PAYDAY_ACTION_BONUS )
-			faction:sendMessage("Fraktions Payday: Grundeinkommen der Fraktion: "..amount2.."$ !" , 0, 200, 0, true)
+			faction:sendMessage("Birlik geliri: Birliğin temel geliri: "..amount2.."$ !" , 0, 200, 0, true)
 		end
 	end
 end
@@ -305,16 +305,16 @@ function Gangwar:attackArea( player )
 										player:sendError(_("Dieses Gebiet ist noch nicht attackierbar!",  player))
 									end
 								else 
-									player:sendError(_("Der Gangwar ist noch für "..remainingTime.." Sekunden im Cooldown!",  player))
+									player:sendError(_("Çete savaşı "..remainingTime.." saniye daha beklemede!",  player))
 								end
 							else
 								player:sendError(_("Es läuft zurzeit ein Gangwar!",  player))
 							end
 						else
-							player:sendError(_("Es müssen mind. "..GANGWAR_MIN_PLAYERS.." aus der Gegner-Fraktion online sein!",  player))
+							player:sendError(_("Rakip birlikten en az "..GANGWAR_MIN_PLAYERS.." kişi çevrimiçi olmalı!",  player))
 						end
 					else
-						player:sendError(_("Es müssen mind. "..GANGWAR_MIN_PLAYERS.." aus deiner Fraktion online sein!",  player))
+						player:sendError(_("Birliğinden en az "..GANGWAR_MIN_PLAYERS.." kişi çevrimiçi olmalı!",  player))
 					end
 				else
 					player:sendError(_("Du kannst dich nicht selbst angreifen!",  player))

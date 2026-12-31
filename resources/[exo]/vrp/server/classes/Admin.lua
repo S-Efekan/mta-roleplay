@@ -475,7 +475,7 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
 			end
 		end
 		StatisticsLogger:getSingleton():addAdminAction( admin, "clearChat", false)
-		outputChatBox("Der Chat wurde von "..getPlayerName(admin).." geleert!",root, 200, 0, 0)
+		outputChatBox("Sohbeti temizleyen: "..getPlayerName(admin),root, 200, 0, 0)
 	elseif func == "clearAd" then
 		self:sendShortMessage(_("%s die aktuelle Werbung gelöscht!", admin, admin:getName()))
 		for index, player in pairs(Element.getAllByType("player")) do
@@ -590,8 +590,8 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 		end
 	elseif func == "rkick" then
 		self:sendShortMessage(_("%s hat %s gekickt! Grund: %s", admin, admin:getName(), target:getName(), reason))
-		outputChatBox("Der Spieler "..target:getName().." wurde von "..admin:getName().." gekickt!",root, 200, 0, 0)
-		outputChatBox("Grund: "..reason,root, 200, 0, 0)
+		outputChatBox(target:getName().." oyundan atıldı, atan: "..admin:getName(),root, 200, 0, 0)
+		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 		kickPlayer(target, admin, reason)
 	elseif func == "prison" then
 		duration = tonumber(duration)
@@ -599,8 +599,8 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 			self:sendShortMessage(_("%s hat %s für %d Minuten ins Prison gesteckt! Grund: %s", admin, admin:getName(), target:getName(), duration, reason))
 			target:setPrison(duration*60)
 			self:addPunishLog(admin, target, func, reason, duration*60)
-			outputChatBox(getPlayerName(admin).." hat "..getPlayerName(target).." für "..duration.." Min. ins Prison gesteckt!",root, 200, 0, 0)
-			outputChatBox("Grund: "..reason,root, 200, 0, 0)
+			outputChatBox(getPlayerName(target).." "..duration.." dk. admin hapsine atıldı, atan: "..getPlayerName(admin),root, 200, 0, 0)
+			outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 		else
 		outputChatBox("Syntax: /prison [ziel] [Zeit in Minuten] [Grund]",admin,200,0,0)
 		end
@@ -622,16 +622,16 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 		duration = tonumber(duration)
 		self:sendShortMessage(_("%s hat %s für %d Stunden gebannt! Grund: %s", admin, admin:getName(), target:getName(), duration, reason))
 		self:addPunishLog(admin, target, func, reason, duration*60*60)
-		outputChatBox("Der Spieler "..getPlayerName(target).." wurde von "..getPlayerName(admin).." für "..duration.." Stunden gebannt!",root, 200, 0, 0)
-		outputChatBox("Grund: "..reason,root, 200, 0, 0)
+		outputChatBox(getPlayerName(target).." "..duration.." saat yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
+		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 		Ban.addBan(target, admin, reason, duration*60*60)
 	elseif func == "permaban" then
 		if not target then return end
 		if not reason or #reason == 0 then return end
 		self:sendShortMessage(_("%s hat %s permanent gebannt! Grund: %s", admin, admin:getName(), target:getName(), reason))
 		self:addPunishLog(admin, target, func, reason, 0)
-		outputChatBox("Der Spieler "..getPlayerName(target).." wurde von "..getPlayerName(admin).." gebannt!",root, 200, 0, 0)
-		outputChatBox("Grund: "..reason,root, 200, 0, 0)
+		outputChatBox(getPlayerName(target).." yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
+		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 		Ban.addBan(target, admin, reason)
 	elseif func == "warn" then
 		if not target then return end
@@ -804,16 +804,16 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 		self:sendShortMessage(_("%s hat %s offline permanent gebannt! Grund: %s", admin, admin:getName(), target, reason))
 		Ban.addBan(targetId, admin, reason)
 		self:addPunishLog(admin, targetId, func, reason, 0)
-		outputChatBox("Der Spieler "..target.." wurde von "..getPlayerName(admin).." gebannt!",root, 200, 0, 0)
-		outputChatBox("Grund: "..reason,root, 200, 0, 0)
+		outputChatBox(target.." yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
+		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
     elseif func == "offlineTimeban" then
 		self:sendShortMessage(_("%s hat %s offline für %d Stunden gebannt! Grund: %s", admin, admin:getName(), target, duration, reason))
 		if tonumber(duration) then
 			if type(reason) == "string" then
 				Ban.addBan(targetId, admin, reason, duration*60*60)
 				self:addPunishLog(admin, targetId, func, reason, duration*60*60)
-				outputChatBox("Der Spieler "..target.." wurde von "..getPlayerName(admin).." für "..duration.." Stunden gebannt!",root, 200, 0, 0)
-				outputChatBox("Grund: "..reason,root, 200, 0, 0)
+				outputChatBox(target.." "..duration.." saat yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
+				outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 			else
 				admin:sendError("Keinen Grund angegeben!")
 			end
@@ -824,7 +824,7 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 		self:sendShortMessage(_("%s hat %s offline entbannt!", admin, admin:getName(), target))
 		self:addPunishLog(admin, targetId, func, reason, 0)
 		sql:queryExec("DELETE FROM ??_bans WHERE serial = ? OR player_id = ?;", sql:getPrefix(), Account.getLastSerialFromId(targetId), targetId)
-		outputChatBox("Der Spieler "..target.." wurde von "..getPlayerName(admin).." entbannt!",root, 200, 0, 0)
+		outputChatBox(target.." adlı oyuncunun yasağını kaldıran: "..getPlayerName(admin),root, 200, 0, 0)
 	elseif func == "offlineNickchange" then
 		Async.create( -- player:load()/:save() needs a aynchronous execution
 			function ()
@@ -834,7 +834,7 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 						changeTarget:load()
 						if changeTarget:setNewNick(admin, reason) then
 							self:sendShortMessage(_("%s hat %s in %s umbenannt!", admin, admin:getName(), target, reason))
-							changeTarget:addOfflineMessage("Du wurdest vom Admin "..admin:getName().." von "..target.." zu "..reason.." umgenannt!",1)
+							changeTarget:addOfflineMessage("Admin "..admin:getName().." ismini değiştirdi. Eski: "..target..", yeni: "..reason,1)
 							delete(changeTarget)
 							return
 						end
@@ -1573,7 +1573,7 @@ function Admin:Event_OnAcceptOverlapCheck()
 				markedVehicles[veh] = true
 			end
 		end
-		outputChatBox("^^^ Es wurden "..#OVERLAPPING_VEHICLES.." die sich möglicherweise Überlappen gefunden! ^^^", source, 200, 50, 0)
+		outputChatBox("^^^ Üst üste binmiş olabilecek "..#OVERLAPPING_VEHICLES.." araç bulundu! ^^^", source, 200, 50, 0)
 	else
 		source:sendError("Erst ab Administrator!")
 	end

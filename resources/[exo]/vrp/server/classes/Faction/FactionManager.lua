@@ -157,7 +157,7 @@ function FactionManager:Event_factionSaveRank(rank,loan,rankWeapons)
 		if success then
 			faction:save()
 			client:sendInfo(_("Die Einstellungen für Rang %d wurden gespeichert!", client, rank))
-			faction:addLog(client, "Fraktion", "hat die Einstellungen für Rang "..rank.." geändert!")
+			faction:addLog(client, "Fraktion", rank..". rütbenin ayarlarını değiştirdi!")
 		end
 		self:sendInfosToClient(client)
 	end
@@ -296,7 +296,7 @@ function FactionManager:Event_factionDeposit(amount)
 	end
 
 	client:transferMoney(faction, amount, "Fraktion-Einlage", "Faction", "Deposit")
-	faction:addLog(client, "Kasse", "hat "..toMoneyString(amount).." in die Kasse gelegt!")
+	faction:addLog(client, "Kasse", toMoneyString(amount).." kasaya koydu!")
 	self:sendInfosToClient(client)
 	faction:refreshBankAccountGUI(client)
 end
@@ -318,7 +318,7 @@ function FactionManager:Event_factionWithdraw(amount)
 	end
 
 	faction:transferMoney(client, amount, "Fraktion-Auslage", "Faction", "Deposit")
-	faction:addLog(client, "Kasse", "hat "..toMoneyString(amount).." aus der Kasse genommen!")
+	faction:addLog(client, "Kasse", toMoneyString(amount).." kasadan aldı!")
 	self:sendInfosToClient(client)
 	faction:refreshBankAccountGUI(client)
 end
@@ -342,7 +342,7 @@ function FactionManager:Event_factionAddPlayer(player)
 	if not faction:isPlayerMember(player) then
 		if not faction:hasInvitation(player) then
 			faction:invitePlayer(player)
-			faction:addLog(client, "Fraktion", "hat den Spieler "..player:getName().." in die Fraktion eingeladen!")
+			faction:addLog(client, "Fraktion", player:getName().." adlı oyuncuyu birliğe davet etti!")
 		else
 			client:sendError(_("Dieser Benutzer hat bereits eine Einladung!", client))
 		end
@@ -386,7 +386,7 @@ function FactionManager:Event_factionDeleteMember(playerId, reasonInternaly, rea
 
 	HistoryPlayer:getSingleton():addLeaveEntry(playerId, client.m_Id, faction.m_Id, "faction", faction:getPlayerRank(playerId), reasonInternaly, reasonExternaly)
 
-	faction:addLog(client, "Fraktion", "hat den Spieler "..Account.getNameFromId(playerId).." aus der Fraktion geworfen!")
+	faction:addLog(client, "Fraktion", Account.getNameFromId(playerId).." adlı oyuncuyu birlikten attı!")
 
 	faction:removePlayer(playerId)
 	self:sendInfosToClient(client)
@@ -488,7 +488,7 @@ function FactionManager:Event_factionRankUp(playerId, leaderSwitch)
 
 					faction:setPlayerRank(playerId, playerRank + 1)
 					HistoryPlayer:getSingleton():setHighestRank(playerId, (playerRank + 1), faction.m_Id, "faction")
-					faction:addLog(client, "Fraktion", "hat den Spieler "..Account.getNameFromId(playerId).." auf Rang "..(playerRank + 1).." befördert!")
+					faction:addLog(client, "Fraktion", Account.getNameFromId(playerId).." adlı oyuncuyu "..(playerRank + 1)..". rütbeye yükseltti!")
 					if isOffline then
 						delete(player)
 					else
@@ -548,7 +548,7 @@ function FactionManager:Event_factionRankDown(playerId)
 				if faction:getPlayerRank(playerId) <= faction:getPlayerRank(client) then
 					faction:setPlayerRank(playerId, faction:getPlayerRank(playerId) - 1)
 					HistoryPlayer:getSingleton():setHighestRank(playerId, faction:getPlayerRank(playerId) + 1, faction.m_Id, "faction")
-					faction:addLog(client, "Fraktion", "hat den Spieler "..Account.getNameFromId(playerId).." auf Rang "..faction:getPlayerRank(playerId).." degradiert!")
+					faction:addLog(client, "Fraktion", Account.getNameFromId(playerId).." adlı oyuncuyu "..faction:getPlayerRank(playerId)..". rütbeye düşürdü!")
 					if isOffline then
 						delete(player)
 					else
@@ -578,7 +578,7 @@ function FactionManager:switchLeaders(oldLeader, newLeader)
 			local faction = oldLeader:getFaction()
 			
 			faction:setPlayerRank(oldLeader, faction:getPlayerRank(oldLeader) - 1)
-			faction:addLog(newLeader, "Fraktion", "hat den Spieler "..oldLeader:getName().." auf Rang "..faction:getPlayerRank(oldLeader).." degradiert!")
+			faction:addLog(newLeader, "Fraktion", oldLeader:getName().." adlı oyuncuyu "..faction:getPlayerRank(oldLeader)..". rütbeye düşürdü!")
 
 			if isElement(oldLeader) then
 				oldLeader:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, Account.getNameFromId(newLeader), faction:getPlayerRank(oldLeader)), faction:getName())

@@ -50,7 +50,7 @@ function WearablePortables:use(player, itemId, bag, place, itemName)
 		exports.bone_attach:attachElementToBone(obj, player, 11, 0, yOffset, zOffset, rotX , rotY, rotZ)
 		player.m_Portables = obj
 		player.m_IsWearingPortables = itemName
-		player:meChat(true, "nimmt "..objName.." in die Hand!")
+		player:meChat(true, objName.." eline alıyor!")
 	elseif player.m_IsWearingPortables == itemName and player.m_Portables then --// if the player clicks onto the same Portables once more remove it
 		destroyElement(player.m_Portables)
 		self.m_Portabless[player] = nil

@@ -187,7 +187,7 @@ function AttackClient.m_BreakRender( )
 	local now = getTickCount()
 	if now - pseudoSingleton.m_StartTick < 5000 then
 		dxDrawRectangle(screenWidth*0.3,screenHeight*0.6,screenWidth*0.4,screenHeight*0.05,tocolor(0,0,0,200))
-		dxDrawText("#FFFFFF[Sie haben dieses Fahrzeug #00FFFF"..pseudoSingleton.m_State.." #FFFFFF!]",screenWidth*0.3,screenHeight*0.6,screenWidth*0.7,screenHeight*0.6+screenHeight*0.05,tocolor(255,255,255,255),1,"sans","center","center",false,false,false,true)
+		dxDrawText("#FFFFFF[Bu aracın durumu: #00FFFF"..pseudoSingleton.m_State.." #FFFFFF!]",screenWidth*0.3,screenHeight*0.6,screenWidth*0.7,screenHeight*0.6+screenHeight*0.05,tocolor(255,255,255,255),1,"sans","center","center",false,false,false,true)
 	else removeEventHandler("onClientRender", root, pseudoSingleton.m_RenderFunc)
 	end
 end

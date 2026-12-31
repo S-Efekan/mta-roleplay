@@ -46,7 +46,7 @@ function Core:ready() --onClientResourceStart
 		["LastCompanySkin"] = core:get("Cache", "LastCompanySkin", 0),
 	})
 
-	localPlayer:setLocale(core:get("HUD", "locale", getLocalization()["code"] == "de" and "de" or "en"))
+	localPlayer:setLocale("de") -- kaynak metin dili; oyuncunun gördüğü Türkçe TR tablosundan gelir
 	triggerServerEvent("playerLocale", localPlayer, localPlayer:getLocale())
 
 	-- Request Browser Domains

@@ -617,7 +617,7 @@ function WeaponTruck:addWeaponsToDepot(player, faction, weaponTable)
 		shortmessageString = shortmessageString.."\n"..table.concat(data, ": ")
 	end
 	if evidenceString and table.size(evidenceString) > 0 then
-		shortmessageString = shortmessageString.."In die Asservatenkammer gelegt:"
+		shortmessageString = shortmessageString.."Emanet deposuna konanlar:"
 		shortmessageString = shortmessageString.."\n"..table.concat(evidenceString)
 	end
 

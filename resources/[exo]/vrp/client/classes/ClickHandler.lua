@@ -83,8 +83,8 @@ function ClickHandler:constructor()
 					dxDrawImage(cx-18/2, cy-32/2, 24, 24, "files/images/GUI/Mouse.png", 0, 0, 0, Color.White, true)
 					if self.m_WorldModelInfo then
 						local model = self.m_WorldModelInfo[1]
-						local text = "Standart Map Objekt löschen:\nID:#EE1111 "..tostring(model).."#FFFFFF, Name:#EE1111 "..tostring(self.m_LastWorldModelName)
-						local back = "Standart Map Objekt löschen:\nID: "..tostring(model)..", Name: "..tostring(self.m_LastWorldModelName)
+						local text = "Standart harita nesnesini sil:\nID:#EE1111 "..tostring(model).."#FFFFFF, İsim:#EE1111 "..tostring(self.m_LastWorldModelName)
+						local back = "Standart harita nesnesini sil:\nID: "..tostring(model)..", İsim: "..tostring(self.m_LastWorldModelName)
 
 
 						dxDrawText(back, (cx-18/2)+23, (cy-32/2), 24, 24, Color.Black, 1.0, "default-bold", "left", "top", false, false, false, true)

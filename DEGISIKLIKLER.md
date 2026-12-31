@@ -17,6 +17,10 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Firma çeteye dönüştürülemez | Kuruluş şartı 20.000 $ ile atlanabiliyordu |
 | `/kaynak` komutu | AGPL-3.0 |
 | Giriş şifresi `mtaserver.conf` içinden gelir | eXo her açılışta şifreyi siliyordu; test sunucusu herkese açık kalırdı |
+| Oyun Türkçe; dil seçimi kaldırıldı | Almanca metinler kaynakta duruyor, ekrana giderken `shared/translation/tr.lua` tablosundan çevrilir (`shared/classes/Turkce.lua`). Yeni metinler doğrudan Türkçe yazılır |
+| Bütün tablolar utf8mb4 | latin1 kolonlar ı, ş, ğ, İ harflerini bozuyordu |
+| Çizim oyununun kelimeleri Türkçe | Almanca kelimeler tahmin edilemezdi |
+| Oyun makinelerindeki `_` ataması düzeltildi | Makine dönünce çeviri fonksiyonu siliniyor, sonraki bütün bildirimler hata veriyordu (eXo hatası) |
 | Giriş sinematiği (`GirisSinematigi`, sahneler `GirisSahneleri.lua`); eXo'nun boş `Intro` sahnesi silindi | İlk girişte şehri, yapılabilecekleri ve üç tarafı gösterir; `/tanitim` ile yeniden izlenir. İzlendi bilgisi `character.TutorialStage` kolonunda. eXo'nun tur sorusu artık sinematikten sonra gelir. Oyunda denenmedi |
 | Saatlik maaş, banka faizi, yeni oyuncu ve grup bonusu yok | Efekan: herkes çalıştığı kadar ve şansı kadar kazansın. `payDay` yalnız araç vergisi ve ev kirasını keser |
 | Kara para üçüncü bakiye (`vrp_player_economy`) | Bankaya yatmaz, üstte en çok 50.000 $; ölünce nakit gibi yarısı düşer (eXo %25 düşürüyordu) |

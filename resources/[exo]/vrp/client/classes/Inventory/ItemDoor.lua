@@ -38,7 +38,7 @@ end
 
 function ItemDoor:setIdLabel( id ) 
 	if self.m_Window then 
-		self.m_Window:setTitleBarText ( "Gehört zu Keypad #"..id )
+		self.m_Window:setTitleBarText ( "Bağlı tuş takımı #"..id )
 	end
 end
 

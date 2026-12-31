@@ -139,7 +139,7 @@ function PerformanceStatsGUI:refresh()
 				item:setFont(VRPFont(math.min(self.m_Height*0.08, 20)))
 				item.onLeftDoubleClick = function()
 					setClipboard(data[1])
-					ShortMessage:new(data[1].." in die Zwischenablage gelegt!")
+					ShortMessage:new(data[1].." panoya kopyalandı!")
 				end
 			end
 		end

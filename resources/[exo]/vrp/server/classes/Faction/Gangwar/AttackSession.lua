@@ -165,8 +165,8 @@ function AttackSession:addParticipantToList( player, bLateJoin )
 		player:triggerEvent("GangwarQuestion:new")
 		player.g_damage = 0 
 		player.g_kills = 0
-		self.m_Faction1:sendMessage("[Gangwar] #FFFFFFDer Spieler "..player.name.." jointe dem Gangwar nach!",0,204,204,true)
-		self.m_Faction2:sendMessage("[Gangwar] #FFFFFFDer Spieler "..player.name.." jointe dem Gangwar nach!",0,204,204,true)
+		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFF"..player.name.." çete savaşına sonradan katıldı!",0,204,204,true)
+		self.m_Faction2:sendMessage("[Çete savaşı] #FFFFFF"..player.name.." çete savaşına sonradan katıldı!",0,204,204,true)
 	end
 end
 
@@ -246,8 +246,8 @@ function AttackSession:onPurposlyDisqualify( player, bAfk, bPick)
 			reason = "(Nicht eingeteilt)"
 		end
 		self:disqualifyPlayer( player )
-		self.m_Faction1:sendMessage("[Gangwar] #FFFFFFDer Spieler "..getPlayerName(player).." nimmt nicht am Gangwar teil! "..reason, 100, 120, 100, true)
-		self.m_Faction2:sendMessage("[Gangwar] #FFFFFFDer Spieler "..getPlayerName(player).." nimmt nicht am Gangwar teil! "..reason, 100, 120, 100, true)
+		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFF"..getPlayerName(player).." çete savaşına katılmıyor! "..reason, 100, 120, 100, true)
+		self.m_Faction2:sendMessage("[Çete savaşı] #FFFFFF"..getPlayerName(player).." çete savaşına katılmıyor! "..reason, 100, 120, 100, true)
 	end
 end
 
@@ -303,9 +303,9 @@ function AttackSession:onPlayerWasted( player, killer, weapon, bodypart )
 				triggerClientEvent("onGangwarKill", killer)
 			end
 		end
-		player.m_Faction:sendMessage("[Gangwar] #FFFFFFEin Mitglied ("..player.name..") ist getötet worden!",200,0,0,true)
+		player.m_Faction:sendMessage("[Çete savaşı] #FFFFFFBir üyeniz ("..player.name..") öldürüldü!",200,0,0,true)
 		local faction = player.m_Faction == self.m_Faction1 and self.m_Faction2 or self.m_Faction1
-		faction:sendMessage(_("[Gangwar] #FFFFFFEin Gegner ("..player.name..") ist %s!", player, killer and "getötet worden" or "gestorben"),0,200,0,true)
+		faction:sendMessage(_("[Çete savaşı] #FFFFFFBir rakip ("..player.name..") %s!", player, killer and "öldürüldü" or "öldü"),0,200,0,true)
 		self:onPlayerLeaveCenter( player ) 
 		self:disqualifyPlayer( player )
 	end
@@ -381,8 +381,8 @@ end
 function AttackSession:setCenterCountdown()
 	if self.m_Active then
 		self.endReason = 3
-		self.m_Faction1:sendMessage("[Gangwar] #FFFFFFIhr habt noch "..GANGWAR_CENTER_TIMEOUT.." Sekunden Zeit die Flagge zu erreichen!",200,0,0,true)
-		self.m_Faction2:sendMessage("[Gangwar] #FFFFFFEure Gegner haben noch "..GANGWAR_CENTER_TIMEOUT.." Sekunden Zeit die Flagge zu erreichen!",0,200,0,true)
+		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFFBayrağa ulaşmak için "..GANGWAR_CENTER_TIMEOUT.." saniyeniz var!",200,0,0,true)
+		self.m_Faction2:sendMessage("[Çete savaşı] #FFFFFFRakiplerinizin bayrağa ulaşmak için "..GANGWAR_CENTER_TIMEOUT.." saniyesi var!",0,200,0,true)
 		if self.m_HoldCenterTimer and isTimer(self.m_HoldCenterTimer) then killTimer(self.m_HoldCenterTimer) end 
 		if self.m_NotifiyAgainTimer and isTimer(self.m_NotifiyAgainTimer) then killTimer(self.m_NotifiyAgainTimer) end 
 		self.m_HoldCenterTimer = setTimer( bind(self.attackLose, self), GANGWAR_CENTER_TIMEOUT*1000,1)
@@ -436,8 +436,8 @@ end
 
 function AttackSession:notifyFaction1( )
 	if not self:backupCenterCheck() then 
-		self.m_Faction1:sendMessage("[Gangwar] #FFFFFFIhr habt nur noch "..math.floor(GANGWAR_CENTER_TIMEOUT/2).." Sekunden Zeit die Flagge zu erreichen!",200,0,0,true)
-		self.m_Faction2:sendMessage("[Gangwar] #FFFFFFEure Gegner haben nur noch "..math.floor(GANGWAR_CENTER_TIMEOUT/2).." Sekunden Zeit die Flagge zu erreichen!",0,200,0,true)
+		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFFBayrağa ulaşmak için yalnızca "..math.floor(GANGWAR_CENTER_TIMEOUT/2).." saniyeniz var!",200,0,0,true)
+		self.m_Faction2:sendMessage("[Çete savaşı] #FFFFFFRakiplerinizin bayrağa ulaşmak için yalnızca "..math.floor(GANGWAR_CENTER_TIMEOUT/2).." saniyesi var!",0,200,0,true)
 	end
 end
 
@@ -663,7 +663,7 @@ function AttackSession:takeWeaponFromBox( key )
 			return
 		end
 		giveWeapon( source, weaponId, self.m_BoxWeapons[key][2], true )
-		self.m_Faction1:sendMessage("[Gangwar] #FFFFFFDer Spieler "..getPlayerName( source ).." nahm sich eine "..WEAPON_NAMES[weaponId].." aus der Box heraus.",0,204,204,true)
+		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFF"..getPlayerName( source ).." kutudan silah aldı: "..WEAPON_NAMES[weaponId],0,204,204,true)
 		table.remove( self.m_BoxWeapons, key )
 		self:refreshWeaponBox(  )
 	end

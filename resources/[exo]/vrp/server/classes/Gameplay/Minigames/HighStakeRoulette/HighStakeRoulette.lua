@@ -92,11 +92,11 @@ function HighStakeRoulette:spinDone(clientNumber)
 	--[[
 	--local bet = self:calcBet()
 		local real = win-bet
-		outputChatBox("Du hast insgesamt "..win.."$ gewonnen!", self.m_Player)
+		outputChatBox("Toplam "..win.."$ kazandın!", self.m_Player)
 		if real > 0 then
-			outputChatBox("Real-Gewinn: "..real.."$", self.m_Player, 0, 255, 0)
+			outputChatBox("Net kazanç: "..real.."$", self.m_Player, 0, 255, 0)
 		elseif real < 0 then
-			outputChatBox("Du hast insgesamt "..math.abs(real).."$ verloren!", self.m_Player, 255, 0, 0)
+			outputChatBox("Toplam "..math.abs(real).."$ kaybettin!", self.m_Player, 255, 0, 0)
 		else
 			outputChatBox("Du bist mit 0$ Verlust/Gewinn ausgestiegen!", self.m_Player, 255, 125, 0)
 		end

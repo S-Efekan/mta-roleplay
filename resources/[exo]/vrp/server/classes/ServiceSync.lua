@@ -301,7 +301,7 @@ function ServiceSync:syncAllUsers(player, syncType, id)
 
 
 	if player then
-		player:sendSuccess(_("Es wurden "..tostring(addedCount).."x eine Gruppe hinzugefügt und "..tostring(removedCount).."x eine Gruppe entfernt!", player))
+		player:sendSuccess(_(tostring(addedCount).." grup eklendi, "..tostring(removedCount).." grup çıkarıldı!", player))
 	end
 end
 
