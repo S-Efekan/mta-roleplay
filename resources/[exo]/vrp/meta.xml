@@ -601,6 +601,27 @@
 	<script src="client/classes/Ekonomi/ScreenManager.lua" type="client"/>
 	<!-- /Ekonomi ve legal meslekler -->
 
+	<!-- İllegal taraf ve yeraltı -->
+	<script src="shared/constants/underworld.lua" type="shared"/>
+	<script src="server/migrations/Migration_20261231_1400_illegal.lua" type="server"/>
+	<script src="server/classes/Underworld/IllegalCore.lua" type="server"/>
+	<script src="server/classes/Underworld/IllegalSide.lua" type="server"/>
+	<script src="server/classes/Underworld/Underworld.lua" type="server"/>
+	<script src="server/classes/Underworld/GangManager.lua" type="server"/>
+	<script src="server/classes/Underworld/Turf.lua" type="server"/>
+	<script src="server/classes/Underworld/GangBase.lua" type="server"/>
+	<script src="server/classes/Underworld/BlackMarket.lua" type="server"/>
+	<script src="server/classes/Underworld/HouseRobbery.lua" type="server"/>
+	<script src="server/classes/Underworld/CarTheft.lua" type="server"/>
+	<script src="server/classes/Underworld/DrugTrade.lua" type="server"/>
+	<script src="server/classes/Underworld/ConvoyManager.lua" type="server"/>
+	<script src="server/classes/Underworld/AirDrop.lua" type="server"/>
+	<script src="server/classes/Underworld/Laundering.lua" type="server"/>
+	<script src="server/classes/Underworld/FakeId.lua" type="server"/>
+	<script src="client/classes/Underworld/UnderworldClient.lua" type="client"/>
+	<script src="client/classes/Underworld/TurfWalls.lua" type="client"/>
+	<!-- /İllegal taraf ve yeraltı -->
+
 	<script src="server/Main.lua" type="server"/>
 
 	<!-- Client -->

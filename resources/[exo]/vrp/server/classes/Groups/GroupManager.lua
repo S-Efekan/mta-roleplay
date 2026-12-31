@@ -126,7 +126,7 @@ end
 
 function GroupManager:getGangActionState(group)
 	local temp = {}
-	temp["houseRob"] = GroupHouseRob:getSingleton().m_GroupsRobCooldown[group] and GroupHouseRob:getSingleton().m_GroupsRobCooldown[group] + GroupHouseRob.COOLDOWN_TIME or 0
+	temp["houseRob"] = 0 -- ev soyma sınırı artık kişi ve ev başına (HouseRobbery)
 	temp["shopRob"] = ROBSHOP_LAST_ROB+ROBSHOP_PAUSE
 	temp["shopVehicleRob"] = {SHOP_VEHICLE_ROB_LAST_ROB+SHOP_VEHICLE_ROB_PAUSE, SHOP_VEHICLE_ROB_IS_STARTABLE}
 	return temp
@@ -403,6 +403,9 @@ function GroupManager:Event_InvitationAccept(groupId)
 
 	if group:hasInvitation(client) then
 		if not client:getGroup() then
+			local problem = group:getType() == "Gang" and GangManager:getSingleton():getJoinProblem(client, group)
+				or group:getType() ~= "Gang" and client:isIllegal() and "İllegal taraf firmaya giremez."
+			if problem then return client:sendError(problem) end
 			group:addPlayer(client)
 			group:removeInvitation(client)
 			group:sendMessage(_("%s ist soeben der %s beigetreten!", client, getPlayerName(client), group:getType()),200,200,200)

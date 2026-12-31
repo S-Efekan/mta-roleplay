@@ -49,7 +49,8 @@ function Gangwar:constructor( )
 	self.m_GangwarGuard = GangwarGuard:new()
 	self.m_BankAccountServer = BankServer.get("faction.gangwar")
 	local sql_query = "SELECT * FROM ??_gangwar"
-	local rows = sql:queryFetch(sql_query, sql:getPrefix())
+	-- Bölgeler yeraltında (Turf); eXo'nun şehirdeki alanları yüklenmez
+	local rows = {}
 	if rows then
 		for i, row in ipairs( rows ) do
 			self.m_Areas[#self.m_Areas+1] = Area:new(row, self)

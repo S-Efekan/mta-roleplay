@@ -89,6 +89,8 @@ function Group:purge()
 		-- Remove reference
 		GroupManager:getSingleton():removeRef(self)
 
+		if self:getType() == "Gang" and GangManager:isInstantiated() then GangManager:getSingleton():onPurge(self) end
+
 		-- Free owned gangareas
 		-- GangAreaManager:getSingleton():freeAreas()
 
@@ -276,6 +278,7 @@ function Group:removePlayer(playerId)
 	self.m_Players[playerId] = nil
 	self.m_PlayerLoans[playerId] = nil
 	self.m_PlayerPermissions[playerId] = nil
+	if self:getType() == "Gang" and GangManager:isInstantiated() then GangManager:getSingleton():onMemberLeft(playerId) end
 	local player = Player.getFromId(playerId)
 	local props = GroupPropertyManager:getSingleton():getPropsForPlayer( player )
 	for k,v in ipairs( props ) do
