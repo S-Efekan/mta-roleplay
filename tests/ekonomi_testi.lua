@@ -433,6 +433,7 @@ EkonomiTest.add("işletmelerin özel işleri", function()
 	till = r:getTill():getMoney()
 	local bill = mastery:deliverFromRestaurant(pizza)
 	check("kurye lokantadan sattı", bill and bill > 0 and r:getTill():getMoney() == till + math.floor(bill * (1 - JOB_INCOME_TAX)) and r:getDailyTurnover() == bill)
+	check("paravan sınırı gerçek cirodan", Laundering:getSingleton():getFrontLimit(cook) == math.floor(bill * LAUNDER_FRONT_SHARE) and not Laundering:getSingleton():getFrontLimit(sailor))
 
 	-- Kereste fabrikası arsa inşaatına satar
 	local _, mill = boss(900021, "oduncu")
@@ -506,7 +507,7 @@ EkonomiTest.add("parça parça ev", function()
 	check("kapı boşluğa oturur", at(door, -0.52, -2, 0.5))
 	estate:onPlotObject(p, door)
 	check("kapı açıldı", door.m_DoorOpen)
-	check("kereste depodan", area.plot.Wood == 500 - 7 - 8 - 8 - 4)
+	check("kereste depodan", area.plot.Wood == 500 - 8 - 8 - 4)
 	building:remove(p, door)
 	check("yükseklik kaydedildi", math.abs(sql:queryFetchSingle("SELECT Base FROM ??_plots WHERE Id = 6", sql:getPrefix()).Base - c.z - 0.5) < 0.01)
 	while building:countObjects("plot", 6) > 0 do building:remove(p, building:getObjects("plot", 6)[1]) end
