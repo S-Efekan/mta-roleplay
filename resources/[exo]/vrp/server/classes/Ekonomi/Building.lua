@@ -53,7 +53,7 @@ function Building:createObject(type, id, rowId, model, x, y, z, rotation)
 	self.m_Objects[type][id] = self.m_Objects[type][id] or {}
 	table.insert(self.m_Objects[type][id], object)
 	local part = object.m_Build.part
-	if part and (part.gate or part.interior) and type == "plot" then
+	if part and (part.gate or part.interior or part.door) and type == "plot" then
 		object:setData("clickable", true, true)
 		addEventHandler("onElementClicked", object, function(button, state, player)
 			if button == "left" and state == "down" and not self.m_Editing[player] and (player:getPosition() - object:getPosition()).length < 15 then RealEstate:getSingleton():onPlotObject(player, object) end
@@ -107,7 +107,8 @@ function Building:openCatalogue(player, tab)
 			local part = BUILD_PART_BY_MODEL[tonumber(data.id)]
 			if not self.m_Editing[player] or (action == "koy" and not part) or (action ~= "koy" and action ~= "kaldir") then return end
 			ScreenManager:getSingleton():close(player, "insa")
-			player:triggerEvent("buildMode", action == "koy" and part.model or false, editing.type)
+			local plot = self:getArea(editing.type, editing.id).plot
+			player:triggerEvent("buildMode", action == "koy" and part.model or false, editing.type, plot and {x = PLOTS[plot.Id].x, y = PLOTS[plot.Id].y, base = plot.Base})
 		end)
 end
 
@@ -142,6 +143,11 @@ function Building:place(player, editing, area, model, x, y, z, rotation)
 	local part, definition = BUILD_PART_BY_MODEL[model], BUILD_AREAS[editing.type]
 	for _, number in ipairs{x or false, y or false, z or false, rotation or false} do if type(number) ~= "number" or isNan(number) then return end end
 	if not part or not table.find(definition.categories, part.category) then return end
+	if part.module then
+		local error
+		x, y, z, rotation, error = self:placeModule(editing, area, part, x, y, z, rotation)
+		if error then player:sendError(error) return end
+	end
 	local position = Vector3(x, y, z)
 	if not self:isInside(editing.type, area, position) or (player:getPosition() - position).length > 40 then player:sendError("Burası alanın dışında.") return end
 	if self:countObjects(editing.type, editing.id) >= definition.limit then player:sendError(("Burada en çok %d parça olabilir."):format(definition.limit)) return end
@@ -151,11 +157,39 @@ function Building:place(player, editing, area, model, x, y, z, rotation)
 	-- Kereste depodan düşer; eksik kısmı hazır alınır.
 	local wood = area.plot and part.wood or 0
 	local stored = area.plot and math.min(wood, area.plot.Wood) or 0
-	local price = part.price + math.ceil((wood - stored) * MARKET_GOODS.kereste.base * BUILD_WOOD_READY_FACTOR)
+	-- Oyuncunun kereste fabrikasında mal varsa oradan, yoksa pahalıya hazır alınır.
+	local factoryWood = Mastery:getSingleton():getAvailable("kereste", wood - stored)
+	local factoryPrice = math.ceil(factoryWood * MARKET_GOODS.kereste.base * MASTER_WOOD_FACTOR)
+	local price = part.price + factoryPrice + math.ceil((wood - stored - factoryWood) * MARKET_GOODS.kereste.base * BUILD_WOOD_READY_FACTOR)
 	if not player:transferBankMoney(self.m_Bank, price, "İnşa: " .. part.name, "Building", "Place") then player:sendError(("Bankanda %s olmalı."):format(toMoneyString(price))) return end
+	if factoryWood > 0 then Mastery:getSingleton():takeGoods("kereste", factoryWood, factoryPrice) end
+	if part.module and not area.plot.Base then
+		area.plot.Base = z
+		area.plot.save()
+		player:triggerEvent("buildBase", z)
+	end
 	if stored > 0 then area.plot.Wood = area.plot.Wood - stored area.plot.save() end
 	sql:queryExec("INSERT INTO ??_build_objects (OwnerType, OwnerId, Model, PosX, PosY, PosZ, Rotation) VALUES (?, ?, ?, ?, ?, ?, ?)", sql:getPrefix(), editing.type, editing.id, model, x, y, z, rotation % 360)
 	return self:createObject(editing.type, editing.id, sql:lastInsertId(), model, x, y, z, rotation % 360)
+end
+
+-- Ev parçası: ızgara ve kat yüksekliği sunucuda yeniden hesaplanır. İlk temel evin zemin yüksekliğini belirler.
+function Building:placeModule(editing, area, part, x, y, z, rotation)
+	if not area.plot then return x, y, z, rotation, "Ev parçaları yalnız arsaya konur." end
+	x, y, rotation = snapBuildModule(part, area.x, area.y, x, y, rotation)
+	local base = area.plot.Base
+	if not base then
+		if part.module ~= "temel" then return x, y, z, rotation, "Önce beton temel koy." end
+		return x, y, z, rotation
+	end
+	local floor = math.max(0, math.min(BUILD_FLOORS - 1, math.floor((z - base) / BUILD_FLOOR_HEIGHT + 0.5)))
+	if part.module == "temel" then floor = 0 end
+	z = base + floor * BUILD_FLOOR_HEIGHT
+	for _, object in ipairs(self:getObjects(editing.type, editing.id)) do
+		local other = object.m_Build.part
+		if other and other.slot == part.slot and getDistanceBetweenPoints3D(object:getPosition(), x, y, z) < 0.5 then return x, y, z, rotation, "Burada zaten bir parça var." end
+	end
+	return x, y, z, rotation
 end
 
 function Building:onRemove(object)
@@ -175,6 +209,14 @@ function Building:remove(player, object)
 	sql:queryExec("DELETE FROM ??_build_objects WHERE Id = ?", sql:getPrefix(), build.id)
 	table.removevalue(self.m_Objects[build.type][build.owner], object)
 	object:destroy()
+	if build.part and build.part.module then
+		-- Son ev parçası da kalkınca yeni ev başka yükseklikte kurulabilir.
+		local plot = self:getArea(build.type, build.owner).plot
+		for _, other in ipairs(self:getObjects(build.type, build.owner)) do if other.m_Build.part and other.m_Build.part.module then return true end end
+		plot.Base = nil
+		plot.save()
+		player:triggerEvent("buildBase", false)
+	end
 	return true
 end
 

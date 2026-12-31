@@ -5,10 +5,22 @@ BUILD_WOOD_READY_FACTOR = 1.5			-- depoda kereste yoksa hazır alınır, taban f
 
 BUILD_CATEGORIES = {
 	{key = "oturma", name = "Oturma"}, {key = "masa", name = "Masa"}, {key = "yatak", name = "Yatak ve dolap"}, {key = "mutfak", name = "Mutfak ve banyo"},
-	{key = "dekor", name = "Dekor"}, {key = "yapi", name = "Yapı"}, {key = "cit", name = "Çit ve kapı"}, {key = "bahce", name = "Bahçe"},
+	{key = "dekor", name = "Dekor"}, {key = "ev", name = "Ev parçaları"}, {key = "yapi", name = "Hazır yapı"}, {key = "cit", name = "Çit ve kapı"}, {key = "bahce", name = "Bahçe"},
 }
 
+-- Ev parçaları 4 x 4 m hücrelere oturur; modelleri tools/yapi_uret.py üretir (files/models/yapi). Kullanılan model numaraları
+-- oyunun Liberty City sahnesine ait, haritada geçmez. snap: cell hücre ortası, edge hücre kenarı, corner köşe, door kapı boşluğu
+-- slot: aynı yere aynı türden ikinci parça konmaz
+BUILD_CELL, BUILD_FLOOR_HEIGHT, BUILD_FLOORS = 4, 3.2, 4
 BUILD_PARTS = {
+	{3910, "ev", "Beton temel", 80, module = "temel", snap = "cell", slot = "floor"}, {3917, "ev", "Ahşap kat", 50, wood = 8, module = "kat", snap = "cell", slot = "floor"},
+	{3891, "ev", "Ahşap duvar", 60, wood = 8, module = "duvar_ahsap", snap = "edge", slot = "wall"}, {3895, "ev", "Pencereli ahşap duvar", 120, wood = 7, module = "pencere_ahsap", snap = "edge", slot = "wall"},
+	{3897, "ev", "Kapı boşluklu ahşap duvar", 80, wood = 7, module = "kapili_ahsap", snap = "edge", slot = "wall"}, {3898, "ev", "Tuğla duvar", 180, module = "duvar_tugla", snap = "edge", slot = "wall"},
+	{3905, "ev", "Pencereli tuğla duvar", 240, module = "pencere_tugla", snap = "edge", slot = "wall"}, {3906, "ev", "Kapı boşluklu tuğla duvar", 200, module = "kapili_tugla", snap = "edge", slot = "wall"},
+	{3935, "ev", "Kapı", 120, wood = 4, module = "kapi", snap = "door", slot = "door", door = true}, {3932, "ev", "Merdiven", 150, wood = 12, module = "merdiven", snap = "cell", slot = "stairs"},
+	{3919, "ev", "Düz çatı", 90, wood = 4, module = "duz_cati", snap = "cell", slot = "floor"}, {3923, "ev", "Eğimli kiremit çatı", 140, wood = 8, module = "egimli_cati", snap = "cell", slot = "roof"},
+	{3927, "ev", "Ahşap çatı üçgeni", 40, wood = 4, module = "ucgen_ahsap", snap = "edge", slot = "wall"}, {3930, "ev", "Tuğla çatı üçgeni", 90, module = "ucgen_tugla", snap = "edge", slot = "wall"},
+	{3938, "ev", "Ahşap kolon", 20, wood = 2, module = "kolon", snap = "corner", slot = "corner"},
 	{1721, "oturma", "Ahşap sandalye", 60}, {1811, "oturma", "Yemek sandalyesi", 80}, {2310, "oturma", "Mutfak sandalyesi", 70}, {2636, "oturma", "Lokanta sandalyesi", 60},
 	{1806, "oturma", "Ofis koltuğu", 150}, {1714, "oturma", "Yönetici koltuğu", 300}, {1704, "oturma", "Tekli koltuk", 400}, {1764, "oturma", "İkili kanepe", 600},
 	{1702, "oturma", "Deri kanepe", 900}, {1713, "oturma", "Açık renk kanepe", 900}, {2290, "oturma", "Üçlü kanepe", 1400}, {1280, "oturma", "Park bankı", 200},
@@ -36,7 +48,7 @@ BUILD_PARTS = {
 }
 BUILD_PART_BY_MODEL = {}
 for i, part in ipairs(BUILD_PARTS) do
-	BUILD_PARTS[i] = {model = part[1], category = part[2], name = part[3], price = part[4], wood = part.wood, interior = part.interior, gate = part.gate}
+	BUILD_PARTS[i] = {model = part[1], category = part[2], name = part[3], price = part[4], wood = part.wood, interior = part.interior, gate = part.gate, module = part.module, snap = part.snap, slot = part.slot, door = part.door}
 	BUILD_PART_BY_MODEL[part[1]] = BUILD_PARTS[i]
 end
 
@@ -45,8 +57,25 @@ BUILD_AREAS = {
 	house = {name = "Ev içi", limit = 60, range = 40, categories = {"oturma", "masa", "yatak", "mutfak", "dekor"}},
 	plotHouse = {name = "Arsa evi", limit = 60, range = 40, categories = {"oturma", "masa", "yatak", "mutfak", "dekor"}},
 	restaurant = {name = "Mekân", limit = 40, range = 35, categories = {"oturma", "masa", "dekor"}},
-	plot = {name = "Arsa", limit = 150, categories = {"yapi", "cit", "bahce", "oturma", "masa"}},
+	plot = {name = "Arsa", limit = 150, categories = {"ev", "yapi", "cit", "bahce", "oturma", "masa", "yatak", "mutfak", "dekor"}},
 }
+
+-- Ev parçasını arsanın ızgarasına oturtur. İstemci önizlemede, sunucu kayıtta aynı işlevi kullanır.
+function snapBuildModule(part, centerX, centerY, x, y, rotation)
+	local cell, half = BUILD_CELL, BUILD_CELL / 2
+	local function grid(value, offset) return math.floor((value - offset) / cell + 0.5) * cell + offset end
+	rotation = math.floor(rotation / 90 + 0.5) * 90 % 360
+	x, y = x - centerX, y - centerY
+	if part.snap == "cell" then x, y = grid(x, 0), grid(y, 0)
+	elseif part.snap == "corner" then x, y = grid(x, half), grid(y, half)
+	elseif rotation % 180 == 0 then x, y = grid(x, 0), grid(y, half)
+	else x, y = grid(x, half), grid(y, 0) end
+	if part.snap == "door" then
+		-- Menteşe, kapı boşluğunun kenarında
+		x, y = x - 0.52 * math.cos(math.rad(rotation)), y - 0.52 * math.sin(math.rad(rotation))
+	end
+	return x + centerX, y + centerY, rotation
+end
 
 PLOT_PRICE = 40000
 PLOT_SIZE = 44			-- karenin kenarı (m)

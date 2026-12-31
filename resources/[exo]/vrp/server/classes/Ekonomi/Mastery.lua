@@ -9,6 +9,7 @@ function Mastery:constructor()
 		if JOBS[row.Job] then self:add(row.OwnerId, row.Job, fromJSON(row.Data), row.LastWork) end
 	end
 	table.insert(PlayerEconomy.WorkListeners, function(player, job, amount) self:onWork(player, job, amount) end)
+	self.m_OpsTimer = setTimer(bind(self.minute, self), 60 * 1000, 0)
 	self.m_Timer = setTimer(bind(self.hourly, self), 60 * 60 * 1000, 0)
 	self.m_Npc = ServiceNPC.create(187, Vector3(1489.6, -1765.5, 18.80), 0, "Ticaret odası", bind(self.openFounding, self), {name = "Ticaret odası"})
 	addCommandHandler("isletme", function(player) if player:isLoggedIn() then self:open(player) end end)
@@ -23,13 +24,14 @@ function Mastery:add(ownerId, job, data, lastWork)
 	local business = {owner = ownerId, job = job, name = data.name or JOBS[job].master, till = data.till or 0, workers = data.workers or {}, day = data.day or 0, progress = data.progress or 0,
 		done = data.done or false, imported = data.imported or 0, lastWork = lastWork}
 	self.m_Businesses[ownerId] = business
+	self:loadOps(business, data.ops or {})
 	for _, worker in ipairs(business.workers) do self.m_Workers[worker[1]] = business end
 	return business
 end
 
 function Mastery:save(business)
 	sql:queryExec("INSERT INTO ??_master_business (OwnerId, Job, Data, LastWork) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE Job = VALUES(Job), Data = VALUES(Data), LastWork = VALUES(LastWork)",
-		sql:getPrefix(), business.owner, business.job, toJSON({name = business.name, till = math.floor(business.till), workers = business.workers, day = business.day, progress = math.floor(business.progress), done = business.done, imported = business.imported}, true), business.lastWork)
+		sql:getPrefix(), business.owner, business.job, toJSON({name = business.name, till = math.floor(business.till), workers = business.workers, day = business.day, progress = math.floor(business.progress), done = business.done, imported = business.imported, ops = self:getOpsData(business)}, true), business.lastWork)
 end
 
 -- Oyuncunun bu meslekte sahibi ya da çalışanı olduğu işletme
@@ -55,6 +57,7 @@ function Mastery:onWork(player, job, amount)
 		if bonus > 0 then self.m_Bank:transferMoney({player, true}, bonus, business.name, "Job", "Mastery", {silent = true}) end
 	end
 	business.progress = business.progress + amount
+	self:workForOps(business, amount)
 	if business.progress >= MASTER_CONTRACT_TARGET and not business.done then
 		business.done = true
 		local factor, name = PlayerEconomy.drawLuck(0, 0.1)
@@ -76,15 +79,23 @@ function Mastery:hourly()
 			self:notify(business, ("%s %d gün çalışmadığı için kapandı. Kasası ve kuruluş bedelinin yarısı bankana yattı."):format(business.name, MASTER_IDLE_DAYS))
 			self:close(business)
 		else
+			self:supplyRestaurants(business)
 			self:save(business)
 		end
 	end
 end
 
+-- Kapanışta kasa, kuruluş bedelinin yarısı ve sonradan alınan araçların yarısı döner.
+function Mastery:getRefund(business)
+	local op = MASTER_OPS[business.job]
+	return math.floor(business.till + MASTER_PRICE / 2 + (op and (business.units - 1) * op.price / 2 or 0))
+end
+
 function Mastery:close(business)
-	self.m_Bank:transferMoney({"player", business.owner, true}, math.floor(business.till + MASTER_PRICE / 2), business.name, "Job", "Mastery")
+	self.m_Bank:transferMoney({"player", business.owner, true}, self:getRefund(business), business.name, "Job", "Mastery")
 	for _, worker in ipairs(business.workers) do self.m_Workers[worker[1]] = nil end
 	self.m_Businesses[business.owner] = nil
+	self:refreshScene(business)
 	sql:queryExec("DELETE FROM ??_master_business WHERE OwnerId = ?", sql:getPrefix(), business.owner)
 end
 
@@ -126,17 +137,17 @@ function Mastery:open(player)
 	local rows = {{id = "sozlesme", ik = "sozlesme", ad = MASTER_CONTRACTS[business.job], alt = business.done and "Bugünkü sözleşme tamam" or "Ekip bugün bu tutarda iş bitirsin", sag = ("%s / %s"):format(toMoneyString(math.floor(math.min(business.progress, MASTER_CONTRACT_TARGET))), toMoneyString(MASTER_CONTRACT_TARGET))}}
 	if owner then
 		table.insert(rows, {id = "kasa", ik = "para", ad = "Kasayı boşalt", sag = toMoneyString(math.floor(business.till))})
-		if business.job == "tuccar" then table.insert(rows, {id = "ithal", ik = "gemi", ad = "Limandaki partiyi al", alt = ("%d birim, tabandan %%30 ucuz; yük aracınla Los Santos limanında"):format(MASTER_IMPORT_AMOUNT), kapali = business.imported == business.day and "Yarın" or nil}) end
+		table.insert(rows, {id = "ozel", ik = "isletme", ad = "Özel işler", alt = MASTER_OPS[business.job] and ("%s, %d iş hakkı"):format(MASTER_OPS[business.job].name, business.tokens) or nil})
 		for _, worker in ipairs(business.workers) do table.insert(rows, {id = "cikar" .. worker[1], ik = "kisi", ad = worker[2], alt = "Seçersen işten çıkarırsın"}) end
 		for _, other in ipairs(getElementsWithinRange(player:getPosition(), 10, "player")) do
 			if other ~= player and other:isLoggedIn() and other:getDimension() == player:getDimension() and not self.m_Workers[other:getId()] then table.insert(rows, {id = "al" .. other:getId(), ik = "kisi", ad = ("%s: işe al"):format(other:getName())}) end
 		end
 		table.insert(rows, {id = "ad", ik = "kalem", ad = "Adını değiştir"})
-		table.insert(rows, {id = "kapat", ik = "sat", ad = "İşletmeyi kapat", alt = ("Geri ödeme %s"):format(toMoneyString(MASTER_PRICE / 2))})
+		table.insert(rows, {id = "kapat", ik = "sat", ad = "İşletmeyi kapat", alt = ("Kasayla birlikte %s döner"):format(toMoneyString(self:getRefund(business)))})
 	else
 		table.insert(rows, {id = "ayril", ik = "kapi", ad = "İşten ayrıl"})
 	end
-	ScreenManager:getSingleton():open(player, "liste", {ad = "isletme", yer = "orta", baslik = business.name, alt = ("%d / %d çalışan. Çalışan iş başına %%5 fazla kazanır, işletmeye %%10 pay yazılır."):format(#business.workers, MASTER_WORKERS), satirlar = rows, tuslar = {{k = "Enter", e = "Seç", is = "sec"}}}, function(player, action, data)
+	ScreenManager:getSingleton():open(player, "liste", {ad = "isletme", yer = "orta", baslik = business.name, alt = ("%d / %d çalışan. Çalışan iş başına %%5 fazla kazanır, işletmeye %%10 pay yazılır."):format(#business.workers, self:getWorkerLimit(business)), satirlar = rows, tuslar = {{k = "Enter", e = "Seç", is = "sec"}}}, function(player, action, data)
 		if action == "sec" and self:getBusiness(player:getId()) == business then self:onSelect(player, business, tostring(data.id)) end
 	end)
 end
@@ -151,7 +162,7 @@ function Mastery:onSelect(player, business, id)
 	if id == "kasa" then
 		local amount = math.floor(business.till)
 		if amount > 0 and self.m_Bank:transferMoney({player, true}, amount, business.name, "Job", "Mastery") then business.till = 0 end
-	elseif id == "ithal" then self:import(player, business)
+	elseif id == "ozel" then self:openOps(player, business) return
 	elseif id:sub(1, 5) == "cikar" then self:removeWorker(business, tonumber(id:sub(6)))
 	elseif id:sub(1, 2) == "al" then self:hire(player, business, tonumber(id:sub(3))) return
 	elseif id == "ad" then
@@ -167,7 +178,7 @@ function Mastery:onSelect(player, business, id)
 		end)
 		return
 	elseif id == "kapat" then
-		ScreenManager:getSingleton():open(player, "onay", {ad = "isletmeKapat", baslik = "İşletmeyi kapat", metin = ("Ekip dağılır, bankana kasadaki parayla birlikte %s yatar."):format(toMoneyString(MASTER_PRICE / 2)), evet = "Kapat"}, function(player, action)
+		ScreenManager:getSingleton():open(player, "onay", {ad = "isletmeKapat", baslik = "İşletmeyi kapat", metin = ("Ekip dağılır, depodaki mal gider. Bankana %s yatar."):format(toMoneyString(self:getRefund(business))), evet = "Kapat"}, function(player, action)
 			ScreenManager:getSingleton():close(player, "isletmeKapat")
 			if action == "evet" and self.m_Businesses[player:getId()] == business then
 				ScreenManager:getSingleton():close(player, "isletme")
@@ -185,7 +196,7 @@ end
 function Mastery:hire(player, business, targetId)
 	local target = targetId and DatabasePlayer.Map[targetId]
 	if not isElement(target) or (target:getPosition() - player:getPosition()).length > 12 or target:getDimension() ~= player:getDimension() then return end
-	if #business.workers >= MASTER_WORKERS then player:sendError(("En çok %d çalışan alabilirsin."):format(MASTER_WORKERS)) return end
+	if #business.workers >= self:getWorkerLimit(business) then player:sendError(("En çok %d çalışan alabilirsin."):format(self:getWorkerLimit(business))) return end
 	QuestionBox:new(target, ("%s seni işe almak istiyor: %s. %s işlerinden %%5 fazla kazanırsın. Kabul ediyor musun?"):format(player:getName(), business.name, JOBS[business.job].name), function()
 		if isElement(target) and self.m_Businesses[business.owner] == business and self:addWorker(business, target) and isElement(player) then player:sendSuccess(("%s işe girdi."):format(target:getName())) end
 	end, function() if isElement(player) then player:sendInfo("Teklifin kabul edilmedi.") end end, player, 12)
@@ -193,7 +204,7 @@ end
 
 function Mastery:addWorker(business, target)
 	local id = target:getId()
-	if id == business.owner or self.m_Workers[id] or #business.workers >= MASTER_WORKERS then return false end
+	if id == business.owner or self.m_Workers[id] or #business.workers >= self:getWorkerLimit(business) then return false end
 	table.insert(business.workers, {id, target:getName()})
 	self.m_Workers[id] = business
 	self:save(business)

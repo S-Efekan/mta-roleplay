@@ -54,7 +54,10 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Kırsalda 9 arsa ve emlak bürosu (`RealEstate`, belediye önü) | 40.000 $; kereste kamyonetle getirilir ya da pahalıya hazır alınır. Konumların zemini oyunda bakılacak |
 | Haftalık emlak vergisi %1, %2, %3; araç vergisi haftada araç başına 600 $ | Pazartesi 18.00. Üç hafta ödenmeyen mülk yarı bedelle devlete döner. eXo araç vergisini oynanan her saatte alıyordu |
 | Oyuncu en çok 3 ev alır | eXo'da tekti; vergi oranı ev sayısıyla artar. Ev oyuncuya satılınca eşyası evle geçer |
-| 10. seviye işletmeleri (`Mastery`, `/isletme`, ticaret odası) | 80.000 $, 5 çalışan, %10 pay, günlük sözleşme; 14 gün çalışmayan kapanır |
+| 10. seviye işletmeleri (`Mastery`, `/isletme`, ticaret odası) | 80.000 $, 5 çalışan (emlak ofisi 3), %10 pay, günlük sözleşme; 14 gün çalışmayan kapanır |
+| İşletmelerin özel işleri (`MasteryOps`) | Ekibin her 1.500 $ kazancı bir iş hakkı verir: tekne filosu, NPC ırgat, ocak, hızar, kasap, durak taksisi, kurye, danışman. Mal işletme deposuna girer; hale toplu satılır, lokantaların siparişine ya da arsa inşaatına gider. Nakliye şirketi 3 günde 15 seferlik taşıma alır |
+| Oyuncudan oyuncuya iş yeri ve arsa satışı (`Listings`, emlak bürosu) | Büro payı %5; emlak ofisinin portföyünden satılırsa ofis %3 alır. Borçlu mülk satılmaz |
+| Arsada parça parça ev (`tools/yapi_uret.py`, `files/models/yapi`) | 15 parça: temel, kat, ahşap ve tuğla duvar, pencere, kapı, merdiven, çatı. 4 m ızgara, 4 kat. Modelleri kendi aracımız üretir, kullanılmayan Liberty City model numaralarının yerine yüklenir. Oyunda denenmedi |
 | Çiftçi tarla için günde 1.000 $ kira öder | Çiftlik ekibi ödemez |
 | Yeni oyuncu turu yeniden yazıldı (`Tour`), başlangıç parası 2.500 $ | Kural sınavı, ücretsiz ehliyet, 3 pizza, banka; toplam 1.000 $. eXo turu yaklaşık 17.000 $ veriyordu |
 | İlk 5 saat koruması iki yönlü (`Guns:isDamageBetweenAllowed`) | Yeni oyuncu vurulamaz, soyulamaz, suç işleyemez, ölünce nakdi düşmez. Görevdeki polis dışında |
