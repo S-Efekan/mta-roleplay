@@ -60,6 +60,7 @@ function Core:ready() --onClientResourceStart
 	CustomModelManager:new()
 	--GangAreaManager:new()
 	HelpBar:new()
+	ScreenManager:new()
 	JobManager:new()
 	RadioStationManager:new()
 	DimensionManager:new()

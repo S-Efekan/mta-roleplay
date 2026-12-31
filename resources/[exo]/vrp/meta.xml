@@ -592,6 +592,15 @@
 	<script src="server/migrations/Migration_20230707_2322_game_db_data.lua" type="server"/>
 	<script src="server/migrations/Migration_20230708_2055_game_view.lua" type="server"/>
 
+	<!-- Ekonomi ve legal meslekler -->
+	<script src="shared/constants/ekonomi.lua" type="shared"/>
+	<script src="server/migrations/Migration_20261231_1230_ekonomi.lua" type="server"/>
+	<script src="server/classes/Ekonomi/PlayerEconomy.lua" type="server"/>
+	<script src="server/classes/Ekonomi/ScreenManager.lua" type="server"/>
+	<script src="server/classes/Ekonomi/JobMinigame.lua" type="server"/>
+	<script src="client/classes/Ekonomi/ScreenManager.lua" type="client"/>
+	<!-- /Ekonomi ve legal meslekler -->
+
 	<script src="server/Main.lua" type="server"/>
 
 	<!-- Client -->

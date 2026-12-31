@@ -791,14 +791,7 @@ function Group:payDay()
 	local outgoingSeperated = {}
 	local output = {}
 
-	incomingPermanently["Zinsen"] = 0
-	incomingBonus["Spieler (offline)"] = 0
-	incomingBonus["Spieler (online)"] = 0
 	outgoingPermanently["Fahrzeugsteuern"] = 0
-
-	if self:getMoney() > 0 then
-		incomingPermanently["Zinsen"] = self:getMoney() > 300000 and math.floor(300000 * 0.0005) or math.floor(self:getMoney() * 0.0005)
-	end
 
 	for index, vehicle in pairs(self:getVehicles()) do
 		local tax, isTowed = vehicle:getVehicleTaxForGroup()
@@ -809,22 +802,6 @@ function Group:payDay()
 				outgoingSeperated["Abstellhof Gebühren"] = 0
 			end
 			outgoingSeperated["Abstellhof Gebühren"] = outgoingSeperated["Abstellhof Gebühren"] + vehicle:getVehicleTaxForGroup()
-		end
-	end
-
-	for id in pairs(self:getPlayers()) do
-		local player = Player.getFromId(id)
-
-		if player then
-			incomingBonus["Spieler (online)"] = incomingBonus["Spieler (online)"] + 100
-		else
-			local money = self.m_PlayerActivity[id] * 10
-
-			if money > 100 then
-				money = 100
-			end
-
-			incomingBonus["Spieler (offline)"] = incomingBonus["Spieler (offline)"] + money
 		end
 	end
 
