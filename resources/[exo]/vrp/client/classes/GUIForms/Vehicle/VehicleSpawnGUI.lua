@@ -47,7 +47,11 @@ function VehicleSpawnGUI:SpawnButton_Click()
 end
 
 function VehicleSpawnGUI:CallEPT_Click()
-	if Phone:getSingleton():isOn()then
+	if Arayuz.hazir() then
+		delete(self)
+		Telefon.ac()
+		Telefon.ara(389, "EPT")
+	elseif Phone:getSingleton():isOn()then
 		Phone:getSingleton():onShow()
 		Phone:getSingleton():closeAllApps()
 		Phone:getSingleton():openAppByClass(AppCall)

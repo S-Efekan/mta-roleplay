@@ -37,9 +37,17 @@
 .uyg em{position:absolute;top:.7rem;right:2rem;min-width:2.4rem;height:2.4rem;border-radius:1.2rem;background:var(--kirmizi);color:#fff;font-style:normal;font-size:1.6rem;font-weight:700;display:grid;place-items:center}
 .tara{margin:auto;text-align:center}.tara b{display:block;font-family:BarlowC;font-weight:600;font-size:5.4rem}.tara span{color:var(--soluk)}
 .bal{padding:1rem 2rem;display:flex;flex-direction:column;gap:.9rem;margin-top:auto;padding-bottom:3rem}
-.bal p{align-self:flex-start;max-width:84%;background:var(--z3);border-radius:1.4rem;padding:1rem 1.6rem}
-.bal p.ben{align-self:flex-end;background:#2467c4}
-#arayuz .tbil{padding:.6rem 2.6rem;white-space:pre-line;color:var(--soluk)}
+#arayuz .bal p{align-self:flex-start;max-width:84%;background:var(--z3);border-radius:1.4rem;padding:1rem 1.6rem}
+#arayuz .bal p.ben{align-self:flex-end;background:#2467c4}
+#arayuz .tbil{padding:.6rem 2.6rem 1.4rem;white-space:pre-line;color:var(--soluk)}
+.bal{min-height:0;overflow:hidden;justify-content:flex-end;flex:1}
+.tyaz{position:relative;margin:0 2rem 2.6rem;padding:1.1rem 1.6rem;border-radius:1.4rem;background:var(--z2);min-height:4.8rem;word-break:break-word}
+.tyaz span{margin-left:.4rem;color:var(--sonuk)}
+.cagri .yz{display:block;width:16rem;height:16rem;margin:0 auto 2.4rem;border-radius:50%;overflow:hidden;background:#c9d3d8}
+.cagri .yz img{width:100%}
+.cagri .yz .ik{width:9rem;height:9rem;margin:3rem auto;color:var(--z3)}
+.cagri b{font-size:4.4rem!important;line-height:1.1}
+.cagri small{display:block;margin-top:2.4rem;padding:0 3rem;color:var(--sonuk);font-size:1.75rem}
 
 /* Envanter */
 .env{display:grid;grid-auto-flow:column;gap:1.4rem;align-items:start}

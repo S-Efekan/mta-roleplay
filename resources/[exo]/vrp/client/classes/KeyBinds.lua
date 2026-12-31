@@ -160,6 +160,7 @@ function KeyBinds:inventory()
 end
 
 function KeyBinds:togglePhone()
+	if Arayuz.hazir() then return Telefon.toggle() end
 	Phone:getSingleton():toggle()
 end
 

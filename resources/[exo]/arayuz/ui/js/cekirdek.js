@@ -118,7 +118,7 @@
     s.innerHTML = t.ciz();
     kayan.forEach(([k, y]) => { const x = s.querySelector('[data-kay="' + k + '"]'); if (x) x.scrollTop = y; });
     const g = s.querySelector('[data-gor]'); if (g) g.scrollIntoView({ block: 'nearest' });
-    A.seritCiz(t.tuslar ? t.tuslar() : []);
+    A.seritCiz(t.tuslar ? t.tuslar() : [], t.ekTus && t.ekTus());
     if (t.ciz2) t.ciz2(s);
     yaziAyar();
   };

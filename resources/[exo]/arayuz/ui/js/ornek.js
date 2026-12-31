@@ -4,20 +4,21 @@
   const O = window.Ornek = {};
   O.ben = { ad: 'Kemal', soyad: 'Aksoy', yil: 1996, yer: 0, yuz: 101 };
   O.telefon = () => ({
-    saat: '18:24', tarih: 'Perşembe, 31 Aralık', banka: 38650, konum: 'Idlewood',
-    rehber: [{ ad: 'Ferit Solmaz', no: '555 0131' }, { ad: 'Nermin Duru', no: '555 0142' }, { ad: 'Rıfat Kolcu', no: '555 0187' }, { ad: 'Dr. Selin Arda', no: '555 0119' }, { ad: 'Emlakçı Cemal', no: '555 0164' }],
+    saat: '18:24', tarih: 'Perşembe', banka: 38650, no: 384017,
+    rehber: [{ ad: 'Ferit Solmaz', no: 550131 }, { ad: 'Nermin Duru', no: 550142 }, { ad: 'Rıfat Kolcu', no: 550187 }, { ad: 'Dr. Selin Arda', no: 550119 }], kurumlar: [{ ad: 'Los Santos Emniyeti', no: 110 }, { ad: 'Araç Kurtarma', no: 319 }],
     mesajlar: [
-      { kim: 'Ferit Solmaz', saat: '18:20', yeni: true, y: [[0, 'Araç garajda, plakasını söktüm.'], [1, 'Alıcı hazır mı?'], [0, 'Gece ikide Willowfield köprüsünün altında.']] },
-      { kim: 'Rıfat Kolcu', saat: '16:05', yeni: true, y: [[0, 'Limanda kontrol var, bugün mal geçirme.']] },
-      { kim: 'Emlakçı Cemal', saat: 'dün', y: [[0, 'Ganton’daki ev boşaldı. Bakmak ister misin?']] }],
-    taksiler: [{ ad: 'Halil Demir', sure: '2 dk', not: 'Oyuncu' }, { ad: 'Durak taksisi', sure: '5 dk', not: 'NPC' }],
-    ilanlar: [{ b: 'Satılık Sultan', m: ['Motor 3. seviye', '64.000 $'], no: '555 0131' }, { b: 'Şoför aranıyor', m: ['Taksi durağı, Idlewood'], no: '555 0100' }, { b: 'Satılık ev, Ganton', m: ['2 oda', '62.000 $'], no: '555 0164' }],
-    haller: [{ ad: 'Blueberry', ne: '40 dk', fiyat: ['Sebze 14', 'Et 31', 'Kahve 58', '40 dk önce'] }, { ad: 'LS limanı', ne: '2 sa', fiyat: ['Sebze 21', 'Balık 26', 'Kahve 52', '2 saat önce'] }],
-    yerler: [{ ad: 'Garaj, Idlewood', m: '400 m' }, { ad: 'All Saints Hastanesi', m: '1,9 km' }, { ad: 'LS limanı', m: '2,4 km' }, { ad: 'Emniyet, Pershing Square', m: '1,2 km' }],
-    haberler: [{ b: 'Ganton’da silahlı çatışma', m: ['İki çete Grove Street’te karşı karşıya geldi.', 'Polis bölgeyi kapattı.'] }, { b: 'Willowfield’da yarış', m: ['Kazanana 25.000 $.', 'Gece birde başlıyor.'] }],
-    hareketler: [['Araç satışı', 14500], ['Garaj kirası', -600], ['Benzin', -84], ['Ferit Solmaz', -500]],
-    ayar: { ses: true, titresim: true, gizli: false }
+      { no: 550131, saat: '18:20', yeni: true, y: [[0, 'Araç garajda, plakasını söktüm.'], [1, 'Alıcı hazır mı?'], [0, 'Gece ikide Willowfield köprüsünün altında.']] },
+      { no: 550187, saat: '16:05', yeni: true, y: [[0, 'Limanda kontrol var, bugün mal geçirme.']] },
+      { no: 550164, saat: 'dün', y: [[0, 'Ganton’daki ev boşaldı. Bakmak ister misin?']] }],
+    davetler: [{ id: 1, ad: 'Emniyet Müdürlüğü', metin: 'Emniyet Müdürlüğü seni kadrosuna davet ediyor.' }],
+    taksiler: [{ id: 4, ad: 'Halil Demir', sure: '2 dk' }],
+    ilanlar: [{ id: 1, b: 'Satılık Sultan', m: ['Motor 3. seviye, 64.000 $'], no: 550131 }, { id: 2, b: 'Şoför aranıyor', m: ['Taksi durağı, Idlewood'], no: 550100 }, { id: 3, b: 'Satılık ev, Ganton', m: ['2 oda, 62.000 $'], no: 384017, benim: true }],
+    haller: [{ ad: 'Blueberry', ne: '40 dk', fiyat: [['Sebze', 14.2], ['Et', 31], ['Kahve', 58.5]] }, { ad: 'LS limanı', ne: '2 sa', fiyat: [['Sebze', 21], ['Balık', 26.4], ['Kahve', 52]] }],
+    haberler: [{ m: 'Los Santos Bankası soyuluyor, bölgeden uzak durun.', ne: '3 dk' }, { m: 'Hapishanedeki kaçış girişimi önlendi.', ne: '1 sa' }],
+    hareketler: [['Araç satışı', 14500], ['Garaj kirası', -600], ['Benzin', -84], ['Telefondan havale', -500]],
+    ayar: { acik: true, zil: true }
   });
+  O.arama = (hal) => ({ ...O.telefon(), arama: { kim: 'Nermin Duru', yuz: 141, hal: hal || 'geliyor' } });
   O.kartlar = [
     { tur: 'kimlik', no: 'SA 0147', ad: 'Kemal', soyad: 'Aksoy', dogum: '1996', memleket: 'Los Santos', yuz: 101 },
     { tur: 'ehliyet', no: 'LS 20418', ad: 'Kemal', soyad: 'Aksoy', yuz: 101, verilis: '12 Aralık', puan: 20, siniflar: ['B', 'Taksi'] },

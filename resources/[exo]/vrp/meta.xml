@@ -598,7 +598,10 @@
 	<!-- Arayüz: arayuz resource'una veri veren ve cevabını alan taraf -->
 	<script src="shared/constants/karakter.lua" type="shared"/>
 	<script src="server/migrations/Migration_20261231_1900_karakter.lua" type="server"/>
+	<script src="shared/constants/telefon.lua" type="shared"/>
+	<script src="server/migrations/Migration_20261231_1910_telefon.lua" type="server"/>
 	<script src="server/classes/Arayuz/Karakter.lua" type="server"/>
+	<script src="server/classes/Arayuz/Telefon.lua" type="server"/>
 	<script src="server/classes/Arayuz/AnaMenuVeri.lua" type="server"/>
 	<script src="server/classes/Arayuz/Cuzdan.lua" type="server"/>
 	<script src="client/classes/Arayuz/Arayuz.lua" type="client"/>
@@ -607,6 +610,7 @@
 	<script src="client/classes/Arayuz/Envanter.lua" type="client"/>
 	<script src="client/classes/Arayuz/Cuzdan.lua" type="client"/>
 	<script src="client/classes/Arayuz/Sehir.lua" type="client"/>
+	<script src="client/classes/Arayuz/Telefon.lua" type="client"/>
 	<!-- /Arayüz (AnaMenu.lua sabitleri kullandığı için ekonomi bloğundan sonra) -->
 
 	<!-- Ekonomi ve legal meslekler -->

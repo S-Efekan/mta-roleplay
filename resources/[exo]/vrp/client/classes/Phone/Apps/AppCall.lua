@@ -456,6 +456,7 @@ end
 
 function AppCall:Event_callIncoming(caller, voiceEnabled, showSkin)
 	if not caller then return end
+	if Telefon.aramaOlayi("gelen", caller, voiceEnabled, showSkin) then return end
 
 	Phone:getSingleton():closeAllApps()
 	Phone:getSingleton():openApp(self)
@@ -475,6 +476,7 @@ function AppCall:Event_callRemoveSM(caller, callee)
 end
 
 function AppCall:Event_callBusy(callee)
+	if Telefon.aramaOlayi("mesgul", callee) then return end
 	Phone:getSingleton():openApp(self)
 	if self.m_InCall then
 		self:busy()
@@ -482,11 +484,13 @@ function AppCall:Event_callBusy(callee)
 end
 
 function AppCall:Event_callAnswer(callee, voiceCall, showSkin)
+	if Telefon.aramaOlayi("acildi", callee, voiceCall, showSkin) then return end
 	Phone:getSingleton():openApp(self)
 	self:openInCall("player", callee, CALL_RESULT_ANSWER, voiceCall, showSkin)
 end
 
 function AppCall:Event_callReplace(responsiblePlayer)
+	if Telefon.aramaOlayi("kapandi", responsiblePlayer) then return end
 	Phone:getSingleton():openApp(self)
 	if self.m_InCall then
 		self:busy()

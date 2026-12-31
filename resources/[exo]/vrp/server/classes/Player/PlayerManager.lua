@@ -273,6 +273,8 @@ function PlayerManager:startPaydayDebug(player)
 end
 
 function PlayerManager:breakingNews(text, ...)
+	local ok, haber = pcall(string.format, text, ...)
+	Telefon:getSingleton():haber(ok and haber or text)
 	for k, v in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
 		local textFinish = _(text, v, ...)
 		v:triggerEvent("breakingNews", textFinish, "Breaking News")

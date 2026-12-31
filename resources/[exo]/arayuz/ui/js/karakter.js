@@ -9,7 +9,7 @@
   const yuru = () => K.v.yuruyus.filter(y => y.cinsiyet === cins().cinsiyet), HARF = /^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ]$/;
   const gonder = (is, d) => A.gonder('karakter', is, d), giydir = () => gonder('gorunus', { skin: skin() });
   const tamam = () => K.d.ad.trim().length > 1 && K.d.soyad.trim().length > 1;
-  function adim(a) { K.a = a; K.i = 0; K.hata = ''; gonder('adim', { adim: a, yuruyus: yuru()[K.y].id }); }
+  function adim(a) { K.a = a; K.i = 0; K.zaman = Date.now(); K.hata = ''; gonder('adim', { adim: a, yuruyus: yuru()[K.y].id }); }
   function cinsiyet(c) { if (c === K.c) return; K.c = c; K.g = Math.min(K.g, cins().gruplar.length - 1); K.s = 0; K.y = 0; giydir(); }
   function yaz(a, k) {
     const m = K.d[a]; K.hata = '';
@@ -51,7 +51,7 @@
       }
       if (K.a === 2) { if (YON[k]) { K.y = A.dongu(K.y + YON[k], yuru().length); gonder('yuruyus', { id: yuru()[K.y].id }); } else if (k === 'Enter') adim(3); else if (k === 'Backspace' || k === 'Escape') adim(1); return true; }
       if (YON[k]) K.i = A.dongu(K.i + YON[k], 4); else if (k === 'Tab') K.i = A.dongu(K.i + 1, 4); else if (k === 'Escape') adim(2);
-      else if (K.i < 2) { if (k === 'Enter') K.i++; else if (k === 'Backspace' || k === ' ' || HARF.test(k)) yaz(K.i ? 'soyad' : 'ad', k); }
+      else if (K.i < 2) { if (k === 'Enter') { if (Date.now() - K.zaman > 350) K.i++; } /* sayfayı açan Enter basılı kalırsa Ad satırını atlamasın */ else if (k === 'Backspace' || k === ' ' || HARF.test(k)) yaz(K.i ? 'soyad' : 'ad', k); }
       else if (k === 'ArrowLeft' || k === 'ArrowRight') { const d = k === 'ArrowLeft' ? -1 : 1; if (K.i === 2) K.d.yil = A.sinir(K.d.yil + d, K.v.yil[0], K.v.yil[1]); else K.d.yer = A.dongu(K.d.yer + d, K.v.yerler.length); }
       else if (k === 'Backspace') adim(2);
       return true;

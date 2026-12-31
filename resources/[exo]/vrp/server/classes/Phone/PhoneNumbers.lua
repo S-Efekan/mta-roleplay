@@ -24,7 +24,7 @@ function PhoneNumber.generateNumber(OwnerType, OwnerId)
 	if PhoneNumber.getInstance(number) == false then
 		return PhoneNumber.create(number, OwnerType, OwnerId)
 	else
-		PhoneNumber.generateNumber(OwnerType, OwnerId)
+		return PhoneNumber.generateNumber(OwnerType, OwnerId)
 	end
 end
 

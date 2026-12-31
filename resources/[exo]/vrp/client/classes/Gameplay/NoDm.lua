@@ -119,7 +119,7 @@ function NoDm:renderNoDmImage()
 
 	local px = screenWidth-self.m_currentImagePosition
 	local py = screenHeight/2
-	if not Phone:getSingleton():isOpen() then
+	if not Phone:getSingleton():isOpen() and not Telefon.Acik then
 		dxDrawImage(px,py,screenWidth*0.15,screenWidth*0.08,"files/images/Other/nodm.png")
 	end
 	if localPlayer:getFactionId() == 1 and localPlayer:getPublicSync("Faction:Duty") then return end
