@@ -1,8 +1,8 @@
-Migration_20261231_1500_haller = {}
+Migration_20261231_1710_haller = {}
 
-Migration_20261231_1500_haller.Database = MigrationManager.DATABASES.GAME;
+Migration_20261231_1710_haller.Database = MigrationManager.DATABASES.GAME;
 
-Migration_20261231_1500_haller.Up = function(game, logs, premium)
+Migration_20261231_1710_haller.Up = function(game, logs, premium)
     return [[
         CREATE TABLE `vrp_market` (
             `Hall` varchar(8) NOT NULL,

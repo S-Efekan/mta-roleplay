@@ -598,7 +598,7 @@
 	<script src="shared/constants/market.lua" type="shared"/>
 	<script src="shared/constants/sinavlar.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1230_ekonomi.lua" type="server"/>
-	<script src="server/migrations/Migration_20261231_1500_haller.lua" type="server"/>
+	<script src="server/migrations/Migration_20261231_1710_haller.lua" type="server"/>
 	<script src="server/classes/Ekonomi/PlayerEconomy.lua" type="server"/>
 	<script src="server/classes/Ekonomi/ScreenManager.lua" type="server"/>
 	<script src="server/classes/Ekonomi/JobMinigame.lua" type="server"/>
