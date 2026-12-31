@@ -19,8 +19,8 @@ Multi Theft Auto: San Andreas 1.6 için roleplay sunucusu. [eXo vRoleplay](https
    powershell -ExecutionPolicy Bypass -File .\tools\kur.ps1 -Sunucu "D:\mta-server"
    ```
 4. `tools` içindeki `windows-baslat.ps1` ve `SUNUCUYU-BASLAT.bat` dosyalarını sunucu klasörüne kopyala.
-5. `SUNUCUYU-BASLAT.bat` dosyasını çift tıkla. İlk seferde MariaDB root şifresini sorar, veritabanını hazırlar, sonra sunucuyu açar. Tablolar kendiliğinden oluşur.
-6. Oyundan `127.0.0.1`, port `22003` ile bağlanıp hesap aç. Kendini yönetici yapmak için sunucu kapalıyken veritabanında: `UPDATE vrp_account SET Rank = 9 WHERE Name = 'hesap_adın';`
+5. `SUNUCUYU-BASLAT.bat` dosyasını çift tıkla. İlk seferde MariaDB root şifresini sorar, veritabanını hazırlar, sonra sunucuyu açar. Tablolar kendiliğinden oluşur. Sunucu hazır olunca MTA açılır ve kendiliğinden bağlanır.
+6. Oyun açılınca hesap aç. MTA açılmazsa kendin açıp `127.0.0.1`, port `22003` ile bağlan. Kendini yönetici yapmak için sunucu kapalıyken veritabanında: `UPDATE vrp_account SET Rank = 9 WHERE Name = 'hesap_adın';`
 
 Kodu güncellemek için 3. adımı tekrarla; `config.ini` korunur.
 

@@ -1,12 +1,40 @@
 ﻿<#
 .SYNOPSIS
-  Windows'ta sunucuyu açar. İlk çalıştırmada veritabanını da hazırlar; bunun için MariaDB root şifresini sorar.
+  Windows'ta sunucuyu açar, hazır olunca MTA'yı başlatıp ona bağlanır (yalnız sunucu için -YalnizSunucu). İlk çalıştırmada veritabanını da hazırlar; bunun için MariaDB root şifresini sorar.
 .NOTES
   Root şifresi hiçbir yere kaydedilmez. Sunucunun kendi veritabanı şifresi rastgele üretilir ve config.ini içinde durur.
 #>
-param([string]$Sunucu = $PSScriptRoot, [string]$Mariadb = '', [int]$Port = 3306, [switch]$YalnizHazirla)
+param([string]$Sunucu = $PSScriptRoot, [string]$Mariadb = '', [int]$Port = 3306, [switch]$YalnizHazirla, [switch]$YalnizSunucu,
+    [long]$OyunuBekle = -1)
 
 $ErrorActionPreference = 'Stop'
+$gunluk = Join-Path $Sunucu 'mods/deathmatch/logs/server.log'
+$adres = 'mtasa://127.0.0.1:22003'
+
+function Oyunu-Ac {
+    $oyun = Join-Path ${env:ProgramFiles(x86)} 'MTA San Andreas 1.6\Multi Theft Auto.exe'
+    if (Test-Path -LiteralPath $oyun) { Start-Process -FilePath $oyun -ArgumentList $adres }
+    else { Start-Process $adres }
+}
+
+# Bu dosya kendini arka planda bir kez daha çalıştırır: günlüğe "hazır" satırı düşünce oyunu açar.
+# $OyunuBekle, sunucu başlamadan önceki günlük boyudur; eski açılışların satırları sayılmasın diye.
+if ($OyunuBekle -ge 0) {
+    $son = (Get-Date).AddMinutes(10)
+    while ((Get-Date) -lt $son) {
+        Start-Sleep -Seconds 1
+        if (-not (Test-Path -LiteralPath $gunluk)) { continue }
+        $akis = New-Object IO.FileStream($gunluk, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]'ReadWrite, Delete')
+        try {
+            if ($akis.Length -lt $OyunuBekle) { $OyunuBekle = 0 }
+            [void]$akis.Seek($OyunuBekle, [IO.SeekOrigin]::Begin)
+            $metin = (New-Object IO.StreamReader($akis)).ReadToEnd()
+        } finally { $akis.Dispose() }
+        if ($metin.Contains('Server started and is ready to accept connections')) { Oyunu-Ac; return }
+    }
+    return
+}
+
 $ayarKlasor = Join-Path $Sunucu 'mods/deathmatch/resources/[exo]/vrp/server/config'
 $ayar = Join-Path $ayarKlasor 'config.ini'
 
@@ -52,6 +80,18 @@ if (-not (Test-Path -LiteralPath $ayar)) {
 }
 
 if ($YalnizHazirla) { return }
+$exe = Join-Path $Sunucu 'MTA Server.exe'
+if (Get-Process -Name 'MTA Server' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe }) {
+    Write-Host 'Sunucu zaten açık.'
+    if (-not $YalnizSunucu) { Write-Host 'Oyun açılıyor.'; Oyunu-Ac }
+    return
+}
 Write-Host 'Sunucu açılıyor. İlk açılış bir iki dakika sürebilir. Kapatmak için bu pencereye shutdown yaz.'
+if (-not $YalnizSunucu) {
+    Write-Host 'Sunucu hazır olunca MTA kendiliğinden açılıp bağlanacak.'
+    $boy = 0
+    if (Test-Path -LiteralPath $gunluk) { $boy = (Get-Item -LiteralPath $gunluk).Length }
+    Start-Process -FilePath 'powershell' -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Sunucu `"$Sunucu`" -OyunuBekle $boy"
+}
 Set-Location -LiteralPath $Sunucu
-& (Join-Path $Sunucu 'MTA Server.exe')
+& $exe
