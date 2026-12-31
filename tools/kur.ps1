@@ -33,11 +33,14 @@ if ($ayar) { [IO.File]::WriteAllBytes($ayarHedef, $ayar) }
 
 # 3) MTA aynı adlı iki resource'u kabul etmez. eXo kendi superman sürümünü getirir,
 #    hazır olan silinmez, resources dışına taşınır.
-$hazir = Join-Path $kaynaklar '[gameplay]/superman'
-if (Test-Path -LiteralPath $hazir) {
-    $kenar = Join-Path $mod 'yedek-superman'
-    if (Test-Path -LiteralPath $kenar) { $kenar = "$kenar-$(Get-Date -Format 'yyyyMMdd-HHmmss')" }
-    [IO.Directory]::Move($hazir, $kenar)
+#    Windows kurulumunda zip, ayrı indirilen pakette klasör olarak gelir.
+foreach ($ad in 'superman', 'superman.zip') {
+    $hazir = Join-Path $kaynaklar "[gameplay]/$ad"
+    if (Test-Path -LiteralPath $hazir) {
+        $kenar = Join-Path $mod "yedek-$ad"
+        if (Test-Path -LiteralPath $kenar) { $kenar = "$kenar-$(Get-Date -Format 'yyyyMMdd-HHmmss')" }
+        [IO.Directory]::Move($hazir, $kenar)
+    }
 }
 
 # 4) mtaserver.conf: önce yedek, sonra resource listesi.
@@ -72,8 +75,33 @@ $secenek.Encoding = New-Object System.Text.UTF8Encoding($false)
 $yazici = [System.Xml.XmlWriter]::Create($conf, $secenek)
 try { $xml.Save($yazici) } finally { $yazici.Close() }
 
+# 5) vrp'nin meta.xml içinde istediği yetkiler acl.xml'e yazılır ("aclrequest allow vrp all" ile aynı sonuç).
+$aclYol = Join-Path $mod 'acl.xml'
+$acl = New-Object System.Xml.XmlDocument
+$acl.Load($aclYol)
+$meta = New-Object System.Xml.XmlDocument
+$meta.Load((Join-Path $hedef 'vrp/meta.xml'))
+foreach ($eski in @($acl.DocumentElement.SelectNodes("group[@name='autoGroup_vrp'] | acl[@name='autoACL_vrp']"))) {
+    [void]$acl.DocumentElement.RemoveChild($eski)
+}
+function Ekle($ust, $etiket, $nitelikler) {
+    $e = $acl.CreateElement($etiket)
+    foreach ($n in $nitelikler.GetEnumerator()) { $e.SetAttribute($n.Key, $n.Value) }
+    [void]$ust.AppendChild($e)
+    return $e
+}
+$grup = Ekle $acl.DocumentElement 'group' @{ name = 'autoGroup_vrp' }
+[void](Ekle $grup 'acl' @{ name = 'autoACL_vrp' })
+[void](Ekle $grup 'object' @{ name = 'resource.vrp' })
+$liste = Ekle $acl.DocumentElement 'acl' @{ name = 'autoACL_vrp' }
+$tarih = Get-Date -Format 'yy-MM-dd HH:mm:ss'
+foreach ($h in $meta.SelectNodes('/meta/aclrequest/right')) {
+    [void](Ekle $liste 'right' @{ name = $h.GetAttribute('name'); access = 'true'; who = 'kur.ps1'; pending = 'false'; date = $tarih })
+}
+$acl.Save($aclYol)
+
 Write-Host "Kod kopyalandı: $hedef"
 Write-Host "Eski ayarların yedeği: $yedek"
 if (-not $ayar) {
-    Write-Warning "Sıradaki adım: '$(Split-Path -Parent $ayarHedef)' içindeki config.ini.example dosyasını config.ini adıyla kopyala ve veritabanı şifreni üç yere yaz."
+    Write-Host "Sıradaki adım: tools\windows-baslat.ps1 veritabanını hazırlar ve sunucuyu açar."
 }
