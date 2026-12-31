@@ -24,6 +24,12 @@ local MULTIACCOUNT_CHECK = GIT_BRANCH == "release/production" and true or false
 
 Account = inherit(Object)
 Account.REGISTRATION_ACTIVATED = true
+Config.register("JWT_SECRET", "string", "")
+
+-- Şifre denemesi sınırı: bir bilgisayardan art arda 5 hatadan sonra 5 dakika bekleme
+Account.MAX_LOGIN_ATTEMPTS = 5
+Account.LOGIN_LOCK_TIME = 5 * 60 * 1000
+Account.FailedLogins = {} -- [serial] = {count, lockedUntil}
 Account.FORUM_LOGIN = false
 Account.PendingRequests = {
 	Logins = {},
@@ -68,11 +74,37 @@ function Account.login(player, username, password, pwhash, enableAutologin)
 			return
 		end
 
-		local passwordHash = sha256(row.Salt..password)
-		if passwordHash ~= row.Password then
+		local serial = player:getSerial()
+		local failed = Account.FailedLogins[serial]
+		if failed and failed.lockedUntil then
+			if getTickCount() < failed.lockedUntil then
+				player:triggerEvent("loginfailed", "Çok fazla hatalı deneme. Birkaç dakika sonra tekrar dene.")
+				return
+			end
+			Account.FailedLogins[serial] = nil
+		end
+
+		if player.m_PasswordCheckRunning then return end
+		local correct = false
+		if type(row.Password) == "string" and row.Password:sub(1, 4) == "$2y$" then
+			player.m_PasswordCheckRunning = true
+			passwordVerify(password, row.Password, {}, Async.waitFor(self))
+			correct = Async.wait()
+			if not isElement(player) then return end
+			player.m_PasswordCheckRunning = false
+			if player:getAccount() then return end
+		end
+		if not correct then
+			failed = Account.FailedLogins[serial] or {count = 0}
+			failed.count = failed.count + 1
+			if failed.count >= Account.MAX_LOGIN_ATTEMPTS then
+				failed.lockedUntil = getTickCount() + Account.LOGIN_LOCK_TIME
+			end
+			Account.FailedLogins[serial] = failed
 			player:triggerEvent("loginfailed", "Falsches Passwort")
 			return
 		end
+		Account.FailedLogins[serial] = nil
 
 		local loginToken = nil
 
@@ -140,7 +172,7 @@ function Account.loginSuccess(player, Id, Username, ForumId, RegisterDate, Teams
 		if #MultiAccount.getAccountsBySerial(player:getSerial()) > 1 then
 			if not MultiAccount.isAccountLinkedToSerial(Id, player:getSerial()) then
 				if not MultiAccount.allowedToCreateAnMultiAccount(player:getSerial()) then
-					player:triggerEvent("loginfailed", "Deine Serial wird für mehrere Accounts benutzt. Dies kann passieren, wenn sich jemand auf deinem PC mit anderen Accountdaten einloggt. Bitte melde dich im Forum (forum.exo-reallife.de) unter 'administrative Anfragen', um das Problem zu beseitigen.")
+					player:triggerEvent("loginfailed", "Deine Serial wird für mehrere Accounts benutzt. Dies kann passieren, wenn sich jemand auf deinem PC mit anderen Accountdaten einloggt. Bitte melde dich im Forum unter 'administrative Anfragen', um das Problem zu beseitigen.")
 					return false
 				else
 					MultiAccount.linkAccountToSerial(Id, player:getSerial())
@@ -202,7 +234,7 @@ function Account.loginSuccess(player, Id, Username, ForumId, RegisterDate, Teams
 		--
 		jwtSign(function(result)
 			player:setSessionId(result)
-		end, {["sub"] = player:getId(), ["name"] = player:getName(), ["exp"] = getRealTime().timestamp + 60 * 60 * 24, ["forumId"] = player:getAccount().m_ForumId}, JWT_ALGORITHM_HS256, "0ea757596e044cbe16c77f54fc5e969a72c4eab2")
+		end, {["sub"] = player:getId(), ["name"] = player:getName(), ["exp"] = getRealTime().timestamp + 60 * 60 * 24, ["forumId"] = player:getAccount().m_ForumId}, JWT_ALGORITHM_HS256, Config.get("JWT_SECRET"))
 	end
 
 
@@ -276,7 +308,23 @@ function Account.register(player, username, password, email)
 			return false
 		end
 
-		Account.createAccount(player, 0, username, email, password)
+		if player.m_PasswordCheckRunning then return end
+		player.m_PasswordCheckRunning = true
+		passwordHash(password, "bcrypt", {}, Async.waitFor(self))
+		local hash = Async.wait()
+		if not isElement(player) then return end
+		player.m_PasswordCheckRunning = false
+		if not hash then
+			player:triggerEvent("registerfailed", _("Interner Fehler", player))
+			return false
+		end
+		-- Şifre hesaplanırken başka biri aynı adı almış olabilir
+		if sql:queryFetchSingle("SELECT Name FROM ??_account WHERE Name = ? OR EMail = ?", sql:getPrefix(), username, email) then
+			player:triggerEvent("registerfailed", _("Benutzername wird bereits verwendet!", player))
+			return false
+		end
+
+		Account.createAccount(player, 0, username, email, hash)
 		return
 	end
 
@@ -308,12 +356,10 @@ end
 addEvent("accountregister", true)
 addEventHandler("accountregister", root, function(...) Async.create(Account.register)(client, ...) end)
 
-function Account.createAccount(player, boardId, username, email, password)
+function Account.createAccount(player, boardId, username, email, hash)
 	local result, _, Id = sql:queryFetch("INSERT INTO ??_account (ForumId, Name, EMail, Rank, LastSerial, LastIP, LastLogin, RegisterDate) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW());", sql:getPrefix(), boardId, username, email, 0, player:getSerial(), player:getIP())
-	if password then
-		local salt = md5(math.random())
-		local passwordHash = sha256(salt..password)
-		sql:queryExec("UPDATE ??_account SET Password = ?, Salt = ? WHERE Name = ? ", sql:getPrefix(), passwordHash, salt, username)
+	if hash then
+		sql:queryExec("UPDATE ??_account SET Password = ? WHERE Id = ?", sql:getPrefix(), hash, Id)
 	end
 	
 	if result then

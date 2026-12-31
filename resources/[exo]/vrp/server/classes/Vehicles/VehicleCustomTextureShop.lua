@@ -12,7 +12,7 @@ addRemoteEvents{"vehicleCustomTextureBuy", "vehicleCustomTextureAbbort", "vehicl
 
 
 function VehicleCustomTextureShop:constructor()
-	self.m_Path = "https://picupload.pewx.de/textures/"
+	self.m_Path = "https://web.invalid/textures/"
 
 	self.m_GarageInfo = {
         -- Entrance - Exit (pos, rot) - Interior

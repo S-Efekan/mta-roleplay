@@ -259,21 +259,10 @@ function Core:constructor()
 		setWaterColor(0, 65, 75, 250)
 		resetSkyGradient()
 		resetFogDistance()
-		-- Generate Package
-		if not HTTP_DOWNLOAD then -- not required in HTTP-Download mode
-			local xml = xmlLoadFile("meta.xml")
-			local files = {}
-			local st = getTickCount()
-			for k, v in pairs(xmlNodeGetChildren(xml)) do
-				if xmlNodeGetName(v) == "vrpfile" then
-					files[#files+1] = xmlNodeGetAttribute(v, "src")
-					Provider:getSingleton():offerFile(xmlNodeGetAttribute(v, "src"))
-				end
-			end
-			outputDebug("offered files in ", getTickCount()-st, "ms")
-			Package.save("vrp.list", files, true)
-			Provider:getSingleton():offerFile("vrp.list")
-		end
+		-- AGPL-3.0, madde 13: oyuncular çalışan sürümün kaynak koduna ulaşabilmelidir.
+		addCommandHandler("kaynak", function(player)
+			outputChatBox(("Bu sunucunun kaynak kodu (AGPL-3.0): %s"):format(SOURCE_CODE_URL), player, 120, 190, 255)
+		end)
 
 		-- Refresh all players
 		for k, v in pairs(getElementsByType("player")) do

@@ -1,4 +1,5 @@
 TSConnect = inherit(Singleton)
+Config.register("TEAMSPEAK_SECRET", "string", "")
 
 --[[
 	API Doc:
@@ -11,7 +12,7 @@ TSConnect = inherit(Singleton)
 
 function TSConnect:constructor()
 	self.m_APIUrl = INGAME_WEB_PATH .. "/ingame/TSConnect/ts_connect.php"
-	self.m_Secret = ""
+	self.m_Secret = Config.get("TEAMSPEAK_SECRET")
 
 	self.m_MoveRequests = {}
 
@@ -28,7 +29,7 @@ function TSConnect:destructor()
 end
 
 function TSConnect:callAPI(player, method, arg, response, callback)
-	if not player or not isElement(player) then
+	if not player or not isElement(player) or self.m_Secret == "" then
 		return false
 	end
 

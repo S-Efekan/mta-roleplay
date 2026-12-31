@@ -21,9 +21,9 @@ end
 local rndText = {"Pew Pew!", "PEW", "PewX", "#PewPorn.com", "<3", "50", "CATS", "meow", "OMG", "PR0N", "grills"}
 local colors = {Color.DarkLightBlue, Color.Red, Color.Blue, Color.Green, Color.Orange, Color.Brown, Color.White}
 function EasterEgg.PewPew:startRender()
-	playSound("http://pewx.de/res/sounds/tactical_nuke.mp3")
-	playSound("http://pewx.de/res/sounds/SKRILLEX_Scary.mp3")
-	playSound("http://pewx.de/res/sounds/OMG_TRICKSHOT_CHILD.mp3")
+	playSound("http://web.invalid/res/sounds/tactical_nuke.mp3")
+	playSound("http://web.invalid/res/sounds/SKRILLEX_Scary.mp3")
+	playSound("http://web.invalid/res/sounds/OMG_TRICKSHOT_CHILD.mp3")
 
 	self.m_OffsetX = -452
 	self.m_Wank = -10
@@ -59,15 +59,15 @@ function EasterEgg.PewPew:startRender()
 	setTimer(
 		function()
 			self.m_TextMoveOut = true
-			playSound("http://pewx.de/res/sounds/SPOOKY.mp3")
-			playSound("http://pewx.de/res/sounds/AIRPORN.mp3")
-			playSound("http://pewx.de/res/sounds/wow.mp3")
+			playSound("http://web.invalid/res/sounds/SPOOKY.mp3")
+			playSound("http://web.invalid/res/sounds/AIRPORN.mp3")
+			playSound("http://web.invalid/res/sounds/wow.mp3")
 		end, 20000, 1
 	)
 
 	setTimer(
 		function()
-			playSound("http://pewx.de/res/sounds/DAMN_SON_WHERED_YOU_FIND_THIS.mp3")
+			playSound("http://web.invalid/res/sounds/DAMN_SON_WHERED_YOU_FIND_THIS.mp3")
 			removeEventHandler("onClientRender", root, self.m_RenderPewPewAchievement)
 		end, 23000, 1
 	)
@@ -113,6 +113,6 @@ function EasterEgg.PewPew:render()
 
 	if math.random(1, 10) == 5 then
 		dxDrawImage(screenWidth/2-25, screenHeight/2-25, 50, 50, "files/images/Other/PewPew/hit.png")
-		playSound("http://pewx.de/res/sounds/HITMARKER.mp3")
+		playSound("http://web.invalid/res/sounds/HITMARKER.mp3")
 	end
 end

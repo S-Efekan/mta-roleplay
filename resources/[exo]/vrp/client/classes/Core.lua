@@ -18,55 +18,11 @@ function Core:constructor()
 	Cursor = GUICursor:new()
 	self.m_WhitelistChecker = setTimer(bind(self.checkDomainsWhitelist, self), 1000, 0)
 
-	if HTTP_DOWNLOAD then -- In debug mode use old Provider
-		showChat(false)
-
-		Async.create( -- HTTPProvider needs asynchronous "context"
-			function()
-				fadeCamera(true)
-
-				local dgi = HTTPDownloadGUI:getSingleton()
-				local provider = HTTPProvider:new(FILE_HTTP_FALLBACK_URL, dgi)
-				if provider:start() then -- did the download succeed
-					delete(dgi)
-					self:onDownloadComplete()
-				else
-					outputConsole("retrying download from different mirror")
-					delete(dgi)
-					local dgi = HTTPDownloadGUI:getSingleton()
-					local provider = HTTPProvider:new(FILE_HTTP_SERVER_URL, dgi)
-					if provider:start(true) then -- did the download succeed
-						delete(dgi)
-						self:onDownloadComplete()
-					end
-				end
-			end
-		)()
-	else
-		local dgi = DownloadGUI:getSingleton()
-		Provider:getSingleton():addFileToRequest("vrp.list")
-		Provider:getSingleton():requestFiles(
-			function()
-				local fh = fileOpen("vrp.list")
-				local json = fileRead(fh, fileGetSize(fh))
-				fileClose(fh)
-				local tbl = fromJSON(json)
-
-				for _, v in pairs(tbl) do
-					Provider:getSingleton():addFileToRequest(v)
-				end
-
-				Provider:getSingleton():requestFiles(
-					bind(DownloadGUI.onComplete, dgi),
-					bind(DownloadGUI.onProgress, dgi),
-					bind(DownloadGUI.onWrite, dgi)
-				)
-			end
-		)
-
-		setAmbientSoundEnabled( "gunfire", false )
-		showChat(true)
-	end
+	-- Dosyalar meta.xml'deki <file> kayıtlarıyla MTA tarafından indirilir ve bu script
+	-- ancak indirme bitince çalışır. eXo'nun dış indirme sunucuları kullanılmaz.
+	showChat(false)
+	fadeCamera(true)
+	nextframe(function() self:onDownloadComplete() end)
 end
 
 function Core:onDownloadComplete()

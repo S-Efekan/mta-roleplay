@@ -10,9 +10,9 @@ screenSize = Vector2(screenWidth, screenHeight)
 ASPECT_RATIO_MULTIPLIER = (screenWidth/screenHeight)/(16/9)
 
 HTTP_DOWNLOAD = not DEBUG
-FILE_HTTP_SERVER_URL = "https://download.exo-reallife.de/files/release/production/vrp_assets/" -- Todo: move to config
-FILE_HTTP_FALLBACK_URL = "https://download2.exo-reallife.de/files/release/production/vrp_assets/" -- Todo: see above
-TEXTURE_HTTP_URL = "https://picupload.pewx.de/textures"
+FILE_HTTP_SERVER_URL = "https://web.invalid/files/release/production/vrp_assets/" -- Todo: move to config
+FILE_HTTP_FALLBACK_URL = "https://web.invalid/files/release/production/vrp_assets/" -- Todo: see above
+TEXTURE_HTTP_URL = "https://web.invalid/textures"
 HTTP_CONNECT_ATTEMPTS = 2 -- Todo: see above
 
 RadarDesign = {Monochrome = 1, GTA = 2}

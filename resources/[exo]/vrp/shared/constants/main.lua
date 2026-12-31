@@ -1,4 +1,5 @@
-PROJECT_NAME = "eXo Reallife"
+PROJECT_NAME = "MTA Roleplay"
+SOURCE_CODE_URL = "https://github.com/S-Efekan/mta-roleplay"
 PROJECT_VERSION = "1.10"
 DISABLE_SENTRY = true
 DISABLE_INFLUX = true
@@ -8,14 +9,13 @@ PRIVATE_DIMENSION_SERVER = 65535 -- This dimension should not be used for playin
 PRIVATE_DIMENSION_CLIENT = 2 -- This dimension should be used for things which
 							 -- happen while the player is in PRIVATE_DIMENSION on the server
 
-INGAME_WEB_PATH = "https://ingame.exo-reallife.de"
-PICUPLOAD_PATH = "https://picupload.pewx.de"
+-- eXo'nun web servisleri kaldırıldı. ".invalid" hiçbir zaman çözülmeyen bir uzantıdır (RFC 2606):
+-- bu adresi kullanan ekranlar boş kalır, oyuncu verisi dışarı gitmez.
+INGAME_WEB_PATH = "https://web.invalid"
+PICUPLOAD_PATH = "https://web.invalid"
 
-if DEBUG then
-	INGAME_WEB_PATH = "https://ingame-dev.exo-reallife.de"
-end
 
-DOMAINS = {"exo-reallife.de", "forum.exo-reallife.de", INGAME_WEB_PATH:gsub("https://", ""), PICUPLOAD_PATH:gsub("https://", ""), "i.imgur.com", "download.exo-reallife.de", "download2.exo-reallife.de", "influxdb.merx.dev", "sentry.exo.cool", "cp.exo-reallife.de", "cp-echo.exo-reallife.de"}
+DOMAINS = {"i.imgur.com"}
 FORUM_MAX_CONNECTION_ATTEMPTS = 4
 
 -- LEVELS
@@ -602,7 +602,13 @@ VEHICLE_TOTAL_LOSS_HEALTH = 260 -- below = total loss
 NO_LICENSE_VEHICLES = {509, 481, 462, 510, 448}
 TRUCK_MODELS =  {499, 609, 498, 524, 532, 578, 486, 406, 573, 455, 588, 403, 514, 423, 414, 443, 515, 531, 456, 433, 427, 407, 544, 432, 431, 437, 408}
 
-GROUP_CREATE_COSTS = 300000
+GROUP_CREATE_COSTS = 300000 -- Firma
+
+-- Çete kuruluşu (oyun dinamikleri tasarımı)
+GANG_FOUNDER_COUNT = DEBUG and 1 or 5 -- kuran kişi dahil
+GANG_FOUNDER_COST = 30000 -- kişi başı
+GANG_FOUNDER_MIN_PLAYTIME = 15 * 60 -- dakika
+GANG_FOUNDER_RANGE = 10 -- metre
 GROUP_RENAME_TIMEOUT = 60*60*24*30 -- 30 Days (in seconds)
 GROUP_RENAME_COSTS = 10000
 

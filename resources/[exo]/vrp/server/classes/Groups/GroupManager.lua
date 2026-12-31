@@ -167,7 +167,8 @@ function GroupManager:Event_RequestMoney()
 end
 
 function GroupManager:Event_Create(name, type)
-	if client:getMoney() < GROUP_CREATE_COSTS then
+	if type ~= "Gang" and type ~= "Firma" then return end
+	if type == "Firma" and client:getMoney() < GROUP_CREATE_COSTS then
 		client:sendError(_("Du hast nicht genügend Geld!", client))
 		return
 	end
@@ -200,6 +201,12 @@ function GroupManager:Event_Create(name, type)
 	-- Does the group already exist?
 	if self:getByName(name) then
 		client:sendError(_("Eine Gang oder Firma mit diesem Namen existiert bereits!", client))
+		return
+	end
+
+	-- Çete tek başına kurulamaz: şartlar ve ücret GangFounding içinde
+	if type == "Gang" then
+		GangFounding.start(client, name)
 		return
 	end
 
@@ -791,6 +798,10 @@ function GroupManager:Event_ChangeType()
 		return
 	end
 	if group:getType() == "Firma" then
+		-- Yoksa firma kurup 20.000$ ile çeteye çevirerek kuruluş şartı atlanırdı
+		client:sendError(_("Firma çeteye dönüştürülemez. Çete 5 kurucuyla kurulur.", client))
+		if true then return end
+
 		if #group:getShops() > 0 then
 			client:sendError(_("Deine Firma besitzt noch Geschäfte! Bitte verkaufe diese erst!", client))
 			return

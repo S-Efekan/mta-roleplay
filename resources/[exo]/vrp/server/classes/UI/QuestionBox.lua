@@ -18,6 +18,7 @@ end
 function QuestionBox:constructor(target, msg, yesEvent, noEvent, rangeElement, range, ...)
 	local additionalParameters = {...}
 	local id = QuestionBox.Count+1
+	QuestionBox.Count = id
 	self.m_Id = id
 	QuestionBox.Map[id] = {
 		["target"] = target,
