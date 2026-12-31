@@ -1,6 +1,6 @@
 -- Çete kuruluşu: GANG_FOUNDER_COUNT kişi yan yana durur, her biri şartları taşır,
 -- onay verir ve kendi payını öder. Kimse onaylamadan kimseden para alınmaz.
--- TODO: "en az 3 suç görevi" ve 14 günlük aday dönemi suç sistemi gelince eklenecek.
+-- Aday dönemi, aidat ve üye sınırı GangManager içinde.
 GangFounding = {}
 GangFounding.TIMEOUT = 60 * 1000
 GangFounding.Requests = {} -- [lider] = {name, founders, accepted}
@@ -10,6 +10,12 @@ function GangFounding.getProblem(player)
 	if not isElement(player) or not player.getAccount or not player:getAccount() then return "oyunda değil" end
 	if player:getGroup() then return "zaten bir firmada veya çetede" end
 	if player:getFaction() and player:getFaction():isStateFaction() then return "devlet görevlisi" end
+	if not player:isIllegal() then return "illegal tarafta değil" end
+	if IllegalSide:getSingleton():get(player).Crimes < GANG_FOUNDER_MIN_CRIMES then
+		return ("en az %d suç işi yapmamış"):format(GANG_FOUNDER_MIN_CRIMES)
+	end
+	local left = GangManager:getSingleton():getLeaveProblem(player)
+	if left then return left end
 	if player:getPlayTime() < GANG_FOUNDER_MIN_PLAYTIME then
 		return ("%d saatten az oynamış"):format(GANG_FOUNDER_MIN_PLAYTIME / 60)
 	end

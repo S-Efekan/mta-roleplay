@@ -33,6 +33,8 @@ local function run()
 		p.sendInfo, p.sendSuccess = p.sendError, p.sendError
 		function p:giveAchievement() end
 		function p:loadCharacter() end
+		function p:isIllegal() return not self.legal end
+		IllegalSide:getSingleton().m_Data[p] = {Since = 1, Crimes = 3, LeftGang = 0}
 		function p:transferMoney(_, amount) self.money = self.money - amount return true end
 		fakes[p] = true
 		return p
@@ -78,6 +80,12 @@ local function run()
 		getElementsByType = function(t) return t == "player" and list or real.getElementsByType(t) end
 		local leader = list[1]
 
+		list[5].legal = true
+		check("legal oyuncu kurucu olamaz", GangFounding.getProblem(list[5]) == "illegal tarafta değil")
+		list[5].legal = nil
+		IllegalSide:getSingleton().m_Data[list[5]].Crimes = 2
+		check("3 suç işi gerekir", GangFounding.getProblem(list[5]) ~= nil)
+		IllegalSide:getSingleton().m_Data[list[5]].Crimes = 3
 		list[5].hours = 3
 		GangFounding.start(leader, "Gece Kurtlari")
 		check("şartsız kurucuyla başlamaz", leader.message:find("1 kişi daha") ~= nil and next(boxes) == nil)
@@ -121,6 +129,7 @@ local function run()
 		check("izleyince bir daha açılmaz", client.last[2] == true)
 		sql:queryExec("DELETE FROM ??_character WHERE Id = 999999", sql:getPrefix())
 		client = once
+		for q in pairs(fakes) do IllegalSide:getSingleton().m_Data[q] = nil end
 		outputServerLog("[TEST] bitti")
 	end, 9000, 1)
 end
