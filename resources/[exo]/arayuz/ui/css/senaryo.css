@@ -1,0 +1,5 @@
+/* Oyundaki deneme turunun yer listesi */
+.scm{display:grid;grid-template-columns:repeat(4,1fr);min-height:0}
+.scm .lst+.lst{border-left:.1rem solid var(--cizgi)}
+.sahneadi{position:absolute;left:50%;top:1.6rem;transform:translateX(-50%);font-weight:600;font-size:2.2rem;text-align:center;white-space:nowrap}
+.sahneadi span{display:block;font-weight:500;font-size:1.8rem}

@@ -1,0 +1,15 @@
+<meta>
+	<info name="Arayüz denemesi" author="MTA Roleplay" type="script" version="0.1.0" description="Arayüz ekranlarını San Andreas'ın gerçek yerlerinde, örnek veriyle gezdirir. Oyun modu, veritabanı ve hesap istemez."/>
+	<min_mta_version server="1.6.0" client="1.6.0"/>
+	<include resource="arayuz"/>
+	<oop>false</oop>
+
+	<script src="yerler.lua" type="shared" cache="false"/>
+	<script src="sunucu/deneme.lua" type="server"/>
+	<script src="istemci/radar.lua" type="client" cache="false"/>
+	<script src="istemci/dekor.lua" type="client" cache="false"/>
+	<script src="istemci/deneme.lua" type="client" cache="false"/>
+
+	<file src="resim/*.png"/>
+	<file src="resim/*.jpg"/>
+</meta>

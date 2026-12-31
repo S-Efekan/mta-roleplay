@@ -40,6 +40,8 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Ev soygunu `HouseRobbery` | Gözetle, kilit aç, sessiz ara, çalıntı malcıya sat. Eski `GroupHouseRob` başlatılmaz |
 | Silah ve uyuşturucu kamyonu `ConvoyManager` | Birlik yerine çetelerin ve illegal sivillerin işi; eski sınıflar başlatılmaz |
 | Çeteye yalnız illegal taraf girer, ayrılan 7 gün bekler, kurucu en az 3 suç işi yapmış olur | Oyun dinamikleri tasarımı |
+| `arayuz` resource'u eklendi: bütün yeni ekranlar, gösterge, harita, minigame'ler | Efekan: basit, sade, modern arayüz. Kurallar ve kullanım `arayuz/TASARIM.md` içinde |
+| `arayuz-deneme` resource'u eklendi | Ekranları oyunun gerçek yerlerinde örnek veriyle gezdirir. Yalnız `mods/deathmatch/arayuz.conf` ile açılır, gerçek sunucuda başlamaz |
 
 ## Ortak ekonomi arayüzü
 
@@ -101,6 +103,4 @@ Komutlar: `/cete`, `/kimliksat isim fiyat`; yönetici için `/yeralti acik|kapal
 | Devlet | `State` tipi birlikler (PD, FBI, SASF), Rescue Team |
 | Legal sivil | Şirketler, `Firma` grupları, meslekler |
 | İllegal sivil | `Evil` tipi birlikler, `Gang` grupları |
-
-## Sırada
 
