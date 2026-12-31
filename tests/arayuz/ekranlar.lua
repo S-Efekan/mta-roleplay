@@ -76,9 +76,9 @@ adim("envanter", function()
 	local bilgi, esya, canta = {}, {}, {Items = {}, Essen = {}, Objekte = {}, Drogen = {}}
 	local i = 0
 	local function ekle(c, ad, adet, b_, asinma) i = i + 1 bilgi[ad] = b_ esya[i] = {Objekt = ad, Menge = adet, Value = "", WearLevel = asinma} canta[c][#canta[c] + 1] = i end
-	ekle("Items", "Angelrute", 1, b("Sonstiges/Angelrute.png", "Balık tutmak için", {MaxWear = 100}), 64)
-	ekle("Items", "Reparaturkit", 2, b("Sonstiges/Reparaturkit.png", "Aracını onarır"))
-	ekle("Items", "Taschenlampe", 1, b("Sonstiges/Taschenlampe.png", "Karanlıkta yakarsın", {Handel = 0}))
+	ekle("Items", "Angelrute", 1, b("Items/Fishingrod.png", "Balık tutmak için", {MaxWear = 100}), 64)
+	ekle("Items", "Reparaturkit", 2, b("Items/Reparaturkit.png", "Aracını onarır"))
+	ekle("Items", "Köder", 14, b("Items/Bait.png", "Balık yemi", {Handel = 0}))
 	ekle("Essen", "Burger", 3, b("Essen/Burger.png", "Açlığını giderir"))
 	ekle("Essen", "Pizza", 1, b("Essen/Pizza.png", "Açlığını giderir"))
 	ekle("Drogen", "Weed", 12, b("Drogen/Weed.png", "Üstünde yakalanırsan suçtur"))

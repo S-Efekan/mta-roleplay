@@ -52,6 +52,8 @@
 /* Envanter */
 .env{display:grid;grid-auto-flow:column;gap:1.4rem;align-items:start}
 .env .pn{width:66rem}
+/* silah resimleri beyazdır, seçili kutuda koyulaşır */
+.esy.sec img[src*="/Weapons/"]{filter:brightness(.12)}
 .env .blg{grid-column:1/-1;width:auto;flex-direction:row;align-items:center;gap:3rem;padding:1.6rem 2.8rem;grid-row:2;min-height:8.6rem}
 .blg>div{flex:1}.blg b{display:block;font-size:2.2rem}.blg div span{color:var(--soluk)}
 .izg{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;padding:0 2.8rem 2.6rem;max-height:52rem;overflow:auto}
