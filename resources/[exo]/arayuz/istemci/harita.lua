@@ -1,5 +1,8 @@
 -- Küçük harita. Çerçevesi arayüz sayfasında, içi burada çizilir: 500 metrelik döşemeler, simgeler, yol tarifi.
 --   exports.arayuz:haritaIsaret({{tur = "polis", x = 1555, y = -1675}, ...})   simgeler harita/simge içinde
+--     başka alanlar: resim (":vrp/..." gibi dosya yolu), renk (tocolor), boy (varsayılan 30), hep (uzaktayken kenarda kalır),
+--     eleman (yeri her karede ondan okunur), z (yükseklik farkı varsa küçük ok çıkar)
+--   exports.arayuz:haritaAlan({{x, y, en, boy, renk, yanip}, ...})   sol üst köşesi x, y olan bölgeler
 --   exports.arayuz:haritaYol(x, y)   oyuncudan oraya yoldan giden mavi çizgi; haritaYol() siler
 -- Döşemeleri ve yol ağını tools/harita_uret.py üretir.
 
@@ -8,7 +11,7 @@ local DENIZ = tocolor(24, 46, 60)
 local MAVI, KENAR = tocolor(58, 142, 255), tocolor(11, 13, 15)
 local kutu, yuzey -- sayfadaki çerçevenin yeri
 local doseme, simge = {}, {}
-local isaretler, rota, hedef = {}, nil, nil
+local isaretler, alanlar, rota, hedef = {}, {}, nil, nil
 local olcek, disarida = 1, {0, 0}
 
 -- ---- Döşemeler: yalnız yakındakiler bellekte durur, her karede en çok biri yüklenir ----
@@ -37,8 +40,9 @@ setTimer(function()
 	end
 end, 5000, 0)
 
-local function resim(ad)
-	if simge[ad] == nil then simge[ad] = fileExists("harita/simge/" .. ad .. ".png") and dxCreateTexture("harita/simge/" .. ad .. ".png", "argb", true, "clamp") or false end
+local function resim(ad, yol)
+	yol = yol or "harita/simge/" .. ad .. ".png"
+	if simge[ad] == nil then simge[ad] = fileExists(yol) and dxCreateTexture(yol, "argb", true, "clamp") or false end
 	return simge[ad]
 end
 
@@ -135,15 +139,20 @@ local function rotaBul(x0, y0, x1, y1)
 end
 
 local function rotaTazele()
-	if not hedef then return end
-	local x, y = getElementPosition(localPlayer)
-	if getElementInterior(localPlayer) ~= 0 then return end
+	if not hedef or getElementInterior(kisi()) ~= 0 then return end
+	local x, y = getElementPosition(kisi())
 	local yol, boy = rotaBul(x, y, hedef[1], hedef[2])
 	if yol then rota, hedef.boy = yol, boy end
 end
 setTimer(rotaTazele, 1500, 0)
 
+-- Gösterge ve harita bu oyuncuyu gösterir; izleme modunda izlenen oyuncudur
+local izlenen
+function kisi() return isElement(izlenen) and izlenen or localPlayer end
+function gostergeKisi(oyuncu) izlenen = oyuncu ~= localPlayer and oyuncu or nil return true end
+
 -- ---- Dışarıya açık ----
+function haritaAlan(l) alanlar = type(l) == "table" and l or {} return true end
 function haritaIsaret(l) isaretler = type(l) == "table" and l or {} return true end
 function haritaYol(x, y)
 	rota, hedef = nil, tonumber(x) and tonumber(y) and {tonumber(x), tonumber(y)} or nil
@@ -166,12 +175,13 @@ end)
 -- ---- Çizim ----
 addEventHandler("onClientRender", root, function()
 	if not kutu or not yuzey or not haritaGorunur() then return end
-	local px, py = getElementPosition(localPlayer)
-	if getElementInterior(localPlayer) == 0 then disarida[1], disarida[2] = px, py else px, py = disarida[1], disarida[2] end
+	local ben = kisi()
+	local px, py, pz = getElementPosition(ben)
+	if getElementInterior(ben) == 0 then disarida[1], disarida[2] = px, py else px, py = disarida[1], disarida[2] end
 	local w, h, oran = kutu.w, kutu.h, kutu.h / 240
 
 	-- Hızlandıkça uzağı gösterir
-	local arac = getPedOccupiedVehicle(localPlayer)
+	local arac = getPedOccupiedVehicle(ben)
 	local istenen = 1.25
 	if arac then
 		local vx, vy, vz = getElementVelocity(arac)
@@ -201,6 +211,17 @@ addEventHandler("onClientRender", root, function()
 			if x > -boy and x < w + boy and y > -boy and y < h + boy then dxDrawImage(x - boy / 2, y - boy / 2, boy, boy, d.doku, derece) end
 		end
 	end
+	for _, a in ipairs(alanlar) do
+		local x1, y1, x2, y2 = a[1], a[2], a[1] + a[3], a[2] - a[4]
+		local renk = a[6] and getTickCount() % 1000 > 500 and tocolor(240, 82, 63, 150) or a[5]
+		local ax, ay = yer(x1, y1)
+		local bx, by_ = yer(x2, y1)
+		local cx, cy = yer(x1, y2)
+		local dx, dy = yer(x2, y2)
+		if math.max(ax, bx, cx, dx) > 0 and math.min(ax, bx, cx, dx) < w and math.max(ay, by_, cy, dy) > 0 and math.min(ay, by_, cy, dy) < h then
+			dxDrawPrimitive("trianglestrip", false, {ax, ay, renk}, {bx, by_, renk}, {cx, cy, renk}, {dx, dy, renk})
+		end
+	end
 	if rota then
 		for tur = 1, 2 do
 			local en, renk = (tur == 1 and 11 or 7) * oran, tur == 1 and KENAR or MAVI
@@ -223,10 +244,21 @@ addEventHandler("onClientRender", root, function()
 		return ox + dx / k, oy + dy / k
 	end
 	for _, i in ipairs(isaretler) do
-		local d = resim(i.tur)
-		local x, y = yer(i.x, i.y)
-		if i.hep then x, y = kenarda(x, y) end
-		if d and x > -b and x < w + b and y > -b and y < h + b then dxDrawImage(x - b / 2, y - b / 2, b, b, d) end
+		local d, ix, iy, iz = resim(i.resim or i.tur, i.resim), i.x, i.y, i.z
+		if isElement(i.eleman) then ix, iy = getElementPosition(i.eleman) end
+		if d and ix then
+			local x, y = yer(ix, iy)
+			if i.hep then x, y = kenarda(x, y) end
+			local n = (i.boy or 30) * oran
+			if x > -n and x < w + n and y > -n and y < h + n then
+				dxDrawImage(x - n / 2, y - n / 2, n, n, d, 0, 0, 0, i.renk or -1)
+				-- Hedef başka katta: üstünde ya da altında küçük ok
+				if iz and math.abs(iz - pz) > 4 then
+					local u, g, t = iz > pz and -1 or 1, n * 0.2, y + (iz > pz and -1 or 1) * n * 0.55
+					dxDrawPrimitive("trianglelist", false, {x - g, t, -1}, {x + g, t, -1}, {x, t + u * g * 1.2, -1})
+				end
+			end
+		end
 	end
 	if hedef and resim("hedef") then
 		local x, y = kenarda(yer(hedef[1], hedef[2]))
@@ -237,7 +269,7 @@ addEventHandler("onClientRender", root, function()
 		dxDrawImage(x - b * 0.4, y - b * 0.4, b * 0.8, b * 0.8, simge.kuzey, derece)
 	end
 	if resim("ben") then
-		local _, _, yon = getElementRotation(arac or localPlayer)
+		local _, _, yon = getElementRotation(arac or ben)
 		dxDrawImage(ox - b * 0.55, oy - b * 0.55, b * 1.1, b * 1.1, simge.ben, derece - yon)
 	end
 	dxSetRenderTarget()
