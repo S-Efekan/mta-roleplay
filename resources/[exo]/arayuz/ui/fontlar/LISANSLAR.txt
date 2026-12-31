@@ -1,24 +1,11 @@
 Bu klasördeki yazı tipleri SIL Open Font License 1.1 ile dağıtılır. Türkçe harfler dışındaki karakterlerin bir kısmı
 dosya küçülsün diye çıkarıldı. Lisans metni en alttadır.
 
-Overpass, Overpass Mono
-Copyright 2021 The Overpass Project Authors (https://github.com/RedHatOfficial/Overpass)
-
-Kalam
-Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).
+Barlow, Barlow Condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
 Sedgwick Ave Display
 Copyright 2017 The Sedgwick Ave Project Authors (https://github.com/googlefonts/sedgwickave)
-
-Jersey 10
-Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey)
-
-VT323
-Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
-
-DSEG7 Classic (dseg7.woff2, değiştirilmedi)
-Copyright (c) 2017, keshikan (http://www.keshikan.net),
-with Reserved Font Name "DSEG".
 
 ------------------------------------------------------------
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

@@ -1,5 +1,5 @@
 <meta>
-	<info name="Arayüz" author="MTA Roleplay" type="script" version="0.1.0" description="Oyuncu arayüzü: gösterge, telefon, cüzdan, hal, terminal ve diğer ekranlar"/>
+	<info name="Arayüz" author="MTA Roleplay" type="script" version="0.1.0" description="Oyuncu arayüzü: gösterge, harita, menü, telefon, envanter, minigame ve diğer ekranlar"/>
 	<min_mta_version client="1.6.0"/>
 	<oop>true</oop>
 
@@ -23,13 +23,14 @@
 	<export function="haritaYeri" type="client"/>
 	<export function="sohbet" type="client"/>
 	<export function="fis" type="client"/>
+	<export function="bildirim" type="client"/>
+	<export function="ayarla" type="client"/>
 
 	<file src="ui/index.html"/>
 	<file src="ui/css/*.css"/>
 	<file src="ui/js/*.js"/>
 	<file src="ui/fontlar/*.woff2"/>
 	<file src="ui/fontlar/LISANSLAR.txt"/>
-	<file src="ui/resim/*.jpg"/>
 	<file src="ui/yuz/*.webp"/>
 	<file src="harita/*.png"/>
 	<file src="harita/yollar.txt"/>

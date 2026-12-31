@@ -44,18 +44,15 @@
     sol: 'M14 5v6h15v10H14v6L2 16z', sag: 'M18 5v6H3v10h15v6l12-11z',
     yakit: 'M5 4c0-1 1-2 2-2h10c1 0 2 1 2 2v12h1c2 0 3 1 3 3v5c0 1 .5 1.500 1.200 1.500S25.500 25 25.500 24V13l-3-3 0-4 5.500 5v13c0 2.500-1.500 4-3.800 4S20.500 26.500 20.500 24v-5H19v9h2v2H3v-2h2zm3 1.500V13h8V5.500z',
     mikrofon: 'M16 2c3 0 5 2 5 5v9c0 3-2 5-5 5s-5-2-5-5V7c0-3 2-5 5-5zM6 14h3v2c0 4 3 7 7 7s7-3 7-7v-2h3v2c0 5-3.500 9-8.500 9.800V28H22v2H10v-2h4.500v-2.200C9.500 25 6 21 6 16z',
+    odun: 'M20 3l9 9-3 3-3-1L9 28c-1.500 1.500-3.500 1.500-5 0s-1.500-3.500 0-5L18 9l-1-3z',
+    maden: 'M4 9C11 2 21 2 28 9l-2.500 1.500c-2.500-1.700-5-2.500-7.500-2.500l-.5 3 10.500 13.500-4 4L13.500 15l-3 1c-1 2.500-1.200 5-.5 8L8 25.500C3 19 2 14 4 9z',
+    ev: 'M16 3l14 12h-4v14h-7v-9h-6v9H6V15H2z',
+    araba: 'M9 7h14l3.500 8 3 1.500V25h-3v3h-4.500v-3H10v3H5.500v-3h-3v-8.500l3-1.500zM11 10l-2 5h14l-2-5zM7 17.500a2 2 0 1 0 .1 0zm18 0a2 2 0 1 0 .1 0z',
+    harita: 'M2 6l9-3 10 3 9-3v23l-9 3-10-3-9 3zM11.500 6.500V23l9 2.700V9.200z',
+    cete: 'M11 5a5 5 0 1 1-.1 0zM22 7a4 4 0 1 1-.1 0zM1 27c0-6 3.500-9.500 10-9.500S21 21 21 27zM23 27c0-3.500-1-6.500-3-8.500.6-.3 1.300-.5 2-.5 5.500 0 9 3 9 9z',
+    tuslar: 'M3 7h26c1 0 2 1 2 2v14c0 1-1 2-2 2H3c-1 0-2-1-2-2V9c0-1 1-2 2-2zM5 11v3h3v-3zm6 0v3h3v-3zm6 0v3h3v-3zm6 0v3h4v-3zM5 18v3h3v-3zm6 0v3h10v-3zm13 0v3h3v-3z',
     can: 'M16 28C8 22 3 17 3 11c0-4 3-7 6.500-7 2.500 0 5 1.500 6.500 4 1.500-2.500 4-4 6.500-4C26 4 29 7 29 11c0 6-5 11-13 17z',
     zirh: 'M9 3h4c0 2 1 3 3 3s3-1 3-3h4v6c0 2 1.500 4 4 4v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V13c2.500 0 4-2 4-4z'
-  };
-  /* Telefonun tek renk ekranı için ikonu küçük tuvale basıp piksellere indirir */
-  const onbellek = {};
-  Arayuz.piksel = (ad, n) => {
-    n = n || 20; const a = ad + n; if (onbellek[a]) return onbellek[a];
-    const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d');
-    g.scale(n / 32, n / 32); g.fill(new Path2D(P[ad]), 'evenodd');
-    const d = g.getImageData(0, 0, n, n); let y = '';
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (d.data[(j * n + i) * 4 + 3] > 118) y += 'M' + i + ' ' + j + 'h1v1h-1z';
-    return onbellek[a] = '<svg class="pk" viewBox="0 0 ' + n + ' ' + n + '" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + y + '"/></svg>';
   };
   Arayuz.ikon = (ad, sinif) => '<svg class="ik ' + (sinif || '') + '" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + (P[ad] || '') + '"/></svg>';
 })();

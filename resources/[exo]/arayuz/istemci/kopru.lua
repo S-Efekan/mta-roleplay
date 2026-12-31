@@ -4,13 +4,16 @@
 --   exports.arayuz:guncelle("sinav", veri)  açık ekrana veri yollar
 --   exports.arayuz:gosterge({nakit = 500})  göstergeyi değiştirir
 --   exports.arayuz:ekranYukle({"ui/x.js", "ui/x.css"})  çağıran resource'un kendi ekranını sayfaya ekler
--- Oyuncunun yaptığı her iş "onArayuz" olayıyla döner: (ekran, eylem, veri).
+--   exports.arayuz:ac("oyun", {ad = "balik1", tur = "balik", zorluk = 1..5})  minigame; tür bilinmiyorsa false döner
+--   exports.arayuz:bildirim("Araç çekildi.", "iyi" / "kotu" / "uyari" / "bilgi")
+-- Oyuncunun yaptığı her iş "onArayuz" olayıyla döner: (ad, eylem, veri). Kapanınca eylem "kapandi" olur.
+-- liste, form, onay ve oyun ekranlarında ad, veri.ad içindeki addır.
 -- Örnek veriyle oynarken (deneme, senaryo) olaylar "onArayuzDeneme" adıyla gelir, gerçek sistemlere hiç uğramaz.
 
 local GENISLIK, YUKSEKLIK = guiGetScreenSize()
 local tarayici, hazir = nil, false
 local kuyruk = {}
-local durum = {ekran = nil, deneme = false, senaryo = false, gizli = false, harita = true, yazi = false, tuslar = {}, gosterge = false, fare = false}
+local durum = {ekran = nil, deneme = false, senaryo = false, gizli = false, harita = true, yazi = false, tuslar = {}, gosterge = false, fare = false, haritali = true, masada = false}
 local tutulan = {} -- basılıyken arayüze giden tuşlar; bırakma olayı da oraya gitsin
 
 addEvent("onArayuz", false)
@@ -52,8 +55,19 @@ local function yaziAyari(ac)
 end
 
 -- ---- Dışarıya açık fonksiyonlar ----
-function ac(ekran, veri) durum.deneme, durum.senaryo = false, false return gonder("ac", ekran, veri or {}) end
-function kapat() return gonder("kapat") end
+local OYUNLAR = {balik = true, odun = true, maden = true, av = true, tarla = true, firin = true, yuk = true, siparis = true, kilit = true, kablo = true, isi = true, muhur = true, cizgi = true}
+function ac(ekran, veri)
+	if ekran == "oyun" and not (type(veri) == "table" and OYUNLAR[veri.tur]) then return false end
+	durum.deneme, durum.senaryo = false, false
+	return gonder("ac", ekran, veri or {})
+end
+-- ad verilirse yalnız o ekran açıksa kapanır
+function kapat(ad)
+	if ad and durum.ekran ~= ad then return false end
+	return gonder("kapat")
+end
+function bildirim(metin, tur) return gonder("bildirim", metin, tur or "") end
+function ayarla(ayarlar) return gonder("ayarla", ayarlar) end
 function guncelle(ekran, veri) return gonder("guncelle", ekran, veri or {}) end
 function gosterge(yeni) return gonder("gosterge", yeni) end
 function sohbet(metin, tur) return gonder("sohbet", metin, tur or "") end
@@ -78,11 +92,12 @@ function gostergeAc(acik, harita)
 end
 
 -- ---- Sayfadan gelenler ----
-local MASA_DISI = {telefon = true, defter = true, cuzdan = true, insa = true} -- yürümeye ve etrafa bakmaya devam edilir
-
-function masadaMi() return durum.ekran and not MASA_DISI[durum.ekran] or false end
+-- Sayfa her ekranı açarken söyler: fare gerekiyor mu (oyuncu durur), küçük harita görünsün mü
+function masadaMi() return durum.masada end
+-- Giriş sinematiği gibi ara sahnelerde hiçbir şey çizilmez
+local function perde() return durum.gizli or getElementData(localPlayer, "sinematik") or isPlayerMapVisible() end
 function haritaGorunur()
-	return hazir and durum.gosterge and durum.harita and not durum.gizli and not masadaMi() and durum.ekran ~= "insa" and not isPlayerMapVisible()
+	return hazir and durum.gosterge and durum.harita and durum.haritali and not perde()
 end
 
 local ic = {
@@ -110,11 +125,11 @@ addEventHandler("arayuz:eylem", root, function(ekran, eylem, json)
 		return
 	end
 	if eylem == "acildi" then
-		durum.ekran = ekran
+		durum.ekran, durum.masada, durum.haritali = ekran, veri.fare and true or false, veri.harita and true or false
 		calismaAyari()
-		if not MASA_DISI[ekran] then fareAyari(true) end
+		fareAyari(durum.masada)
 	elseif eylem == "kapandi" then
-		durum.ekran = nil
+		durum.ekran, durum.masada, durum.haritali = nil, false, true
 		fareAyari(false)
 		yaziAyari(false)
 		calismaAyari()
@@ -145,6 +160,7 @@ addEventHandler("onClientKey", root, function(dugme, basili)
 		injectBrowserMouseWheel(tarayici, TEKERLEK[dugme], 0)
 		return cancelEvent()
 	end
+	if getElementData(localPlayer, "sinematik") then return end
 	if durum.yazi then return end -- odak tarayıcıda, tuşu kendisi alıyor
 	local k = tusAdi(dugme)
 	if not k then return end
@@ -152,9 +168,8 @@ addEventHandler("onClientKey", root, function(dugme, basili)
 		if tutulan[k] then tutulan[k] = nil gonder("tus", k, false) end
 		return
 	end
-	local masada = durum.ekran and not MASA_DISI[durum.ekran]
 	if durum.senaryo and (k == "F3" or k == "F6") then return end -- arayuz-deneme: yer listesi, fotoğraf turu
-	if durum.tuslar[k] or (masada and not OYUNUN[k]) then
+	if durum.tuslar[k] or (durum.masada and not OYUNUN[k]) then
 		tutulan[k] = true
 		gonder("tus", k, true)
 		cancelEvent()
@@ -176,7 +191,7 @@ end)
 
 -- ---- Çizim ----
 addEventHandler("onClientRender", root, function()
-	if not hazir or not (durum.ekran or durum.gosterge) or durum.gizli or isPlayerMapVisible() then return end
+	if not hazir or not (durum.ekran or durum.gosterge) or perde() then return end
 	-- Tarayıcı görüntüsü ön çarpımlı alfa taşır; "add" olmazsa gölgeler ve yarı saydam yerler koyu çıkar
 	dxSetBlendMode("add")
 	dxDrawImage(0, 0, GENISLIK, YUKSEKLIK, tarayici)

@@ -60,7 +60,8 @@ g.getElementPosition = lambda e: (2000.0, -1500.0, 13.4)
 g.getZoneName = lambda x, y, z, sehir=False: "Los Santos" if sehir else "Idlewood"
 g.getPedOccupiedVehicle = lambda p: ARAC
 g.getElementVelocity = lambda e: (0.3, 0.2, 0.0)
-g.getElementData = lambda e, k: {"fuel": 61.4, "mileage": 82417300}.get(k, False)
+veri = {"fuel": 61.4, "mileage": 82417300}
+g.getElementData = lambda e, k: veri.get(k, False)
 g.getVehicleCurrentGear, g.getVehicleOverrideLights = (lambda v: 3), (lambda v: 2)
 g.getElementHealth, g.getTime, g.getPlayerMoney = (lambda e: 86.0), (lambda: (18, 24)), (lambda: 12480)
 
@@ -70,6 +71,9 @@ for dosya in ("kopru.lua", "gosterge.lua"):
 
 def eylem(ekran, ad, veri=None):
     tetik("arayuz:eylem", TAR, ekran, ad, json.dumps(veri or {}))
+
+
+MASA, ELDE = {"fare": True, "harita": False}, {"fare": False, "harita": True}
 
 
 def tus(ad, basili=True):
@@ -85,7 +89,7 @@ assert not js, "sayfa hazır olmadan çağrı gitti"
 eylem("arayuz", "hazir")
 assert js == ['Kopru("ac",[["telefon", {"saat": "18:24"}]][0])'], js
 
-eylem("telefon", "acildi")
+eylem("telefon", "acildi", ELDE)
 eylem("arayuz", "tuslar", {"tuslar": ["ArrowUp", "Enter", "Backspace"]})
 assert "showCursor" not in kayit, "telefon elde: fare açılmamalı"
 assert tus("arrow_u") and js[-1] == 'Kopru("tus",[["ArrowUp", true]][0])'
@@ -94,14 +98,15 @@ tus("arrow_u", False)
 assert js[-1] == 'Kopru("tus",[["ArrowUp", false]][0])'
 eylem("telefon", "kapandi", {"sessiz": False})
 
-eylem("hal", "acildi")
+eylem("hal", "acildi", MASA)
+assert not g.kapat("liste") and g.acikEkran() == "hal" and not g.haritaGorunur()
 assert kayit["showCursor"][-1][0] is True and tus("w") and not tus("t")
 eylem("hal", "al", {"mal": "Un", "adet": 40})
 assert olaylar[-1] == ("onArayuz", ["hal", "al", {"mal": "Un", "adet": 40}])
 eylem("hal", "kapandi", {"sessiz": False})
 assert kayit["showCursor"][-1][0] is False
 
-eylem("gbt", "acildi")
+eylem("gbt", "acildi", MASA)
 eylem("arayuz", "yazi", {"acik": True})
 n = len(js)
 assert not tus("a") and len(js) == n and kayit["guiSetInputEnabled"][-1][0] is True
@@ -110,14 +115,15 @@ assert kayit["guiSetInputEnabled"][-1][0] is False
 
 komut["arayuz"]("arayuz", "atm")
 n = len(olaylar)
-eylem("atm", "acildi")
+eylem("atm", "acildi", MASA)
 eylem("atm", "cek", {"tutar": 10000})
 eylem("atm", "kapandi", {"sessiz": False})
 assert all(o[0] == "onArayuzDeneme" for o in olaylar[n:]) and len(olaylar) == n + 3, "deneme ekranının olayı gerçek olay adıyla çıktı"
 g.senaryo("sokak")
-eylem("isler", "acildi")
+eylem("isler", "acildi", MASA)
 assert not tus("F3") and not tus("F6") and tus("F4"), "deneme turunun tuşları arayüzde takılmamalı"
 eylem("isler", "kapandi", {"sessiz": False})
+assert g.ac("oyun", lu({"ad": "mg", "tur": "yok"})) is False and g.ac("oyun", lu({"ad": "mg", "tur": "balik"})) is True
 g.ac("hal")
 eylem("hal", "al", {"mal": "Un"})
 assert olaylar[-1][0] == "onArayuz", "gerçek ekran açılınca olaylar yine gerçek adıyla çıkmalı"
@@ -130,4 +136,8 @@ assert len(js) - n == 2, "gösterge değişmeyen veriyi yeniden yollamamalı"
 assert '"hiz": 65' in js[n] and '"rakim": 13' in js[n + 1]
 tetik("onClientRender", KOKEL)
 assert kayit["dxSetBlendMode"][-2][0] == "add"
+veri["sinematik"], n = True, len(kayit["dxDrawImage"])
+tetik("onClientRender", KOKEL)
+assert len(kayit["dxDrawImage"]) == n and not g.haritaGorunur(), "giriş sinematiğinde arayüz gizlenmeli"
+veri["sinematik"] = False
 print("köprü tamam")
