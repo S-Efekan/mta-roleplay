@@ -23,7 +23,7 @@ function DatabasePlayer:saveEconomy()
 	-- Yüklenmeden kaydedersek bakiyeyi sıfırlarız.
 	if not self.m_EconomyLoaded then return false end
 	return sql:queryExec("INSERT INTO ??_player_economy (Id, BlackMoney, JobXP, BadLuck, Permits) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE BlackMoney = VALUES(BlackMoney), JobXP = VALUES(JobXP), BadLuck = VALUES(BadLuck), Permits = VALUES(Permits);",
-		sql:getPrefix(), self.m_Id, self.m_BlackMoney, toJSON(self.m_JobXP, true), self.m_BadLuck, toJSON(self.m_Permits, true))
+		sql:getPrefix(), self.m_Id, self.m_BlackMoney, toJSON(self.m_JobXP, true), math.floor(self.m_BadLuck), toJSON(self.m_Permits, true))
 end
 
 function DatabasePlayer:syncEconomy()
@@ -121,12 +121,17 @@ end
 -- Ruhsatlar ------------------------------------------------------------------
 
 function DatabasePlayer:hasPermit(permit)
-	return self.m_Permits ~= nil and self.m_Permits[permit] == true
+	return self.m_Permits ~= nil and self.m_Permits[permit] ~= nil
 end
 
+function DatabasePlayer:getPermitValue(permit)
+	return self.m_Permits and self.m_Permits[permit]
+end
+
+-- state: true, bir değer (ör. kira günü) ya da kaldırmak için false
 function DatabasePlayer:setPermit(permit, state)
 	if not self.m_EconomyLoaded then return false end
-	self.m_Permits[permit] = state and true or nil
+	self.m_Permits[permit] = state or nil
 	self:saveEconomy()
 	self:syncEconomy()
 	return true
@@ -141,16 +146,32 @@ end
 -- İş ödemesi -------------------------------------------------------------------
 
 -- Şans katsayısını ve (varsa) adını döndürür. random yalnız denemeler içindir.
-function PlayerEconomy.drawLuck(badLuck, random)
-	if badLuck >= JOB_LUCK_PITY then
+-- weight: işin büyüklüğü (0-1). Küçük parçalara bölünen iş "şanssızlık" sayacını hızlı doldurmasın.
+function PlayerEconomy.drawLuck(badLuck, weight, random)
+	weight = math.min(1, weight or 1)
+	if badLuck >= JOB_LUCK_PITY and weight >= 0.5 then
 		return JOB_LUCK[3].factor, JOB_LUCK[3].name, 0
 	end
 	local roll = (random or math.random)() * 100
 	for i, luck in ipairs(JOB_LUCK) do
 		roll = roll - luck.chance
 		if roll < 0 or i == #JOB_LUCK then
-			return luck.factor, luck.name, i == 1 and badLuck + 1 or 0
+			return luck.factor, luck.name, i == 1 and badLuck + weight or 0
 		end
+	end
+end
+
+-- Biten her işi dinleyenler: fn(player, meslek, ödenen tutar). Usta işletmeleri ve yeni oyuncu turu kullanır.
+PlayerEconomy.WorkListeners = {}
+function PlayerEconomy.workDone(player, job, amount)
+	for _, listener in ipairs(PlayerEconomy.WorkListeners) do listener(player, job, amount) end
+end
+
+-- Seviyesi yeten oyuncuya bazen özel iş verir; yoksa nil döner.
+function PlayerEconomy.rollSpecial(player, job)
+	local level = player:getJobXPLevel(job)
+	for _, special in ipairs(JOB_SPECIALS) do
+		if level >= special.level and chance(special.chance) then return special end
 	end
 end
 
@@ -169,7 +190,7 @@ function Player:payForJob(job, options)
 	performance = math.max(JOB_PERFORMANCE_MIN, math.min(JOB_PERFORMANCE_MAX, performance))
 	local luck, luckName = 1, nil
 	if not options.noLuck then
-		luck, luckName, self.m_BadLuck = PlayerEconomy.drawLuck(self.m_BadLuck)
+		luck, luckName, self.m_BadLuck = PlayerEconomy.drawLuck(self.m_BadLuck, base * count / (definition.base or base))
 	end
 
 	local black = options.black
@@ -192,6 +213,7 @@ function Player:payForJob(job, options)
 	local xp = (options.xp or definition.xp or 0) * count
 	if options.score and options.score >= JOB_PERFECT_SCORE then xp = xp * JOB_PERFECT_XP_FACTOR end
 	self:giveJobXP(job, xp)
+	if not options.silent then PlayerEconomy.workDone(self, job, amount) end
 	if luckName then
 		self:triggerEvent("jobLuck", luckName, luck, amount)
 	end

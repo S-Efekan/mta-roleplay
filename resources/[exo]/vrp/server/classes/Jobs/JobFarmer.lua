@@ -7,10 +7,8 @@ local PLANTSONWALTON = 50
 local SEEDSONWALTON = 100
 local STOREMARKERPOS = {-37.85, 58.03, 2.2} -- marker to deliver seeds and load plants
 
-local MONEY_PER_PLANT = 16
-local MONEY_PER_SEED = 8
-local MONEY_PLANT_HARVESTER = 13
-local MONEY_PLANT_TRACTOR = 13
+local PLANTS_PER_FIELD = 60 -- bir "tarla hasadı"
+local DAILY_RENT = 1000
 
 function JobFarmer:constructor()
 	Job.constructor(self)
@@ -56,36 +54,23 @@ end
 function JobFarmer:giveJobMoney(player)
 
 	if not self.m_PlayerIncomeCache[player] then return end 
-	local income = 0
-	local earnedPoints = 0
-	local duration = getRealTime().timestamp - self.m_PlayerIncomeCache[player].lastAction
-	self.m_PlayerIncomeCache[player].lastAction = 0
-	if self.m_PlayerIncomeCache[player].combine > 0 then
-		income = self.m_PlayerIncomeCache[player].combine
-		earnedPoints = math.round(((income / MONEY_PLANT_HARVESTER) / 6)*JOB_EXTRA_POINT_FACTOR) -- one point every six plants
-		StatisticsLogger:getSingleton():addJobLog(player, "jobFarmer.combine", duration, income, nil, nil, earnedPoints)
-		self.m_PlayerIncomeCache[player].combine = 0 
-	elseif self.m_PlayerIncomeCache[player].tractor > 0 then
-		income = self.m_PlayerIncomeCache[player].tractor
-		earnedPoints = math.round(((income / MONEY_PLANT_HARVESTER) / 6)*JOB_EXTRA_POINT_FACTOR) -- one point every six plants
-		StatisticsLogger:getSingleton():addJobLog(player, "jobFarmer.tractor", duration, income, nil, nil, earnedPoints)
-		self.m_PlayerIncomeCache[player].tractor = 0
+	local cache = self.m_PlayerIncomeCache[player]
+	local harvested, planted = cache.combine, cache.tractor
+	cache.combine, cache.tractor, cache.lastAction = 0, 0, 0
+	if planted > 0 then
+		self:pay(player, {base = 500, xp = 10, count = planted / PLANTS_PER_FIELD, reason = ("%d fide ekildi"):format(planted)}, "jobFarmer.tractor", planted / 6)
 	end
-	if income > 0 then
-		local duration = getRealTime().timestamp - player.m_LastJobAction
-		player.m_LastJobAction = getRealTime().timestamp
-		player:giveCombinedReward("Farmer-Job", {
-			money = {
-				mode = "give",
-				bank = true,
-				amount = income,
-				toOrFrom = self.m_BankAccountServer,
-				category = "Job",
-				subcategory = "Farmer"
-			},
-			points = earnedPoints,
-		})
-
+	if harvested > 0 then
+		local function pay(player, score)
+			self:pay(player, {count = harvested / PLANTS_PER_FIELD, score = score, reason = ("%d ürün hasat edildi"):format(harvested)}, "jobFarmer.combine", harvested / 6)
+			Market.supply("sebze", harvested, "bb")
+			Market.supply("un", math.floor(harvested / 2), "bb")
+		end
+		-- Küçük hasatta minigame çıkmaz.
+		if harvested < PLANTS_PER_FIELD / 3 or player:getJob() ~= self
+			or not JobMinigame:getSingleton():start(player, "tarla", {title = "Sırayı düzgün topla", hint = "Çizgiyi takip et", job = "ciftci"}, pay) then
+			pay(player)
+		end
 	end
 end
 
@@ -147,21 +132,7 @@ function JobFarmer:storeHit(hitElement, matchingDimension)
 			end
 			hitElement.m_HasSeeds = false
 
-			local income = self.m_CurrentSeeds[player]*MONEY_PER_SEED * JOB_PAY_MULTIPLICATOR
-			local duration = getRealTime().timestamp - player.m_LastJobAction
-			player.m_LastJobAction = getRealTime().timestamp
-			StatisticsLogger:getSingleton():addJobLog(player, "jobFarmer.transport", duration, income, nil, nil, math.floor(math.ceil(self.m_CurrentSeeds[player]/10)*JOB_EXTRA_POINT_FACTOR))
-			player:giveCombinedReward("Farmer-Job", {
-				money = {
-					mode = "give",
-					bank = true,
-					amount = income,
-					toOrFrom = self.m_BankAccountServer,
-					category = "Job",
-					subcategory = "Farmer"
-				},
-				points = math.floor(math.ceil(self.m_CurrentSeeds[player]/30)*JOB_EXTRA_POINT_FACTOR), -- one point every six plants
-			})
+			self:pay(player, {base = 350, xp = 7, reason = "Tohum taşındı"}, "jobFarmer.transport", 3)
 
 			self.m_CurrentSeedsFarm = self.m_CurrentSeedsFarm + self.m_CurrentSeeds[player]
 			self:updateClientData()
@@ -249,11 +220,17 @@ function JobFarmer:stop(player)
 	self:destroyJobVehicle(player)
 end
 
+-- Tarla kirası günde bir kez, işe ilk girişte alınır.
 function JobFarmer:checkRequirements(player)
-	if not (player:getJobLevel() >= JOB_LEVEL_FARMER) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_FARMER))
+	local today = getRealTime().yearday
+	if player:getPermitValue("tarla") == today then return true end
+	local account = player:getMoney() >= DAILY_RENT and "transferMoney" or "transferBankMoney"
+	if not player[account](player, self.m_BankAccountServer, DAILY_RENT, "Tarla kirası", "Job", "ciftci") then
+		player:sendError(("Günlük tarla kirası %s. Paran yetmiyor."):format(toMoneyString(DAILY_RENT)))
 		return false
 	end
+	player:setPermit("tarla", today)
+	player:sendInfo(("Bugünün tarla kirasını ödedin: %s"):format(toMoneyString(DAILY_RENT)))
 	return true
 end
 
@@ -289,22 +266,7 @@ function JobFarmer:deliveryHit (hitElement,matchingDimension)
 	if player and matchingDimension and getElementModel(hitElement) == getVehicleModelFromName("Walton") and hitElement == player.jobVehicle then
 		if self.m_CurrentPlants[player] and self.m_CurrentPlants[player] > 0 then
 			if hitElement.m_HasPlants then
-				local income = self.m_CurrentPlants[player]*MONEY_PER_PLANT * JOB_PAY_MULTIPLICATOR
-				local duration = getRealTime().timestamp - player.m_LastJobAction
-				player.m_LastJobAction = getRealTime().timestamp
-				StatisticsLogger:getSingleton():addJobLog(player, "jobFarmer.transport", duration, income, nil, nil, math.floor(math.ceil(self.m_CurrentPlants[player]/10)*JOB_EXTRA_POINT_FACTOR))
-
-				player:giveCombinedReward("Farmer-Job", {
-					money = {
-						mode = "give",
-						bank = true,
-						amount = income,
-						toOrFrom = self.m_BankAccountServer,
-						category = "Job",
-						subcategory = "Farmer"
-					},
-					points = math.floor(math.ceil(self.m_CurrentPlants[player]/30)*JOB_EXTRA_POINT_FACTOR), -- one point every six plants
-				})
+				self:pay(player, {base = 400, xp = 8, reason = "Ürün taşındı"}, "jobFarmer.transport", 2)
 				self.m_CurrentPlants[player] = 0
 				self:updatePrivateData(player)
 				for i, v in pairs(getAttachedElements(hitElement)) do
@@ -401,8 +363,7 @@ function JobFarmer:createPlant(position, vehicle)
 		setTimer(function (o) o.isFarmAble = true end, 1000*7.5, 1, object)
 		setElementVisibleTo(object, client, true)
 
-		local income = MONEY_PLANT_TRACTOR * JOB_PAY_MULTIPLICATOR	
-		self.m_PlayerIncomeCache[client].tractor = self.m_PlayerIncomeCache[client].tractor + income
+		self.m_PlayerIncomeCache[client].tractor = self.m_PlayerIncomeCache[client].tractor + 1
 		if self.m_PlayerIncomeCache[client].lastAction == 0 then
 			self.m_PlayerIncomeCache[client].lastAction = getRealTime().timestamp
 		end
@@ -423,8 +384,7 @@ function JobFarmer:collectPlant(hitElement, matchingDimension)
 			destroyElement(source.m_Plant)
 			destroyElement(source)
 
-			local income = MONEY_PLANT_HARVESTER * JOB_PAY_MULTIPLICATOR
-			self.m_PlayerIncomeCache[player].combine = self.m_PlayerIncomeCache[player].combine + income
+			self.m_PlayerIncomeCache[player].combine = self.m_PlayerIncomeCache[player].combine + 1
 			if self.m_PlayerIncomeCache[player].lastAction == 0 then
 				self.m_PlayerIncomeCache[player].lastAction = getRealTime().timestamp
 			end

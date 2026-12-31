@@ -29,14 +29,14 @@ JOB_LUCK_PITY = 40					-- bu kadar iş üst üste şans gelmezse sonraki iş en 
 JOBS = {
 	pizza = {name = "Pizzacı", base = 100, xp = 4, master = "Pizzacı dükkânı"},
 	balikci = {name = "Balıkçı", xp = 3, master = "Balıkhane"},
-	taksi = {name = "Taksici", base = 200, xp = 6, master = "Taksi durağı"},
+	taksi = {name = "Taksici", license = "hasDrivingLicense", licenseName = "otomobil", permit = "taksi", base = 200, xp = 6, master = "Taksi durağı"},
 	ciftci = {name = "Çiftçi", base = 950, xp = 20, master = "Çiftlik"},
-	kamyoncu = {name = "Kamyoncu", base = 900, xp = 18, master = "Nakliye şirketi"},
-	avci = {name = "Avcı", base = 240, xp = 6, master = "Kasap"},
-	madenci = {name = "Madenci", base = 110, xp = 3, master = "Maden ocağı"},
+	kamyoncu = {name = "Kamyoncu", license = "hasTruckLicense", licenseName = "ağır vasıta", base = 900, xp = 18, master = "Nakliye şirketi"},
+	avci = {name = "Avcı", permit = "av", base = 240, xp = 6, master = "Kasap"},
+	madenci = {name = "Madenci", minHours = 5, base = 110, xp = 3, master = "Maden ocağı"},
 	oduncu = {name = "Oduncu", base = 135, xp = 4, master = "Kereste fabrikası"},
-	emlakci = {name = "Emlakçı", xp = 30, master = "Emlak ofisi"},
-	tuccar = {name = "Tüccar", xp = 30, master = "İthalat deposu"},
+	emlakci = {name = "Emlakçı", permit = "emlak", xp = 30, master = "Emlak ofisi"},
+	tuccar = {name = "Tüccar", permit = "ticaret", xp = 30, master = "İthalat deposu"},
 	esnaf = {name = "Esnaf", xp = 2},
 	copcu = {name = "Çöpçü", base = 30, xp = 1},
 	supurge = {name = "Sokak süpürücü", base = 12, xp = 0.5},
@@ -49,6 +49,30 @@ JOBS = {
 	doktor = {name = "Doktor", base = 380, xp = 8},
 	suc = {name = "Suç", xp = 30, black = true},
 	sahteci = {name = "Sahteci", xp = 10, black = true},
+}
+
+-- Ruhsat bürosunda satılanlar. exam: soru sayısı, shooting: atış sınavı
+PERMITS = {
+	balik = {name = "balıkçılık ruhsatı", price = 500, order = 1, text = "Tuttuğun balığı balıkçılara satabilirsin."},
+	av = {name = "av ruhsatı", price = 1000, order = 2, shooting = true, text = "Atış sınavını geçince av bölgesinde tüfek verilir."},
+	taksi = {name = "taksi ruhsatı", price = 300, order = 3, exam = 5, license = "hasDrivingLicense", text = "5 soruluk sınav. Otomobil ehliyeti ister."},
+	ticaret = {name = "ticaret ruhsatı", price = 5000, order = 4, license = "hasDrivingLicense", text = "Toptan hallerden alım satım yaparsın. Otomobil ehliyeti ister."},
+	emlak = {name = "emlakçı lisansı", price = 10000, order = 5, exam = 5, minHours = 20, text = "5 soruluk sınav ve 20 saat oyun. Aracı olduğun satıştan %3 alırsın."},
+}
+
+-- 5. ve 7. seviyeden sonra bazen çıkan daha kazançlı işler
+JOB_SPECIALS = {
+	{level = JOB_LEVEL_SPECIAL_CUSTOMER, chance = 10, factor = 1.8, name = "Özel müşteri", text = "1,8"},
+	{level = JOB_LEVEL_BIG_WORK, chance = 15, factor = 1.5, name = "Büyük iş", text = "1,5"},
+}
+
+-- Balık türleri: şansı ve fiyatı sunucu belirler. reel: kusursuz çekme süresi (sn), share: türlerin (fiyata göre) payı
+FISHING_TIERS = {
+	{name = "Yaygın", chance = 60, price = {20, 60}, reel = 4, difficulty = 1, share = 0.40},
+	{name = "Orta", chance = 27, price = {70, 130}, reel = 6, difficulty = 2, share = 0.25},
+	{name = "Nadir", chance = 10, price = {150, 350}, reel = 9, difficulty = 3, share = 0.20},
+	{name = "Çok nadir", chance = 2.5, price = {600, 1200}, reel = 14, difficulty = 4, share = 0.10},
+	{name = "Efsane", chance = 0.5, price = {2000, 4000}, reel = 20, difficulty = 5, share = 0.05},
 }
 
 -- Seviye eğrisi: 3. seviye 178, 5. seviye 711, 7. seviye 1.600, 10. seviye 3.600 XP
@@ -83,4 +107,83 @@ MINIGAMES = {
 	firin = {minTime = 1500, timeout = 30000},		-- pizzayı doğru anda çıkar
 	yuk = {minTime = 2500, timeout = 60000},		-- yükü dengeli yerleştir
 	siparis = {minTime = 2000, timeout = 40000},	-- malzemeyi sipariş sırasına göre koy
+}
+
+-- eXo'nun balıklarının Türkçe adları (Id sırasıyla). Veritabanı sütunu latin1 olduğu için burada durur.
+FISH_NAMES = {
+	"Beyaz orkinos",
+	"Hamsi",
+	"Çapak balığı",
+	"Cüce yayın",
+	"Sazan",
+	"Kedi balığı",
+	"Tatlı su iskorpiti",
+	"Altın uskumru",
+	"Yılan balığı",
+	"Pisi balığı",
+	"Ringa",
+	"Alabalık levreği",
+	"Gelincik",
+	"Mürekkep balığı",
+	"Levrek",
+	"Turna",
+	"Balon balığı",
+	"Gökkuşağı alabalığı",
+	"Barbun",
+	"Resif levreği",
+	"Somon",
+	"Kum balığı",
+	"Sardalya",
+	"Deniz hıyarı",
+	"Mavi levrek",
+	"Kara levrek",
+	"Ahtapot",
+	"Taş balığı",
+	"Mersin balığı",
+	"Ay balığı",
+	"Dev deniz hıyarı",
+	"Kaplan alabalık",
+	"Çiklet",
+	"Ton balığı",
+	"Camgöz levrek",
+	"Disk balığı",
+	"Damla balığı",
+	"Pullu ejder balığı",
+	"Gölge somon",
+	"Çamur uskumrusu",
+	"Kılıç balığı",
+	"Hint cam yayını",
+	"Orman zıpzıpı",
+	"Çamur çöpçüsü",
+	"Samur balığı",
+	"Göl alabalığı",
+	"Tatlı su gelinciği",
+	"Karaburun",
+	"Kızılkanat",
+	"Kızılgöz",
+	"Kocaağız",
+	"İnci balığı",
+	"Üç dikenli balık",
+	"Hayalet balığı",
+	"Tatlı su levreği",
+	"Sudak",
+	"Çizgili mercan",
+	"Orfoz",
+	"Sarıağız",
+	"Somon ringası",
+	"Kılıç dişli balık",
+	"Fener balığı",
+	"Engerek balığı",
+	"Çekiç çeneli balık",
+	"Testere karın",
+	"Işıklı ringa",
+	"İri pullu balık",
+	"Uzun kuyruklu berlam",
+	"Üç ayaklı balık",
+	"Oltacı balığı",
+	"Kürek balığı",
+	"Morina",
+	"Mutant sardalya",
+	"Mutant sazan",
+	"Akrep sazan",
 }

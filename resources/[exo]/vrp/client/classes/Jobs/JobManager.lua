@@ -22,6 +22,8 @@ function JobManager:constructor()
 		JobTreasureSeeker:new();
 		JobGravel:new();
 		JobBoxer:new();
+		JobTaxi:new();
+		JobHunter:new();
 	}
 	for k, v in ipairs(self.m_Jobs) do
 		v:setId(k)

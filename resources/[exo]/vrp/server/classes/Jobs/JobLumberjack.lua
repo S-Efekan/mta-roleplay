@@ -6,7 +6,6 @@
 -- *
 -- ****************************************************************************
 JobLumberjack = inherit(Job)
-local TREE_MONEY = 58*1.8
 local DUMP_POSITION = Vector3(-1969.8, -2432.6, 29.5)
 
 function JobLumberjack:constructor()
@@ -58,6 +57,7 @@ end
 
 function JobLumberjack:stop(player)
 	takeWeapon(player, 9)
+	player.m_TreeScores = nil
 	self:destroyJobVehicle(player)
 	player:setData("lumberjack:Trees", 0)
 	self.m_VehicleSpawner:toggleForPlayer(player, false)
@@ -167,11 +167,12 @@ function JobLumberjack:dumpHit(hitElement, matchingDimension)
 
 		-- Give money and experience points
 
-		local duration = getRealTime().timestamp - hitElement.m_LastJobAction
-		hitElement.m_LastJobAction = getRealTime().timestamp
-		StatisticsLogger:getSingleton():addJobLog(hitElement, "jobLumberjack", duration, numTrees * TREE_MONEY * JOB_PAY_MULTIPLICATOR, nil, nil, numTrees * JOB_EXTRA_POINT_FACTOR, numTrees)
-		self.m_BankAccount:transferMoney({hitElement, true}, numTrees * TREE_MONEY * JOB_PAY_MULTIPLICATOR, "Holzfäller-Job", "Job", "Lumberjack")  --// default *20
-		hitElement:givePoints(numTrees * JOB_EXTRA_POINT_FACTOR)
+		local scores = hitElement.m_TreeScores or {}
+		local sum = 0
+		for _, score in ipairs(scores) do sum = sum + score end
+		hitElement.m_TreeScores = nil
+		self:pay(hitElement, {count = numTrees, score = #scores > 0 and sum / #scores or nil, reason = ("%d ağaç"):format(numTrees)}, "jobLumberjack", numTrees)
+		Market.supply("kereste", numTrees * 3, "ap")
 
 		for k, v in pairs(getAttachedElements(vehicle)) do
 			destroyElement(v)
@@ -184,6 +185,14 @@ function JobLumberjack:Event_lumberjackTreeCut()
 		return
 	end
 
-	-- Todo: Check deltaTime (--> security)
-	client:setData("lumberjack:Trees", (client:getData("lumberjack:Trees") or 0) + 1)
+	-- Testereyle ağaç devirmek birkaç saniye sürer; kasaya 12 tomruk sığar.
+	local trees = client:getData("lumberjack:Trees") or 0
+	if not client:isWithinColShape(self.m_Col) or trees >= 12 or not self:cooldown(client, 2) then return end
+	client:setData("lumberjack:Trees", trees + 1)
+	if chance(33) then
+		JobMinigame:getSingleton():start(client, "odun", {title = "Dalları temizle", hint = "Baltayı ritme göre vur", job = "oduncu"}, function(player, score)
+			player.m_TreeScores = player.m_TreeScores or {}
+			table.insert(player.m_TreeScores, score)
+		end)
+	end
 end

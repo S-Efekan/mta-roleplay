@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 Fishing = {}
-addRemoteEvents{"onFishingStart", "onFishingStop", "onFishingBadCatch", "onFishingUpdateEquipments"}
+addRemoteEvents{"onFishingReeled", "onFishingStart", "onFishingStop", "onFishingBadCatch", "onFishingUpdateEquipments"}
 
 function Fishing.load()
 	--LS
@@ -77,7 +77,6 @@ addEventHandler("onFishingStart", root, Fishing.start)
 
 function Fishing.stop()
 	if FishingRod:isInstantiated() then delete(FishingRod:getSingleton()) end
-	if BobberBar:isInstantiated() then delete(BobberBar:getSingleton()) end
 
 	toggleControl("next_weapon", true)
 	toggleControl("previous_weapon", true)
@@ -95,6 +94,7 @@ function Fishing.BadCatch()
 	)
 end
 addEventHandler("onFishingBadCatch", root, Fishing.BadCatch)
+addEventHandler("onFishingReeled", root, Fishing.BadCatch)
 
 function Fishing.updateEquipments(...)
 		if FishingRod:isInstantiated() then

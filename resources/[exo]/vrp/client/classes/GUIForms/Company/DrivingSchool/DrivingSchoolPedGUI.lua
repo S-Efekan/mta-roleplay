@@ -30,6 +30,12 @@ function DrivingSchoolPedGUI:constructor(automaticTestAvailable)
 				self:delete()
 			end
 		)
+		self:addItem("Ağır vasıta sınavı", Color.Accent,
+			function()
+				triggerServerEvent("drivingSchoolStartAutomaticTest", localPlayer, "truck")
+				self:delete()
+			end
+		)
 	else
 		self:addItem(_"Fahrlehrer rufen", Color.Accent,
 			function()

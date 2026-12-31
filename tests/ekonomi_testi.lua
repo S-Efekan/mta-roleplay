@@ -55,7 +55,7 @@ EkonomiTest.add("para ve XP", function()
 	check("yeni oyuncu koruması", EkonomiTest.player(900003, 4.9):isNewbieProtected() and not p:isNewbieProtected())
 
 	local sum, counts, bad = 0, {}, 0
-	for i = 1, 100000 do local f f, _, bad = PlayerEconomy.drawLuck(bad) sum = sum + f counts[f] = (counts[f] or 0) + 1 end
+	for i = 1, 100000 do local f f, _, bad = PlayerEconomy.drawLuck(bad, 1) sum = sum + f counts[f] = (counts[f] or 0) + 1 end
 	check(("şans ortalaması 1,185 civarı (%.3f)"):format(sum / 100000), math.abs(sum / 100000 - 1.185) < 0.03 and counts[6] > 700 and counts[6] < 1300)
 	check("40 şanssız işten sonra büyük iş", PlayerEconomy.drawLuck(40) == 2.5)
 
@@ -65,6 +65,106 @@ EkonomiTest.add("para ve XP", function()
 	check("XP iş başına", p:getJobXP("pizza") == 715)
 	local before = p:getBlackMoney()
 	check("suç kara para öder", p:payForJob("suc", {base = 1000, noLuck = true}) == 1000 and p:getBlackMoney() == before + 1000)
+end)
+
+EkonomiTest.add("ruhsat, sınav, minigame", function()
+	local p = EkonomiTest.player(900004, 30)
+	p.m_Permits, p.m_ExamRetry = {}, nil
+	p.isWithin = nil
+	local screens = ScreenManager:getSingleton()
+	local passed
+	Exam.start(p, "kural", "Deneme", function(_, ok) passed = ok end)
+	for i = 1, 5 do
+		local data = p.sent[#p.sent][3]
+		local question, choice = data.baslik
+		for _, q in ipairs(EXAMS.kural) do if q[1] == question then for _, row in ipairs(data.satirlar) do if row.ad == q[2] then choice = row.id end end end end
+		screens.m_Handlers[p].sinav(p, "cevap", {id = choice})
+	end
+	check("sınavı bilen geçiyor", passed == true)
+	Exam.start(p, "kural", "Deneme", function(_, ok) passed = ok end)
+	for i = 1, 5 do
+		local data = p.sent[#p.sent][3]
+		local choice
+		for _, q in ipairs(EXAMS.kural) do if q[1] == data.baslik then for _, row in ipairs(data.satirlar) do if row.ad ~= q[2] then choice = row.id end end end end
+		screens.m_Handlers[p].sinav(p, "cevap", {id = choice})
+	end
+	check("bilmeyen kalıyor ve bekliyor", passed == false and Exam.start(p, "kural", "x", function() end) == false)
+	local office = PermitOffice:getSingleton()
+	BankServer.get("server.bank"):transferMoney({p, true}, 10000, "deneme", "x", "y")
+	local money = p:getBankMoney()
+	office:grant(p, "balik")
+	check("ruhsat ücreti", p:hasPermit("balik") and p:getBankMoney() == money - 500)
+	p.m_HasDrivingLicense = false
+	check("ehliyetsiz ticaret ruhsatı yok", office:getMissing(p, PERMITS.ticaret) ~= nil)
+	local result
+	local games = JobMinigame:getSingleton()
+	games:start(p, "odun", {job = "oduncu"}, function(_, s) result = s end)
+	local realIsElement = isElement
+	isElement = function(value) return value == p or realIsElement(value) end
+	games:onResult(p, games.m_Sessions[p].id, 1)
+	isElement = realIsElement
+	check("fazla hızlı sonuç 0 sayılıyor", result == 0)
+end)
+
+EkonomiTest.add("balık", function()
+	local fishing = Fishing:getSingleton()
+	local all, counts = {}, {}
+	for _, fish in pairs(Fishing.Fish) do table.insert(all, fish) end
+	check("75 tür, Türkçe ad", #all == 75 and Fishing.Fish[23].Name_DE == "Sardalya")
+	local sum = 0
+	for i = 1, 50000 do
+		local fish = fishing:drawFish(all, 0)
+		counts[fish.Tier] = (counts[fish.Tier] or 0) + 1
+		local size = fishing:getFishSize(fish.Id, 0.5)
+		if size < fish.Size[1] or size > fish.Size[2] then error("boy " .. size) end
+		sum = sum + fishing:getFishPrice(fish.Id, size)
+	end
+	check(("tür oranları (%d/%d/%d/%d/%d), balık başına %d $"):format(counts[1], counts[2], counts[3], counts[4], counts[5], sum / 50000), math.abs(counts[1] / 500 - 60) < 1.5 and math.abs(counts[5] / 500 - 0.5) < 0.2)
+	local caveOnly = {Fishing.Fish[28]}
+	check("yalnız efsane olan yerde her atış efsane değil", (function() local n = 0 for i = 1, 5000 do if fishing:drawFish(caveOnly, 0) then n = n + 1 end end return n < 60 end)())
+end)
+
+EkonomiTest.add("hal", function()
+	local market = Market:getSingleton()
+	local p = EkonomiTest.player(900005, 30)
+	p.m_Permits = {ticaret = true}
+	p.m_JobXP = {}
+	market.m_Events, market.m_Traders = {}, {}
+	for hall, goods in pairs(market.m_Halls) do for good, entry in pairs(goods) do entry.Stock = market:getEquilibrium(hall, good) end end
+	check("bölge farkı", market:getPrice("bb", "sebze") < market:getPrice("ls", "sebze") * 0.8)
+	local low, high = math.huge, 0
+	for _, stock in ipairs({0, 200, 400, 5000}) do market.m_Halls.ls.un.Stock = stock local f = market:getPrice("ls", "un") / MARKET_GOODS.un.base low, high = math.min(low, f), math.max(high, f) end
+	check("fiyat %65-%150 arasında", math.abs(low - 0.65) < 0.001 and math.abs(high - 1.5) < 0.001)
+	market.m_Halls.ls.un.Stock = 400
+	check("aynı halde al-sat zararı", market:getTotal("ls", "un", 100, true) > (function() market:changeStock("ls", "un", -100) local v = market:getTotal("ls", "un", 100, false) market:changeStock("ls", "un", 100) return v end)())
+
+	-- Gerçek araçla sefer
+	local vehicle = TemporaryVehicle.create(414, 0, 0, 5)
+	vehicle.m_CargoRenter = p
+	Cargo.findVehicle = (function(old) return function(player, ...) if player == p then return vehicle end return old(player, ...) end end)(Cargo.findVehicle)
+	market.open = (function(old) return function(self, player, ...) if player ~= p then return old(self, player, ...) end end end)(market.open)
+	BankServer.get("server.bank"):transferMoney({p, true}, 50000, "deneme", "x", "y")
+	local start = p:getBankMoney()
+	market:buy(p, "ap", "et", 999)
+	check("araç sığasını aşmıyor", Cargo.getAmount(vehicle, "et") == 200 and Cargo.getFree(vehicle) == 0)
+	market:sell(p, "sf", "et", 200)
+	local profit = p:getBankMoney() - start
+	check(("200 birim et seferi: %d $ kâr"):format(profit), profit > 700 and profit < 4000)
+	check("sefer 30 XP", p:getJobXP("tuccar") == 30)
+	-- Bütün hallerin en iyi seferleri, dinlenmiş piyasada
+	local book, list = {}, {}
+	for hall in pairs(MARKET_HALLS) do for good, entry in pairs(market.m_Halls[hall]) do entry.Stock = market:getEquilibrium(hall, good) end end
+	for hall in pairs(MARKET_HALLS) do local prices = {} for good in pairs(MARKET_GOODS) do prices[good] = market:getPrice(hall, good) end book[hall] = {prices = prices, time = 0} end
+	local routes, sum = market:getRoutes(book, 200), 0
+	for i = 1, 10 do sum = sum + routes[i].profit end
+	check(("en iyi 10 seferin ortalaması %d $, en iyisi %s %s-%s %d $"):format(sum / 10, routes[1].good, routes[1].from, routes[1].to, routes[1].profit), sum / 10 > 1000 and sum / 10 < 3000)
+	market:recordPrices(p, "ls")
+	check("defter kaydı", market:getBook(900005).ls.prices.un ~= nil)
+	check("gerçek ekran yolu", pcall(Market.openBook, market, setmetatable({getPosition = function() return Vector3(0, 0, 0) end}, {__index = p})))
+	vehicle:destroy()
+	market:startEvent()
+	market:hourly()
+	check("saatlik tur ve kayıt", #sql:queryFetch("SELECT * FROM ??_market", sql:getPrefix()) == 5 * 13)
 end)
 
 addCommandHandler("ekotest", function()
