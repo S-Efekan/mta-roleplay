@@ -310,6 +310,36 @@ EkonomiTest.add("inşa ve emlak", function()
 	check("mekân devri", not RestaurantManager:getSingleton():getFromShop(shop) and building:countObjects("restaurant", shop:getId()) == 0)
 end)
 
+EkonomiTest.add("çevrimdışı mülk sahibi", function()
+	local estate = RealEstate:getSingleton()
+	local function bank(id)
+		local player = DatabasePlayer:new(id)
+		player:load(true)
+		local money = player:getBankMoney()
+		delete(player)
+		return money
+	end
+	EkonomiTest.player(900014) -- kaydı açar
+	DatabasePlayer.Map[900014] = nil
+	BankServer.get("server.bank"):transferMoney({"player", 900014, true}, 1000, "deneme", "x", "y")
+	if estate.m_Plots[8] then estate:clearPlot(8) end
+	estate:createPlot(8, 900014, 0, {}).save()
+	local start = bank(900014)
+	estate:collectTaxes()
+	check("çevrimdışı sahipten vergi", start - bank(900014) == 400)
+	local player = DatabasePlayer:new(900014)
+	player:load(true)
+	player:transferBankMoney(BankServer.get("server.bank"), player:getBankMoney(), "deneme", "x", "y")
+	delete(player)
+	for i = 1, 3 do estate:collectTaxes() end
+	check(("çevrimdışı sahibin arsası döndü, bedeli yattı: %d"):format(bank(900014)), not estate.m_Plots[8] and bank(900014) == 20000)
+	check("çevrimdışı mesaj", #sql:queryFetch("SELECT Id FROM ??_offlineMessage WHERE PlayerId = 900014", sql:getPrefix()) >= 4)
+	player = DatabasePlayer:new(900014)
+	player:load(true)
+	player:transferBankMoney(BankServer.get("server.bank"), 20000, "deneme", "x", "y")
+	delete(player)
+end)
+
 EkonomiTest.add("usta işletmesi", function()
 	local mastery = Mastery:getSingleton()
 	if mastery.m_Businesses[900009] then mastery:close(mastery.m_Businesses[900009]) end
