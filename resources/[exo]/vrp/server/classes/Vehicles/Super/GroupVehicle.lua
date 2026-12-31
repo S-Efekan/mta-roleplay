@@ -168,7 +168,7 @@ end
 function GroupVehicle:respawn(force, suppressMessage)
     local vehicleType = self:getVehicleType()
 	if vehicleType ~= VehicleType.Plane and vehicleType ~= VehicleType.Helicopter and vehicleType ~= VehicleType.Boat and self:getHealth() <= 310 and not force then
-		self:getGroup():sendShortMessage("Fahrzeug-respawn ["..self.getNameFromModel(self:getModel()).."] ist fehlgeschlagen!\nFahrzeug muss zuerst repariert werden!")
+		self:getGroup():sendShortMessage("Araç yerine döndürülemedi ["..self.getNameFromModel(self:getModel()).."]!\nÖnce araç onarılmalı!")
 		return false
 	end
 
@@ -217,9 +217,9 @@ function GroupVehicle:respawn(force, suppressMessage)
 	self:setForSale(self.m_ForSale, self.m_SalePrice)
 	if not suppressMessage then
 		if not force then
-			self:getGroup():sendShortMessage("Euer Fahrzeug ["..self.getNameFromModel(self:getModel()).."] wurde respawnt!")
+			self:getGroup():sendShortMessage("Aracınız ["..self.getNameFromModel(self:getModel()).."] yerine döndürüldü!")
 		else
-			self:getGroup():sendShortMessage("Euer Fahrzeug ["..self.getNameFromModel(self:getModel()).."] wurde respawnt (administrativ)!")
+			self:getGroup():sendShortMessage("Aracınız ["..self.getNameFromModel(self:getModel()).."] yönetim tarafından yerine döndürüldü!")
 		end
 	end
 	if self.m_Magnet then
@@ -313,7 +313,7 @@ function GroupVehicle:buy(player)
 					StatisticsLogger:getSingleton():addVehicleTradeLog(newVeh, player, 0, price, "group")
 					group:sendShortMessage(_("%s hat ein Fahrzeug für %d$ gekauft! (%s)", player, player:getName(), price, newVeh:getName()))
 					player:sendInfo(_("Das Fahrzeug ist nun in deinem Besitz!", player))
-					group:addLog(player, "Fahrzeugverkauf", "hat das Fahrzeug "..newVeh.getNameFromModel(newVeh:getModel()).." für "..price.." gekauft!")
+					group:addLog(player, "Fahrzeugverkauf", newVeh.getNameFromModel(newVeh:getModel()).." aracını "..price.."$ karşılığında satın aldı!")
 					removeElementData(newVeh, "forSale")
 					removeElementData(newVeh, "forSalePrice")
 				else
@@ -375,7 +375,7 @@ function GroupVehicle:rent(player, duration)
 				setElementData(self, "rentedUntil", self.m_RentedUntil, true)
 
 				group:sendShortMessage(_("%s hat ein Fahrzeug für %d$ gemietet! (%s)", player, player:getName(), rental, self:getName()))
-				group:addLog(player, "Fahrzeugverleih", "hat das Fahrzeug "..self.getNameFromModel(self:getModel()).." für "..rental.." gemietet!")
+				group:addLog(player, "Fahrzeugverleih", self.getNameFromModel(self:getModel()).." aracını "..rental.."$ karşılığında kiraladı!")
 				player:sendInfo(_("Das Fahrzeug erfolgreich gemietet!", player))
 				GroupManager:getSingleton():addRentedVehicle(self)
 				StatisticsLogger:getSingleton():addVehicleRentLog(group:getId(), player:getId(), self:getId(), rental, duration)

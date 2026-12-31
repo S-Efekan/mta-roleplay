@@ -246,7 +246,7 @@ end
 
 function FireManager:updateStatistics(tblStats, timeSinceStart, timeEstimated, w, h)
 	if not self.m_StatisticShortMessage[tblStats.name] then
-		self.m_StatisticShortMessage[tblStats.name] = ShortMessage:new("", "Brand-Übersicht ("..(tblStats.name)..")", Color.Orange, 6000, nil, function()
+		self.m_StatisticShortMessage[tblStats.name] = ShortMessage:new("", "Yangın özeti ("..(tblStats.name)..")", Color.Orange, 6000, nil, function()
 			self.m_StatisticShortMessage[tblStats.name] = nil
 		end)
 	end

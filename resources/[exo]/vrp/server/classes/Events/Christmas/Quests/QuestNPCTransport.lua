@@ -86,7 +86,7 @@ function QuestNPCTransport:addPlayer(player)
 
 	self.m_Bots[player] = BotManager:getSingleton():addNPC(244, self.m_Spawn, nil, player)
 	self.m_Bots[player]:setData("NPC:Immortal", true, true)
-	self.m_Bots[player]:setData("Ped:fakeNameTag", "Santa Claus von "..player:getName(), true)
+	self.m_Bots[player]:setData("Ped:fakeNameTag", "Noel Baba, sahibi: "..player:getName(), true)
 	self.m_Blips[player] = Blip:new("Marker.png", self.m_Target.x, self.m_Target.y, player, 6000, {255, 0, 0})
 	self.m_Marker:setVisibleTo(player, true)
 end

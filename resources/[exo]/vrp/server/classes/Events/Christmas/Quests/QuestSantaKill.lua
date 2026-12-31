@@ -56,7 +56,7 @@ function QuestSantaKill:Event_onSantaKilled( )
 			return
 		else
 			self.m_KilledSantas[getPlayerName(client)] = self.m_KilledSantas[getPlayerName(client)] + 1
-			client:sendSuccess(_("Noch "..(3-santaCount).." Einbrecher müssen getötet werden!", client))
+			client:sendSuccess(_("Öldürülmesi gereken "..(3-santaCount).." hırsız kaldı!", client))
 		end
 	end
 end

@@ -43,7 +43,7 @@ function Nametag:Event_OnPlayerJoin()
 end
 
 function Nametag:draw()
-	if self:isDisabled() then return end
+	if self:isDisabled() or GirisSinematigi.Oynuyor then return end
 	if DEBUG then ExecTimeRecorder:getSingleton():startRecording("3D/Nametag") end
 	local cx,cy,cz = getCameraMatrix()
 	local bRifleCheck = self:_weaponCheck()

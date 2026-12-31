@@ -299,11 +299,11 @@ end
 function GroupProperty:Event_ChangeDoor( client )
 	if self.m_Open == 1 then
 		self.m_Open = 0
-		self.m_Owner:sendMessage("["..self.m_Owner:getName().."] #ffffff"..client:getName().." schloss die Tür ab! ("..self.m_Name..")", 0,200,200,true)
+		self.m_Owner:sendMessage("["..self.m_Owner:getName().."] #ffffff"..client:getName().." kapıyı kilitledi! ("..self.m_Name..")", 0,200,200,true)
 		client:sendInfo("Tür ist nun zu!")
 	else
 		self.m_Open = 1
-		self.m_Owner:sendMessage("["..self.m_Owner:getName().."] #ffffff"..client:getName().." schloss die Tür auf! ("..self.m_Name..")", 0,200,200,true)
+		self.m_Owner:sendMessage("["..self.m_Owner:getName().."] #ffffff"..client:getName().." kapının kilidini açtı! ("..self.m_Name..")", 0,200,200,true)
 		client:sendInfo("Tür ist nun offen!")
 	end
 	client:triggerEvent("updateGroupDoorState",self.m_Open)

@@ -358,7 +358,7 @@ function Player:buckleSeatBelt(vehicle)
 	end
 
 	if self.vehicle then
-		self:sendShortMessage(_("Du hast dich %sgeschnallt!", self, self.m_SeatBelt and "an" or "ab"))
+		self:sendShortMessage(_("Kemerini %s!", self, self.m_SeatBelt and "taktın" or "çıkardın"))
 	end
 end
 

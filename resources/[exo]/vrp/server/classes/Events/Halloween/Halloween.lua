@@ -224,7 +224,7 @@ function Halloween:checkForTTScream(player, text)
 
 	self:initTTPlayer(pId)
 	local d = self.m_TrickOrTreatPIDs[pId]
-	if text:lower():gsub("ß", "ss"):find("süsses oder saures") then
+	if text:lower():gsub("Ş", "ş"):find("şeker mi şaka mı") then
 		outputDebug("chatted tt", player)
 		d.lastMessage = getTickCount()
 	end

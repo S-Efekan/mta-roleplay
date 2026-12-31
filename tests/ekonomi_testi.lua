@@ -55,7 +55,7 @@ EkonomiTest.add("para ve XP", function()
 	check("yeni oyuncu koruması", EkonomiTest.player(900003, 4.9):isNewbieProtected() and not p:isNewbieProtected())
 
 	local sum, counts, bad = 0, {}, 0
-	for i = 1, 100000 do local f f, _, bad = PlayerEconomy.drawLuck(bad, 1) sum = sum + f counts[f] = (counts[f] or 0) + 1 end
+	for i = 1, 100000 do local f, _ f, _, bad = PlayerEconomy.drawLuck(bad, 1) sum = sum + f counts[f] = (counts[f] or 0) + 1 end
 	check(("şans ortalaması 1,185 civarı (%.3f)"):format(sum / 100000), math.abs(sum / 100000 - 1.185) < 0.03 and counts[6] > 700 and counts[6] < 1300)
 	check("40 şanssız işten sonra büyük iş", PlayerEconomy.drawLuck(40) == 2.5)
 

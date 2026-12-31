@@ -180,8 +180,8 @@ function VehicleInteraction:doStateAction(vehicle)
 			if getDistanceBetweenPoints3D(vehicle:getPosition(), player:getPosition()) <= 7 then
 				local hasDetector = vehicle:hasRadarDetector()
 
-				player:meChat(true, ("konnte %sein Radarwarngerät finden."):format(not hasDetector and "k" or ""))
-				player:sendInfo(_("%sRadarwarngerät gefunden", player, not hasDetector and "kein " or ""))
+				player:meChat(true, (hasDetector and "bir radar uyarı cihazı buldu." or "radar uyarı cihazı bulamadı."))
+				player:sendInfo(_(hasDetector and "Radar uyarı cihazı bulundu" or "Radar uyarı cihazı yok", player))
 			end
 		end, 7500, 1, client, vehicle)
 	end

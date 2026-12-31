@@ -1392,7 +1392,7 @@ function VehicleManager:Event_vehicleDelete(reason)
 				local delTarget, isOffline = DatabasePlayer.get(targetId)
 				if delTarget then
 					if isOffline then
-						delTarget:addOfflineMessage("Dein Fahrzeug ("..source:getName().." wurde von "..client:getName().." gelöscht. ("..reason..")!",1)
+						delTarget:addOfflineMessage("Aracın ("..source:getName()..") silindi, silen: "..client:getName()..", sebep: "..reason,1)
 
 						delTarget.m_DoNotSave = true
 						delete(delTarget)
