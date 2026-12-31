@@ -287,10 +287,13 @@ EkonomiTest.add("inşa ve emlak", function()
 	check("satış payı", p:getBankMoney() > before and p:getJobXP("emlakci") >= 30 and not estate.m_Clients[p])
 	-- Vergi: önce ödenir, üç kez ödenmezse arsa gider
 	before = p:getBankMoney()
+	local get = DatabasePlayer.get -- taklit oyuncu element değil, çevrimdışı sayılmasın
+	DatabasePlayer.get = function(id) if id == p:getId() then return p, false end return get(id) end
 	estate:collectTaxes()
 	check("arsa vergisi %1", before - p:getBankMoney() == 400)
 	p:transferBankMoney(BankServer.get("server.bank"), p:getBankMoney(), "deneme", "x", "y")
 	for i = 1, 3 do estate:collectTaxes() end
+	DatabasePlayer.get = get
 	check("ödenmeyen arsa döndü", not estate.m_Plots[9] and building:countObjects("plot", 9) == 0)
 	check("büro ekranı", pcall(estate.open, estate, p))
 	RestaurantManager:getSingleton():close(r)

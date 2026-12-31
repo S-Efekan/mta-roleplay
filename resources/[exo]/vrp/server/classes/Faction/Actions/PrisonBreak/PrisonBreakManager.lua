@@ -13,7 +13,7 @@
 
 PrisonBreakManager = inherit(Singleton)
 PrisonBreakManager.BombCountdown = 10 * 1000
-PrisonBreakManager.OfficerCount = DEBUG and 0 or 5
+PrisonBreakManager.OfficerCount = DEBUG and 0 or KACIS.devlet
 
 function PrisonBreakManager:constructor()
     self.m_WeaponBoxes = {}
@@ -35,6 +35,7 @@ function PrisonBreakManager:constructor()
 
     self.m_BombAreaPosition = Vector3(-719.92, -401.11, 7.48)
 	self.m_BombArea = BombArea:new(self.m_BombAreaPosition, bind(self.BombArea_Place, self), bind(self.BombArea_Explode, self), PrisonBreakManager.BombCountdown)
+	self.m_BombArea.m_PermissionCallback = PrisonBreakManager.isAllowed
 	self.m_BombColShape = createColSphere(self.m_BombAreaPosition, 20)
 end
 
@@ -46,7 +47,7 @@ function PrisonBreakManager:stop()
     end
 
     if not isElement(self.m_Officer) then
-        self:createPoliceman()
+        self:createDummyPoliceman()
     end
 end
 
@@ -79,26 +80,54 @@ function PrisonBreakManager:PedTargetRefresh(count, startingPlayer)
     self:getCurrent():PedTargetRefresh(count, startingPlayer)    
 end
 
+-- Kaçışı çete üyeleri başlatır: illegal taraf tanımlıysa ona, değilse eXo'nun birlik ve gruplarına bakılır.
+function PrisonBreakManager.isAllowed(player)
+	if player.isIllegal then return player:isIllegal() and true or false end
+	local faction, group = player:getFaction(), player:getGroup()
+	return ((faction and faction:isEvilFaction()) or (group and group:getType() == "Gang")) and true or false
+end
+
 function PrisonBreakManager:BombArea_Place(bombArea, player)
-	if not player:getFaction() or not player:getFaction():isEvilFaction() then
-		player:sendError(_("Du kannst nur als Mitglied einer bösen Fraktion in das Gefängnis einbrechen!", player))
-		return false
-    end
-    
-	if not PermissionsManager:getSingleton():isPlayerAllowedToStart(player, "faction", "PrisonBreak") then
-		player:sendError(_("Du bist nicht berechtigt einen Knastausbruch zu starten!", player))
+	if not PrisonBreakManager.isAllowed(player) or Hapis.icerideMi(player) then
+		player:sendError("Hapishane baskınını yalnız çete üyeleri başlatabilir.")
 		return false
 	end
 
-	if FactionState:getSingleton():countPlayers() < PrisonBreakManager.OfficerCount then
-		player:sendError(_("Es sind nicht genügend Staatsfraktionisten online!", player))
+	local outside = {}
+	for _, p in pairs(getElementsWithinColShape(self.m_BombColShape, "player")) do
+		if p:isLoggedIn() and not p:isDead() and PrisonBreakManager.isAllowed(p) then table.insert(outside, p) end
+	end
+	if #outside < (DEBUG and 1 or KACIS.disarida) then
+		player:sendError(("Duvarın önünde en az %d çete üyesi olmalı."):format(KACIS.disarida))
 		return false
 	end
-
+	if #Jail:getSingleton():getJailedPlayers() < KACIS.iceride then
+		player:sendError(("İçeride en az %d mahkûm olmalı."):format(KACIS.iceride))
+		return false
+	end
+	if FactionState:getSingleton():countPlayers(true, true) < PrisonBreakManager.OfficerCount then
+		player:sendError(("Görevde en az %d polis ya da jandarma olmalı."):format(KACIS.devlet))
+		return false
+	end
+	local wait = StateVars.get("kacis") + KACIS.bekleme - getRealTime().timestamp
+	if wait > 0 then
+		player:sendError(("Hapishane tetikte. %d saat sonra yeniden denenebilir."):format(math.ceil(wait / 3600)))
+		return false
+	end
+	if (player:getInventory():getItemAmount("Sprengstoff") or 0) < 1 then
+		player:sendError(_("Du hast keine Bombe im Inventar!", player))
+		return false
+	end
 	if not ActionsCheck:getSingleton():isActionAllowed(player) then	return false end
 
 	ActionsCheck:getSingleton():setAction("Knastausbruch")
+	StateVars.set("kacis", getRealTime().timestamp)
+	self.m_Outside = outside
 
+	for _, p in pairs(outside) do
+		p:giveWanteds(4)
+		p:addCrimeReason("Hapishane baskını")
+	end
 	for k, player in pairs(getElementsWithinColShape(self.m_BombColShape, "player")) do
 		player:triggerEvent("Countdown", PrisonBreakManager.BombCountdown/1000, "Bombe zündet")
 	end
@@ -106,7 +135,7 @@ function PrisonBreakManager:BombArea_Place(bombArea, player)
 end
 
 function PrisonBreakManager:BombArea_Explode(bombArea, player, faction)
-	self.m_Instance = PrisonBreak:new(faction)
+	self.m_Instance = PrisonBreak:new()
 end
 
 

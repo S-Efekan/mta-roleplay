@@ -1626,20 +1626,10 @@ function Player:moveToJail(CUTSCENE, alreadySpawned)
 		end
 		self:toggleControl("fire", false)
 		self:toggleControl("jump", false)
-		self:toggleControl("aim_weapon ", false)
+		self:toggleControl("aim_weapon", false)
 		takeAllWeapons(self)
-		self.m_JailStart = getRealTime().timestamp
 		self:setData("inJail",true, true)
-		self.m_JailTimer = setTimer(
-			function()
-				if isElement(self) then
-					if self:getData("inJail") then
-						FactionState:getSingleton():freePlayer(self)
-					end
-				end
-			end, self.m_JailTime * 60000, 1
-		)
-
+		Hapis.sureKur(self, self.m_JailTime * 60)
 		self:triggerEvent("playerJailed", self.m_JailTime, CUTSCENE)
 	end
 end

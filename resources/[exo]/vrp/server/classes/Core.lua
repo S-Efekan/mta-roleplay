@@ -139,6 +139,8 @@ function Core:constructor()
 		ActorManager:new()
 		InteriorManager:new()
 		FactionManager:new()
+		StateCareer:new()
+		DevletOlay:new()
 		StateEvidence:new()
 		CompanyManager:new()
 		VehicleImportManager:new()
@@ -227,15 +229,14 @@ function Core:constructor()
 		--MStealWeaponTruck:new()
 
 		-- Missions
-		MWeaponTruck:new()
-		MWeedTruck:new()
+		-- Silah ve uyuşturucu kamyonunun yerini ConvoyManager aldı
 		ExplosiveTruckManager:new()
 
 		--// Gangwar
 		Gangwar:new()
 		GangwarStatistics:new()
 		--SprayWallManager:new()
-		GroupHouseRob:new()
+		Illegal.initialize()
 
 		BindManager:new()
 		Forum:new()

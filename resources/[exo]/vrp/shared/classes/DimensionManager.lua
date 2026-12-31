@@ -11,6 +11,7 @@ function DimensionManager:constructor()
     self.m_Dimensions = {
       [1] = true, -- reserved
       [2] = true, -- reserved
+      [UNDERWORLD_DIMENSION] = true, -- yeraltı katmanı
       [PRIVATE_DIMENSION_SERVER] = true, -- reserved
 	}
 

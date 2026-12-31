@@ -199,7 +199,7 @@ function House:onMarkerHit(hitElement, matchingDimension)
 end
 
 function House:isValidRob(player)
-	if self.m_Keys[player:getId()] or self.m_Owner == player:getId() or not player:getGroup() --[[ or not self.m_Owner]] then
+	if self.m_Keys[player:getId()] or self.m_Owner == player:getId() or not player:isIllegal() then
 		return false
 	end
 	return true
@@ -608,19 +608,8 @@ function House:leaveHouse(player)
 	end
 end
 
-function House:tryRob( player )
-	local gRob = GroupHouseRob:getSingleton()
-	local bContinue = gRob:startNewRob( self, player)
-	if bContinue then
-		if self.m_LockStatus then
-			self.m_LockStatus = false
-			player:meChat(true, "holt zu einem Kick aus und tritt gegen die Tür!")
-			player:districtChat("Der Klang von aufbrechenden Holz ertönt durch die Gegend!")
-			self.m_RobGroup = player:getGroup()
-			self.m_RobGroup.m_CurrentRobbing = self
-			self.m_RobGroup.m_RobReported = false
-		end
-	end
+function House:tryRob(player)
+	HouseRobbery:getSingleton():tryRob(self, player)
 end
 
 function House:giveRobItem( player )
