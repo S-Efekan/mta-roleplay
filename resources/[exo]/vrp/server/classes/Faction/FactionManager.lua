@@ -334,6 +334,11 @@ function FactionManager:Event_factionAddPlayer(player)
 		return
 	end
 
+	if faction:isStateFaction() or faction:isRescueFaction() then
+		client:sendError("Devlet birliklerine davetle girilmez. Başvuru ve sınav belediyedeki memurda.")
+		return
+	end
+
 	if player:getFaction() then
 		client:sendError(_("Dieser Benutzer ist bereits in einer Fraktion!", client))
 		return
@@ -609,6 +614,15 @@ function FactionManager:Event_factionWeaponShopBuy(weaponTable)
 		if faction:isStateFaction() and not client:isFactionDuty() then
 			client:sendError(_("Du bist nicht im Dienst!", client))
 			return
+		end
+		-- Stajyer ağır silah alamaz
+		if faction:isStateFaction() and faction:getPlayerRank(client) == 0 and type(weaponTable) == "table" then
+			for weaponId in pairs(weaponTable) do
+				if not StateCareer.StajyerSilahi[tonumber(weaponId)] and weaponTable[weaponId] and (weaponTable[weaponId]["Waffe"] or 0) + (weaponTable[weaponId]["Munition"] or 0) > 0 then
+					client:sendError("Stajyer yalnız cop, tabanca ve şok tabancası alabilir.")
+					return
+				end
+			end
 		end
 		depot:takeWeaponsFromDepot(client,weaponTable)
 	else

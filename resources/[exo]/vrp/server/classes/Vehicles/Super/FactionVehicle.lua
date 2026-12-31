@@ -134,6 +134,11 @@ function FactionVehicle:onEnter(player, seat)
 			return false
 		end
 	end
+	if seat == 0 and player:getFaction() == self.m_Faction and not StateCareer.surebilirMi(player, self) then
+		player:sendError("Stajyerken direksiyona geçmek için yanında bir kıdemli olmalı.")
+		removePedFromVehicle(player)
+		return false
+	end
 	return true
 end
 
