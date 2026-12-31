@@ -24,6 +24,8 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Giriş sinematiği (`GirisSinematigi`, sahneler `GirisSahneleri.lua`); eXo'nun boş `Intro` sahnesi silindi | İlk girişte şehri, yapılabilecekleri ve üç tarafı gösterir; `/tanitim` ile yeniden izlenir. İzlendi bilgisi `character.TutorialStage` kolonunda. eXo'nun tur sorusu artık sinematikten sonra gelir. Oyunda denenmedi |
 | Saatlik maaş, banka faizi, yeni oyuncu ve grup bonusu yok | Efekan: herkes çalıştığı kadar ve şansı kadar kazansın. `payDay` yalnız araç vergisi ve ev kirasını keser |
 | Kara para üçüncü bakiye (`vrp_player_economy`) | Bankaya yatmaz, üstte en çok 50.000 $; ölünce nakit gibi yarısı düşer (eXo %25 düşürüyordu) |
+| `arayuz` resource'u eklendi: bütün yeni ekranlar, gösterge, harita, minigame'ler | Efekan: basit, sade, modern arayüz. Kurallar ve kullanım `arayuz/TASARIM.md` içinde |
+| `arayuz-deneme` resource'u eklendi | Ekranları oyunun gerçek yerlerinde örnek veriyle gezdirir. Yalnız `mods/deathmatch/arayuz.conf` ile açılır, gerçek sunucuda başlamaz |
 
 ## Ortak ekonomi arayüzü
 
