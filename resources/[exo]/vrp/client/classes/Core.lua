@@ -61,6 +61,7 @@ function Core:ready() --onClientResourceStart
 	--GangAreaManager:new()
 	HelpBar:new()
 	ScreenManager:new()
+	BuildTool:new()
 	JobManager:new()
 	RadioStationManager:new()
 	DimensionManager:new()

@@ -41,6 +41,7 @@ function Shop:create(id, name, position, rotation, typeData, dimension, robable,
 	end
 
 	local interior, intPosition = unpack(typeData["Interior"])
+	self.m_EntryPosition = intPosition
 
 	self.m_Interior = interior
 	self.m_Dimension = dimension
@@ -143,6 +144,8 @@ end
 
 function Shop:onFoodMarkerHit(hitElement, dim)
 	if dim and hitElement:getType() == "player" then
+		-- Oyuncunun işlettiği mekânda tezgâhı lokanta sistemi açar.
+		if RestaurantManager:getSingleton():openCounter(hitElement, self) then return end
 		if self.m_Robable and self.m_Robable.m_RobActive then return end
 
 		hitElement:triggerEvent("showFoodShopMenu", self.m_Ped or self.m_Position)

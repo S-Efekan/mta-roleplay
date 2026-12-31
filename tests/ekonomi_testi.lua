@@ -30,6 +30,11 @@ function EkonomiTest.player(id, hours)
 	end
 	player.setMoney = function(self, money) self.m_Money = money end
 	player.givePoints = function() end
+	player.setWalkingStyle = function() end
+	player.startNavigationTo = function() end
+	player.getPosition = function() return Vector3(0, 0, 3) end
+	player.getInterior = function() return 0 end
+	player.getDimension = function() return 0 end
 	player.getName = function() return "test" .. id end
 	player.getLocale = function() return "de" end
 	return player
@@ -165,6 +170,131 @@ EkonomiTest.add("hal", function()
 	market:startEvent()
 	market:hourly()
 	check("saatlik tur ve kayıt", #sql:queryFetch("SELECT * FROM ??_market", sql:getPrefix()) == 5 * 13)
+end)
+
+EkonomiTest.add("lokanta", function()
+	local manager = RestaurantManager:getSingleton()
+	for _, old in ipairs(manager:getOwned(900006)) do manager:close(old) end -- yarıda kalan önceki denemeden
+	local p = EkonomiTest.player(900006)
+	p.m_JobXP = {}
+	local shop
+	for id, s in pairs(ShopManager.Map) do if s.m_RestaurantType == 2 and not RESTAURANT_EXCLUDED[id] and not manager:getFromShop(s) then shop = s break end end
+	check("satılık lokanta var", shop ~= nil)
+	BankServer.get("server.bank"):transferMoney({p, true}, 200000, "deneme", "x", "y")
+	local before = p:getBankMoney()
+	local r = manager:buy(p, shop)
+	check("mekân alındı", r ~= nil and p:getBankMoney() == before - 90000)
+	r.m_Menu = {pide = 70, kofte = 82, kahve = 22, mesrubat = 20, salata = 45, tost = 45}
+	for _, good in ipairs(RESTAURANT_GOODS) do r:addStock(good, 30) end
+	check("depo ve puan: " .. math.floor(r:getRating()), r:getRating() > 40 and r:getRating() <= 100)
+	local till = r:getTill():getMoney()
+	local guests = 0
+	for i = 1, 8 do if r:addGuest() then guests = guests + 1 end end
+	check("8 koltuk doldu: " .. guests, guests >= 6 and r:addGuest() ~= 9)
+	for i in pairs(r.m_Guests) do r:serve(i, 1, p) end
+	check(("misafir geliri %d $, ciro %d $"):format(r:getTill():getMoney() - till, r:getDailyTurnover()), r:getTill():getMoney() > till and manager:getDailyTurnover(p) == r:getDailyTurnover())
+	check("esnaf XP", p:getJobXP("esnaf") == guests * 2)
+	r:addStock("et", 5)
+	r.m_Stock.et[1][2] = 0
+	check("eski et bozuldu", r:spoil(getRealTime().timestamp) > 0)
+	-- Sipariş panosu ve NPC sürücü
+	r.m_Standing = {un = {amount = 150, price = 18}}
+	manager:placeOrders(r)
+	local order = sql:queryFetchSingle("SELECT * FROM ??_supply_orders WHERE ShopId = ?", sql:getPrefix(), shop:getId())
+	check("eksik mal panoda", order and order.Good == "un" and order.Amount > 50)
+	p:transferBankMoney(r:getTill(), 20000, "deneme", "x", "y")
+	r.m_Driver = true
+	manager:placeOrders(r)
+	check("sürücü yolda", #manager.m_Runs == 1 and isElement(manager.m_Runs[1].vehicle))
+	till = r:getTill():getMoney()
+	local value = manager:robRun(manager.m_Runs[1].vehicle)
+	check("soygunda sigorta", value and #manager.m_Runs == 0 and math.abs(r:getTill():getMoney() - till - math.floor(value * 0.7)) <= 1)
+	manager:placeOrders(r)
+	local run = table.remove(manager.m_Runs)
+	local stock = r:getStock("un")
+	manager:finishRun(run)
+	check("sürücü malı getirdi", r:getStock("un") == stock + run.amount)
+	-- Tüccar teslimi
+	r.m_Driver, r.m_Standing = false, {sebze = {amount = 200, price = 22}}
+	manager:placeOrders(r)
+	local vehicle, trader = TemporaryVehicle.create(414, 0, 0, 5), EkonomiTest.player(900007)
+	trader.m_Permits.ticaret = true
+	Cargo.change(vehicle, "sebze", 60)
+	manager.getDeliveryTarget = function() return r, vehicle end
+	manager.openDelivery = function() end
+	order = sql:queryFetchSingle("SELECT * FROM ??_supply_orders WHERE ShopId = ?", sql:getPrefix(), shop:getId())
+	before = trader:getBankMoney()
+	manager:deliver(trader, order.Id)
+	check("tüccar teslim etti", trader:getBankMoney() == before + 60 * 22 and Cargo.getAmount(vehicle, "sebze") == 0)
+	manager.getDeliveryTarget, manager.openDelivery = nil, nil
+	vehicle:destroy()
+	-- Kira ve kayıt
+	r.m_LastRent = 0
+	check("kira alındı", r:chargeRent(getRealTime().timestamp) and r.m_Unpaid == 0)
+	manager:minute()
+	manager:hourly()
+	for _, name in ipairs{"openManage", "openSale", "openHere"} do check(name, pcall(manager[name], manager, p, name == "openManage" and r or shop)) end
+	check("tezgâh", manager:openCounter(p, shop))
+	EkonomiTest.shop, EkonomiTest.owner, EkonomiTest.restaurant = shop, p, r
+end)
+
+EkonomiTest.add("inşa ve emlak", function()
+	local building, estate, p = Building:getSingleton(), RealEstate:getSingleton(), EkonomiTest.player(900008)
+	p.m_JobXP = {}
+	if estate.m_Plots[9] then estate:clearPlot(9) end
+	BankServer.get("server.bank"):transferMoney({p, true}, 400000, "deneme", "x", "y")
+	check("arsa alındı", estate:buyPlot(p, 9))
+	check("ikinci arsa yok", not estate:buyPlot(p, 8))
+	local area = building:getArea("plot", 9)
+	area.plot.Wood = 100
+	p.getPosition = function() return Vector3(PLOTS[9].x, PLOTS[9].y, PLOTS[9].z) end
+	local editing, before = {type = "plot", id = 9}, p:getBankMoney()
+	local house = building:place(p, editing, area, 3415, PLOTS[9].x, PLOTS[9].y, PLOTS[9].z, 90)
+	check("kulübe: 100 depodan, 100 hazır", house and before - p:getBankMoney() == 8000 + 100 * 30 and area.plot.Wood == 0)
+	check("sınır dışına konmaz", not building:place(p, editing, area, 1408, PLOTS[9].x + 30, PLOTS[9].y, PLOTS[9].z, 0))
+	check("ikinci ev konmaz", not building:place(p, editing, area, 3417, PLOTS[9].x, PLOTS[9].y, PLOTS[9].z, 0))
+	check("sayı olmayan konum", not building:place(p, editing, area, 1408, "a", 0 / 0, 1, 0))
+	check("katalog dışı model", not building:place(p, editing, area, 1337, PLOTS[9].x, PLOTS[9].y, PLOTS[9].z, 0))
+	check("arsa evinin içi", building:getArea("plotHouse", 9) ~= nil)
+	local fence = building:place(p, editing, area, 1408, PLOTS[9].x + 5, PLOTS[9].y, PLOTS[9].z, 0)
+	before = p:getBankMoney()
+	check("parça kaldırıldı", building:remove(p, fence) and p:getBankMoney() == before + 20 and building:countObjects("plot", 9) == 1)
+	-- Lokanta sandalyesi: misafir oturur
+	local r, shop, owner = EkonomiTest.restaurant, EkonomiTest.shop, EkonomiTest.owner
+	local e = shop.m_EntryPosition
+	owner.getPosition = function() return e end
+	check("mekâna sandalye", building:place(owner, {type = "restaurant", id = shop:getId()}, building:getArea("restaurant", shop:getId()), 2310, e.x + 2, e.y, e.z, 0) and r:getSeats()[1].sit and #r:getSeats() == 8)
+	-- Emlakçı
+	p.m_Permits.emlak = true
+	local offers = estate:getClientOffers(p)
+	check("alıcı teklifleri", type(offers) == "table")
+	local sum, n = 0, 0
+	for _, h in pairs(HouseManager:getSingleton().m_Houses) do if not h.m_Owner then sum, n = sum + estate:getClientBase({price = h.m_Price, distance = 1200}), n + 1 end end
+	check(("emlakçı işi ortalama tabanı %d $"):format(sum / n), sum / n > 600 and sum / n < 1300)
+	p.getPosition = nil
+	p.getPosition = function() return Vector3(1485, -1765, 18) end
+	offers = estate:getClientOffers(p)
+	if #offers == 0 then p.m_RealtorOffers = nil offers = estate:getClientOffers(p) end
+	check("belediyeden 3 alıcı", #offers == 3)
+	-- Blip gerçek oyuncu elementi ister; taklit oyuncu tablodur.
+	local newBlip = Blip.new
+	Blip.new = function(class, icon, x, y) return newBlip(class, icon, x, y, root, 1) end
+	estate:startClient(p, offers[1])
+	Blip.new = newBlip
+	estate.m_Clients[p].limit = 1.06
+	before = p:getBankMoney()
+	estate:finishClient(p, 1.05)
+	check("satış payı", p:getBankMoney() > before and p:getJobXP("emlakci") >= 30 and not estate.m_Clients[p])
+	-- Vergi: önce ödenir, üç kez ödenmezse arsa gider
+	before = p:getBankMoney()
+	estate:collectTaxes()
+	check("arsa vergisi %1", before - p:getBankMoney() == 400)
+	p:transferBankMoney(BankServer.get("server.bank"), p:getBankMoney(), "deneme", "x", "y")
+	for i = 1, 3 do estate:collectTaxes() end
+	check("ödenmeyen arsa döndü", not estate.m_Plots[9] and building:countObjects("plot", 9) == 0)
+	check("büro ekranı", pcall(estate.open, estate, p))
+	RestaurantManager:getSingleton():close(r)
+	check("mekân devri", not RestaurantManager:getSingleton():getFromShop(shop) and building:countObjects("restaurant", shop:getId()) == 0)
 end)
 
 addCommandHandler("ekotest", function()
