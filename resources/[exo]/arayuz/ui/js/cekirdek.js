@@ -82,11 +82,12 @@
     const t = A.ekranlar[ad];
     if (!t || t.uygun && !t.uygun(veri || {})) return false;
     /* Aynı adla yeniden açmak içeriği yeniler: sahibine "kapandı" denmez */
-    if (A.acik) A.kapat(true, A.kimlik() === (t.kimlik && veri && veri.ad || ad) ? 'yeni' : 'devam');
+    const yeni = !!A.acik && A.kimlik() === (t.kimlik && veri && veri.ad || ad), ayni = yeni && A.acik === ad;
+    if (A.acik) A.kapat(true, yeni ? 'yeni' : 'devam');
     A.acik = ad;
-    if (t.ac) t.ac(veri || {});
+    if (t.ac) t.ac(veri || {}, ayni);
     const yer = typeof t.yer === 'function' ? t.yer() : t.yer || 'masa';
-    govde.innerHTML = '<section class="ekran ' + yer + ' e-' + ad + ' ilk"></section>';
+    govde.innerHTML = '<section class="ekran ' + yer + ' e-' + ad + (ayni ? '' : ' ilk') + '"></section>';
     A.tazele();
     clearTimeout(ilkZaman); ilkZaman = setTimeout(() => { const s = govde.firstChild; if (s) s.classList.remove('ilk'); }, 500);
     const k = document.documentElement.classList;
