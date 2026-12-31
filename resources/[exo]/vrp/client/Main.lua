@@ -16,9 +16,20 @@ function Main.resourceStart()
 end
 addEventHandler("onClientResourceStart", resourceRoot, Main.resourceStart, true, "high+99999")
 
+-- İlk indirmede bir dosya okunamayınca MTA'nın başlangıç olayını göndermediği görüldü: ekran siyah kalıyordu.
+-- Bağlantı yenilenince dosyalar tam olduğu için oyun açılır.
+setTimer(function()
+	if core then return end
+	fadeCamera(true)
+	addEventHandler("onClientRender", root, function()
+		local w, h = guiGetScreenSize()
+		dxDrawText("Oyun dosyaları ilk indirmede eksik kaldı.\nF8'e bas, reconnect yaz ve Enter'a bas.", 0, 0, w, h, tocolor(255, 255, 255), 2, "default-bold", "center", "center")
+	end)
+end, 10000, 1)
+
 function Main.resourceStop()
 	-- Delete the core
-	delete(core)
+	if core then delete(core) end
 end
 addEventHandler("onClientResourceStop", resourceRoot, Main.resourceStop, true, "low-999999")
 

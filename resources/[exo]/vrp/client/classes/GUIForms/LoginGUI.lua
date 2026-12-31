@@ -301,7 +301,7 @@ function LoginGUI:setLoggingIn(state)
 		button:setText(self.m_LoginMode and _"Einloggen" or _"Registrieren")
 		button:setEnabled(true)
 		label:setClickable(true)
-		killTimer(self.m_UpdateTimer)
+		if isTimer(self.m_UpdateTimer) then killTimer(self.m_UpdateTimer) end
 		if self.m_ShortMessage then delete(self.m_ShortMessage) end
 		self.m_ShortMessage = nil
 		self.m_QueuePosition = nil

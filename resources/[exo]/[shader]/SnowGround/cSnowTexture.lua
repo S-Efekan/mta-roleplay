@@ -133,7 +133,7 @@ end
 -- disableSnow
 ----------------------------------------------------------------
 function disableSnow()
-	setWeather(savedWeather)
+	if savedWeather then setWeather(savedWeather) end
 	if not bEffectEnabled then return end
 
 	-- Destroy all parts
