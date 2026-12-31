@@ -61,7 +61,7 @@ end)
 -- F1 ana menüsü (arayüz tarafı tanımlıysa): devlet görevlileri için iş sayfası
 addEventHandler("onClientResourceStart", resourceRoot, function()
 	if not AnaMenu or not AnaMenu.sayfaEkle then return end
-	AnaMenu.sayfaEkle({ad = "devlet", baslik = "Devlet", ik = "rozet", sira = 40, veri = function(ver)
+	AnaMenu.sayfaEkle({ad = "devlet", baslik = "Devlet", ik = "rozet", sira = 40, gorunur = function() local id = localPlayer:getFactionId() return id and id >= 1 and id <= 4 or localPlayer:getData("inJail") and true end, veri = function(ver)
 		local satirlar = {}
 		local id = localPlayer:getFactionId()
 		if id and id >= 1 and id <= 4 then

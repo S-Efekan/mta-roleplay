@@ -797,14 +797,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "breakingNewsInChat", state)
 		end
 
-		self.m_Paydaybox_r = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.8, self.m_Height*0.04, _"Payday-Box an Bildschirmgröße anpassen", self.m_SettingBG)
-			:setFont(VRPFont(25)):setFontSize(1)
-		self.m_Paydaybox_r:setChecked(core:get("HUD", "paydayBox_relative", true))
-		self.m_Paydaybox_r.onChange = function (state)
-			core:set("HUD", "paydayBox_relative", state)
-		end
-
-		self.m_ElementHelpBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.46, self.m_Width*0.8, self.m_Height*0.04, _"Hilfetext über Objekten", self.m_SettingBG)
+		self.m_ElementHelpBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.8, self.m_Height*0.04, _"Hilfetext über Objekten", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.m_ElementHelpBox:setChecked(core:get("HUD", "elementHelpCaption", true))
 		self.m_ElementHelpBox.onChange = function (state)

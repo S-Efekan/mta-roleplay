@@ -82,8 +82,8 @@ end
 -- Ekranı arayuz resource'u çizer (client/classes/Arayuz/Envanter.lua); o yoksa eXo'nun penceresi açılır
 function Inventory:show(...)
 	if not Arayuz.hazir() then return GUIForm.show(self, ...) end
-	self.Show = true
 	Envanter.ac()
+	self.Show = Envanter.Acik
 	return self
 end
 

@@ -16,7 +16,6 @@ function Core:constructor()
 		InfluxLogging:new()
 	end
 	Cursor = GUICursor:new()
-	self.m_WhitelistChecker = setTimer(bind(self.checkDomainsWhitelist, self), 1000, 0)
 
 	-- Dosyalar meta.xml'deki <file> kayıtlarıyla MTA tarafından indirilir ve bu script
 	-- ancak indirme bitince çalışır. eXo'nun dış indirme sunucuları kullanılmaz.
@@ -255,16 +254,6 @@ function Core:onWebSessionCreated() -- this gets called from LocalPlayer when th
 	Phone:new()
 	Phone:getSingleton():close()
 	showChat(true)
-end
-
-function Core:checkDomainsWhitelist()
-	for k, v in pairs(DOMAINS) do
-		if Browser.isDomainBlocked(v) then
-			Browser.requestDomains(DOMAINS, false, checkRequest)
-			return
-		end
-	end
-	killTimer(self.m_WhitelistChecker)
 end
 
 function Core:destructor()

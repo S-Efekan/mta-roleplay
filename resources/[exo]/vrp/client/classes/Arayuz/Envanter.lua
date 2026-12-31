@@ -40,11 +40,13 @@ local function topla()
 		end
 	end
 	if canta and esyalar and bilgi then
-		for _, s in ipairs(SIRA) do
+		for i = 1, #SIRA do
+			local s = SIRA[i] -- "_" burada çeviri fonksiyonu, döngü değişkeni olamaz
 			local gozler, dolu = {}, 0
 			for goz in pairs(canta[s[1]] or {}) do gozler[#gozler + 1] = tonumber(goz) end
 			table.sort(gozler)
-			for _, goz in ipairs(gozler) do
+			for j = 1, #gozler do
+				local goz = gozler[j]
 				local esya = esyalar[(canta[s[1]][goz] or canta[s[1]][tostring(goz)])]
 				local b = esya and bilgi[esya.Objekt]
 				if b then

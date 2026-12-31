@@ -49,11 +49,12 @@ local function simgeler()
 	local l, iz = {}, {}
 	if core:get("HUD", "drawBlips", true) then
 		local oran = Blip.getScaleMultiplier()
-		for _, b in ipairs(HUDRadar:getSingleton():getVisibleBlipsForRadar()) do
+		for _, b in ipairs(HUDRadar:getSingleton():getVisibleBlipsForRadar() or {}) do
 			if b.m_RawImagePath ~= "North.png" then -- kuzey işaretini harita kendisi çizer
 				local x, y = b:getPosition()
 				local e = b:getAttachedElement()
-				local s = {resim = ":" .. getResourceName(getThisResource()) .. "/" .. b:getImagePath(), renk = simgeRengi(b), boy = b:getSize() * oran, hep = true, eleman = e, x = x, y = y,
+				local s = {resim = ":" .. getResourceName(getThisResource()) .. "/" .. b:getImagePath(), renk = simgeRengi(b), boy = b:getSize() * oran, hep = b:getStreamDistance() > 600, -- uzaktaki hedefler kenarda bekler, yakındakiler haritadan çıkınca kaybolur
+					 eleman = e, x = x, y = y,
 					z = b.m_RawImagePath == "Marker.png" and b:getZ() or nil}
 				l[#l + 1] = s
 				iz[#iz + 1] = ("%s %s %s %s %s %s"):format(s.resim, tostring(s.renk), s.boy, e and tostring(e) or x, e and "" or y, tostring(s.z))

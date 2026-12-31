@@ -1,6 +1,7 @@
 """vrp'nin istemci dosyalarını taklit MTA fonksiyonlarıyla yükler ve eXo pencerelerini resme çizer.
 pip install lupa pillow fonttools && python tests/arayuz/pencere_onizle.py [senaryo.lua cikti.png [genislek yukseklik]]
 Senaryo verilmezse yalnız yükleme denenir. Oyunun kendisini denemez: yazı ve kutular gerçeğe yakın, 3B sahne ve CEF yoktur."""
+import json
 import re
 import sys
 from functools import lru_cache
@@ -15,7 +16,21 @@ EN, BOY = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (1600, 
 lua = L.LuaRuntime(unpack_returned_tuples=True, encoding="utf-8")
 g = lua.globals()
 ekran = Image.new("RGBA", (EN, BOY), (96, 108, 112, 255))
-hedef, zaman, hatalar = [ekran], [0], []
+hedef, zaman, hatalar, kayitlar = [ekran], [0], [], []
+
+
+# ---- toJSON / fromJSON ve arayuz'e giden çağrıların kaydı (ekranlar.lua kullanır) ----
+def py(v):
+    if L.lua_type(v) == "table":
+        k = list(v.keys())
+        return [py(v[i]) for i in k] if k == list(range(1, len(k) + 1)) else {str(i): py(v[i]) for i in k}
+    return None if L.lua_type(v) in ("userdata", "function") else v
+
+
+def lu(v):
+    if isinstance(v, dict):
+        return lua.table_from({int(k) if k.isdigit() else k: lu(x) for k, x in v.items()})
+    return lua.table_from([lu(x) for x in v]) if isinstance(v, list) else v
 
 
 # ---- Yazı: MTA hücre yüksekliğini (usWinAscent + usWinDescent) boyut * 1.75 piksel yapar ----
@@ -179,6 +194,8 @@ g.PY = lua.table_from({
     "dxGetFontHeight": lambda o=1, f="default": tip(f)[1] * (o or 1),
     "guiGetScreenSize": lambda: (EN, BOY), "getTickCount": lambda: zaman[0],
     "fileExists": lambda y: (KOK / str(y).replace(":vrp/", "")).exists(), "hata": lambda s: hatalar.append(s),
+    "kayit": lambda ad, *a: kayitlar.append([ad, [py(x) for x in a]]),
+    "json": lambda v, *_: json.dumps([py(v)], ensure_ascii=False), "jsonoku": lambda s, *_: lu(json.loads(s)[0]) if s else False,
     "boyut": lambda d: VERI[d].resim.size if d in VERI and hasattr(VERI[d], "resim") else (0, 0),
 })
 lua.execute((Path(__file__).with_name("taklit_mta.lua")).read_text(encoding="utf8"))
@@ -198,13 +215,16 @@ kac = len(hatalar)
 
 if len(sys.argv) > 2:
     yukle(Path(sys.argv[1]).read_text(encoding="utf8"), sys.argv[1])
-    for _ in range(80):  # pencerelerin açılış hareketi bitsin
+    for _ in range(0 if kayitlar else 80):  # pencerelerin açılış hareketi bitsin
         zaman[0] += 50
         g.ZamanIlerle(zaman[0])
         tetik("onClientPreRender", 50)
     ekran.paste((96, 108, 112, 255), (0, 0, EN, BOY))
     tetik("onClientRender")
-    ekran.convert("RGB").save(sys.argv[2])
+    if kayitlar:
+        Path(sys.argv[2]).write_text(json.dumps(kayitlar, ensure_ascii=False), encoding="utf8")
+    else:
+        ekran.convert("RGB").save(sys.argv[2])
     for h in hatalar[kac:kac + 12]:
         print("  ", h.strip()[:900])
 sys.exit(1 if hatalar else 0)

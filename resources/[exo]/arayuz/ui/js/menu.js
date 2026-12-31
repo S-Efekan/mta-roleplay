@@ -26,6 +26,7 @@
     if (x.tur === 'tuslar') return '<div class="mic tsl">' + (d && d.tuslar || TUS).map(g => '<div><h3>' + e(g[0]) + '</h3>' + g[1].map(t => '<p><kbd>' + e(t[0]) + '</kbd><span>' + e(t[1]) + '</span></p>').join('') + '</div>').join('') + '</div>';
     if (!d) return '<div class="mic"><div class="bos">Yükleniyor…</div></div>';
     if (x.tur === 'genel') return '<div class="mic gnl"><div>' + (d.xp ? '<div class="kt">' + P.cubuk(d.xp.ad, d.xp.oran, d.xp.yazi) + '</div>' : '') + '<div>' + P.degerler(d.degerler || []) + '</div>' + (d.hatirlat && d.hatirlat.length ? '<div><h3>Yapılacaklar</h3>' + P.degerler(d.hatirlat) + '</div>' : '') + '</div><div class="mhrt"><img src="' + (A.haritaYolu || '../harita/genel.png') + '" alt="">' + isaretler(d.isaretler || []) + '</div></div>';
+    if (!M.L.genis()) return '<div class="mic dar">' + M.L.ciz() + '</div>'; // ayrıntısı olmayan liste tek sütun
     return '<div class="mic ikili" style="--s:78rem;--d:1fr">' + M.L.ciz() + '<div class="yn">' + M.L.yan() + '</div></div>';
   }
   A.ekran('menu', {

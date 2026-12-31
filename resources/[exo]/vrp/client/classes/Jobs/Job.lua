@@ -8,11 +8,12 @@
 Job = inherit(Singleton)
 
 function Job:constructor(skin, posX, posY, posZ, rotZ, blipPath, blipColor, headerImage, name, description, lexiconPage, tutorial)
+	name = (name:gsub("^Meslek: ", "")) -- "Job: " ön eki çeviride "Meslek: " olur
 	-- Create the customblip
 	self.m_Blip = Blip:new(blipPath, posX, posY,500)
 	self.m_Blip:setDisplayText(name, BLIP_CATEGORY.Job)
 	self.m_Blip:setOptionalColor(blipColor)
-	self.m_Name = (name:gsub("^Meslek: ", "")) -- "Job: " ön eki çeviride "Meslek: " olur
+	self.m_Name = name
 	self.m_HeaderImage = headerImage
 	self.m_Description = description
 	self.m_Tutorial = tutorial

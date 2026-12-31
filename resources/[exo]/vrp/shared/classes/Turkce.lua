@@ -50,3 +50,8 @@ if triggerServerEvent then -- istemci
 		return hamBoyut(TR[metin] or metin, ...)
 	end
 end
+
+-- Türkçe alfabeye göre sıralama: table.sort(liste, function(a, b) return turkceOnce(a.ad, b.ad) end)
+local SIRA = {["Ç"] = "c~", ["ç"] = "c~", ["Ğ"] = "g~", ["ğ"] = "g~", ["I"] = "h~", ["ı"] = "h~", ["İ"] = "i", ["Ö"] = "o~", ["ö"] = "o~", ["Ş"] = "s~", ["ş"] = "s~", ["Ü"] = "u~", ["ü"] = "u~"}
+local function anahtar(metin) return (tostring(metin):gsub("[%z\1-\127\194-\244][\128-\191]*", SIRA):lower()) end
+function turkceOnce(a, b) return anahtar(a) < anahtar(b) end

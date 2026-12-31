@@ -2,7 +2,8 @@
 -- Başka sistemler kendi sayfasını ekler:
 --   AnaMenu.sayfaEkle({ad = "yeralti", baslik = "Yeraltı", sira = 30,
 --     veri = function(ver) ver({satirlar = {...}, bos = "..."}) end,      satır biçimi arayuz/TASARIM.md içinde
---     eylem = function(is, veri) end})                                    veri: {id, sira, sekme, miktar}
+--     eylem = function(is, veri) end,                                     veri: {id, sira, sekme, miktar}
+--     gorunur = function() return true end})                              isteğe bağlı; false dönerse sekme görünmez
 -- Ekranı arayuz resource'u çizer. Araç ve mülk bilgisi sunucudan gelir (server/classes/Arayuz/AnaMenuVeri.lua).
 AnaMenu = {m_Sayfalar = {}, m_Acik = false}
 addRemoteEvents{"anamenu:cevap"}
@@ -55,7 +56,9 @@ end
 function AnaMenu.ac(sayfa)
 	if not Arayuz.bosMu() then return end
 	local sayfalar = {}
-	for i, s in ipairs(AnaMenu.m_Sayfalar) do sayfalar[i] = {ad = s.ad, baslik = s.baslik, tur = s.tur} end
+	for _, s in ipairs(AnaMenu.m_Sayfalar) do
+		if not s.gorunur or s.gorunur() then sayfalar[#sayfalar + 1] = {ad = s.ad, baslik = s.baslik, tur = s.tur} end
+	end
 	AnaMenu.m_Acik, AnaMenu.m_Sayfa = true, sayfa or "genel"
 	Arayuz.ac("menu", {
 		ad = Karakter.adi(localPlayer), yuz = getElementModel(localPlayer), unvan = unvan(),
@@ -166,7 +169,7 @@ AnaMenu.sayfaEkle({ad = "genel", baslik = "Genel", tur = "genel", sira = 1, veri
 		if localPlayer:getGroupId() ~= 0 then deger(localPlayer:getGroupType() == "Gang" and "Çete" or "Şirket", localPlayer:getGroupName()) end
 		local yildiz = localPlayer:getWanteds()
 		deger("Aranma", yildiz > 0 and yildiz .. " yıldız" or "Aranmıyorsun", yildiz > 0 and "kirmizi" or "")
-		deger("Araç", ("%d / %d"):format(#v.araclar, v.aracSiniri))
+		deger("Araç", ("%d / %d"):format(v.aracSayisi, v.aracSiniri))
 		deger("Oynadığın süre", sure(localPlayer:getPlayTime()))
 
 		for _, arac in ipairs(v.araclar) do
@@ -204,7 +207,7 @@ AnaMenu.sayfaEkle({ad = "araclar", baslik = "Araçlar", sira = 5, veri = functio
 				if dunyada and v.garaj > 0 then table.insert(eylemler, {k = "g", e = "Garaja çek", is = "garaj", tut = 600}) end
 				if dunyada then table.insert(eylemler, {k = "p", e = "Park yerine çek, 100 $", is = "park", tut = 600}) end
 			end
-			table.insert(satirlar, {id = arac.id, ad = arac.ad, alt = aracYeri(arac), sag = arac.benim and (arac.kilitli and "Kilitli" or "Açık") or "Anahtarı sende",
+			table.insert(satirlar, {id = arac.id, ad = arac.ad, alt = aracYeri(arac), sag = arac.can < 40 and "Hasarlı" or arac.benim and (arac.kilitli and "Kilitli" or "Açık") or "Anahtarı sende",
 				renk = arac.can < 40 and "kirmizi" or "",
 				ayrinti = {
 					metin = arac.sahip and ("Sahibi: " .. arac.sahip) or nil,
@@ -301,7 +304,7 @@ AnaMenu.sayfaEkle({ad = "meslek", baslik = "Meslek", sira = 15, veri = function(
 				}
 			}}
 	end
-	table.sort(isler, function(a, b) if a.xp ~= b.xp then return a.xp > b.xp end return a.ad < b.ad end)
+	table.sort(isler, function(a, b) if a.xp ~= b.xp then return a.xp > b.xp end return turkceOnce(a.ad, b.ad) end)
 	local puan = localPlayer:getPoints() or 0
 	for i, s in ipairs(SEVIYE) do
 		local seviye = s.al()
@@ -391,7 +394,7 @@ end, eylem = function(_, veri)
 end})
 
 -- ---- Tuşlar ----
-local TUS_ADI = {TAB = "Tab", ralt = "Sağ Alt", lalt = "Sol Alt", lctrl = "Sol Ctrl", rctrl = "Sağ Ctrl", rshift = "Sağ Shift", lshift = "Sol Shift", mouse1 = "Sol tık", mouse2 = "Sağ tık", space = "Boşluk"}
+local TUS_ADI = {tab = "Tab", ralt = "Sağ Alt", lalt = "Sol Alt", lctrl = "Sol Ctrl", rctrl = "Sağ Ctrl", rshift = "Sağ Shift", lshift = "Sol Shift", mouse1 = "Sol tık", mouse2 = "Sağ tık", space = "Boşluk"}
 local TUSLAR = {
 	{"Her yerde", {{"KeyToggleMainMenu", "Ana menü"}, {"KeyToggleInventory", "Envanter"}, {"KeyToggleWallet", "Cüzdan"}, {"KeyTogglePhone", "Telefon"}, {"KeyToggleCustomMap", "Harita"}, {"KeyToggleAnimationMenu", "Hareketler"}, {"KeyToggleScoreboard", "Oyuncular"}, {"KeyToggleCursor", "Fare imleci"}, {"KeyEntranceUse", "Kapıdan gir"}}},
 	{"Araçta", {{"KeyToggleVehicleEngine", "Motor"}, {"KeyToggleVehicleLight", "Far"}, {"KeyToggleSeatbelt", "Emniyet kemeri"}, {"KeyToggleVehicleBrake", "El freni"}, {"KeyIndicatorLeft", "Sol sinyal"}, {"KeyIndicatorRight", "Sağ sinyal"}, {"KeyIndicatorWarn", "Dörtlü"}, {"KeySpeedLimit", "Hız sınırı"}, {"KeyCruisingContro", "Hız sabitleyici"}}}

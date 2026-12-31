@@ -37,10 +37,11 @@
         { ad: 'Dükkânlar', satirlar: [b('d1', 'Silahçı', 'AmmuNation.png', '#ffffff', [[1368, -1280, 'Market'], [2400, -1982, 'Willowfield']]), b('d2', 'Kıyafetçi', 'Skinshop.png', '#d88bd0', [[2244, -1665, 'Ganton'], [499, -1360, 'Rodeo']]), b('d3', 'Pizzacı', 'Pizza.png', '#ff8a3c', [[2105, -1806, 'Idlewood']])] }] }; };
   O.cuzdan = () => ({ nakit: 12480, yakin: 'Nermin Duru', kartlar: O.kartlar });
   O.envanter = () => ({
+    yakin: 'Nermin Duru', doluluk: [['Yiyecek', 6, 15], ['Eşya', 9, 20]],
     goz: [
       { ad: 'Üstümde', tur: 'canta', sinir: 30, esya: [
-        { ad: 'Telefon', ik: 'telefon', kg: .2, adet: 1, not: 'U tuşuyla açılır.' }, { ad: 'Colt 45', ik: 'tabanca', kg: 1.1, adet: 1, kullan: 'Eline al', not: 'Ruhsatlı.' }, { ad: '9 mm mermi', ik: 'mermi', kg: .01, adet: 51, not: 'Colt 45 ve Tec-9 için.' },
-        { ad: 'Garaj anahtarı', ik: 'anahtar', kg: .1, adet: 2, not: 'Birine verirsen garaja girebilir.' }, { ad: 'Hamburger', ik: 'yemek', kg: .4, adet: 3, kullan: 'Ye', tuketilir: 1, not: 'Canını biraz artırır.' },
+        { ad: 'Telefon', ik: 'telefon', kg: .2, adet: 1, not: 'U tuşuyla açılır.' }, { ad: 'Colt 45', ik: 'tabanca', kg: 1.1, adet: 1, kullan: 'Eline al', ikinci: 'Bırak', saglam: .7, not: 'Ruhsatlı.' }, { ad: '9 mm mermi', ik: 'mermi', kg: .01, adet: 51, not: 'Colt 45 ve Tec-9 için.' },
+        { ad: 'Garaj anahtarı', ik: 'anahtar', kg: .1, adet: 2, not: 'Birine verirsen garaja girebilir.' }, { ad: 'Hamburger', ik: 'yemek', kg: .4, adet: 3, kullan: 'Ye', tuketilir: 1, verilir: 1, not: 'Canını biraz artırır.' },
         { ad: 'Su', ik: 'su', kg: .5, adet: 2, kullan: 'İç', tuketilir: 1, not: 'Koşu gücünü yeniler.' }, { ad: 'Sargı bezi', ik: 'sargi', kg: .1, adet: 4, kullan: 'Sar', tuketilir: 1, not: 'Kanamayı durdurur.' },
         { ad: 'Maymuncuk', ik: 'maymuncuk', kg: .1, adet: 2, not: 'Üstünde bulunursa suçtur.' }, { ad: 'Kolye', ik: 'mucevher', kg: .1, adet: 1, calinti: 18, not: 'Rehinciye satılır.' }] },
       { ad: 'Bagaj, 34 KA 187', tur: 'bagaj', sinir: 200, esya: [

@@ -39,12 +39,6 @@ function Countdown:destructor()
 end
 
 function Countdown:updateTime()
-	if localPlayer.m_PaydayShowing then
-		self:setVisible(false)
-	else
-		self:setVisible(true)
-	end
-
 	local elapsedSecs = math.floor((getTickCount() - self.m_StartTick)/1000)
 	local secsTotal = self.m_Seconds - elapsedSecs
 

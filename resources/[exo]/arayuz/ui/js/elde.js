@@ -15,7 +15,7 @@
 
   /* ==== TELEFON ==== ana ekranda uygulamalar; rakam yazınca numara çevrilir, yazışmada klavye doğrudan mesaja yazar.
      arama: { kim, yuz, hal: 'araniyor' | 'geliyor' | 'gorusme' | 'bitti', not } — Lua yollar, null bitirir */
-  const UYG = [['kisi', 'Rehber', 'rehber'], ['zarf', 'Mesajlar', 'mesaj'], ['deste', 'Banka', 'banka'], ['taksi', 'Taksi', 'taksi'], ['ilan', 'İlanlar', 'ilan'], ['cuval', 'Haller', 'hal'], ['haber', 'Haberler', 'haber'], ['arti', '112', 'acil'], ['ayar', 'Ayarlar', 'ayar']];
+  const UYG = [['kisi', 'Rehber', 'rehber'], ['zarf', 'Mesajlar', 'mesaj'], ['para', 'Banka', 'banka'], ['taksi', 'Taksi', 'taksi'], ['ilan', 'İlanlar', 'ilan'], ['hal', 'Haller', 'hal'], ['haber', 'Haberler', 'haber'], ['arti', '112', 'acil'], ['ayar', 'Ayarlar', 'ayar']];
   const T = { v: null, s: 'bos', sec: 0, no: '', yigin: [], acikMesaj: null, yazi: '', bilgi: null, kisi: null, bas: 0 };
   const git = (s, sc) => { T.yigin.push([T.s, T.sec]); T.s = s; T.sec = sc || 0; };
   const don = () => { const y = T.yigin.pop(); if (!y) return false; [T.s, T.sec] = y; return true; };

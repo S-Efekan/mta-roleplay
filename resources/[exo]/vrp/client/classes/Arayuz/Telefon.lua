@@ -18,7 +18,7 @@ local function rehber()
 	for _, k in pairs(fromJSON(core:get("ContactList", "Players", "[ [ ] ]")) or {}) do
 		if k[1] and tonumber(k[2]) then l[#l + 1] = {ad = tostring(k[1]), no = tonumber(k[2])} end
 	end
-	table.sort(l, function(a, b) return a.ad < b.ad end)
+	table.sort(l, function(a, b) return turkceOnce(a.ad, b.ad) end)
 	return l
 end
 

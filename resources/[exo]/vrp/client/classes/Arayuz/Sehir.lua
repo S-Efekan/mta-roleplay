@@ -45,12 +45,13 @@ local function gruplar()
 	for _, a in ipairs(sira) do g.satirlar[#g.satirlar + 1] = satir("İşaretli yer", is[a][1]:getSaveName(), is[a]) end
 	if #g.satirlar > 0 then l[1] = g end
 
-	for _, kat in ipairs(BLIP_CATEGORY_ORDER) do
+	for i = 1, #BLIP_CATEGORY_ORDER do
+		local kat = BLIP_CATEGORY_ORDER[i] -- "_" burada çeviri fonksiyonu, döngü değişkeni olamaz
 		g = {ad = _(kat), satirlar = {}}
 		for metin, blipler in pairs(Blip.DisplayTexts[kat] or {}) do
 			if blipler[1] then g.satirlar[#g.satirlar + 1] = satir(_(metin), blipler[1]:getSaveName(), blipler) end
 		end
-		table.sort(g.satirlar, function(a, b) return a.ad < b.ad end)
+		table.sort(g.satirlar, function(a, b) return turkceOnce(a.ad, b.ad) end)
 		if #g.satirlar > 0 then l[#l + 1] = g end
 	end
 	return l
