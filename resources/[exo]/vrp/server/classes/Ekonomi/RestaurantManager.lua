@@ -197,6 +197,7 @@ function RestaurantManager:close(restaurant, reason)
 	sql:queryExec("DELETE FROM ??_supply_orders WHERE ShopId = ?", sql:getPrefix(), shopId)
 	if Building:isInstantiated() then Building:getSingleton():removeAll("restaurant", shopId) end
 	self.m_Restaurants[shopId] = nil
+	RealEstate:getSingleton():removeListing("restaurant", shopId)
 	delete(restaurant)
 end
 
