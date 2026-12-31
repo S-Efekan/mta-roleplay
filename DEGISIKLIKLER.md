@@ -24,8 +24,6 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Giriş sinematiği (`GirisSinematigi`, sahneler `GirisSahneleri.lua`); eXo'nun boş `Intro` sahnesi silindi | İlk girişte şehri, yapılabilecekleri ve üç tarafı gösterir; `/tanitim` ile yeniden izlenir. İzlendi bilgisi `character.TutorialStage` kolonunda. eXo'nun tur sorusu artık sinematikten sonra gelir. Oyunda denenmedi |
 | Saatlik maaş, banka faizi, yeni oyuncu ve grup bonusu yok | Efekan: herkes çalıştığı kadar ve şansı kadar kazansın. `payDay` yalnız araç vergisi ve ev kirasını keser |
 | Kara para üçüncü bakiye (`vrp_player_economy`) | Bankaya yatmaz, üstte en çok 50.000 $; ölünce nakit gibi yarısı düşer (eXo %25 düşürüyordu) |
-| `arayuz` resource'u eklendi: bütün yeni ekranlar, gösterge, harita, minigame'ler | Efekan: basit, sade, modern arayüz. Kurallar ve kullanım `arayuz/TASARIM.md` içinde |
-| `arayuz-deneme` resource'u eklendi | Ekranları oyunun gerçek yerlerinde örnek veriyle gezdirir. Yalnız `mods/deathmatch/arayuz.conf` ile açılır, gerçek sunucuda başlamaz |
 | `EkMukta` yazı tipi yeni sürümü Mukta ile değişti (Google Fonts, OFL; dosya adı aynı) | Eski sürümde küçük `ı` harfi yoktu |
 | Polis, jandarma ve doktorluğa davetle değil sınavla girilir (`StateCareer`) | Başvuru belediyedeki memurda: 10 saat oyun, ehliyet, temiz sabıka; yazılı sınav, sürüş, beceri, akademi, 7 gün ve 15 görev stajyerlik. State ve Rescue daveti kapandı |
 | Birlikler Polis, İstihbarat, Jandarma, Sağlık; rütbeler Türkçe | `Name_Short` kodda karşılaştırıldığı için SAPD, FBI, SASF, Rescue kaldı |
@@ -37,6 +35,13 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Oyundan çıkınca kalan hapis süresi gerçek süreden yazılır | eXo bir saatten uzun oturumda yanlış hesaplıyordu |
 | `/112 metin` | Konumu polise ve sağlığa iletir; telefon `DevletOlay.acilCagri(player, metin, "polis"/"saglik"/nil)` çağırabilir |
 | Devlet ekranları ve minigame'ler (`client/classes/Devlet`) | `arayuz` çalışıyorsa onunla, yoksa eXo pencereleriyle açılır. Oyunda denenmedi |
+| Yeraltı katmanı (dimension 50000) | Çete bölgelerini ve savaşları legal oyuncular görmesin; onlara bu veri hiç gönderilmez |
+| eXo'nun Gangwar alanları yüklenmez, yerine `Turf` | Bölgeler yeraltında; sabit bölge geliri yok, haraç turu ve satış payı var |
+| Ev soygunu `HouseRobbery` | Gözetle, kilit aç, sessiz ara, çalıntı malcıya sat. Eski `GroupHouseRob` başlatılmaz |
+| Silah ve uyuşturucu kamyonu `ConvoyManager` | Birlik yerine çetelerin ve illegal sivillerin işi; eski sınıflar başlatılmaz |
+| Çeteye yalnız illegal taraf girer, ayrılan 7 gün bekler, kurucu en az 3 suç işi yapmış olur | Oyun dinamikleri tasarımı |
+| `arayuz` resource'u eklendi: bütün yeni ekranlar, gösterge, harita, minigame'ler | Efekan: basit, sade, modern arayüz. Kurallar ve kullanım `arayuz/TASARIM.md` içinde |
+| `arayuz-deneme` resource'u eklendi | Ekranları oyunun gerçek yerlerinde örnek veriyle gezdirir. Yalnız `mods/deathmatch/arayuz.conf` ile açılır, gerçek sunucuda başlamaz |
 
 ## Ortak ekonomi arayüzü
 
@@ -72,6 +77,25 @@ Sabitler `shared/constants/devlet.lua`, kod `server/classes/Devlet`.
 
 Bilet/rapor penceresi, yardım sözlüğü, sunucu kuralları, telefonun mesaj ve banka dökümü uygulamaları, birlik kayıtları, GPS sesleri ve bazı müzikler. Bunların yerine kendi çözümümüz gerekecek.
 
+## İllegal taraf arayüzü
+
+Sabitler `shared/constants/underworld.lua`, kod `server/classes/Underworld` ve `client/classes/Underworld`. Deneme: `tests/illegal_testi.lua` (`illegaltest`).
+
+| Çağrı | Ne yapar |
+| --- | --- |
+| `player:isIllegal()` / `player:isInUnderworld()` | Taraf ve yeraltında olma |
+| `Underworld:getSingleton():openRaid(oyuncular, dakika)`, `getGates()` | Polis baskını; haftanın kapıları `{x, y, z, name}` |
+| `FakeId.getActive(player)` | `{name, level, forgerId, expires}` ya da `nil` |
+| `FakeId.checkRoadside(player)` | Yol kontrolü; sahte fark edilirse `true`, kimlik yanar |
+| `FakeId.isForger(karakterId)` | Hiç kimlik basmış mı |
+| `GangManager:getSingleton():get(grup)` | Çetenin deposu, silah sandığı, üssü |
+| `Illegal.pay`, `Illegal.crime`, `Illegal.wanted`, `Illegal.alertPolice` | Suç ödemesi, suç sayacı, aranma, polis ihbarı |
+
+Komutlar: `/cete`, `/kimliksat isim fiyat`; yönetici için `/yeralti acik|kapali|oto` ve `/sandikdusur`.
+
+`Illegal.onUse(öncelik, işlev)` E tuşuna iş ekler, küçük sayı önce çalışır.
+
+
 ## Tarafların eXo'daki karşılığı
 
 | Taraf | eXo |
@@ -80,8 +104,3 @@ Bilet/rapor penceresi, yardım sözlüğü, sunucu kuralları, telefonun mesaj v
 | Legal sivil | Şirketler, `Firma` grupları, meslekler |
 | İllegal sivil | `Evil` tipi birlikler, `Gang` grupları |
 
-## Sırada
-
-- Arayüz Almanca ve kısmen İngilizce; Türkçe çeviri `vrp/files/translation` altına eklenecek.
-- Yeraltı katmanı: çete bölgeleri ve savaşları ayrı dimension'a taşınacak.
-- Çete şartlarından "en az 3 suç görevi" ve 14 günlük aday dönemi.

@@ -134,7 +134,7 @@ function Core:ready() --onClientResourceStart
 
 	ChessSession:new()
 
-	GroupRob:new()
+	UnderworldClient:new()
 	DrivingSchool:new()
 	ClientStatistics:new()
 	Nametag:new()
