@@ -11,6 +11,7 @@ local radarRange = 20
   -- implement by children
 
 function FactionState:constructor()
+	self.m_ArrestZones = {}
 	self:createArrestZone(1564.92, -1693.55, 5.89, 0, 5) -- PD garare
 	self:createArrestZone(218.470, 118.571, 999.016, 10)
 	self:createArrestZone(1578.50, -1682.24, 15.0)-- PD cells
@@ -100,13 +101,12 @@ function FactionState:constructor()
 	addCommandHandler("suspect",bind(self.Command_suspect, self))
 	addCommandHandler("su",bind(self.Command_suspect, self))
 	addCommandHandler("tie",bind(self.Command_tie, self))
-	addCommandHandler("bail",bind(self.Command_bail, self))
 	addCommandHandler("cuff",bind(self.Command_cuff, self))
 	addCommandHandler("uncuff",bind(self.Command_uncuff, self))
 	addCommandHandler("ticket",bind(self.Command_ticket, self))
 	addCommandHandler("stvo",bind(self.Command_stvo, self))
 
-	addEventHandler("factionStateArrestPlayer", root, bind(self.Event_JailPlayer, self))
+	addEventHandler("factionStateArrestPlayer", root, bind(self.Event_ArrestRequest, self))
 	addEventHandler("factionStateRearm", root, bind(self.Event_FactionRearm, self))
 	addEventHandler("factionStateToggleDuty", root, bind(self.Event_toggleDuty, self))
 	addEventHandler("factionStateStorageWeapons", root, bind(self.Event_storageWeapons, self))
@@ -242,19 +242,18 @@ function FactionState:putEvidenceInDepot(player, box)
 end
 
 function FactionState:Event_OnConfirmSelfArrest()
-	local bailcosts = 0
+	if not client or client:getWanteds() == 0 or client:isDead() then return end
+	local near = false
+	for _, marker in pairs(self.m_SelfBailMarker) do
+		if client:getInterior() == marker:getInterior() and getDistanceBetweenPoints3D(client:getPosition(), marker:getPosition()) < 10 then near = true end
+	end
+	if not near then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+
 	local wantedLevel = client:getWanteds()
-	local jailTime = wantedLevel * JAIL_TIME_PER_WANTED_BAIL
-	local factionBonus = JAIL_COSTS[wantedLevel]
-	bailcosts = BAIL_PRICES[wantedLevel]
-	client:setJailTime(jailTime)
-	client:setWanteds(0)
-	client:moveToJail(CUTSCENE)
-	self:uncuffPlayer(client)
-	client:clearCrimes()
-	bailcosts = BAIL_PRICES[wantedLevel]
-	client:setJailBail(bailcosts)
-	StatisticsLogger:getSingleton():addArrestLog(client, wantedLevel, jailTime, client, bailcosts)
+	local jailTime = Mahkeme.yargila(client, {teslim = true})
+	self:putIntoJail(client, jailTime, true)
+	client:sendInfo(("Teslim olduğun için hâkim cezanı indirdi: %d dakika. Cezaevi ekranı: /hapis"):format(jailTime))
+	StatisticsLogger:getSingleton():addArrestLog(client, wantedLevel, jailTime, client, 0)
 	self:sendMessage(client:getName().." teslim oldu!", 0, 0,200)
 end
 
@@ -714,6 +713,7 @@ end
 function FactionState:createArrestZone(x, y, z, int, dim)
 	local pickup = createPickup(x,y,z, 3, 2680)
 	local col = createColSphere(x,y,z, 4)
+	table.insert(self.m_ArrestZones, col)
 	if int then
 		pickup:setInterior(int)
 		col:setInterior(int)
@@ -1079,6 +1079,7 @@ function FactionState:Command_suspect(player,cmd,target,amount,...)
 							target.m_LastWantedsByReason = {}
 						end
 						target:giveWanteds(amount)
+						CriminalRecord.officerWanted(target, amount, reason)
 						outputChatBox(_("Verbrechen begangen: %s, %s Wanted/s, Gemeldet von: %s", target, reason,amount,player:getName()), target, 255, 255, 0 )
 						local msg = ("%s hat %s %d Wanted/s wegen %s gegeben!"):format(player:getName(),target:getName(),amount, reason)
 						player:getFaction():addLog(player, "Wanteds", target:getName().." adlı oyuncuya "..amount.." aranma verdi, sebep: "..reason)
@@ -1244,165 +1245,75 @@ function FactionState:onTiedExit(exitingPlayer, seat, jacked, door)
 	end
 end
 
-function FactionState:Event_JailPlayer(player, bail, CUTSCENE, police, force, pFactionBonus, offline, isoCell)
+-- Oyuncunun tutuklama isteği. Yetki, uzaklık ve tutuklama alanı burada denetlenir.
+function FactionState:Event_ArrestRequest(target)
+	if not client or not isElement(target) or getElementType(target) ~= "player" or target == client or not target:isLoggedIn() then return end
+	if not client:getFaction() or not client:getFaction():isStateFaction() then return end
+	if not client:isFactionDuty() then return client:sendError(_("Du bist nicht im Dienst!", client)) end
+	local inZone = false
+	for _, col in pairs(self.m_ArrestZones) do
+		if isElementWithinColShape(target, col) and target:getInterior() == col:getInterior() and target:getDimension() == col:getDimension()
+			and client:getInterior() == col:getInterior() and client:getDimension() == col:getDimension()
+			and getDistanceBetweenPoints3D(client:getPosition(), col:getPosition()) <= 10 then
+			inZone = true
+		end
+	end
+	if not inZone then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+	if target:getWanteds() == 0 then return client:sendError(_("Der Spieler wird nicht gesucht!", client)) end
+	self:Event_JailPlayer(target, false, true, client)
+end
+
+-- Yalnız sunucudan çağrılır. Cezayı NPC hâkim verir (Mahkeme.yargila); kefalet yok, nakit oyuncuda kalır.
+function FactionState:Event_JailPlayer(player, _bail, CUTSCENE, police, force, _bonus, offline, isoCell)
 	if player:getWanteds() == 0 then return end
-	local policeman = police or client
-	if not force then
-		if policeman:getFaction() and policeman:getFaction():isStateFaction() then
-			if policeman:isFactionDuty() then
-				if player:getWanteds() > 0 then
-					local bailcosts = 0
-					local wantedLevel = player:getWanteds()
-					local jailTime = wantedLevel * JAIL_TIME_PER_WANTED_ARREST
-					local factionBonus = JAIL_COSTS[wantedLevel]
+	local officer = police or player.m_WastedByOfficer
+	if officer and not isElement(officer) then officer = nil end
+	if not force and not officer then return end
 
-					if player:getFaction() and player:getFaction():isEvilFaction() then
-						factionBonus = JAIL_COSTS[wantedLevel]/2
-					end
-
-					if bail then
-						bailcosts = BAIL_PRICES[wantedLevel]
-						player:setJailBail(bailcosts)
-						jailTime = wantedLevel * JAIL_TIME_PER_WANTED_BAIL
-					end
-					if offline then
-						jailTime = wantedLevel * JAIL_TIME_PER_WANTED_OFFLINE
-					end
-
-
-					if policeman.vehicle and player.vehicle then
-						self:Command_tie(policeman, "tie", player:getName(), false, true)
-					end
-					local mon = player:getMoney()
-					if mon < factionBonus then
-						local bankM = player:getBankMoney()
-						local remainMoney = factionBonus - mon
-						player:transferMoney(self.m_BankAccountServer, mon, "Knaststrafe (Bar)", "Faction", "Arrest")
-						if remainMoney > bankM then
-							player:transferMoney(self.m_BankAccountServer, bankM, "Knaststrafe (Bank)", "Faction", "Arrest")
-						else
-							player:transferMoney(self.m_BankAccountServer, remainMoney, "Knaststrafe (Bank)", "Faction", "Arrest")
-						end
-					else
-						player:transferMoney(self.m_BankAccountServer, factionBonus, "Knaststrafe (Bar)", "Faction", "Arrest")
-					end
-
-					player:setJailTime(jailTime)
-					player:setWanteds(0)
-					player:moveToJail(CUTSCENE, isoCell)
-					self:uncuffPlayer(player)
-					player:clearCrimes()
-
-					local DrugItems = self.ms_IllegalItems
-					local inv = player:getInventory()
-					for index, item in pairs(DrugItems) do
-						if inv:getItemAmount(item) > 0 then
-							inv:removeAllItem(item)
-						end
-					end
-
-					-- Pay some money to faction, xp to the policeman
-					local splitmoney = (factionBonus / 2)
-					self.m_BankAccountServer:transferMoney(policeman:getFaction(), splitmoney, "Arrest", "Faction", "Arrest")
-					self:payArrestBonus(policeman, splitmoney)
-					policeman:givePoints(wantedLevel)
-					PlayerManager:getSingleton():sendShortMessage(_("%s wurde soeben von %s für %d Minuten eingesperrt! Strafe: %d$", player, player:getName(), policeman:getName(), jailTime, factionBonus), "Staat")
-					StatisticsLogger:getSingleton():addArrestLog(player, wantedLevel, jailTime, policeman, bailcosts)
-					policeman:getFaction():addLog(policeman, "Knast", player:getName().." adlı oyuncuyu "..jailTime.." dk. hapse attı!")
-					-- Give Achievements
-					if wantedLevel > 4 then
-						policeman:giveAchievement(48)
-					else
-						policeman:giveAchievement(47)
-					end
-
-					setTimer(function (player) -- (delayed)
-						if isElement(player) then player:giveAchievement(31) end
-					end, 14000, 1, player)
-
-				else
-					policeman:sendError(_("Der Spieler wird nicht gesucht!", player))
-				end
-			else
-				policeman:sendError(_("Du bist nicht im Dienst!", player))
-			end
-		end
-	else
-		local bailcosts = 0
-		local wantedLevel = player:getWanteds()
-		local jailTime = wantedLevel * JAIL_TIME_PER_WANTED_KILL
-		local factionBonus = JAIL_COSTS[wantedLevel]
-		if player:getFaction() and player:getFaction():isEvilFaction() then
-			factionBonus = JAIL_COSTS[wantedLevel]/2
-		end
-		if bail then
-			bailcosts = BAIL_PRICES[wantedLevel]
-			player:setJailBail(bailcosts)
-			jailTime = wantedLevel * JAIL_TIME_PER_WANTED_BAIL
-		end
-		if policeman then
-			if policeman.vehicle and player.vehicle then
-				self:Command_tie(policeman, "tie", player:getName(), false, true)
-			end
-		end
-		local mon = player:getMoney()
-		if mon < factionBonus then
-			local bankM = player:getBankMoney()
-			local remainMoney = factionBonus - mon
-			if mon > 0 then
-				player:transferMoney(self.m_BankAccountServer, mon, "Knast Strafe (Bar)", "Faction", "Arrest")
-			end
-			if remainMoney > bankM then
-				player:transferBankMoney(self.m_BankAccountServer, bankM, "Knast Strafe (Bank)", "Faction", "Arrest")
-			else
-				player:transferBankMoney(self.m_BankAccountServer, remainMoney, "Knast Strafe (Bank)", "Faction", "Arrest")
-			end
-		elseif factionBonus > 0 then
-			player:transferMoney(self.m_BankAccountServer, factionBonus, "Knast Strafe (Bar)", "Faction", "Arrest")
-		end
-		
-		local DrugItems = self.ms_IllegalItems
-		local inv = player:getInventory()
-		for index, item in pairs(DrugItems) do
-			if inv:getItemAmount(item) > 0 then
-				inv:removeAllItem(item)
-			end
-		end
-
-		player:setJailTime(jailTime)
-		player:setWanteds(0)
-		player:moveToJail(CUTSCENE, isoCell)
-		self:uncuffPlayer(player)
-		player:clearCrimes()
-		setTimer(function (player) -- (delayed)
-			if isElement(player) then player:giveAchievement(31) end
-		end, 14000, 1, player)
-		player.m_DeathInJail = nil
+	local wantedLevel = player:getWanteds()
+	if officer and officer.vehicle and player.vehicle then
+		self:Command_tie(officer, "tie", player:getName(), false, true)
 	end
+	-- Vurularak yakalanmada prim PlayerManager:playerWasted içinde ödendi
+	if officer and not force then
+		Hapis.yakalamaPrimi(officer, player)
+		officer:giveAchievement(wantedLevel > 4 and 48 or 47)
+	end
+
+	local jailTime, crimes = Mahkeme.yargila(player, {polis = officer, kacti = offline})
+	self:putIntoJail(player, jailTime, CUTSCENE, isoCell)
+	player.m_DeathInJail = nil
+	player.m_WastedByOfficer = nil
+
+	if officer then
+		-- Birlik kasasına eski payı devlet öder, tutukludan para alınmaz
+		self.m_BankAccountServer:transferMoney(officer:getFaction(), JAIL_COSTS[wantedLevel] / 2, "Arrest", "Faction", "Arrest")
+		officer:givePoints(wantedLevel)
+		StatisticsLogger:getSingleton():addArrestLog(player, wantedLevel, jailTime, officer, 0)
+		officer:getFaction():addLog(officer, "Knast", player:getName().." adlı oyuncuyu "..jailTime.." dk. hapse attı!")
+		PlayerManager:getSingleton():sendShortMessage(("%s, %s tarafından yakalandı. Hâkim %d dakika verdi."):format(player:getName(), officer:getName(), jailTime), "Mahkeme")
+	end
+	player:sendInfo(("Hâkim %d dakika hapis verdi. Suç: %s\nCezaevi ekranı: /hapis"):format(jailTime, table.concat(crimes, ", ")))
 end
 
-function FactionState:payArrestBonus(player, bonus)
-	self.m_BankAccountServer:transferMoney({player, true}, bonus, "Inhaftierungsprämie", "Faction", "Arrest Bonus")
-end
-
-function FactionState:Command_bail(player)
-	if player.m_JailTimer then
-		if player.m_Bail and player.m_JailTime then
-			if player.m_Bail > 0 then
-				local money = player:getBankMoney()
-				if money >= player.m_Bail then
-
-					player:transferBankMoney({FactionManager:getSingleton():getFromId(1), nil, true}, player.m_Bail, "Kaution", "Faction", "Bail")
-
-					player:sendInfo(_("Sie haben sich mit der Kaution von %s$ freigekauft!", player, player.m_Bail))
-					player.m_Bail = 0
-					self:freePlayer(player)
-				else
-					player:sendError(_("Sie haben nicht genügend Geld!", player))
-				end
-			end
+function FactionState:putIntoJail(player, jailTime, CUTSCENE, isoCell)
+	if player.seizeBlackMoney then player:seizeBlackMoney("Tutuklama") end
+	local inv = player:getInventory()
+	for index, item in pairs(self.ms_IllegalItems) do
+		if inv:getItemAmount(item) > 0 then
+			inv:removeAllItem(item)
 		end
 	end
+	player.m_Firari = nil
+	player.m_SahteYakalandi = nil
+	player:setJailTime(jailTime)
+	player:setWanteds(0)
+	player:moveToJail(CUTSCENE, isoCell)
+	self:uncuffPlayer(player)
+	player:clearCrimes()
+	setTimer(function (player) -- (delayed)
+		if isElement(player) then player:giveAchievement(31) end
+	end, 14000, 1, player)
 end
 
 function FactionState:Event_onPlayerExitVehicle(vehicle, seat)
@@ -1499,8 +1410,10 @@ end
 
 function FactionState:freePlayer(player, prisonBreak)
 	if prisonBreak then
+		Hapis.firar(player)
 		player:sendShortMessage("Du bist aus dem Gefängnis ausgebrochen!")
-		self:sendShortMessage(player:getName().." hapishaneden kaçtı!")
+		self:sendShortMessage(player:getName().." ist aus dem Gefängnis ausgebrochen!")
+		player:setWanteds(math.max(4, player:getWanteds()))
 	else
 
 		player:setInterior(10)
@@ -1512,8 +1425,8 @@ function FactionState:freePlayer(player, prisonBreak)
 	player:setData("inJail",false, true)
 	player:toggleControl("fire", true)
 	player:toggleControl("jump", true)
-	player:toggleControl("aim_weapon ", true)
-	player:toggleControl("enter_exit ", true)
+	player:toggleControl("aim_weapon", true)
+	player:toggleControl("enter_exit", true)
 	if isTimer(player.m_JailTimer) then
 		killTimer( player.m_JailTimer )
 	end
@@ -1710,10 +1623,15 @@ function FactionState:checkLogout(player)
 end
 
 function FactionState:Event_giveWanteds(target, amount, reason)
+	amount = tonumber(amount)
+	if not isElement(target) or getElementType(target) ~= "player" or not target:isLoggedIn() then return end
+	if not amount or amount ~= math.floor(amount) or amount < 1 or amount > MAX_WANTED_LEVEL then return end
+	if type(reason) ~= "string" or #reason < 3 or #reason > 60 then return end
 	local faction = client:getFaction()
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
 			target:giveWanteds(amount)
+			CriminalRecord.officerWanted(target, amount, reason)
 			outputChatBox(_("Verbrechen begangen: %s, %s Wanted/s, Gemeldet von: %s", client, reason, amount, client:getName()), target, 255, 255, 0 )
 			local msg = ("%s hat %s %d Wanted/s wegen %s gegeben!"):format(client:getName(), target:getName(), amount, reason)
 			faction:addLog(client, "Wanteds", target:getName().." adlı oyuncuya "..amount.." aranma verdi! Sebep: "..reason)
@@ -1727,7 +1645,9 @@ function FactionState:Event_clearWanteds(target)
 	local faction = client:getFaction()
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
+			if target == client then return end
 			target:takeWanteds(MAX_WANTED_LEVEL)
+			CriminalRecord.reset(target)
 			outputChatBox(_("Dir wurden alle Wanteds von %s erlassen", target, client:getName()), target, 255, 255, 0 )
 			local msg = ("%s hat %s alle Wanteds erlassen!"):format(client:getName(), target:getName())
 			faction:addLog(client, "Wanteds", target:getName().." adlı oyuncunun tüm aranmasını sildi!")
@@ -1831,7 +1751,23 @@ function FactionState:Event_showLicenses(target)
 end
 
 function FactionState:Event_acceptShowLicense(player, target)
-	player:triggerEvent("showIDCard", target)
+	-- Sahte kimlik yol kontrolünde ya fark edilir ya da sahte adı gösterir
+	local fake = FakeId and FakeId.getActive and FakeId.getActive(target)
+	if fake then
+		if FakeId.checkRoadside(target) then
+			player:sendWarning(("%s sahte kimlik gösterdi."):format(target:getName()))
+			target:sendError("Kimliğinin sahte olduğu anlaşıldı.")
+			if not target.m_SahteYakalandi then
+				target.m_SahteYakalandi = true
+				target:giveWanteds(2)
+				target:addCrimeReason("Sahte kimlik")
+			end
+		else
+			player:sendInfo(("Kimlik: %s, ehliyeti geçerli."):format(fake.name))
+		end
+	else
+		player:triggerEvent("showIDCard", target)
+	end
 	target:meChat(true, _("nickt.", target))
 	player:meChat(true, _("sieht sich den Führerschein von %s an.", player, target:getName()))
 end

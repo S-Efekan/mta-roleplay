@@ -81,11 +81,8 @@ function Jail:onKeypadClick(button, state, player)
 	if button == "left" and state == "down" then
 		if source.Id and isElement(self.m_Gates[source.Id]) then
 			if
-				player:getFaction()
-				and (
-					player:getFaction():isStateFaction() and player:isFactionDuty()
-					or PrisonBreakManager:getSingleton():getCurrent() and player:getInventory():getItemAmount("Keycard") > 0
-				)
+				(player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty())
+				or self:isPowerOff() and player:getInventory():getItemAmount("Keycard") > 0
 			then
 				self:moveGate(self.m_Gates[source.Id])
 			else
@@ -116,6 +113,19 @@ function Jail:moveGate(gate, forceClose)
 	end
 end
 
+-- Kart ancak mahkûmlar elektriği kesince çalışır
+function Jail:isPowerOff()
+	local prisonBreak = PrisonBreakManager:getSingleton():getCurrent()
+	return prisonBreak and prisonBreak.m_PowerOff
+end
+
+-- Hücre kapıları: 5-14 (1-4 dış ve koridor kapıları, 15 bölüm kapısı)
+function Jail:openCells()
+	for id = 5, 14 do
+		if self.m_Gates[id] and self.m_Gates[id].closed then self:moveGate(self.m_Gates[id]) end
+	end
+end
+
 function Jail:closeGates()
 	for k, gate in pairs(self.m_Gates) do
 		if not gate.closed then
@@ -138,7 +148,7 @@ function Jail:setPrisonBreak(state)
 	for index, player in pairs(self:getJailedPlayers()) do
 		player:toggleControl("fire", state)
 		player:toggleControl("jump", state)
-		player:toggleControl("aim_weapon ", state)
+		player:toggleControl("aim_weapon", state)
 		player:triggerEvent("setPrisonBreak", state)
 		if state then
 			if player:getFaction() and player:getFaction():isEvilFaction() then

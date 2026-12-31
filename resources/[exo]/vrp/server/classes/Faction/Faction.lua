@@ -343,6 +343,8 @@ function Faction:addPlayer(playerId, rank)
 	end
 	sql:queryExec("UPDATE ??_character SET FactionId = ?, FactionRank = ?, FactionLoanEnabled = 1, FactionWeaponEnabled = 1, FactionPermissions = ?, FactionWeaponPermissions = ?, FactionActionPermissions = ?, FactionTraining = 0 WHERE Id = ?", sql:getPrefix(), self.m_Id, rank, toJSON({}), toJSON({}), toJSON({}), playerId)
 
+	StateCareer.onJoin(self, playerId, rank)
+
 	Async.create(
 		function(self)
 			self:getActivity(true)
@@ -389,6 +391,7 @@ function Faction:removePlayer(playerId)
 		PermissionsManager:getSingleton():syncPermissions(player, "faction", true)
 	end
 	sql:queryExec("UPDATE ??_character SET FactionId = 0, FactionRank = 0, FactionLoanEnabled = 0, FactionWeaponEnabled = 0, FactionPermissions = ?, FactionWeaponPermissions = ?, FactionActionPermissions = ?, FactionTraining = 0 WHERE Id = ?", sql:getPrefix(), toJSON({}), toJSON({}), toJSON({}), playerId)
+	StateCareer.onLeave(self, playerId)
 end
 
 function Faction:invitePlayer(player)

@@ -22,6 +22,7 @@
 	<script src="shared/constants/roulette.lua" type="shared"/>
 	<script src="shared/constants/vehicle.lua" type="shared"/>
 	<script src="shared/constants/vehicleELS.lua" type="shared"/>
+	<script src="shared/constants/devlet.lua" type="shared"/>
 	<script src="shared/constants/injury.lua" type="shared"/>
 	<script src="shared/constants/company.lua" type="shared"/>
 	<script src="shared/constants/permissions.lua" type="shared"/>
@@ -1532,6 +1533,27 @@
 	<file src="files/images/Events/BattleRoyaleBorder.png" />
 	<!-- Events End -->
 
+
+	<!-- Devlet: polis, jandarma, sağlık, hapis -->
+	<script src="server/constants/devletNoktalar.lua" type="server"/>
+	<script src="server/migrations/Migration_20261231_1300_devlet.lua" type="server"/>
+	<script src="server/migrations/Migration_20261231_1301_devlet_adlari.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletEkran.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletMinigame.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletKazanc.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletSorular.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletRota.lua" type="server"/>
+	<script src="server/classes/Devlet/StateCareer.lua" type="server"/>
+	<script src="server/classes/Devlet/CriminalRecord.lua" type="server"/>
+	<script src="server/classes/Devlet/Hapis.lua" type="server"/>
+	<script src="server/classes/Devlet/Informant.lua" type="server"/>
+	<script src="server/classes/Devlet/PoliceComputer.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletGorev.lua" type="server"/>
+	<script src="server/classes/Devlet/DevletOlay.lua" type="server"/>
+	<script src="client/classes/Devlet/DevletEkran.lua" type="client"/>
+	<script src="client/classes/Devlet/DevletMinigame.lua" type="client"/>
+	<script src="client/classes/Devlet/DevletRota.lua" type="client"/>
+	<!-- /Devlet -->
 
 	<script src="client/Main.lua" type="client"/>
 

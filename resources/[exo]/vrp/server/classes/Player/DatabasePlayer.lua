@@ -938,6 +938,12 @@ function DatabasePlayer:hasCorrectLicense(vehicle)
 end
 
 function DatabasePlayer:setJailNewTime()
+	-- İçerideyken gerçek kalan süre yazılır (eXo bir saatten uzun oturumda yanlış hesaplıyordu)
+	if isTimer(self.m_JailTimer) then
+		self.m_JailTime = math.max(1, math.ceil(getTimerDetails(self.m_JailTimer) / 60000))
+		killTimer(self.m_JailTimer)
+		return
+	end
 	if self.m_JailStart then
 		local now = getRealTime().timestamp
 		if self.m_JailStart < now then

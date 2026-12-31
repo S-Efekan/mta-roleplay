@@ -27,7 +27,14 @@ addEventHandler("playerJailed", root,
 
 function Jail.startCountdown(jailTime)
 	InfoBox:new(_("Du wurdest für %d Minuten ins Gefängnis gesperrt!", jailTime))
-	local countdown = Countdown:new(jailTime*60, "Frei in:")
+	if Countdown.Map["Frei in:"] then
+		delete(Countdown.Map["Frei in:"])
+	end
+	Jail.showCountdown(jailTime*60)
+end
+
+function Jail.showCountdown(seconds)
+	local countdown = Countdown:new(seconds, "Frei in:")
 	countdown:addTickEvent(function()
 		if isPrisonBreak == false then	
 			toggleControl("fire", false)
@@ -39,6 +46,17 @@ function Jail.startCountdown(jailTime)
 		end
 	end)
 end
+
+-- Kalan süre avukat, iş ya da ek cezayla değişince sayaç yenilenir
+addEvent("playerJailTimeChanged", true)
+addEventHandler("playerJailTimeChanged", root,
+	function(seconds)
+		if Countdown.Map["Frei in:"] then
+			delete(Countdown.Map["Frei in:"])
+		end
+		Jail.showCountdown(seconds)
+	end
+)
 
 addEvent("playerLeftJail", true)
 addEventHandler("playerLeftJail", root,

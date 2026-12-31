@@ -16,6 +16,7 @@ function BombArea:constructor(position, placeCallback, explodeCallback, timeout)
     self.m_ExplodeCallback = explodeCallback
     self.m_Timeout = timeout
     self.m_BombObject = false
+    self.m_PermissionCallback = false -- fn(player); verilirse "yalnız kötü birlikler" kuralının yerine geçer
 
     BombArea.Map[self.m_Id] = self
 end
@@ -45,7 +46,9 @@ function BombArea:fire(player)
         return
     end
 
-    if not player:getFaction():isEvilFaction() then
+    local allowed = player:getFaction() and player:getFaction():isEvilFaction()
+    if self.m_PermissionCallback then allowed = self.m_PermissionCallback(player) end
+    if not allowed then
 		player:sendError(_("Nur Spieler in bösen Fraktionen können Bomben legen!", player))
 		return
 	end

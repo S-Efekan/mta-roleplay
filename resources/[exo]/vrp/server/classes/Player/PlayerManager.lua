@@ -471,23 +471,11 @@ function PlayerManager:playerWasted(killer, killerWeapon, bodypart)
 				if killer:isFactionDuty() then
 					local wantedLevel = client:getWanteds()
 					if wantedLevel > 0 then
-						local jailTime = wantedLevel * JAIL_TIME_PER_WANTED_KILL
-						local factionBonus = JAIL_COSTS[wantedLevel]
 						killer:giveAchievement(64)
 						client:sendInfo(_("Du wurdest außer Gefecht gesetzt!", client))
 						client.m_DeathInJail = true
-						-- Pay some money to faction, xp to the policeman
-						local factionBonus = JAIL_COSTS[wantedLevel]
-						if client:getFaction() and client:getFaction():isEvilFaction() then
-							factionBonus = JAIL_COSTS[wantedLevel]/2
-						end
-						local splitmoney = (factionBonus / 2)
-						FactionState:getSingleton().m_BankAccountServer:transferMoney(killer:getFaction(), splitmoney, "Arrest", "Faction", "ArrestKill")
-						FactionState:getSingleton():payArrestBonus(killer, splitmoney)
-						killer:givePoints(wantedLevel)
-						PlayerManager:getSingleton():sendShortMessage(_("%s wurde soeben von %s für %d Minuten eingesperrt! Strafe: %d$", client, client:getName(), killer:getName(), jailTime, factionBonus), "Staat")
-						StatisticsLogger:getSingleton():addArrestLog(client, wantedLevel, jailTime, killer, 0)
-						killer:getFaction():addLog(killer, "Knast", client:getName().." adlı oyuncuyu "..jailTime.." dk. hapse attı!")
+						client.m_WastedByOfficer = killer
+						Hapis.yakalamaPrimi(killer, client)
 						outputChatBox(_("Du hast den Spieler %s außer Gefecht gesetzt und er wird ins Gefängnis transportiert!", killer, getPlayerName(client)),killer,0,0,190)
 						-- Give Achievements
 						if wantedLevel > 4 then
@@ -1061,6 +1049,8 @@ end
 
 function PlayerManager:Event_playerTryToBreakoutJail()
 	if not client:getData("inAdminPrison") then
+		if not client:getData("inJail") then return end
+		if getDistanceBetweenPoints3D(client:getPosition(), 2593.8, -1421.4, 1040.4) < 90 then return end
 		if PrisonBreakManager:getSingleton():getCurrent() then
 			FactionState:getSingleton():freePlayer(client, true)
 		else

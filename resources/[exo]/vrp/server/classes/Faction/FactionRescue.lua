@@ -354,7 +354,7 @@ function FactionRescue:removeStretcher(player, vehicle)
 					end
 					player:sendShortMessage(_("Du hast den Bürger erfolgreich wiederbelebt!", player))
 					self.m_BankAccountServer:transferMoney(self.m_Faction, 100, "Rescue Team Wiederbelebung", "Faction", "Revive")
-					self.m_BankAccountServer:transferMoney(player, 50, "Rescue Team Wiederbelebung", "Faction", "Revive")
+					DevletKazanc.ode(player, "tedavi")
 					self.m_Faction:addLog(player, "Wiederbel.", "hat einen Bürger wiederbelebt!")
 				elseif isElement(deadPlayer) then
 					if deadPlayer:isDead() then
@@ -366,7 +366,7 @@ function FactionRescue:removeStretcher(player, vehicle)
 						deadPlayer:respawn(pos)
 						deadPlayer:fadeCamera(true, 1)
 						self.m_BankAccountServer:transferMoney(self.m_Faction, 100, "Rescue Team Wiederbelebung", "Faction", "Revive")
-						self.m_BankAccountServer:transferMoney(player, 50, "Rescue Team Wiederbelebung", "Faction", "Revive")
+						DevletKazanc.ode(player, "canlandirma", {hedefId = deadPlayer:getId()})
 						self.m_Faction:addLog(player, "Wiederbel.", ("hat %s wiederbelebt!"):format(deadPlayer.name))
 						if deadPlayer:giveReviveWeapons() then
 							deadPlayer:sendSuccess(_("Du hast deine Waffen während des Verblutens gesichert!", deadPlayer))
@@ -658,6 +658,8 @@ function FactionRescue:Event_healPlayer(medic, target)
 				StatisticsLogger:getSingleton():addHealLog(client, 100, "Rescue Team "..medic.name)
 				client:checkLastDamaged()
 				target:transferMoney(self.m_Faction, costs, "Rescue Team Heilung", "Faction", "Healing")
+				-- Çizik için prim yok; aynı kişi günde bir kez
+				if costs >= 30 and medic ~= target then DevletKazanc.ode(medic, "tedavi", {hedefId = target:getId()}) end
 
 				self.m_Faction:addLog(medic, "Heilung", ("hat %s geheilt!"):format(target.name))
 			else
