@@ -43,6 +43,7 @@ function GUICombobox:constructor(posX, posY, width, height, displayText, parent)
 
 	self.m_List = GUIGridList:new(self.m_PosX, self.m_PosY, width, 200, self:getParent())
 	self.m_List:setColumnBackgroundColor(Color.Clear)
+	self.m_List:setColor(Color.changeAlpha(Color.Ic, 255)) -- altındaki satırların üstünde açılır
 	self.m_List.onSelectItem = function(item)
 		self:internalShowItems(false)
 

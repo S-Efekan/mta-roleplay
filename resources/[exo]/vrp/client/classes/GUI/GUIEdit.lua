@@ -9,14 +9,14 @@ GUIEdit = inherit(GUIElement)
 inherit(GUIFontContainer, GUIEdit)
 inherit(GUIColorable, GUIEdit)
 
-local GUI_EDITBOX_BORDER_MARGIN = 6
+local GUI_EDITBOX_BORDER_MARGIN = 9
 
 function GUIEdit:constructor(posX, posY, width, height, parent)
 	checkArgs("GUIEdit:constructor", "number", "number", "number", "number")
 
 	GUIElement.constructor(self, posX, posY, width, height, parent)
 	GUIFontContainer.constructor(self, "", 1, VRPFont(height*.9))
-	GUIColorable.constructor(self, Color.DarkBlue)
+	GUIColorable.constructor(self, Color.Yazi)
 
 	self.m_OnCursorMove = bind(GUIEdit.onCursorMove, self)
 	self.m_MaxLength = math.huge
@@ -32,11 +32,12 @@ function GUIEdit:drawThis()
 
 	local white = tocolor(255, 255, 255, self:getAlpha())
 	if self.m_Icon then
-		dxDrawRectangle(self.m_AbsoluteX - 30, self.m_AbsoluteY, 30, self.m_Height, white)
-		dxDrawText(self.m_Icon, self.m_AbsoluteX - 30, self.m_AbsoluteY, self.m_AbsoluteX, self.m_AbsoluteY + self.m_Height, self:getColor(), self:getFontSize(), getVRPFont(self.m_IconFont), "center", "center")
+		dxKutu(self.m_AbsoluteX - 30, self.m_AbsoluteY, 30, self.m_Height, Color.changeAlpha(Color.Satir, self:getAlpha()), 5, "sol")
+		dxDrawText(self.m_Icon, self.m_AbsoluteX - 30, self.m_AbsoluteY, self.m_AbsoluteX, self.m_AbsoluteY + self.m_Height, Color.changeAlpha(Color.Soluk, self:getAlpha()), self:getFontSize(), getVRPFont(self.m_IconFont), "center", "center")
 	end
 
-	dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, white)
+	dxKutu(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, Color.changeAlpha(Color.Satir, self:getAlpha()), 5, self.m_Icon and "sag" or nil)
+	local bos = #self.m_Text == 0 and Color.changeAlpha(Color.Soluk, self:getAlpha()) -- boşken görünen açıklama soluk
 
 	local text = self:getDrawnText()
 	local aliginX = "left"
@@ -49,22 +50,22 @@ function GUIEdit:drawThis()
 	if self.m_MarkedAll then
 		local textWidth = dxGetTextWidth(text, self:getFontSize(), self:getFont())
 		if textWidth > self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN then textWidth = self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN end
-		dxDrawRectangle(self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + 6, textWidth, self.m_Height - 12, tocolor(0, 170, self:getAlpha()))
+		dxDrawRectangle(self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + 6, textWidth, self.m_Height - 12, Color.changeAlpha(Color.Mavi, self:getAlpha()))
 	end
 
 	if self.m_Selection then
-		dxDrawText(text, self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY, self.m_AbsoluteX+self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + self.m_Height, (self.m_MarkedAll) and white or self:getColor(), self:getFontSize(), self:getFont(), aliginX, "center", true, false, false, false)
-		dxDrawRectangle(self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN + self.m_SelectionOffset, self.m_AbsoluteY + 6, self.m_SelectionWidth, self.m_Height - 12, tocolor(0, 170, self:getAlpha()))
+		dxDrawText(text, self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY, self.m_AbsoluteX+self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + self.m_Height, self.m_MarkedAll and white or bos or self:getColor(), self:getFontSize(), self:getFont(), aliginX, "center", true, false, false, false)
+		dxDrawRectangle(self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN + self.m_SelectionOffset, self.m_AbsoluteY + 6, self.m_SelectionWidth, self.m_Height - 12, Color.changeAlpha(Color.Mavi, self:getAlpha()))
 
 		local textWidth = dxGetTextWidth(self.m_SelectedFirst, self:getFontSize(), self:getFont())
 		dxDrawText(self.m_SelectedText, self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN + textWidth, self.m_AbsoluteY, self.m_AbsoluteX+self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + self.m_Height, white, self:getFontSize(), self:getFont(), aliginX, "center", true, false, false, false)
 	else
-		dxDrawText(text, self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY, self.m_AbsoluteX+self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + self.m_Height, (self.m_MarkedAll) and white or self:getColor(), self:getFontSize(), self:getFont(), aliginX, "center", true, false, false, false)
+		dxDrawText(text, self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY, self.m_AbsoluteX+self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN, self.m_AbsoluteY + self.m_Height, self.m_MarkedAll and white or bos or self:getColor(), self:getFontSize(), self:getFont(), aliginX, "center", true, false, false, false)
 	end
 
 	if self.m_DrawCursor and not self.m_MarkedAll then
 		if dxGetTextWidth(textBeforeCursor, self:getFontSize(), self:getFont()) < self.m_Width - 2*GUI_EDITBOX_BORDER_MARGIN then
-			dxDrawRectangle(self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN + dxGetTextWidth(textBeforeCursor, self:getFontSize(), self:getFont()), self.m_AbsoluteY + 6, 2, self.m_Height - 12, Color.Black)
+			dxDrawRectangle(self.m_AbsoluteX + GUI_EDITBOX_BORDER_MARGIN + dxGetTextWidth(textBeforeCursor, self:getFontSize(), self:getFont()), self.m_AbsoluteY + 6, 2, self.m_Height - 12, Color.Yazi)
 		end
 	end
 
@@ -287,7 +288,7 @@ end
 
 function GUIEdit:setIcon(icon)
 	self.m_Icon = icon
-	self.m_IconFont = FontAwesome(self.m_Height*.9)
+	self.m_IconFont = FontAwesome(self.m_Height*.6)
 
 	local posX, posY = self:getPosition()
 	local width, height = self:getSize()

@@ -38,9 +38,9 @@ function ShortMessage:constructor(text, title, tcolor, timeout, callback, timeou
 
 	-- Font and height calc
 	GUIFontContainer.constructor(self, text, 1, VRPFont(24))
-	local h = textHeight(self.m_Text, w - 8, self:getFont(), self:getFontSize())
+	local h = textHeight(self.m_Text, w - 30, self:getFont(), self:getFontSize())
 	if hasTitleBar then
-		self.m_TitleHeight = textHeight(self.m_Title, w - 8, self:getFont(), self:getFontSize())
+		self.m_TitleHeight = textHeight(self.m_Title, w - 30, self:getFont(), self:getFontSize())
 		h = h + self.m_TitleHeight
 	end
 	if true then -- option to disable this?
@@ -48,7 +48,7 @@ function ShortMessage:constructor(text, title, tcolor, timeout, callback, timeou
 			h = h + TEXTURE_SIZE_Y
 		end
 	end
-	h = h + 4
+	h = h + 16
 
 	-- Calculate y position
 	y = y - h - x
@@ -69,7 +69,7 @@ function ShortMessage:constructor(text, title, tcolor, timeout, callback, timeou
 	-- Instantiate custom GUIMiniMap
 	if true then
 		if minimapPos then
-			self.m_Texture = GUIMiniMap:new(4, (self.m_TitleHeight or 0) + 4, TEXTURE_SIZE_X - 8, TEXTURE_SIZE_Y - 8, self)
+			self.m_Texture = GUIMiniMap:new(4, (self.m_TitleHeight or 0) + 12, TEXTURE_SIZE_X - 8, TEXTURE_SIZE_Y - 8, self)
 			self.m_Texture:setMapPosition(minimapPos.x, minimapPos.y)
 			for i, v in pairs(minimapBlips or {}) do
 				self.m_Texture:addBlip(v.path, v.pos.x, v.pos.y)
@@ -117,7 +117,7 @@ end
 function ShortMessage:setText(text)
 	local success = GUIFontContainer.setText(self, text)
 	if success then
-		local h = textHeight(self.m_Text, self.m_Width - 8, self:getFont(), self:getFontSize()) + (self.m_TitleHeight or 0) + 4
+		local h = textHeight(self.m_Text, self.m_Width - 30, self:getFont(), self:getFontSize()) + (self.m_TitleHeight or 0) + 16
 		GUIElement.setSize(self, self.m_Width, h)
 		MessageBoxManager.resortPositions()
 	end
@@ -129,20 +129,22 @@ function ShortMessage:drawThis()
 	local hasTexture = self.m_Texture ~= nil
 
 	-- Draw background
-	if hasTitleBar then
-		dxDrawRectangle(x, y, w, self.m_TitleHeight, tocolor(self.m_TitleColor[1], self.m_TitleColor[2], self.m_TitleColor[3], self.m_Alpha))
-	end
-	dxDrawRectangle(x, y + (hasTitleBar and self.m_TitleHeight or 0), w, h - (hasTitleBar and self.m_TitleHeight or 0), tocolor(0, 0, 0, self.m_Alpha))
+	local alfa = math.min(255, self.m_Alpha * 1.25) -- eXo bildirimi 200'e kadar açar
+	if hasTitleBar then dxKutu(x, y, 4, h, tocolor(self.m_TitleColor[1], self.m_TitleColor[2], self.m_TitleColor[3], alfa), 4, "sol") end
+	dxKutu(x + (hasTitleBar and 4 or 0), y, w - (hasTitleBar and 4 or 0), h, Color.changeAlpha(Color.Panel, alfa), 6, hasTitleBar and "sag" or nil)
+	self.m_KalinYazi = self.m_KalinYazi or VRPFont(24, Fonts.Barlow_Bold)
 
 	-- Center the text
-	x = x + 4
-	w = w - 8
+	x = x + 16
+	w = w - 30
+	y = y + 8
+	h = h - 16
 
 	-- Draw message text
 	if hasTitleBar then
-		dxDrawText(self.m_Title, x, y - 2, x + w, y + 16, tocolor(255, 255, 255, self.m_Alpha), self:getFontSize(), self:getFont(), "left", "top", false, true)
+		dxDrawText(self.m_Title, x, y, x + w, y + self.m_TitleHeight, tocolor(255, 255, 255, alfa), self:getFontSize(), getVRPFont(self.m_KalinYazi), "left", "top", false, true)
 	end
-	dxDrawText(self.m_Text, x, y + (hasTitleBar and self.m_TitleHeight or 0) + (hasTexture and TEXTURE_SIZE_Y or 0), x + w, y + (h - (hasTitleBar and self.m_TitleHeight or 0) - (hasTexture and TEXTURE_SIZE_Y or 0)), tocolor(255, 255, 255, self.m_Alpha), self:getFontSize(), self:getFont(), "left", "top", false, true)
+	dxDrawText(self.m_Text, x, y + (hasTitleBar and self.m_TitleHeight or 0) + (hasTexture and TEXTURE_SIZE_Y or 0), x + w, y + (h - (hasTitleBar and self.m_TitleHeight or 0) - (hasTexture and TEXTURE_SIZE_Y or 0)), hasTitleBar and Color.changeAlpha(Color.Soluk, alfa) or tocolor(255, 255, 255, alfa), self:getFontSize(), self:getFont(), "left", "top", false, true)
 end
 
 function ShortMessage:setTimeout(timeoutMs)

@@ -12,7 +12,7 @@ function Job:constructor(skin, posX, posY, posZ, rotZ, blipPath, blipColor, head
 	self.m_Blip = Blip:new(blipPath, posX, posY,500)
 	self.m_Blip:setDisplayText(name, BLIP_CATEGORY.Job)
 	self.m_Blip:setOptionalColor(blipColor)
-	self.m_Name = name
+	self.m_Name = (name:gsub("^Meslek: ", "")) -- "Job: " ön eki çeviride "Meslek: " olur
 	self.m_HeaderImage = headerImage
 	self.m_Description = description
 	self.m_Tutorial = tutorial
@@ -29,16 +29,12 @@ end
 
 function Job:onPedClick()
 	local jobGUI = JobGUI:getSingleton()
+	jobGUI:setJob(self)
 	jobGUI:setDescription(self.m_Description)
 	jobGUI:setHeaderImage(self.m_HeaderImage)
 	jobGUI:setAcceptCallback(bind(Job.acceptHandler, self))
 	jobGUI:setDeclineCallback(bind(Job.declineHandler, self))
-	jobGUI:setInfoCallback(bind(Job.InfoMessage, self, self.m_Name, self.m_Description, self.m_LexiconPage, self.m_Tutorial))
 	jobGUI:open()
-end
-
-function Job:InfoMessage(name, description, lexiconPage, tutorial)
-	HelpGUI:getSingleton():openLexiconPage(lexiconPage)
 end
 
 function Job:acceptHandler()

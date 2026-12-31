@@ -31,7 +31,7 @@ function GUIButton:constructor(posX, posY, width, height, text, parent, lineColo
 		self.m_BackgroundImage = ("files/images/Events/Halloween/ButtonSplatter%d.png"):format(math.random(1,4))
 	end
 	-- Create a dummy gui element for animation
-	self.m_AnimatedBar = DxRectangle:new(0, 0, 0, 2, lineColor or Color.White, self):setDrawingEnabled(true)
+	self.m_AnimatedBar = DxRectangle:new(0, 0, 0, 2, lineColor or Color.White, self) -- artık çizilmiyor, eski ekranlar rengini ayarlıyor
 end
 
 function GUIButton:setAlign(x, y)
@@ -43,18 +43,29 @@ end
 function GUIButton:drawThis()
 	dxSetBlendMode("modulate_add")
 
+	-- Üstüne gelinen düğme beyaz olur. Rengi olan düğmede (Sat, Sil…) renk solda ince bir şerittir.
+	local x, y, w, h, r = self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, math.min(6, self.m_Height / 5)
+	local sade, yazi = Color.ayni(self.m_BackgroundColor, Color.Accent), self.m_Color
 	if self.m_BarActivated then
-		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY + 2, self.m_Width, self.m_Height - 2, self.m_AlternateColor or Color.Primary)
-		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, 2, self.m_BackgroundColor)
+		local alfa = self.m_Alpha or 255
+		local ustunde = self.m_Enabled and self.m_Ustunde
+		local govde = Color.changeAlpha(ustunde and Color.Secili or self.m_AlternateColor or Color.Dugme, alfa)
+		if ustunde then yazi = Color.changeAlpha(Color.SeciliYazi, alfa) end
+		if sade or bitExtract(self.m_BackgroundColor, 24, 8) == 0 then
+			dxKutu(x, y, w, h, govde, r)
+		else
+			dxKutu(x, y, 5, h, Color.changeAlpha(self.m_BackgroundColor, alfa), r, "sol")
+			dxKutu(x + 5, y, w - 5, h, govde, r, "sag")
+		end
 	else
-		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_BackgroundColor)
+		dxKutu(x, y, w, h, sade and Color.changeAlpha(Color.Dugme, bitExtract(self.m_BackgroundColor, 24, 8)) or self.m_BackgroundColor, r)
 	end
 
 	if self.m_BackgroundImage then
 		dxDrawImage(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_BackgroundImage)
 	end
 
-	dxDrawText(self:getText(), self.m_AbsoluteX, self.m_AbsoluteY, self.m_AbsoluteX + self.m_Width, self.m_AbsoluteY + self.m_Height, self.m_Color, self:getFontSize(), self:getFont(), self.m_AlignX or "center", self.m_AlignY or "center", false, true)
+	dxDrawText(self:getText(), self.m_AbsoluteX, self.m_AbsoluteY, self.m_AbsoluteX + self.m_Width, self.m_AbsoluteY + self.m_Height, yazi, self:getFontSize(), self:getFont(), self.m_AlignX or "center", self.m_AlignY or "center", false, true)
 
 	dxSetBlendMode("blend")
 end
@@ -75,13 +86,8 @@ function GUIButton:onInternalHover(cx, cy)
 			return
 		end
 
-		local buttonX, buttonY = self:getPosition(true)
-		self.m_HoverPosX = cx - buttonX
-
-		self.m_AnimatedBar:setSize(0, 2)
-		self.m_AnimatedBar:setPosition(self.m_HoverPosX, 0)
-		Animation.Move:new(self.m_AnimatedBar, 150, 0, 0, "OutQuad")
-		Animation.Size:new(self.m_AnimatedBar, 150, self.m_Width, 2, "OutQuad")
+		self.m_Ustunde = true
+		self:anyChange()
 	end
 end
 
@@ -94,11 +100,9 @@ function GUIButton:onInternalUnhover()
 			return
 		end
 
-		if self.m_HoverPosX then
-			Animation.Move:new(self.m_AnimatedBar, 150, self.m_HoverPosX, 0, "OutQuad")
-			Animation.Size:new(self.m_AnimatedBar, 150, 0, 2, "OutQuad")
-		end
 	end
+	self.m_Ustunde = false
+	self:anyChange()
 end
 
 function GUIButton:setColor(color)

@@ -26,7 +26,7 @@ function GUIWindow:constructor(posX, posY, width, height, title, hasTitlebar, ha
 	-- Create dummy titlebar element (to be able to retrieve clicks)
 	if self.m_HasTitlebar then
 		--self.m_TitlebarDummy = GUIElement:new(0, 0, self.m_Width, 30, self)
-		self.m_TitlebarDummy = GUIRectangle:new(0, 0, self.m_Width, 30, Color.Primary, self)
+		self.m_TitlebarDummy = GUIRectangle:new(0, 0, self.m_Width, 30, Color.Clear, self)
 		self.m_TitlebarDummy.onLeftClickDown = function()
 			if not self.m_MovingEnabled then return end
 			self:startMoving()
@@ -35,11 +35,12 @@ function GUIWindow:constructor(posX, posY, width, height, title, hasTitlebar, ha
 			if not self.m_MovingEnabled then return end
 			self:stopMoving()
 		end
-		self.m_TitleBarAccentStripe = GUIRectangle:new(0, 30, self.m_Width, 2, Color.Accent, self)
+		self.m_TitleBarAccentStripe = GUIRectangle:new(0, 31, self.m_Width, 1, Color.Cizgi, self)
 
-		self.m_TitleLabel = GUILabel:new(0, 0, self.m_Width, 30, title, self)
-			:setAlignX("center")
+		self.m_TitleLabel = GUILabel:new(12, 0, self.m_Width - 12 - 34, 31, title, self)
+			:setAlignX("left")
 			:setAlignY("center")
+			:setFont(VRPFont(32, Fonts.Baslik))
 	end
 
 	self.m_TitleBarButtonCount = 0
@@ -66,7 +67,7 @@ function GUIWindow:drawThis()
 	--dxDrawLine(self.m_AbsoluteX, self.m_AbsoluteY, self.m_AbsoluteX, self.m_AbsoluteY + self.m_Height - 1)
 
 	-- Draw background
-	dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_BGColor)
+	dxKutu(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_BGColor, 8)
 
 	dxSetBlendMode("blend")
 end
@@ -116,7 +117,7 @@ end
 function GUIWindow:addBackButton(callback)
 	self.m_TitleBarButtonCount = self.m_TitleBarButtonCount + 1
 	local x = self.m_Width-(30*self.m_TitleBarButtonCount)
-	self.m_BackButton = GUIButton:new(x, 0, 30, 30, FontAwesomeSymbols.Left, self):setFont(FontAwesome(20)):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Accent):setHoverColor(Color.White):setFontSize(1)
+	self.m_BackButton = GUIButton:new(x, 0, 30, 30, FontAwesomeSymbols.Left, self):setFont(FontAwesome(20)):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Dugme):setHoverColor(Color.White):setFontSize(1)
 	self.m_BackButton.onLeftClick = function()
 		self:close()
 		if type(callback) == "function" then
@@ -129,9 +130,10 @@ function GUIWindow:addBackButton(callback)
 end
 
 function GUIWindow:addHelpButton(lexiconPage)
+	if not HelpGUI.konuVarMi(lexiconPage) then return end
 	self.m_TitleBarButtonCount = self.m_TitleBarButtonCount + 1
 	local x = self.m_Width-(30*self.m_TitleBarButtonCount)
-	self.m_HelpButton = GUIButton:new(x, 0, 30, 30, FontAwesomeSymbols.Question, self):setFont(FontAwesome(20)):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Accent):setHoverColor(Color.White):setFontSize(1)
+	self.m_HelpButton = GUIButton:new(x, 0, 30, 30, FontAwesomeSymbols.Question, self):setFont(FontAwesome(20)):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Dugme):setHoverColor(Color.White):setFontSize(1)
 	self.m_HelpButton.onLeftClick = function()
 		HelpGUI:getSingleton():openLexiconPage(lexiconPage)
 	end
@@ -141,7 +143,7 @@ function GUIWindow:addTitlebarButton(faIcon, callback)
 	self.m_TitleBarButtonCount = self.m_TitleBarButtonCount + 1
 	local x = self.m_Width-(30*self.m_TitleBarButtonCount)
 	if type(callback) == "function" then
-		self.m_TitlebarButton = GUIButton:new(x, 0, 30, 30, faIcon, self):setFont(FontAwesome(20)):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Accent):setHoverColor(Color.White):setFontSize(1)
+		self.m_TitlebarButton = GUIButton:new(x, 0, 30, 30, faIcon, self):setFont(FontAwesome(20)):setBarEnabled(false):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Dugme):setHoverColor(Color.White):setFontSize(1)
 		self.m_TitlebarButton.onLeftClick = function()
 			if type(callback) == "function" then
 				callback()

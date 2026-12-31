@@ -11,10 +11,9 @@ inherit(GUIFontContainer, GUIGridList)
 
 function GUIGridList:constructor(posX, posY, width, height, parent, alternateColor, lineColor)
 	GUIElement.constructor(self, posX, posY, width, height, parent)
-	GUIColorable.constructor(self, tocolor(0, 0, 0, 180))
+	GUIColorable.constructor(self, Color.Ic)
 	GUIFontContainer.constructor(self, "", 1, VRPFont(28))
 
-	self.m_ColumnBGColor = self.m_Color
 	self.m_AlternateColor = alternateColor
 	self.m_LineColor = lineColor
 	self.m_ItemHeight = 30
@@ -187,7 +186,7 @@ function GUIGridList:onInternalSelectItem(item)
 
 	self.m_SelectedItem = item
 
-	item:setBackgroundColor(Color.Accent)
+	item:setBackgroundColor(Color.Secili)
 	for i = 1, self:getColumnCount() do -- fix for blue texts -> color them white temporarily
 		if item:getColumnColor(i) == Color.Accent then
 			item:setColumnColor(i, Color.White)
@@ -254,7 +253,8 @@ function GUIGridList:draw(incache, skipPostGUI) -- Swap render order
 		dxSetBlendMode("modulate_add")
 
 		-- Draw background
-		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY + self.m_ItemHeight, self.m_Width, self.m_Height - self.m_ItemHeight, self.m_Color) -- don't draw column backgrounds -> self.m_ItemHeight
+		local baslik = self.m_ColumnBGColor and self.m_ItemHeight or 0 -- açılır liste kendi başlığını saydam ister
+		dxKutu(self.m_AbsoluteX, self.m_AbsoluteY + baslik, self.m_Width, self.m_Height - baslik, self.m_Color, 6)
 
 		-- Draw items
 		for k, v in pairs(self.m_Children) do
@@ -272,23 +272,23 @@ end
 
 function GUIGridList:drawThis()
 	-- Draw column header
-	if self.m_ColumnBGColor then
+	if self.m_AlternateColor or self.m_ColumnBGColor then
 		dxSetBlendMode("add")
 		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_ItemHeight, self.m_AlternateColor or self.m_ColumnBGColor)
 		dxSetBlendMode("blend")
 	end
-	dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY + self.m_ItemHeight - 2, self.m_Width, 2, self.m_LineColor or Color.Accent)
+	if not self.m_ColumnBGColor then dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY + self.m_ItemHeight - 1, self.m_Width, 1, self.m_LineColor or Color.Cizgi) end
 	local currentXPos = 0
 	for k, column in ipairs(self.m_Columns) do
-		dxDrawText(column.text, self.m_AbsoluteX + currentXPos + 4, self.m_AbsoluteY + 1, self.m_AbsoluteX + currentXPos + column.width*self.m_Width, self.m_AbsoluteY + self.m_ItemHeight, Color.White, self:getFontSize(), self:getFont(), "left", "center")
+		dxDrawText(column.text, self.m_AbsoluteX + currentXPos + 10, self.m_AbsoluteY, self.m_AbsoluteX + currentXPos + column.width*self.m_Width, self.m_AbsoluteY + self.m_ItemHeight, Color.Soluk, self:getFontSize(), self:getFont(), "left", "center")
 
 		if self.m_Sortable and (self.m_Sortable == true or type(self.m_Sortable) == "table" and table.find(self.m_Sortable, column.text)) then
 			local textWidth = dxGetTextWidth(column.text, self:getFontSize(), self:getFont())
 			local arrowUpColor = self.m_SortColumnIndex == k and (self.m_SortColumnDirection == "up" and Color.Accent or Color.LightGrey) or Color.LightGrey
 			local arrowDownColor =  self.m_SortColumnIndex == k and (self.m_SortColumnDirection  == "down" and Color.Accent or Color.LightGrey) or Color.LightGrey
 
-			dxDrawText("", self.m_AbsoluteX + currentXPos + textWidth + 10, self.m_AbsoluteY, self.m_AbsoluteX + currentXPos + column.width*self.m_Width, self.m_AbsoluteY + self.m_ItemHeight/2 + 3, arrowUpColor, self:getFontSize(), getVRPFont(FontAwesome(15)), "left", "bottom")
-			dxDrawText("", self.m_AbsoluteX + currentXPos + textWidth + 10, self.m_AbsoluteY + self.m_ItemHeight/2 - 3, self.m_AbsoluteX + currentXPos + column.width*self.m_Width, self.m_AbsoluteY + self.m_ItemHeight, arrowDownColor, self:getFontSize(), getVRPFont(FontAwesome(15)), "left", "top")
+			dxDrawText("", self.m_AbsoluteX + currentXPos + textWidth + 16, self.m_AbsoluteY, self.m_AbsoluteX + currentXPos + column.width*self.m_Width, self.m_AbsoluteY + self.m_ItemHeight/2 + 3, arrowUpColor, self:getFontSize(), getVRPFont(FontAwesome(15)), "left", "bottom")
+			dxDrawText("", self.m_AbsoluteX + currentXPos + textWidth + 16, self.m_AbsoluteY + self.m_ItemHeight/2 - 3, self.m_AbsoluteX + currentXPos + column.width*self.m_Width, self.m_AbsoluteY + self.m_ItemHeight, arrowDownColor, self:getFontSize(), getVRPFont(FontAwesome(15)), "left", "top")
 		end
 
 		currentXPos = currentXPos + column.width*self.m_Width + 5

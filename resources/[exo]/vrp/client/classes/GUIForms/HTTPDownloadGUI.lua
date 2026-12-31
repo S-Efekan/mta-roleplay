@@ -7,7 +7,7 @@ function HTTPDownloadGUI:constructor()
 	self.m_CurrentFile = 0
 
 	GUIForm.constructor(self, 0, 0, screenWidth, screenHeight)
-	self.m_Logo = GUIImage:new(screenWidth/2 - 350/2, screenHeight/2 - 200/2 - 120, 350, 167, "files/images/Logo.png", self)
+	self.m_Logo = GUILabel:new(0, screenHeight/2 - 150, screenWidth, 70, "San Andreas Roleplay", self):setFont(VRPFont(92, Fonts.Baslik)):setAlign("center", "center")
 	self.m_Text = GUILabel:new(0, screenHeight - 150 - 60/2, screenWidth, 60, "Lade Dateien herunter...", self):setAlignX("center")
 	self.m_DownloadBar = GUIProgressBar:new(screenWidth/6, screenHeight - 75 - 25/2, screenWidth - screenWidth/3, 25, self)
 	if core:get("Login", "LoginMusic", true) then

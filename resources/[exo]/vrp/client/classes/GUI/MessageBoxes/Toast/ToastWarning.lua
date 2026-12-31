@@ -6,6 +6,7 @@
 -- *
 -- ****************************************************************************
 ToastWarning = inherit(ToastMessage)
+ToastWarning.m_ArayuzTur = "uyari"
 
 function ToastWarning:getImagePath()
 	return "files/images/MessageBoxes/Toast/warning.png"

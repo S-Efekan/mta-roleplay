@@ -110,9 +110,8 @@ function HorseRace:renderRace()
 
 	dxDrawRectangle(screenWidth/2-646/2, (screenHeight/2-338/2)-20, 646, 338, tocolor(0, 0, 0, 200), false)
 
-	dxDrawImage(self.m_Left+20, self.m_Top, 81, 35, "files/images/LogoNoFont.png", 0, 0, 0, tocolor(255, 255, 255, 255), true)
-	dxDrawText(" - Pferdewetten", self.m_Left+105, self.m_Top, 200, 20,tocolor(50,200,255), 2, "default-bold")
-	dxDrawText(self.m_RightText, self.m_Left+450, self.m_Top, 200, 20,tocolor(255,255,255), 2, "default-bold")
+	dxDrawText("At yarışı", self.m_Left+20, self.m_Top, 200, 20, Color.Yazi, 1, getVRPFont(VRPFont(44, Fonts.Baslik)))
+	dxDrawText(self.m_RightText, self.m_Left+450, self.m_Top, 200, 20, Color.Soluk, 1, getVRPFont(VRPFont(30)))
 
 	dxDrawImageSection(self.m_Left+20, self.m_Top+offset, 610, 250, self.m_MoveX, 0, 400, 200, "files/images/HorseRace/Track.png", 0, 0, 0, tocolor(255, 255, 255, 255), true)
 

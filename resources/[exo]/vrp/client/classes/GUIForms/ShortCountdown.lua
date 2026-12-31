@@ -21,12 +21,11 @@ function ShortCountdown:constructor(seconds, title, icon)
 	self.m_FontScale = screenHeight / 768
 	self.m_Font = getVRPFont(VRPFont(self.m_Height)) or "sans"
 
-	GUIRectangle:new(self.m_Width*.1, 0, self.m_Width*.6, self.m_Height, Color.PrimaryNoClick, self)
+	GUIRectangle:new(self.m_Width*.1, 0, self.m_Width*.6, self.m_Height, Color.Panel, self):setKose(5)
 	if icon then
 		GUIImage:new(0, self.m_Height/2 - self.m_Width*.05, self.m_Width*.1, self.m_Width*.1, icon, self)
 	end
-	GUIRectangle:new(((self.m_Width*.7)+self.m_Width*.05)-2, 0, (self.m_Width*.3-self.m_Width*.1)+4, self.m_Height, Color.PrimaryNoClick, self)
-	GUIRectangle:new((self.m_Width*.7)+self.m_Width*.05, 2, self.m_Width*.3-self.m_Width*.1, self.m_Height-4, Color.LightGrey, self)
+	GUIRectangle:new(((self.m_Width*.7)+self.m_Width*.05)-2, 0, (self.m_Width*.3-self.m_Width*.1)+4, self.m_Height, Color.Panel, self):setKose(5)
 
 	self.m_TimeLabel = GUILabel:new((self.m_Width*.7)+self.m_Width*.05, 2, self.m_Width*.3-self.m_Width*.1, self.m_Height-4, self.m_Seconds, self):setAlignX("center"):setAlignY("center"):setFont(VRPFont(self.m_Height*0.52)):setFont(VRPFont(18*self.m_FontScale))
 
@@ -72,7 +71,7 @@ function ShortCountdown:Event_onFrame()
 	local prog = (getTickCount() - self.m_StartTick) / (self.m_Seconds*1000)
 	if prog > 1.0 then prog = 1 end
 	local width = (self.m_Width*.6 - 6) * prog
-	dxDrawRectangle(self.m_AbsoluteX + (self.m_Width*.1 + 2), self.m_AbsoluteY + 2, width, self.m_Height-4, Color.Accent )
+	dxDrawRectangle(self.m_AbsoluteX + (self.m_Width*.1 + 3), self.m_AbsoluteY + self.m_Height - 3, width, 2, Color.Accent)
 	dxDrawText(self.m_Title, self.m_AbsoluteX + (self.m_Width*.1 + 2), self.m_AbsoluteY + 2, self.m_AbsoluteX + (self.m_Width*.1 + 2) +  self.m_Width*.6, self.m_AbsoluteY + self.m_Height-4, Color.White, 1, self.m_Font, "center", "center")
 end
 

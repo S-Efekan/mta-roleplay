@@ -49,9 +49,7 @@ function Core:ready() --onClientResourceStart
 	localPlayer:setLocale("de") -- kaynak metin dili; oyuncunun gördüğü Türkçe TR tablosundan gelir
 	triggerServerEvent("playerLocale", localPlayer, localPlayer:getLocale())
 
-	-- Request Browser Domains
-	Admin:new()
-	Browser.requestDomains(DOMAINS, false, self.m_BrowserWhitelistResponse)
+	Admin:new() -- uzak site izni girişte sorulmaz; görsel indirileceği an HTTPProvider sorar
 	DxHelper:new()
 	TranslationManager:new()
 	MTAFixes:new()

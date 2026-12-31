@@ -8,7 +8,7 @@
 VehicleTakeGUI = inherit(GUIForm)
 
 function VehicleTakeGUI:constructor()
-	GUIForm.constructor(self, screenWidth/2-screenWidth*0.2/2, screenHeight/2-screenHeight*0.4/2, screenWidth*0.2, screenHeight*0.4)
+	GUIForm.constructor(self, screenWidth/2-180, screenHeight/2-200, 360, 400)
 
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeuge abholen", true, true, self)
 	self.m_Window:addHelpButton(LexiconPages.VehicleTake)

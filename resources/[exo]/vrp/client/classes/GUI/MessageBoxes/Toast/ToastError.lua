@@ -6,6 +6,7 @@
 -- *
 -- ****************************************************************************
 ToastError = inherit(ToastMessage)
+ToastError.m_ArayuzTur = "kotu"
 
 function ToastError:getImagePath()
 	return "files/images/MessageBoxes/Toast/error.png"

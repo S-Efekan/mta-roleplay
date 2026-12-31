@@ -6,6 +6,7 @@
 -- *
 -- ****************************************************************************
 ToastSuccess = inherit(ToastMessage)
+ToastSuccess.m_ArayuzTur = "iyi"
 
 function ToastSuccess:getImagePath()
 	return "files/images/MessageBoxes/Toast/success.png"

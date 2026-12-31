@@ -69,7 +69,7 @@ function LoginGUI:switchViews(showLogin, deleteView, callback)
 
 	--animate the window using a dummy because otherwise the content would stretch
 	self.m_AnimationDummy = DxRectangle:new(self.m_AbsoluteX, self.m_AbsoluteY, self.m_W, self.m_H, Color.Background):setDrawingEnabled(true)
-	local newH = deleteView and 0 or showLogin and grid("y", 11) or grid("y", 13)
+	local newH = deleteView and 0 or showLogin and grid("y", 10) or grid("y", 12)
 	Animation.Move:new(self.m_AnimationDummy, self.m_FadeTime + self.m_FadeTime * 1.2, self.m_AbsoluteX, screenHeight/2 - newH/2, "InOutQuad")
 
 	--this stupid code is just because the window bgcolor is sometimes changed too early (resulting in a transparent window for 1 frame. suggestions are welcome!
@@ -119,38 +119,37 @@ end
 function LoginGUI:loadLoginElements()
 	grid("reset", true)
 	self.m_W = grid("x", 10)
-	self.m_H = grid("y", 11)
+	self.m_H = grid("y", 10)
 	self:centerForm()
 	self.m_LoginMode = true
 
 	self.m_Window = GUIWindow:new(0, 0, self.m_W, self.m_H, _"", false, false, self)
-	self.m_Elements.logo = GUIGridImage:new(1, 1, 9, 2, "files/images/LogoNoFont.png", self.m_Window):fitBySize(285, 123)
+	self.m_Elements.logo = GUIGridLabel:new(1, 1, 9, 2, "Giriş yap", self.m_Window):setFont(VRPFont(72, Fonts.Baslik)):setAlign("left", "center")
 
 	self.m_Elements.window = self.m_Window
 
-	self.m_Elements.lbl1 = GUIGridLabel:new(1, 3, 9, 2, _"Herzlich willkommen auf eXo Reallife, bitte logge dich mit deinen Accountdaten ein.", self.m_Window)
-		:setAlignX("center")
-	self.m_Elements.editName = GUIGridEdit:new(1, 5, 9, 1, self.m_Window)
+	self.m_Elements.lbl1 = GUIGridLabel:new(1, 3, 9, 1, "Kaldığın yerden devam et.", self.m_Window):setColor(Color.Soluk)
+	self.m_Elements.editName = GUIGridEdit:new(1, 4, 9, 1, self.m_Window)
 		:setCaption(_"Username")
 		:setIcon(FontAwesomeSymbols.Player)
 		:setText(self.m_SavedName or "")
-	self.m_Elements.editPW = GUIGridEdit:new(1, 6, 9, 1, self.m_Window)
+	self.m_Elements.editPW = GUIGridEdit:new(1, 5, 9, 1, self.m_Window)
 		:setCaption(_"Passwort")
 		:setText(self.m_SavedPW or "")
 		:setMasked()
 		:setIcon(FontAwesomeSymbols.Lock)
-	self.m_Elements.lbl2 = GUIGridLabel:new(1, 7, 6, 1, _"Passwort speichern", self.m_Window)
-	self.m_Elements.swSavePW = GUIGridSwitch:new(7, 7, 3, 1, self.m_Window):setState(self.m_SavedPW and self.m_SavedPW ~= "")
+	self.m_Elements.lbl2 = GUIGridLabel:new(1, 6, 6, 1, _"Passwort speichern", self.m_Window)
+	self.m_Elements.swSavePW = GUIGridSwitch:new(7, 6, 3, 1, self.m_Window):setState(self.m_SavedPW and self.m_SavedPW ~= "")
 
-	self.m_Elements.BtnLogin = GUIGridButton:new(1, 8, 9, 1, "Einloggen", self.m_Window)
-		:setBarEnabled(false)
+	self.m_Elements.BtnLogin = GUIGridButton:new(1, 7, 9, 1, "Giriş yap", self.m_Window)
+		:setBarEnabled(false):setBackgroundColor(Color.Secili):setColor(Color.SeciliYazi)
 	self.m_Elements.BtnLogin.onLeftClick = function()
 		self.m_Elements.BtnLogin:setEnabled(false)
 	end
-	self.m_Elements.connectionLabel = GUIGridLabel:new(1, 9, 9, 1, "", self.m_Window)
+	self.m_Elements.connectionLabel = GUIGridLabel:new(1, 8, 9, 1, "", self.m_Window)
 		:setColor(Color.Red)
 		:setAlignX("center")
-	self.m_Elements.Label = GUIGridLabel:new(1, 10, 9, 1, _"(Kein Account? Registriere dich noch heute!)", self.m_Window)
+	self.m_Elements.Label = GUIGridLabel:new(1, 9, 9, 1, "Hesabın yok mu? Kayıt ol", self.m_Window)
 		:setClickable(true)
 		:setAlignX("center")
 	self.m_Elements.Label.onLeftClick = function()
@@ -185,41 +184,40 @@ end
 function LoginGUI:loadRegisterElements()
 	grid("reset", true)
 	self.m_W = grid("x", 10)
-	self.m_H = grid("y", 13)
+	self.m_H = grid("y", 12)
 	self:centerForm()
 	self.m_LoginMode = false
 
 	self.m_Window = GUIWindow:new(0, 0, self.m_W, self.m_H, _"", false, false, self)
-	self.m_Elements.logo = GUIGridImage:new(1, 1, 9, 2, "files/images/LogoNoFont.png", self.m_Window):fitBySize(285, 123)
+	self.m_Elements.logo = GUIGridLabel:new(1, 1, 9, 2, "Kayıt ol", self.m_Window):setFont(VRPFont(72, Fonts.Baslik)):setAlign("left", "center")
 
 	self.m_Elements.window = self.m_Window
 
-	self.m_Elements.lbl1 = GUIGridLabel:new(1, 3, 9, 3, _"Bitte fülle das Formular aus um einen neuen Account zu erstellen. Pro PC und Internetanschluss ist nur ein Account zugelassen.", self.m_Window)
-		:setAlignX("center")
-	self.m_Elements.editName = GUIGridEdit:new(1, 6, 9, 1, self.m_Window)
+	self.m_Elements.lbl1 = GUIGridLabel:new(1, 3, 9, 2, "Karakterinin adını ve görünüşünü sonraki adımda seçersin. Bilgisayar başına bir hesap açılır.", self.m_Window):setColor(Color.Soluk)
+	self.m_Elements.editName = GUIGridEdit:new(1, 5, 9, 1, self.m_Window)
 		:setCaption(_"Username")
 		:setIcon(FontAwesomeSymbols.Player)
-	self.m_Elements.editPW = GUIGridEdit:new(1, 7, 9, 1, self.m_Window)
+	self.m_Elements.editPW = GUIGridEdit:new(1, 6, 9, 1, self.m_Window)
 		:setCaption(_"Passwort")
 		:setMasked()
 		:setIcon(FontAwesomeSymbols.Lock)
-	self.m_Elements.editPW2 = GUIGridEdit:new(1, 8, 9, 1, self.m_Window)
+	self.m_Elements.editPW2 = GUIGridEdit:new(1, 7, 9, 1, self.m_Window)
 		:setCaption(_"Passwort wiederholen")
 		:setMasked()
 		:setIcon(FontAwesomeSymbols.Lock)
-	self.m_Elements.editEmail = GUIGridEdit:new(1, 9, 9, 1, self.m_Window)
+	self.m_Elements.editEmail = GUIGridEdit:new(1, 8, 9, 1, self.m_Window)
 		:setCaption(_"Email-Adresse")
 		:setIcon(FontAwesomeSymbols.Mail)
 
-	self.m_Elements.checkAcceptRules = GUIGridCheckbox:new(1, 10, 7, 1, _"Ich akzeptiere die Serverregeln.", self.m_Window)
-	self.m_Elements.cLblRules = GUIGridLabel:new(8, 10, 2, 1, _"(ansehen)", self.m_Window)
+	self.m_Elements.checkAcceptRules = GUIGridCheckbox:new(1, 9, 7, 1, _"Ich akzeptiere die Serverregeln.", self.m_Window)
+	self.m_Elements.cLblRules = GUIGridLabel:new(8, 9, 2, 1, "Oku", self.m_Window)
 		:setClickable(true)
 		:setAlignX("right")
 
-	self.m_Elements.BtnRegister = GUIGridButton:new(1, 11, 9, 1, _"Registrieren", self.m_Window)
-		:setBarEnabled(false)
+	self.m_Elements.BtnRegister = GUIGridButton:new(1, 10, 9, 1, _"Registrieren", self.m_Window)
+		:setBarEnabled(false):setBackgroundColor(Color.Secili):setColor(Color.SeciliYazi)
 
-	self.m_Elements.Label = GUIGridLabel:new(3, 12, 5, 1, _"(zurück zum Login)", self.m_Window)
+	self.m_Elements.Label = GUIGridLabel:new(1, 11, 9, 1, "Hesabın var mı? Giriş yap", self.m_Window)
 		:setClickable(true)
 		:setAlignX("center")
 
@@ -253,7 +251,6 @@ function LoginGUI:loadRegisterElements()
 	self.m_Elements.cLblRules.onLeftClick = function()
 		if self:checkExternalWebsitesActivated() then
 			LoginRuleGUI:new()
-			InfoBox:new(_"Da alle Regeln in einem Dokument stehen wirkt der Scrollbalken erscheckend klein - aber keine Sorge, wichtig für dich sind für den Anfang nur die Regeln von §1 - §5.\nMit gedrückter Shift-Taste kannst du im Dokument schneller scrollen.")
 		end
 	end
 
@@ -288,11 +285,7 @@ function LoginGUI:showRegisterMultiaccountError(name)
 end
 
 function LoginGUI:checkExternalWebsitesActivated()
-	if getBrowserSettings().RemoteEnabled == false then
-		ErrorBox:new(_"Bitte aktiviere in den Einstellungen unter Webbrowser die Option Externe Webseiten aktivieren!")
-		return false
-	end
-	return true
+	return true -- eXo'nun web sayfaları kullanılmıyor, uzak site izni gerekmez
 end
 
 function LoginGUI:setLoggingIn(state)
@@ -459,18 +452,31 @@ end
 
 
 
+-- Yeni oyuncu turundaki kural sınavı bu maddeleri sorar (shared/constants/sinavlar.lua)
+SUNUCU_KURALLARI = {
+	{"Sebepsiz öldürme yok", "Birini vurmadan önce rolde bir sebebin olsun. Araçla ezmek de buna girer."},
+	{"Karşındakine tepki şansı ver", "Sonucu dayatma; kaçma, konuşma ya da karşı koyma fırsatı bırak."},
+	{"Canının kıymetini bil", "Silah doğrultulan biri gibi davran, silaha doğru koşma."},
+	{"Rolün ortasında oyundan çıkma", "Çatışma, kovalamaca ya da soygun bitene kadar kal."},
+	{"Ölünce son olayı unutursun", "Kimin vurduğunu hatırlamazsın, intikam için geri dönemezsin."},
+	{"Rol dışı bilgiyi rolde kullanma", "Discord'da ya da yayında duyduğunu karakterin bilmez."},
+	{"Hata bulursan bildir", "Oyun hatasından para ya da eşya kazanmak hesap kapatma sebebidir."},
+	{"Hakaret, ayrımcılık ve hile yasak", "Rol kavgası olur, kişisel kavga olmaz."},
+}
+
 LoginRuleGUI = inherit(GUIForm)
 inherit(Singleton, LoginRuleGUI)
 
 function LoginRuleGUI:constructor()
-	GUIWindow.updateGrid()			-- initialise the grid function to use a window
-	self.m_Width = grid("x", 16) 	-- width of the window
-	self.m_Height = grid("y", 12) 	-- height of the window
+	self.m_Width, self.m_Height = 620, 50 + #SUNUCU_KURALLARI * 54
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Regelwerk", true, true, self)
 
-	self.m_Browser = GUIGridWebView:new(1, 1, 15, 11, "https://web.invalid/index.php?thread/22539-serverregeln/", true, self.m_Window)
+	for i, kural in ipairs(SUNUCU_KURALLARI) do
+		GUILabel:new(14, 44 + (i - 1) * 54, 592, 24, i .. ". " .. kural[1], self.m_Window):setFont(VRPFont(26, Fonts.Barlow_Bold))
+		GUILabel:new(14, 66 + (i - 1) * 54, 592, 24, kural[2], self.m_Window):setColor(Color.Soluk)
+	end
 end
 
 function LoginRuleGUI:destructor()

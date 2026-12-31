@@ -11,8 +11,7 @@ inherit(Singleton, ScoreboardGUI)
 function ScoreboardGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-(screenWidth*0.65/2), screenHeight/2-screenHeight*0.3, screenWidth*0.65, screenHeight*0.6, false, true)
 
-	self.m_Rect = GUIRectangle:new(0, self.m_Width*0.06 , self.m_Width, self.m_Height, tocolor(0, 0, 0, 200), self)
-	self.m_Logo = GUIImage:new(self.m_Width-self.m_Width*0.18, self.m_Height*0.83, self.m_Width*0.180, self.m_Width*0.078, "files/images/LogoNoFont.png", self)
+	self.m_Rect = GUIRectangle:new(0, self.m_Width*0.06 , self.m_Width, self.m_Height*0.92, Color.Panel, self):setKose(8)
 
 	self.m_Grid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.96, self.m_Height*0.62, self.m_Rect)
 	self.m_Grid:setFont(VRPFont(24))
@@ -24,17 +23,17 @@ function ScoreboardGUI:constructor()
 	self.m_Grid:addColumn(_"Fraktion", 0.1)
 	self.m_Grid:addColumn("", 0.04)
 	self.m_Grid:addColumn(_"Unternehmen", 0.15)
-	self.m_Grid:addColumn(_"Gang/Firma", 0.27)
-	self.m_Grid:addColumn(_"Spielzeit", 0.08)
+	self.m_Grid:addColumn(_"Gang/Firma", 0.22)
+	self.m_Grid:addColumn(_"Spielzeit", 0.13)
 	self.m_Grid:addColumn(_"Ping", 0.11)
 	self.m_Grid:setSortable{"VIP", "Name", "Fraktion", "Unternehmen", "Gang/Firma", "Spielzeit"} --We can't sort Ping (Ping can be a number and also a string)
 	--self.m_Grid:setSortColumn(_"Fraktion")
 
-	self.m_Line = GUIRectangle:new(0, self.m_Height*0.65, self.m_Width, self.m_Height*0.05, Color.Accent, self.m_Rect)
-	self.m_PlayerCount = GUILabel:new(self.m_Width*0.05, self.m_Height*0.65, self.m_Width/2, self.m_Height*0.05, "", self.m_Rect)
-	self.m_PlayerCount:setColor(tocolor(0, 0, 0, 200)):setFont(VRPFont(self.m_Height*0.05))
-	self.m_Ping = GUILabel:new(self.m_Width/2, self.m_Height*0.65, self.m_Width/2-self.m_Width*0.05, self.m_Height*0.05, "", self.m_Rect)
-	self.m_Ping:setColor(tocolor(0, 0, 0, 200)):setFont(VRPFont(self.m_Height*0.05)):setAlignX("right")
+	self.m_Line = GUIRectangle:new(0, self.m_Height*0.65, self.m_Width, 1, Color.Cizgi, self.m_Rect)
+	self.m_PlayerCount = GUILabel:new(self.m_Width*0.03, self.m_Height*0.66, self.m_Width/2, self.m_Height*0.05, "", self.m_Rect)
+	self.m_PlayerCount:setColor(Color.Yazi):setFont(VRPFont(self.m_Height*0.05))
+	self.m_Ping = GUILabel:new(self.m_Width/2, self.m_Height*0.66, self.m_Width/2-self.m_Width*0.03, self.m_Height*0.05, "", self.m_Rect)
+	self.m_Ping:setColor(Color.Soluk):setFont(VRPFont(self.m_Height*0.05)):setAlignX("right")
 
 	self.m_OldWeaponSlot = localPlayer:getWeaponSlot()
 
@@ -160,7 +159,7 @@ function ScoreboardGUI:addPlayerCount(name, value, valueAFK, color)
 		self.m_CountColumn =  self.m_CountColumn+1
 	end
 	if not self.m_PlayerCountLabels[name] then
-		self.m_PlayerCountLabels[name] = GUILabel:new(self.m_Width*0.05 + (self.m_Width/6*self.m_CountColumn), self.m_Height*0.72 + (self.m_Height*0.05*self.m_CountRow), self.m_Width/4, self.m_Height*0.05, "", self.m_Rect)
+		self.m_PlayerCountLabels[name] = GUILabel:new(self.m_Width*0.03 + (self.m_Width/6*self.m_CountColumn), self.m_Height*0.735 + (self.m_Height*0.05*self.m_CountRow), self.m_Width/4, self.m_Height*0.05, "", self.m_Rect)
 		if color then
 			self.m_PlayerCountLabels[name]:setColor(color)
 		end

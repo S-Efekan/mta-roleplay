@@ -15,8 +15,13 @@ end
 
 function GUIRectangle:drawThis()
 	dxSetBlendMode("modulate_add")
-		dxDrawRectangle(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_Color)
+		dxKutu(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_Color, self.m_Kose or 0)
 	dxSetBlendMode("blend")
+end
+
+function GUIRectangle:setKose(r)
+	self.m_Kose = r
+	return self
 end
 
 GUIEmptyRectangle = inherit(GUIElement)

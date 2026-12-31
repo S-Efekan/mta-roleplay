@@ -9,12 +9,14 @@ QuestionBox = inherit(GUIForm)
 inherit(Singleton, QuestionBox)
 
 function QuestionBox:constructor(text, yesCallback, noCallback, rangeElement, range)
-	GUIForm.constructor(self, screenWidth/2 - screenWidth*0.4/2, screenHeight/2 - screenHeight*0.18/2, screenWidth*0.4, screenHeight*0.18, true, false, rangeElement, range)
+	local font = VRPFont(25)
+	local textH = math.max(44, textHeight(text, 448, getVRPFont(font), 1) + 8)
+	GUIForm.constructor(self, screenWidth/2 - 240, screenHeight/2 - (textH + 112)/2, 480, textH + 112, true, false, rangeElement, range)
 
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Frage", true, false, self)
-	GUILabel:new(self.m_Width*0.01, self.m_Height*0.22, self.m_Width*0.98, self.m_Height*0.55, text, self.m_Window):setFont(VRPFont(self.m_Height*0.17))
-	self.m_YesButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.75, self.m_Width*0.35, self.m_Height*0.2, _"Ja", self.m_Window):setBackgroundColor(Color.Green)
-	self.m_NoButton = GUIButton:new(self.m_Width*0.55, self.m_Height*0.75, self.m_Width*0.35, self.m_Height*0.2, _"Nein", self.m_Window):setBackgroundColor(Color.Red)
+	GUILabel:new(16, 44, 448, textH, text, self.m_Window):setFont(font)
+	self.m_YesButton = GUIButton:new(16, textH + 60, 218, 36, _"Ja", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Green)
+	self.m_NoButton = GUIButton:new(246, textH + 60, 218, 36, _"Nein", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Red)
 
 	self.m_YesCallBack = yesCallback
 	self.m_NoCallBack = noCallback

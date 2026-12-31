@@ -66,7 +66,7 @@
   A.bildirim = function (m, tur) {
     const y = document.getElementById('bildirim'), d = document.createElement('div'); d.textContent = m;
     d.style.setProperty('--r', { iyi: 'var(--yesil)', kotu: 'var(--kirmizi)', uyari: 'var(--sari)', bilgi: 'var(--mavi)' }[tur] || 'var(--soluk)');
-    y.append(d); while (y.children.length > 3) y.firstChild.remove(); setTimeout(() => d.remove(), 5000);
+    y.append(d); while (y.children.length > 3) y.firstChild.remove(); setTimeout(() => d.remove(), Math.max(5000, m.length * 75));
   };
   /* Kişisel ayarlar: F1 menüsünden değişir, istemci saklar */
   A.ayarlar = { olcek: 100, sohbet: 100, sayi: false, levha: true, hareket: true, desen: false };
