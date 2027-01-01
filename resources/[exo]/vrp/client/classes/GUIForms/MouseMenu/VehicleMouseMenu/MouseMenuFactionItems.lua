@@ -11,10 +11,10 @@ function VehicleMouseMenuFactionItems:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1) -- height doesn't matter as it will be set automatically
 	local owner = getElementData(element, "OwnerName")
 	if owner then
-		self:addItem(_("Besitzer: %s", owner)):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s", owner)):setTextColor(Color.Red)
 	end
 
-	self:addItem(_"<<< Zurück",
+	self:addItem(_"<<< Geri",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -28,7 +28,7 @@ function VehicleMouseMenuFactionItems:constructor(posX, posY, element)
 			local trunk = getElementData(element, "factionTrunk")
 			for item, amount in pairs(trunk) do
 				if amount > 0 then
-					self:addItem(_("%s nehmen", item),
+					self:addItem(_("%s al", item),
 						function()
 							if self:getElement() then
 								triggerServerEvent("factionStateTakeItemFromVehicle", self:getElement(), item)
@@ -40,7 +40,7 @@ function VehicleMouseMenuFactionItems:constructor(posX, posY, element)
 		end
 		for item, amount in pairs(FACTION_TRUNK_MAX_ITEMS) do
 			if Inventory:getSingleton():getItemAmount(item) > 0 then
-				self:addItem(_("%s reinlegen", item),
+				self:addItem(_("%s koy", item),
 					function()
 						if self:getElement() then
 							triggerServerEvent("factionStatePutItemInVehicle", self:getElement(), item, 1, true)

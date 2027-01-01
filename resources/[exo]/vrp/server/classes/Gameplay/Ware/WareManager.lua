@@ -72,7 +72,7 @@ function WareManager:restartEvent()
 		WareManager.Map[#WareManager.Map+1] = Ware:new(i)
 	end
 	for k, player in ipairs(getElementsByType("player")) do 
-		player:sendInfo(_("Das Ware-Event hat begonnen!", player))
+		player:sendInfo(_("Ware etkinliği başladı!", player))
 	end
 end
 
@@ -85,7 +85,7 @@ end
 
 function WareManager:announceEvent()
 	for k, player in pairs(PlayerManager:getSingleton():getReadyPlayers()) do 
-		player:sendInfo(_("In 10 Minuten startet das Ware-Event, begib dich zum Friedhof um mitzumachen!", player))
+		player:sendInfo(_("Ware etkinliği 10 dakika sonra başlıyor, katılmak için mezarlığa git!", player))
 	end
 end
 
@@ -105,7 +105,7 @@ function WareManager:leaveLobby(player, isServerStop)
 	player.bInWare:leavePlayer(player)
 
 	if not isServerStop then
-		player:sendShortMessage(_("Du hast die Lobby verlassen!", player), "Ware", {255, 125, 0})
+		player:sendShortMessage(_("Odadan çıktın!", player), "Ware", {255, 125, 0})
 	end
 end
 
@@ -113,7 +113,7 @@ function WareManager:Event_onTryJoinLobby( id )
 	if client then
 		if WareManager.Map[id] then
 			if client:isFactionDuty() or client:isCompanyDuty() then
-				client:sendError(_("Du darfst nicht im Dienst sein!", client))
+				client:sendError(_("Görevde olmamalısın!", client))
 				return
 			end
 			if #WareManager.Map[id]:getPlayers() < MAX_PLAYERS_PER_WARE then

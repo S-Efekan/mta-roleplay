@@ -16,16 +16,16 @@ function StateEvidenceGUI:constructor(evidenceTable, fillState, element)
 	self.m_Height = grid("y", 6) 	-- height of the window
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, element)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Asservatenkammer", true, true, self)
-	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Übersicht", "Details"}) -- fügt Tabs hinzu und gibt ihnen eine füllende Breite
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Emanet deposu", true, true, self)
+	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Özet", "Details"}) -- fügt Tabs hinzu und gibt ihnen eine füllende Breite
 	self.m_TabPanel:updateGrid() -- updated das Grid, weil die nächsten Elemente als parent einen tab haben, der keinen Header besitzt (und somit auch keinen oberen Abstand)
 	
 	self.m_RowCountLbl = GUIGridLabel:new(1, 1, 4, 1, "1337", self.m_Tabs[1]):setAlign("center", "top"):setHeader()
 	self.m_AmountCountLbl = GUIGridLabel:new(5, 1, 4, 1, "42", self.m_Tabs[1]):setAlign("center", "top"):setHeader()
 	self.m_PlayerCountLbl = GUIGridLabel:new(9, 1, 4, 1, "69", self.m_Tabs[1]):setAlign("center", "top"):setHeader()
-	GUIGridLabel:new(1, 2, 4, 1, "Asservate", self.m_Tabs[1]):setAlign("center", "top")
-	GUIGridLabel:new(5, 2, 4, 1, "Objekte insg.", self.m_Tabs[1]):setAlign("center", "top")
-	GUIGridLabel:new(9, 2, 4, 1, "beteiligte Beamte", self.m_Tabs[1]):setAlign("center", "top")
+	GUIGridLabel:new(1, 2, 4, 1, "Deliller", self.m_Tabs[1]):setAlign("center", "top")
+	GUIGridLabel:new(5, 2, 4, 1, "Toplam eşya", self.m_Tabs[1]):setAlign("center", "top")
+	GUIGridLabel:new(9, 2, 4, 1, "Görev alan memurlar", self.m_Tabs[1]):setAlign("center", "top")
 	
 	--black magic
 	GUIImage:new(grid("x", 13)/2 - grid()/2, grid("y",3) - grid()/2, grid(), grid()/2,"files/images/GUI/Triangle.png", self.m_Tabs[1])
@@ -38,11 +38,11 @@ function StateEvidenceGUI:constructor(evidenceTable, fillState, element)
 	GUIGridLabel:new(5, 4, 4, 1, "Munition", self.m_Tabs[1]):setAlign("center", "top")
 	GUIGridLabel:new(9, 4, 4, 1, "Items", self.m_Tabs[1]):setAlign("center", "top")
 	
-	self.m_Btn = GUIGridButton:new(9, 5, 4, 1, "Truck beladen", self.m_Tabs[1]):setBarEnabled(false) --parent am "ersten" Tab
-	self.m_ProgContent = GUIGridProgressBar:new(1,5,8,1,self.m_Tabs[1]):setProgressTextEnabled(true):setText("Lager gefüllt")
+	self.m_Btn = GUIGridButton:new(9, 5, 4, 1, "Kamyonu yükle", self.m_Tabs[1]):setBarEnabled(false) --parent am "ersten" Tab
+	self.m_ProgContent = GUIGridProgressBar:new(1,5,8,1,self.m_Tabs[1]):setProgressTextEnabled(true):setText("Depo doluluğu")
 	
 	self.m_Btn.onLeftClick = function ()
-		QuestionBox:new(_"Möchtest du wirklich einen Asservaten Geld-Truck starten?", function()
+		QuestionBox:new(_"Emanet para kamyonunu başlatmak istediğine emin misin?", function()
 			self:close()
 			self.m_Window:close()
 			triggerServerEvent("State:startEvidenceTruck", localPlayer)
@@ -56,8 +56,8 @@ function StateEvidenceGUI:constructor(evidenceTable, fillState, element)
 	self.m_List = GUIGridGridList:new(1,1,12,5,self.m_Tabs[2])
 	self.m_List:addColumn(_"#", 0.08)
 	self.m_List:addColumn(_"Objekt", 0.3)
-	self.m_List:addColumn(_"Von", 0.32)
-	self.m_List:addColumn(_"Datum", 0.2)
+	self.m_List:addColumn(_"Kimden", 0.32)
+	self.m_List:addColumn(_"Tarih", 0.2)
 	self.m_EvidenceTable = evidenceTable
 	self.m_FillState = fillState
 	self:refreshGrid()

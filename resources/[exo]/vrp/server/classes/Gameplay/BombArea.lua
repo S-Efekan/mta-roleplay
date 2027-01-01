@@ -49,12 +49,12 @@ function BombArea:fire(player)
     local allowed = player:getFaction() and player:getFaction():isEvilFaction()
     if self.m_PermissionCallback then allowed = self.m_PermissionCallback(player) end
     if not allowed then
-		player:sendError(_("Nur Spieler in bösen Fraktionen können Bomben legen!", player))
+		player:sendError(_("Yalnızca yasa dışı birlikteki oyuncular bomba koyabilir!", player))
 		return
 	end
 
 	if not player:getInventory():removeItem("Sprengstoff", 1) then
-		player:sendError(_("Du hast keine Bombe im Inventar!", player))
+		player:sendError(_("Envanterinde bomba yok!", player))
 		return
 	end
 

@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareParachute = inherit(Object)
-WareParachute.modeDesc = "Lande auf der Plattform!"
+WareParachute.modeDesc = "Platforma in!"
 WareParachute.timeScale = 2
 WareParachute.smallPlatform = false
 

@@ -9,29 +9,29 @@ function VehicleImportListGUI:constructor(vehicleList, showStartButton)
 	self.m_Height = grid("y", showStartButton and 8 or 7) 	-- height of the window
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, localPlayer.position)
-    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"zu liefernde Fahrzeuge", true, true, self)
+    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"teslim edilecek araçlar", true, true, self)
     self.m_Window:addHelpButton(LexiconPages.VehicleImport)
     if #vehicleList > 0 then
         self.m_GridListSelectedFunc = function()
             self.m_StartTransportBtn:setEnabled(true)
         end
         self.m_Grid = GUIGridGridList:new(1, 1, 15, 6, self.m_Window)
-        self.m_Grid:addColumn(_"Bedarf", 0.12)
-        self.m_Grid:addColumn(_"Fahrzeug", 0.3)
-        self.m_Grid:addColumn(_"Autohaus", 0.3)
-        self.m_Grid:addColumn(_"Preis", 0.3)
+        self.m_Grid:addColumn(_"İhtiyaç", 0.12)
+        self.m_Grid:addColumn(_"Araç", 0.3)
+        self.m_Grid:addColumn(_"Galeri", 0.3)
+        self.m_Grid:addColumn(_"Fiyat", 0.3)
         self.m_Grid:addColumn(_"Importance", 0.3)
         self.m_Grid:setSortable(true)
         self.m_Grid:setSortColumn(_"Importance", "down")
     else
-        GUIGridLabel:new(1, 1, 15, 6, _"Alle Autohäuser sind befüllt.", self.m_Window):setAlignX("center")
+        GUIGridLabel:new(1, 1, 15, 6, _"Tüm galeriler dolu.", self.m_Window):setAlignX("center")
     end
 
     self.m_StartButtonActive = showStartButton
     
     if showStartButton then
-        GUIGridLabel:new(1, 7, 10, 1, _"Hinweis: Für die Lieferung benötigst du einen DFT.", self.m_Window)
-        self.m_StartTransportBtn = GUIGridButton:new(11, 7, 5, 1, _"Lieferung starten", self.m_Window):setBarEnabled(false):setBackgroundColor(Color.Green)
+        GUIGridLabel:new(1, 7, 10, 1, _"Not: Teslimat için bir DFT gerekiyor.", self.m_Window)
+        self.m_StartTransportBtn = GUIGridButton:new(11, 7, 5, 1, _"Teslimatı başlat", self.m_Window):setBarEnabled(false):setBackgroundColor(Color.Green)
         self.m_StartTransportBtn.onLeftClick = bind(self.triggerTransportStart, self)
         self.m_StartTransportBtn:setEnabled(false)
     end

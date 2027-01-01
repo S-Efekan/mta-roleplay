@@ -8,7 +8,7 @@
 MultiPlayerGameGUI = inherit(GUIForm)
 inherit(Singleton, MultiPlayerGameGUI)
 
-MultiPlayerGameGUI.Names = {["chess"] = "Schach"}
+MultiPlayerGameGUI.Names = {["chess"] = "Satranç"}
 
 function MultiPlayerGameGUI:constructor(title, col, callback)
 	GUIForm.constructor(self, screenWidth/2-(300/2), screenHeight/2-(370/2), 300, 370)
@@ -21,7 +21,7 @@ function MultiPlayerGameGUI:constructor(title, col, callback)
 	self.m_List = GUIGridList:new(30, 80, self.m_Width-60, 170, self.m_Window)
 	self.m_List:addColumn(_"Spieler", 1)
 
-	self.m_PlayButton = GUIButton:new(30, 310, self.m_Width-60, 35,_"Spieler herausfordern", self.m_Window)
+	self.m_PlayButton = GUIButton:new(30, 310, self.m_Width-60, 35,_"Oyuncuya meydan oku", self.m_Window)
 	self.m_PlayButton:setBackgroundColor(Color.Blue):setFont(VRPFont(28)):setFontSize(1)
 	self.m_PlayButton.onLeftClick = bind(self.startPlaying,self)
 
@@ -66,22 +66,22 @@ function MultiPlayerGameGUI:startPlaying()
 		self.m_SelectedPlayer = nil
 		delete(self)
 	else
-		ErrorBox:new(_"Du hast keinen Spieler ausgewählt!")
+		ErrorBox:new(_"Oyuncu seçmedin!")
 	end
 end
 
 addEvent("openBoxingGUI", true)
 addEventHandler("openBoxingGUI", root, function(col)
-	MultiPlayerGameGUI:new("Boxkampf", col,
+	MultiPlayerGameGUI:new("Boks maçı", col,
 		function(player)
 			if player and isElement(player) and player:isWithinColShape(col) then
-				ChangerBox:new(_"Einsatz setzen",
-				_"Um wie viel Geld (in $) wollt ihr kämpfen?", BOXING_MONEY,
+				ChangerBox:new(_"Bahis koy",
+				_"Kaç paraya ($) dövüşmek istiyorsunuz?", BOXING_MONEY,
 				function (moneyId)
 					triggerServerEvent("boxingRequestFight", localPlayer, player, moneyId)
 				end)
 			else
-				ErrorBox:new(_"Der Spieler ist nicht mehr in der Halle!")
+				ErrorBox:new(_"Oyuncu artık salonda değil!")
 			end
 		end
 	)

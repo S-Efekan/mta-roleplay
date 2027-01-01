@@ -46,7 +46,7 @@ function LeaderCheck:Event_editLeaderBans(type, player, pReason, pValidUntil, pA
     if client:getRank() >= RANK.Administrator then
         local playerId
         if isElement(player) then playerId = player:getId() else playerId = Account.getIdFromName(player) end
-        if not playerId then return client:sendError(_("Spieler konnte nicht gefunden werden (Überprüfe den Namen).", client)) end 
+        if not playerId then return client:sendError(_("Oyuncu bulunamadı (ismi kontrol et).", client)) end 
 
         if type == "add" then
             if not self.m_LeaderBans[tonumber(playerId)] then
@@ -56,34 +56,34 @@ function LeaderCheck:Event_editLeaderBans(type, player, pReason, pValidUntil, pA
                         if Account.getIdFromName(v) then 
                             nameTable[i] = Account.getIdFromName(v)
                         else
-                            return client:sendError("Fehler bei eingetragenen Admins (Überprüfe die Namen).")
+                            return client:sendError("Girilen adminlerde hata var (isimleri kontrol et).")
                         end
                     end
 
                     local result = sql:queryExec("INSERT INTO ??_leader_bans (PlayerId, AdminId, Admins, CreatedAt, ValidUntil, Reason) VALUES (?, ?, ?, ?, ?, ?)", sql:getPrefix(), playerId, client:getId(), toJSON(nameTable), getRealTime().timestamp, pValidUntil, pReason)
                     if result then  
                         self.m_LeaderBans[tonumber(playerId)] = {validUntil = pValidUntil, reason = pReason, admins = nameTable, createdAt = getRealTime().timestamp}
-                        Admin:getSingleton():sendShortMessage(_("%s hat %s eine Leadersperre gegeben!", client, client:getName(), Account.getNameFromId(playerId)))
+                        Admin:getSingleton():sendShortMessage(_("%s liderlik yasağı verdi: %s!", client, client:getName(), Account.getNameFromId(playerId)))
                         StatisticsLogger:getSingleton():addPunishLog(client, playerId, "addLeaderBan", pReason, pValidUntil == 0 and 0 or pValidUntil - getRealTime().timestamp)
                     end
                 else
-                    client:sendError(_("Fehler bei eingegebener Dauer (Überprüfe den Timestamp).", client))
+                    client:sendError(_("Girilen sürede hata var (zaman damgasını kontrol et).", client))
                 end
             else
-                client:sendError(_("Der Spieler hat bereits eine Leadersperre!", client))
+                client:sendError(_("Oyuncunun zaten liderlik yasağı var!", client))
             end
             
         elseif type == "remove" then
             local result = sql:queryExec("DELETE FROM ??_leader_bans WHERE PlayerId = ?", sql:getPrefix(), playerId)
             if result then
                 self.m_LeaderBans[tonumber(playerId)] = nil
-                Admin:getSingleton():sendShortMessage(_("%s hat die Leadersperre von %s entfernt!", client, client:getName(), Account.getNameFromId(playerId)))
+                Admin:getSingleton():sendShortMessage(_("%s liderlik yasağını kaldırdı: %s!", client, client:getName(), Account.getNameFromId(playerId)))
                 StatisticsLogger:getSingleton():addPunishLog(client, playerId, "removeLeaderBan", pReason)
             end
         end
         self:requestLeaderBans(client)
     else
-        client:sendError("Nicht berechtigt!")
+        client:sendError("Yetkin yok!")
     end
 end 
 

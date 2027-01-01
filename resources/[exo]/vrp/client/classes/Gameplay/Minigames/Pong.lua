@@ -302,9 +302,9 @@ function Pong:updateRenderTarget()
 
     if self.m_State == "lobby" then
         dxDrawText("°MTAPong°", 0, 100, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 3, "default", "center")
-        dxDrawText("°Erreiche 10 Punkte um zu gewinnen°\n'Backspace' = Beenden", 0, 480, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 1.5, "default", "center")
+        dxDrawText("°Kazanmak için 10 puana ulaş°\n'Backspace' = Bitir", 0, 480, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 1.5, "default", "center")
         if not self.m_IsReady then
-            dxDrawText("°Press 'space' when you're ready!°", 0, 150, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 3, "default", "center")
+            dxDrawText("°Hazır olunca boşluk tuşuna bas!°", 0, 150, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 3, "default", "center")
         end
         dxSetRenderTarget()
         return
@@ -312,7 +312,7 @@ function Pong:updateRenderTarget()
 
 	if self.m_State == "playerWon" then
 		dxDrawText("°Ping Pong°", 0, 100, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 3, "default", "center")
-		dxDrawText(("°%s hat das Spiel gewonnen!°"):format(self.m_PlayerWon:getName()), 0, 150, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 3, "default", "center")
+		dxDrawText(("°%s oyunu kazandı!°"):format(self.m_PlayerWon:getName()), 0, 150, self.WIDTH, self.HEIGHT, tocolor(255, 255, 255), 3, "default", "center")
 		dxSetRenderTarget()
 		return
 	end

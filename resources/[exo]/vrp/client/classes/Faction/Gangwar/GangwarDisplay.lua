@@ -118,7 +118,7 @@ function GangwarDisplay:rend_Display( )
 	self:rend_Flag()
 	if not dxGetStatus().AllowScreenUpload then
 		dxDrawRectangle(0, 0, w, h, tocolor(0, 0, 0, 255), true)
-		dxDrawText('Bitte aktiviere die Option "Erlauben von Screenshots" unter MTA -> Einstellungen', 0, 0, w, h, tocolor(255, 255, 255, 255), 2, "clear", "center", "center", false, false, true)
+		dxDrawText('Lütfen MTA -> Ayarlar altında "Ekran görüntüsüne izin ver" seçeneğini aç', 0, 0, w, h, tocolor(255, 255, 255, 255), 2, "clear", "center", "center", false, false, true)
 	end
 	if ScoreboardGUI and ScoreboardGUI:getSingleton().m_Showing and core:get("Other", "GangwarTabView", true) then
 		self:drawParticipantOverview()

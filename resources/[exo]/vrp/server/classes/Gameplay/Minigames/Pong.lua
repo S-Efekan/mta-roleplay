@@ -149,7 +149,7 @@ addEventHandler("pongQuestionAccept", root,
 addEventHandler("pongQuestionDecline", root,
 	function(host)
 		if host.pongSendRequest then
-			host:sendError(_("Der Spieler %s hat abgelehnt!", host, client.name))
+			host:sendError(_("%s adlı oyuncu reddetti!", host, client.name))
 			host.pongSendRequest = false
 		end
 	end
@@ -157,8 +157,8 @@ addEventHandler("pongQuestionDecline", root,
 
 addEventHandler("pongQuestion", root,
     function(target)
-		if client.pongSendRequest then client:sendError(_("Du hast dem Spieler bereits eine Anfrage gesendet", client)) return end
-		client:sendShortMessage(_("Du hast eine Pong-Anfrage an %s gesendet!", client, target:getName()))
+		if client.pongSendRequest then client:sendError(_("Oyuncuya zaten istek gönderdin", client)) return end
+		client:sendShortMessage(_("%s adlı oyuncuya Pong isteği gönderdin!", client, target:getName()))
 		client.pongSendRequest = true
 		target:triggerEvent("onAppDashboardGameInvitation", client, "Pong!", "pongQuestionAccept", "pongQuestionDecline", client)
 	end

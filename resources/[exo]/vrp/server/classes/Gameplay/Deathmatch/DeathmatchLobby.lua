@@ -235,7 +235,7 @@ function DeathmatchLobby:removePlayer(player, isServerStop)
 
 		if not isServerStop then
 			self:sendShortMessage(player:getName().." odadan çıktı!")
-			player:sendShortMessage(_("Du hast die Lobby verlassen!", player), "Deathmatch-Lobby", {255, 125, 0})
+			player:sendShortMessage(_("Odadan çıktın!", player), "Deathmatch-Lobby", {255, 125, 0})
 		end
 	end
 

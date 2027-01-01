@@ -23,10 +23,10 @@ function ScoreboardGUI:constructor()
 	self.m_Grid:addColumn(_"Fraktion", 0.1)
 	self.m_Grid:addColumn("", 0.04)
 	self.m_Grid:addColumn(_"Unternehmen", 0.15)
-	self.m_Grid:addColumn(_"Gang/Firma", 0.22)
-	self.m_Grid:addColumn(_"Spielzeit", 0.13)
+	self.m_Grid:addColumn(_"Çete/firma", 0.22)
+	self.m_Grid:addColumn(_"Oyun süresi", 0.13)
 	self.m_Grid:addColumn(_"Ping", 0.11)
-	self.m_Grid:setSortable{"VIP", "Name", "Fraktion", "Unternehmen", "Gang/Firma", "Spielzeit"} --We can't sort Ping (Ping can be a number and also a string)
+	self.m_Grid:setSortable{"VIP", "Name", "Fraktion", "Unternehmen", "Çete/firma", "Oyun süresi"} --We can't sort Ping (Ping can be a number and also a string)
 	--self.m_Grid:setSortColumn(_"Fraktion")
 
 	self.m_Line = GUIRectangle:new(0, self.m_Height*0.65, self.m_Width, 1, Color.Cizgi, self.m_Rect)
@@ -137,20 +137,20 @@ function ScoreboardGUI:refresh()
 	end
 	self.m_CountRow = 0
 	self.m_CountColumn = 0
-	self:addPlayerCount("Zivilisten", self.m_FactionCount[0] or 0, self.m_FactionAFKCount[0] or 0, tocolor(255, 255, 255))
+	self:addPlayerCount("Siviller", self.m_FactionCount[0] or 0, self.m_FactionAFKCount[0] or 0, tocolor(255, 255, 255))
 
 	for id, faction in pairs(FactionManager.Map) do
 		if id ~= 2 and id ~= 3  then
 			local color = faction:getColor()
-			self:addPlayerCount((id == 1 and "Staat") or faction:getShortName(), self.m_FactionCount[id] or 0, self.m_FactionAFKCount[id] or 0, tocolor(color.r, color.g, color.b))
+			self:addPlayerCount((id == 1 and "Devlet") or faction:getShortName(), self.m_FactionCount[id] or 0, self.m_FactionAFKCount[id] or 0, tocolor(color.r, color.g, color.b))
 		end
 	end
 	for id, company in ipairs(CompanyManager.Map) do
 		self:addPlayerCount(company:getShortName(), self.m_CompanyCount[id] or 0, self.m_CompanyAFKCount[id] or 0)
 	end
 
-	self.m_PlayerCount:setText(_("Derzeit sind %d Spieler online", #getElementsByType("player")))
-	self.m_Ping:setText(_("eigener Ping: %dms", localPlayer:getPing()))
+	self.m_PlayerCount:setText(_("Şu anda %d oyuncu çevrimiçi", #getElementsByType("player")))
+	self.m_Ping:setText(_("pingin: %dms", localPlayer:getPing()))
 end
 
 function ScoreboardGUI:addPlayerCount(name, value, valueAFK, color)
@@ -193,15 +193,15 @@ function ScoreboardGUI:insertPlayers()
 
 		gname = player:getGroupName()
 		if gname == "" or #gname == 0 then
-			gname = "- Keine -"
+			gname = "- Yok -"
 		end
 		
 		local item = self.m_Grid:addItem(
 			(isLoggedIn and player:isPremium()) and "files/images/Nametag/premium.png" or "files/images/Textures/Other/trans.png",
 			(player.getPublicSync and (player:getPublicSync("supportMode") or player:getPublicSync("ticketsupportMode")) and ("[%s] %s"):format(RANKSCOREBOARD[player.getPublicSync and player:getPublicSync("Rank") or 3] or "Support", player:getName())) or player:getName(),
-			isLoggedIn and (player:getFaction() and player:getFaction():getId() >= 1 and player:getFaction():getId() <= 3 and "Staat" or (player:getFaction() and player:getFaction():getShortName() or "- Keine -")) or "-",
+			isLoggedIn and (player:getFaction() and player:getFaction():getId() >= 1 and player:getFaction():getId() <= 3 and "Devlet" or (player:getFaction() and player:getFaction():getShortName() or "- Yok -")) or "-",
 			isLoggedIn and ((localPlayer:getFaction() and localPlayer:getFaction():isRescueFaction()) and (player:getFaction() and player:getFaction():isRescueFaction() and player:getRadioStatus() or "-")) or "",
-			isLoggedIn and (player:getCompany() and player:getCompany():getShortName()  or "- Keins -") or "-",
+			isLoggedIn and (player:getCompany() and player:getCompany():getShortName()  or "- Yok -") or "-",
 			isLoggedIn and gname or "-",
 			isLoggedIn and playtime or "-",
 			ping or " - "

@@ -19,13 +19,13 @@ function RaceLobbyGUI:constructor()
 	self.m_Height = grid("y", 12)
 	GUIForm.constructor(self, screenWidth/2-300, screenHeight/2-230, self.m_Width, self.m_Height)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Rennstrecke", true, true, self)
-	GUIGridLabel:new(1, 1, 16, 1, "Warnung: Alle deine Waffen werden beim betreten einer Lobby gelöscht!", self.m_Window)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Yarış pisti", true, true, self)
+	GUIGridLabel:new(1, 1, 16, 1, "Uyarı: Odaya girince tüm silahların silinir!", self.m_Window)
 	self.m_LobbyGrid = GUIGridGridList:new(1, 2, 15, 8, self.m_Window)
 	self.m_LobbyGrid:addColumn(_"Name", 0.4)
 	self.m_LobbyGrid:addColumn(_"Map", 0.2)
-	self.m_LobbyGrid:addColumn(_"Passwort", 0.15)
-	self.m_CreateLobbyButton = GUIGridButton:new(12, 11, 4, 1, _"Lobby erstellen", self.m_Window):setBackgroundColor(Color.LightBlue):setBarEnabled(true)
+	self.m_LobbyGrid:addColumn(_"Şifre", 0.15)
+	self.m_CreateLobbyButton = GUIGridButton:new(12, 11, 4, 1, _"Oda oluştur", self.m_Window):setBackgroundColor(Color.LightBlue):setBarEnabled(true)
 	self.m_CreateLobbyButton.onLeftClick = function()
 		self.m_DestroyVehicle = false
 		RaceCreateLobbyGUI:getSingleton():setup(self.m_CamDrive, self.m_PreviewVehicle)
@@ -33,18 +33,18 @@ function RaceLobbyGUI:constructor()
 		delete(self)
 	end
 
-	self.m_JoinButton = GUIGridButton:new(12, 10, 4, 1, _"Lobby betreten", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_JoinButton = GUIGridButton:new(12, 10, 4, 1, _"Odaya gir", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 
 
 	GUIGridRectangle:new(1,10, 10, 1, Color.Grey, self.m_Window)
 	GUIGridRectangle:new(1,11, 10, 1, Color.Grey, self.m_Window)
 
 	GUIGridIconButton:new(1, 10, FontAwesomeSymbols.Comment, self.m_Window)
-	self.m_NameLabel = GUIGridLabel:new(1, 10, 10, 1, "Keine ausgewählt", self.m_Window)
+	self.m_NameLabel = GUIGridLabel:new(1, 10, 10, 1, "Seçilmedi", self.m_Window)
 	:setAlignX("center")
 
 	GUIGridIconButton:new(1, 11, FontAwesomeSymbols.Book, self.m_Window)
-	self.m_MapLabel = GUIGridLabel:new(1, 11, 10, 1, "Keine ausgewählt", self.m_Window)
+	self.m_MapLabel = GUIGridLabel:new(1, 11, 10, 1, "Seçilmedi", self.m_Window)
 	:setAlignX("center")
 
 	self.m_Dimension = PRIVATE_DIMENSION_CLIENT
@@ -74,8 +74,8 @@ function RaceLobbyGUI:receiveLobbys(lobbyTable)
 	for id, lobby in pairs(lobbyTable) do
 		item = self.m_LobbyGrid:addItem(lobby.name, lobby.map, pw)
 		item.onLeftClick = function()
-			self.m_NameLabel:setText(_("Name: %s", lobby.playerNames))
-			self.m_MapLabel:setText(_("Strecke: %s", lobby.weapons))
+			self.m_NameLabel:setText(_("Ad: %s", lobby.playerNames))
+			self.m_MapLabel:setText(_("Pist: %s", lobby.weapons))
 		end
 		item.onLeftDoubleClick = bind(self.tryJoinLobby, self)
 		item.Id = id
@@ -117,12 +117,12 @@ function RaceLobbyGUI:tryJoinLobby()
 	local selectedItem = self.m_LobbyGrid:getSelectedItem()
 	if selectedItem and selectedItem.Id then
 		if selectedItem.Password and selectedItem.Password ~= "" then
-			InputBox:new(_"Passwort eingeben", _"Diese Lobby ist Passwort geschützt! Gib das Passwort ein:",
+			InputBox:new(_"Şifre gir", _"Bu oda şifreli! Şifreyi gir:",
 				function (password)
 					if password == selectedItem.Password then
 						self:joinLobby(selectedItem.Id)
 					else
-						ErrorBox:new(_"Falsches Passwort eingegeben!")
+						ErrorBox:new(_"Yanlış şifre!")
 					end
 				end
 			)
@@ -130,7 +130,7 @@ function RaceLobbyGUI:tryJoinLobby()
 			self:joinLobby(selectedItem.Id)
 		end
 	else
-		ErrorBox:new(_"Keine Lobby ausgewählt")
+		ErrorBox:new(_"Oda seçilmedi")
 	end
 end
 

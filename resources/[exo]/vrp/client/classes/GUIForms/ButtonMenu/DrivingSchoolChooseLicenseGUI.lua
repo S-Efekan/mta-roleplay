@@ -9,21 +9,21 @@ DrivingSchoolChooseLicenseGUI = inherit(GUIButtonMenu)
 
 function DrivingSchoolChooseLicenseGUI:constructor(target)
 	self.m_Target = target
-	GUIButtonMenu.constructor(self, "Führerschein auswählen")
+	GUIButtonMenu.constructor(self, "Ehliyet seç")
 
-	self:addItem(_"Autoführerschein",Color.Green ,
+	self:addItem(_"Otomobil ehliyeti",Color.Green ,
 		function()
 			triggerServerEvent("drivingSchoolStartLessionQuestion", localPlayer, self.m_Target, "car")
 			self:delete()
 		end
 	)
-	self:addItem(_"Motorradschein",Color.Blue ,
+	self:addItem(_"Motosiklet ehliyeti",Color.Blue ,
 		function()
 			triggerServerEvent("drivingSchoolStartLessionQuestion", localPlayer, self.m_Target, "bike")
 			self:delete()
 		end
 	)
-	self:addItem(_"LKW-Schein",Color.LightRed ,
+	self:addItem(_"Kamyon ehliyeti",Color.LightRed ,
 		function()
 			triggerServerEvent("drivingSchoolStartLessionQuestion", localPlayer, self.m_Target, "truck")
 			self:delete()
@@ -35,7 +35,7 @@ function DrivingSchoolChooseLicenseGUI:constructor(target)
 	--		self:delete()
 	--	end
 	--)
-	self:addItem(_"Flugschein",Color.Accent ,
+	self:addItem(_"Uçuş lisansı",Color.Accent ,
 		function()
 			triggerServerEvent("drivingSchoolStartLessionQuestion", localPlayer, self.m_Target, "plane")
 			self:delete()

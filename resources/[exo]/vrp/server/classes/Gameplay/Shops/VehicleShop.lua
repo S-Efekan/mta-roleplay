@@ -31,12 +31,12 @@ function VehicleShop:constructor(id, name, marker, npc, spawn, image, owner, pri
 	local markerPos = split(marker,",")
 
 	self.m_Blip = Blip:new("CarShop.png", markerPos[1], markerPos[2],root,400)
-	self.m_Blip:setDisplayText("Autohaus", BLIP_CATEGORY.Shop)
+	self.m_Blip:setDisplayText("Galeri", BLIP_CATEGORY.Shop)
 	self.m_Blip:setOptionalColor({37, 78, 108})
 
 	local npcData = split(npc,",")
 	self.m_Ped = NPC:new(npcData[1], npcData[2], npcData[3], npcData[4], npcData[5] or 0)
-	ElementInfo:new(self.m_Ped, "Fahrzeugverkauf", 1.3)
+	ElementInfo:new(self.m_Ped, "Araç satışı", 1.3)
 	self.m_Ped:setImmortal(true)
 	self.m_Ped:setFrozen(true)
 	local spawnPos = split(spawn,",")
@@ -73,7 +73,7 @@ function VehicleShop:Event_onShopOpen(player)
 		return 
 	end 
 	if (player:getDimension() == player.m_VehicleShopMarker:getDimension()) and player:getType() == "player" then
-		if player.vehicle then player:sendWarning("Bitte steige erst aus dem Fahrzeug aus!") return end
+		if player.vehicle then player:sendWarning("Lütfen önce araçtan in!") return end
 
 		local vehicles = {}
 		for model, vehicleData in pairs(self.m_VehicleList) do
@@ -97,17 +97,17 @@ function VehicleShop:buyVehicle(player, vehicleModel, index)
 	if self.m_Ped:getDimension() ~= player:getDimension() or self.m_Ped:getInterior() ~= player:getInterior() then return end
 
 	if player:getVehicleLevel() < requiredLevel then
-		player:sendError(_("Für dieses Fahrzeug brauchst du min. Fahrzeuglevel %d", player, requiredLevel))
+		player:sendError(_("Bu araç için en az %d. araç seviyesi gerekli", player, requiredLevel))
 		return
 	end
 	if not self:isVehicleAvailable(vehicleModel, index) then
-		player:sendError(_("Dieses Fahrzeug ist leider ausverkauft.", player))
+		player:sendError(_("Bu araç ne yazık ki tükendi.", player))
 		return
 	end
 
 
 	if player:getBankMoney() < price then
-		player:sendError(_("Du hast nicht genügend Geld!", player))
+		player:sendError(_("Yeterince paran yok!", player))
 		return
 	end
 	if #player:getVehicles() < math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel()) then
@@ -115,7 +115,7 @@ function VehicleShop:buyVehicle(player, vehicleModel, index)
 		spawnZ = spawnZ + VehicleCategory:getSingleton():getModelBaseHeight(vehicleModel)
 		local vehicle = VehicleManager:getSingleton():createNewVehicle(player, VehicleTypes.Player, vehicleModel, spawnX, spawnY, spawnZ, 0, 0, rotation, false, shopIndex, price, template)
 		if vehicle then
-			if player:transferBankMoney(self.m_BankAccount, price, "Fahrzeug-Kauf", "Vehicle", "Sell") then
+			if player:transferBankMoney(self.m_BankAccount, price, "Araç alımı", "Vehicle", "Sell") then
 				vehicle:setColor(self.m_VehicleList[vehicleModel][index].vehicle:getColor(true))
 				vehicle.m_Tunings:saveColors()
 				vehicle:save()
@@ -127,15 +127,15 @@ function VehicleShop:buyVehicle(player, vehicleModel, index)
 			else
 				StatisticsLogger:getSingleton():addVehicleTradeLog(veh, source, 0, price, "server")
 				veh:purge()
-				VehicleManager:getSingleton().m_BankAccountServer:transferMoney(source, math.floor(price * 0.75), "Fahrzeug-Verkauf", "Vehicle", "SellToServer")
+				VehicleManager:getSingleton().m_BankAccountServer:transferMoney(source, math.floor(price * 0.75), "Araç satışı", "Vehicle", "SellToServer")
 				VehicleManager:getSingleton():Event_vehicleRequestInfo(source)
-				player:sendMessage(_("Fehler beim Erstellen des Fahrzeugs. Bitte benachrichtige einen Admin (2)!", player), 255, 0, 0)
+				player:sendMessage(_("Araç oluşturulurken hata oldu. Lütfen bir admine haber ver (2)!", player), 255, 0, 0)
 			end
 		else
-			player:sendMessage(_("Fehler beim Erstellen des Fahrzeugs. Bitte benachrichtige einen Admin!", player), 255, 0, 0)
+			player:sendMessage(_("Araç oluşturulurken hata oldu. Lütfen bir admine haber ver!", player), 255, 0, 0)
 		end
 	else
-		player:sendError(_("Du hast keinen freien Fahrzeug-Slot! Erhöhe dein Fahrzeuglevel! (%d/%d)", player, #player:getVehicles(), math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel())))
+		player:sendError(_("Boş araç yerin yok! Araç seviyeni yükselt! (%d/%d)", player, #player:getVehicles(), math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel())))
 	end
 end
 
@@ -190,7 +190,7 @@ function VehicleShop:internalSetVehicleStock(vehicleModel, index, stock)
 		self.m_UrgentlyNeedsVehicles = true
 		self.m_VehicleList[vehicleModel][index].vehicle:setDimension(PRIVATE_DIMENSION_SERVER)
 		CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT)
-				:sendShortMessage(("Das Autohaus %s benötigt dringend neue Fahrzeuge vom Typ '%s'!"):format(self.m_Name, VehicleCategory:getSingleton():getModelName(vehicleModel)))
+				:sendShortMessage(("%s galerisinin acilen '%s' model araca ihtiyacı var!"):format(self.m_Name, VehicleCategory:getSingleton():getModelName(vehicleModel)))
 	else
 		self.m_UrgentlyNeedsVehicles = false
 		self.m_VehicleList[vehicleModel][index].vehicle:setDimension(0)
@@ -230,7 +230,7 @@ function VehicleShop:setProperty(model, index, property, value, player)
 				self.m_VehicleList[model][index].templateId = value
 				self.m_VehicleList[model][index].template =  TuningTemplateManager:getSingleton():getNameFromId( value ) or ""
 			else
-				player:sendError(_("Die angegebene Vorlage ist nicht kompatibel mit dem Modell oder nicht gefunden worden!", player))
+				player:sendError(_("Girilen şablon modelle uyumsuz ya da bulunamadı!", player))
 				return
 			end
 		elseif property == "template-remove" then
@@ -239,7 +239,7 @@ function VehicleShop:setProperty(model, index, property, value, player)
 		else
 			self.m_VehicleList[model][index][property] = value
 		end
-		player:sendInfo(_("Das Fahrzeug im Shop %s wurde aktualisiert!", player,  self.m_Name))
+		player:sendInfo(_("%s galerisindeki araç güncellendi!", player,  self.m_Name))
 		sql:queryExec("UPDATE ??_vehicle_shop_veh SET Price=?, Level=?, Model=?, TemplateId=? WHERE Id = ?", sql:getPrefix(), self.m_VehicleList[model][index].price,
 		self.m_VehicleList[model][index].level, self.m_VehicleList[model][index].vehicle:getModel(), self.m_VehicleList[model][index].templateId, self.m_VehicleList[model][index].id)
 	end

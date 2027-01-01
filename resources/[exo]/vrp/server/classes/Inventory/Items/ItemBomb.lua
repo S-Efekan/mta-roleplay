@@ -28,7 +28,7 @@ function ItemBomb:use(player)
 		return true
 	end
 
-	player:sendError(_("Du kannst die Bombe hier nicht platzieren!", client))
+	player:sendError(_("Bombayı buraya koyamazsın!", client))
 	return false
 
 	--[[if BankRobbery.onBombPlace(player) then

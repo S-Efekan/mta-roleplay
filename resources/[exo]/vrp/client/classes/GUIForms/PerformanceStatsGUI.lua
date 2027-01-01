@@ -23,7 +23,7 @@ function PerformanceStatsGUI:constructor()
 	}
 
 	GUIForm.constructor(self, screenWidth-30-screenWidth*0.3, screenHeight*0.3, screenWidth*0.3, screenHeight*0.4)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Debug Tools (F10 to close)", true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Hata ayıklama araçları (kapatmak için F10)", true, false, self)
 	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Dx Stats", "Elements", "Cache", "Perf. Stats", "Classlib", "Network"}) -- fügt Tabs hinzu und gibt ihnen eine füllende Breite
 	self.m_Fields = {}
 	self.m_TabDxStats = self.m_Tabs[1]
@@ -60,17 +60,17 @@ function PerformanceStatsGUI:constructor()
 	self.m_TabPerformance.m_Gridlist:setFont(VRPFont(math.min(self.m_Height*0.08, 20)))
 
 	self.m_TabClasslib = self.m_Tabs[5]
-	self.m_TabClasslib.m_LogCheckbox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.04, "Log starten", self.m_TabClasslib)
+	self.m_TabClasslib.m_LogCheckbox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.04, "Kaydı başlat", self.m_TabClasslib)
 	self.m_TabClasslib.m_LogCheckbox.onChange = function(state)
 		DEBUG_MONITOR_CLASSLIB = state
 	end
-	self.m_TabClasslib.m_LogShowButton = GUIButton:new(self.m_Width*0.8, self.m_Width*0.01, self.m_Width*0.18, self.m_Height*0.08-self.m_Width*0.01, "Log leeren", self.m_TabClasslib)
+	self.m_TabClasslib.m_LogShowButton = GUIButton:new(self.m_Width*0.8, self.m_Width*0.01, self.m_Width*0.18, self.m_Height*0.08-self.m_Width*0.01, "Kaydı temizle", self.m_TabClasslib)
 	self.m_TabClasslib.m_LogShowButton.onLeftClick = function()
 		self.m_TabClasslib.m_Gridlist:clear()
 		DEBUG_MONITOR_CLASSLIB_PERFORMANCE_TABLE = {}
 	end
 
-	GUILabel:new(self.m_Width*0.35, 0, self.m_Width*0.2, self.m_Height*0.08, "Loggen ab", self.m_TabClasslib)
+	GUILabel:new(self.m_Width*0.35, 0, self.m_Width*0.2, self.m_Height*0.08, "Kayıt alt sınırı", self.m_TabClasslib)
 	self.m_TabClasslib.m_LogTimeEdit = GUIEdit:new(self.m_Width*0.55, self.m_Width*0.005, self.m_Width*0.1, self.m_Height*0.08-self.m_Width*0.01, self.m_TabClasslib)
 	self.m_TabClasslib.m_LogTimeEdit:setNumeric(true, true):setMaxValue(1000):setText(DEBUG_MONITOR_CLASSLIB_TIME)
 	self.m_TabClasslib.m_LogTimeEdit.onChange = function(time)
@@ -114,7 +114,7 @@ function PerformanceStatsGUI:refresh()
 			item:setFont(VRPFont(math.min(self.m_Height*0.08, 20)))
 			item.onLeftDoubleClick = function()
 				local blips = {}
-				local text = _"Folgende Elemente benutzen diese Textur:"
+				local text = _"Bu kaplamayı kullanan nesneler:"
 				for i, instance in pairs(data.m_Instances) do
 					text = ("%s\n#%d %s"):format(text, i, inspect(instance.m_Element))
 					local blip = Blip:new("Marker.png", instance.m_Element.position.x, instance.m_Element.position.y, 400, BLIP_COLOR_CONSTANTS.Red)
@@ -122,7 +122,7 @@ function PerformanceStatsGUI:refresh()
 					blip:setDisplayText(inspect(instance.m_Element))
 					table.insert(blips, blip)
 				end
-				ShortMessage:new(text, _("Textur Info (%s)", path:gsub("files/images/Textures", "")), Color.Red, -1, function()
+				ShortMessage:new(text, _("Kaplama bilgisi (%s)", path:gsub("files/images/Textures", "")), Color.Red, -1, function()
 					for i, v in pairs(blips) do
 						v:delete()
 					end

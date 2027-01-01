@@ -27,7 +27,7 @@ function MapEditor:constructor()
     self.m_DrawLineSize = 300
     self.m_ObjectXML = xmlLoadFile("files/data/objects.xml")
     self.m_Shader = dxCreateShader("files/shader/mapeditorColorize.fx")
-    self.m_DeleteMessage = "Du bist im Begriff ein World-Object der Standard Map zu entfernen, denke lieber zwei Mal nach, ob Du wirklich dieses Objekt entfernen willst!"
+    self.m_DeleteMessage = "Standart haritadan bir dünya nesnesi kaldırmak üzeresin, bunu gerçekten istediğini iki kez düşün!"
 end
 
 function MapEditor:destructor()
@@ -99,7 +99,7 @@ function MapEditor:Event_onClientClick(button, state, absoluteX, absoluteY, worl
                         return 
                     end
 
-                    ErrorBox:new(_"Dieses Objekt kannst Du nicht bearbeiten!")
+                    ErrorBox:new(_"Bu nesneyi düzenleyemezsin!")
                 end
             end
         end
@@ -143,7 +143,7 @@ function MapEditor:Event_onClientDoubleClick(button, absoluteX, absoluteY, world
                         self:colorizeObject(worldModelId, self.m_ControlledObject)
                         self.m_ControlledObject.m_IsTemporary = true
                         
-                        self.m_ShortMessage:setText(("Du bist im Begriff das World-Object \"%s\" zu löschen!\n(Linksklick Ja, Rechtsklick Nein)"):format(self:getWorldModelName(worldModelId) or "UNBEKANNT"))
+                        self.m_ShortMessage:setText(("\"%s\" dünya nesnesini silmek üzeresin!\n(Sol tık Evet, sağ tık Hayır)"):format(self:getWorldModelName(worldModelId) or "BİLİNMİYOR"))
                         self.m_ShortMessage.onLeftClick = function()
                             nextframe(function()
                                 local radius = self.m_ControlledObject:getRadius()
@@ -224,7 +224,7 @@ end
 function MapEditor:setRemovingMode(state, keepShortMessage)
     self.m_RemovingMode = state
     if state == true then
-        self.m_ShortMessage = ShortMessage:new(self.m_DeleteMessage, "Map Editor: Hinweis", Color.Red, -1, callback, false, false, false, true)
+        self.m_ShortMessage = ShortMessage:new(self.m_DeleteMessage, "Harita düzenleyici: Bilgi", Color.Red, -1, callback, false, false, false, true)
     else
         if self.m_ShortMessage and not keepShortMessage then
             delete(self.m_ShortMessage)

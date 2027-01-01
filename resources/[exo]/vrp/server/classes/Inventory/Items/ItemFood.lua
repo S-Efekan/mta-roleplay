@@ -8,27 +8,27 @@
 ItemFood = inherit(Item)
 
 ItemFood.Settings = {
-	["Burger"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "isst einen Burger", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
-	["Pizza"] = {["Health"] = 80, ["Model"] = 2881, ["Text"] = "isst ein Stück Pizza", ["Animation"] = {"FOOD", "EAT_Pizza", 4500}},
-	["Pilz"] = {["Health"] = 10, ["Model"] = 1882, ["ModelScale"] = 0.7, ["Text"] = "isst einen Pilz", ["Animation"] = {"FOOD", "EAT_Burger", 4500}, ["Attach"] = {12, 0, 0.05, 0.05, 0, -90, 0}},
-	["Zigarette"] = {["Health"] = 10, ["Model"] = 3027, ["Text"] = "raucht eine Zigarette", ["Animation"] = {"smoking", "M_smkstnd_loop", 13500},
+	["Burger"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "bir hamburger yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
+	["Pizza"] = {["Health"] = 80, ["Model"] = 2881, ["Text"] = "bir dilim pizza yiyor", ["Animation"] = {"FOOD", "EAT_Pizza", 4500}},
+	["Pilz"] = {["Health"] = 10, ["Model"] = 1882, ["ModelScale"] = 0.7, ["Text"] = "bir mantar yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}, ["Attach"] = {12, 0, 0.05, 0.05, 0, -90, 0}},
+	["Zigarette"] = {["Health"] = 10, ["Model"] = 3027, ["Text"] = "bir sigara içiyor", ["Animation"] = {"smoking", "M_smkstnd_loop", 13500},
 		["ModelScale"] = 2,
 		["Attach"] = {11, 0, -0.02, 0.15, 0, -90, 90},
 		["CustomEvent"] = "smokeEffect"
 	},
-	["Donut"] = {["Health"] = 25, ["Model"] = 1915, ["ModelScale"] = 1.2, ["Text"] = "isst einen Donut", ["Animation"] = {"FOOD", "EAT_BURGER", 4500}, ["Attach"] = {12, 0, 0.05, 0.15, 0, -90, 90}},
-	["Keks"] = {["Health"] = 100, ["Model"] = 1915, ["ModelScale"] = 0, ["Text"] = "isst einen Keks", ["Animation"] = {"FOOD", "EAT_BURGER", 4500}},
-	["Apfel"] = {["Health"] = 80, ["Model"] = 1915, ["ModelScale"] = 0, ["Text"] = "isst einen Apfel", ["Animation"] = {"FOOD", "EAT_BURGER", 4500}},
-	["Zombie-Burger"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "isst einen Zombie-Burger", ["Animation"] = {"FOOD", "EAT_Burger", 4500,
+	["Donut"] = {["Health"] = 25, ["Model"] = 1915, ["ModelScale"] = 1.2, ["Text"] = "bir donut yiyor", ["Animation"] = {"FOOD", "EAT_BURGER", 4500}, ["Attach"] = {12, 0, 0.05, 0.15, 0, -90, 90}},
+	["Keks"] = {["Health"] = 100, ["Model"] = 1915, ["ModelScale"] = 0, ["Text"] = "bir kurabiye yiyor", ["Animation"] = {"FOOD", "EAT_BURGER", 4500}},
+	["Apfel"] = {["Health"] = 80, ["Model"] = 1915, ["ModelScale"] = 0, ["Text"] = "bir elma yiyor", ["Animation"] = {"FOOD", "EAT_BURGER", 4500}},
+	["Zombie-Burger"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "bir zombi hamburgeri yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500,
 		["CustomEvent"] = "bloodFx"}},
-	["Kuheuter mit Pommes"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "isst Kuheuter mit Pommes", ["Animation"] = {"FOOD", "EAT_Burger", 4500},
+	["Kuheuter mit Pommes"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "patatesli inek memesi yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500},
 		["CustomEvent"] = "bloodFx"},
-	["Suessigkeiten"] = {["Health"] = 15, ["Model"] = 2880, ["Text"] = "nascht leckere Süßigkeiten", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
-	["Zuckerstange"] = {["Health"] = 15, ["Model"] = 2880, ["Text"] = "nascht eine Zuckerstange", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
-	["Wuerstchen"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "isst heiße Würstchen vom Grill", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
-	["Lebkuchen"] = {["Health"] = 40, ["Model"] = 2880, ["Text"] = "isst Lebkuchen", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
+	["Suessigkeiten"] = {["Health"] = 15, ["Model"] = 2880, ["Text"] = "lezzetli şekerler atıştırıyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
+	["Zuckerstange"] = {["Health"] = 15, ["Model"] = 2880, ["Text"] = "bir baston şeker yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
+	["Wuerstchen"] = {["Health"] = 80, ["Model"] = 2880, ["Text"] = "ızgarada sıcak sosis yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
+	["Lebkuchen"] = {["Health"] = 40, ["Model"] = 2880, ["Text"] = "zencefilli kurabiye yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
 
-	["KöderDummy"] = {["Health"] = 2, ["Model"] = 2880, ["Text"] = "isst einen Wurm", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
+	["KöderDummy"] = {["Health"] = 2, ["Model"] = 2880, ["Text"] = "bir solucan yiyor", ["Animation"] = {"FOOD", "EAT_Burger", 4500}},
 }
 
 function ItemFood:constructor()
@@ -41,10 +41,10 @@ end
 
 function ItemFood:use(player)
 	if player.isTasered then return false end
-	if AdminEventManager:getSingleton().m_EventRunning and AdminEventManager:getSingleton().m_CurrentEvent:isPlayerInEvent(player) and getPedArmor(player) == 0 then player:sendError(_("Du hast keine Schutzweste mehr!", player)) return false end
-	if player:isInGangwar() and player:getArmor() == 0 then player:sendError(_("Du hast keine Schutzweste mehr!", player)) return false end
-	if JobBoxer:getSingleton():isPlayerBoxing(player) == true then player:sendError(_("Du darfst dich während des Boxkampfes nicht heilen!", player)) return false end
-	if math.round(math.abs(player.velocity.z*100)) ~= 0 and not player.vehicle then player:sendError(_("Du kannst in der Luft nichts essen!", player)) return false end
+	if AdminEventManager:getSingleton().m_EventRunning and AdminEventManager:getSingleton().m_CurrentEvent:isPlayerInEvent(player) and getPedArmor(player) == 0 then player:sendError(_("Artık çelik yeleğin yok!", player)) return false end
+	if player:isInGangwar() and player:getArmor() == 0 then player:sendError(_("Artık çelik yeleğin yok!", player)) return false end
+	if JobBoxer:getSingleton():isPlayerBoxing(player) == true then player:sendError(_("Boks maçında kendini iyileştiremezsin!", player)) return false end
+	if math.round(math.abs(player.velocity.z*100)) ~= 0 and not player.vehicle then player:sendError(_("Havadayken bir şey yiyemezsin!", player)) return false end
 
 	local ItemSettings = ItemFood.Settings[self:getName()]
 

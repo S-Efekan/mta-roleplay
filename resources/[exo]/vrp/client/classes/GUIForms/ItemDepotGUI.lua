@@ -14,17 +14,17 @@ function ItemDepotGUI:constructor(element)
     GUIForm.constructor(self, screenWidth/2-620/2, screenHeight/2-400/2, 620, 400, true, false, element)
 
     self.ms_SlotsSettings = {
-        ["item"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Kein Item"}
+        ["item"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Eşya yok"}
     }
 
     self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Item Depot", true, true, self)
-    GUILabel:new(10, 35, 340, 35, _"Inventar:", self.m_Window)
-    self.m_LoadingLabel = GUILabel:new(10, 70, 250, 250, _"wird geladen...", self.m_Window):setAlignX("center"):setAlignY("center"):setFontSize(1):setFont(VRPFont(20))
+    GUILabel:new(10, 35, 340, 35, _"Envanter:", self.m_Window)
+    self.m_LoadingLabel = GUILabel:new(10, 70, 250, 250, _"yükleniyor...", self.m_Window):setAlignX("center"):setAlignY("center"):setFontSize(1):setFont(VRPFont(20))
     self.m_MyItemsGrid = GUIGridList:new(10, 70, 250, 250, self.m_Window)
     self.m_MyItemsGrid:addColumn(_"Item", 0.7)
     self.m_MyItemsGrid:addColumn(_"Anzahl", 0.3)
     self.m_MyItemsGrid:setVisible(false)
-    self.m_AmountLabel = GUILabel:new(10, 325, 250, 30, _"Item-Anzahl:", self.m_Window)
+    self.m_AmountLabel = GUILabel:new(10, 325, 250, 30, _"Eşya adedi:", self.m_Window)
     self.m_Amount = GUIEdit:new(10, 355, 250, 30, self.m_Window)
     self.m_AmountLabel:setVisible(false)
     self.m_Amount:setVisible(false):setNumeric(true, true)
@@ -95,7 +95,7 @@ function ItemDepotGUI:refreshData(id, items)
         if item["Item"] ~= 0 then
          	if self.m_ItemSlots[index] then
 				self.m_ItemSlots[index].Label:setText(item["Item"])
-				self.m_ItemSlots[index].Amount:setText(_("%d Stk.", item["Amount"]))
+				self.m_ItemSlots[index].Amount:setText(_("%d ad.", item["Amount"]))
 				if self.m_ItemSlots[index].Image and self.m_ItemData[item.Item] then
 					self.m_ItemSlots[index].Image:setImage("files/images/Inventory/items/"..self.m_ItemData[item.Item]["Icon"])
 					self.m_ItemSlots[index].TakeButton:setEnabled(true)
@@ -140,7 +140,7 @@ end
 function ItemDepotGUI:toDepot()
     if self.m_Id then
 		if not self.m_SelectedItem then
-			ErrorBox:new(_"Du hast kein Item aus der Liste ausgewält!")
+			ErrorBox:new(_"Listeden eşya seçmedin!")
 			return
 		end
 		local amount = tonumber(self.m_Amount:getText())
@@ -151,10 +151,10 @@ function ItemDepotGUI:toDepot()
 				self.m_LoadingLabel:setVisible(true)
 				self:resetSelected()
             else
-                ErrorBox:new(_"Anzahl zu hoch! Du hast nicht soviel von diesem Item!")
+                ErrorBox:new(_"Adet çok fazla! Bu eşyadan o kadar yok!")
             end
         else
-            ErrorBox:new(_"Ungültige Item-Anzahl!")
+            ErrorBox:new(_"Geçersiz adet!")
         end
     else
         ErrorBox:new("InternalError - DepotId not set")
@@ -167,7 +167,7 @@ function ItemDepotGUI:fromDepot(id)
         self.m_MyItemsGrid:setVisible(false)
         self.m_LoadingLabel:setVisible(true)
     else
-        ErrorBox:new(_"In diesem Slot ist kein Item!")
+        ErrorBox:new(_"Bu yuvada eşya yok!")
     end
 end
 

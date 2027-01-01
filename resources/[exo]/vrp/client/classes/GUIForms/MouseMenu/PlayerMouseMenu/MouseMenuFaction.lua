@@ -15,9 +15,9 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 		local color = faction:getColor()
 		self:addItem(("Name: %s (%s)"):format(element:getName(), faction:getShortName())):setTextColor(rgb(color.r, color.g, color.b))
 	else
-		self:addItem(("Name: %s"):format(element:getName())):setTextColor(Color.Red)
+		self:addItem(("Ad: %s"):format(element:getName())):setTextColor(Color.Red)
 	end
-	self:addItem(_"<<< Zurück",
+	self:addItem(_"<<< Geri",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -27,7 +27,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 	)
 	if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") == true then
 		if localPlayer:isInVehicle() then
-			self:addItem(_"Fraktion: ins Fahrzeug zerren",
+			self:addItem(_"Birlik: araca sürükle",
 				function()
 					if self:getElement() then
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -37,7 +37,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 				end
 			):setIcon(FontAwesomeSymbols.Bolt)
 			if element:isInVehicle() and element.vehicle == localPlayer.vehicle then
-				self:addItem(element:getData("isTied") and "Fraktion: Spieler entfesseln" or "Fraktion: Spieler fesseln",
+				self:addItem(element:getData("isTied") and "Birlik: Oyuncuyu çöz" or "Birlik: Oyuncuyu bağla",
 					function()
 						if self:getElement() then
 							if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -49,7 +49,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 			end
 		end
 
-		self:addItem(_"Fraktion: Spieler durchsuchen",
+		self:addItem(_"Birlik: Oyuncunun üstünü ara",
 			function()
 				if self:getElement() then
 					if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -60,7 +60,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 		):setIcon(FontAwesomeSymbols.Search)
 
 		if element:getPublicSync("cuffed") then
-			self:addItem(_"Fraktion: Handschellen abnehmen",
+			self:addItem(_"Birlik: Kelepçeyi çıkar",
 				function()
 					if self:getElement() then
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -70,7 +70,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 				end
 				):setIcon(FontAwesomeSymbols.Hands)
 		else
-			self:addItem(_"Fraktion: Handschellen anlegen",
+			self:addItem(_"Birlik: Kelepçe tak",
 				function()
 					if self:getElement() then
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -82,7 +82,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 		end
 
 		if element:getData("VSE:IsPassenger") then
-			self:addItem(_"Fraktion: Aus Fahrzeug zerren",
+			self:addItem(_"Birlik: Araçtan indir",
 				function()
 					if self:getElement() then
 						if element:getData("VSE:Vehicle") then
@@ -95,7 +95,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 			):setIcon(FontAwesomeSymbols.Hands)
 		end
 
-		self:addItem(_"Fraktion: Alkoholtest durchführen",
+		self:addItem(_"Birlik: Alkol testi yap",
 			function()
 				if self:getElement() then
 					if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -105,7 +105,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 			end
 		):setIcon(FontAwesomeSymbols.Beer)
 
-		self:addItem(_"Fraktion: nach Lizenz fragen",
+		self:addItem(_"Birlik: ehliyet sor",
 			function()
 				if self:getElement() then
 					if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -115,7 +115,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 			end
 		):setIcon(FontAwesomeSymbols.IDCard)
 
-		self:addItem(_"Fraktion: illegales abnehmen",
+		self:addItem(_"Birlik: yasa dışı eşyaya el koy",
 			function()
 				if self:getElement() then
 					if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -125,7 +125,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 			end
 		):setIcon(FontAwesomeSymbols.Check)
 
-		self:addItem(_"Fraktion: Waffen abnehmen",
+		self:addItem(_"Birlik: Silahlara el koy",
 			function()
 				if self:getElement() then
 					if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -135,7 +135,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 			end
 		):setIcon(FontAwesomeSymbols.Check)
 		if element:getWanteds() ~= 0 and element:getWanteds() < 4 then
-			self:addItem(_"Fraktion: Ticket anbieten",
+			self:addItem(_"Birlik: Ceza makbuzu teklif et",
 			function()
 				if self:getElement() then
 					if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -148,7 +148,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 
 		if localPlayer:getFaction():getId() == 3 then
 			if PermissionsManager:getSingleton():hasPlayerPermissionsTo("faction", "setPaNote") then
-				self:addItem(_"Fraktion: GWD-Note vergeben",
+				self:addItem(_"Birlik: Eğitim notu ver",
 					function()
 						if self:getElement() then
 							StateFactionNoteGUI:new(self:getElement())
@@ -157,7 +157,7 @@ function PlayerMouseMenuFaction:constructor(posX, posY, element)
 				):setIcon(FontAwesomeSymbols.File)
 			end
 		elseif localPlayer:getFaction():getId() == 2 then
-			self:addItem(_"Fraktion: Wanze verstecken",
+			self:addItem(_"Birlik: Dinleme cihazı yerleştir",
 				function()
 					if self:getElement() then
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then

@@ -19,8 +19,8 @@ function PolicePanel:constructor()
 	self.m_Height = grid("y", 11) 	-- height of the window
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Polizeicomputer", true, false, self)
-	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Spieler", "Knast", "Wanzen", "Sorgu"})
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Polis bilgisayarı", true, false, self)
+	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Spieler", "Knast", "Dinleme cihazları", "Sorgu"})
 	self.m_TabPanel:updateGrid()
 	self.m_TabPanel.onTabChanged = bind(self.updateCurrentView, self)
 
@@ -32,9 +32,9 @@ function PolicePanel:constructor()
 	self.m_PlayersGrid:addColumn(_"W", 0.05)
 	self.m_PlayersGrid:addColumn(_"Name", 0.4)
 	self.m_PlayersGrid:addColumn(_"Fraktion", 0.2)
-	self.m_PlayersGrid:addColumn(_"Firma/Gang", 0.3)
+	self.m_PlayersGrid:addColumn(_"Firma/çete", 0.3)
 
-	GUIGridLabel:new(10, 1, 6, 1, _"Spielerinformationen", self.m_Tabs[1]):setHeader("sub")
+	GUIGridLabel:new(10, 1, 6, 1, _"Oyuncu bilgileri", self.m_Tabs[1]):setHeader("sub")
 	self.m_InfoTextLabel =	GUIGridLabel:new(10, 2, 4, 6, _"", self.m_Tabs[1]):setAlign("left", "top")
 	self.m_InfoDataLabel =	GUIGridLabel:new(12, 2, 4, 6, _"", self.m_Tabs[1]):setAlign("right", "top")
 
@@ -51,7 +51,7 @@ function PolicePanel:constructor()
 	self.m_PlayerSearch = GUIGridEdit:new(4, 10, 5, 1, self.m_Tabs[1])
 	self.m_PlayerSearch.onChange = function () self:loadPlayers() end
 
-	self.m_LocatePlayerBtn = GUIGridButton:new(10, 8, 4, 1, ElementLocateBlip and _"Orten beenden" or _"Orten", self.m_Tabs[1])
+	self.m_LocatePlayerBtn = GUIGridButton:new(10, 8, 4, 1, ElementLocateBlip and _"Takibi bitir" or _"Konumunu bul", self.m_Tabs[1])
 	self.m_LocatePlayerBtn.onLeftClick = function()
 		if ElementLocateBlip then
 			self:stopLocating()
@@ -65,20 +65,20 @@ function PolicePanel:constructor()
 	self.m_GPS:setChecked(GPSEnabled)
 	self.m_GPS.onChange = function() GPSEnabled = self.m_GPS:isChecked() end
 
-	self.m_AddWantedsBtn = GUIGridButton:new(10, 9, 4, 1, _"Wanteds geben", self.m_Tabs[1])
+	self.m_AddWantedsBtn = GUIGridButton:new(10, 9, 4, 1, _"Aranma ver", self.m_Tabs[1])
 	self.m_AddWantedsBtn.onLeftClick = function() self:giveWanteds() end
 
-	self.m_DeleteWantedsBtn = GUIGridButton:new(14, 9, 2, 1, _"Löschen", self.m_Tabs[1]):setBackgroundColor(Color.Red)
+	self.m_DeleteWantedsBtn = GUIGridButton:new(14, 9, 2, 1, _"Sil", self.m_Tabs[1]):setBackgroundColor(Color.Red)
 	self.m_DeleteWantedsBtn.onLeftClick = function() QuestionBox:new(
-		_("Möchtest du wirklich alle Wanteds von %s löschen?", self.m_SelectedPlayer:getName()),
+		_("%s adlı oyuncunun tüm aranmalarını silmek istediğine emin misin?", self.m_SelectedPlayer:getName()),
 		function() triggerServerEvent("factionStateClearWanteds", localPlayer, self.m_SelectedPlayer) end)
 	end
 
 
-	self.m_AddSTVOBtn = GUIGridButton:new(10, 10, 4, 1, _"STVO-Punkte geben", self.m_Tabs[1])
+	self.m_AddSTVOBtn = GUIGridButton:new(10, 10, 4, 1, _"Trafik ceza puanı ver", self.m_Tabs[1])
 	self.m_AddSTVOBtn.onLeftClick = function() self:giveSTVO("give") end
 
-	self.m_SetSTVOBtn = GUIGridButton:new(14, 10, 2, 1, _"Setzen", self.m_Tabs[1])
+	self.m_SetSTVOBtn = GUIGridButton:new(14, 10, 2, 1, _"Ayarla", self.m_Tabs[1])
 	self.m_SetSTVOBtn.onLeftClick = function() self:giveSTVO("set") end
 
 	self.m_PlayerFuncElements = { -- locate is in a different function
@@ -90,27 +90,27 @@ function PolicePanel:constructor()
 
 	self.m_JailPlayersGrid = GUIGridGridList:new(1, 1, 15, 9, self.m_Tabs[2])
 	self.m_JailPlayersGrid:addColumn(_"Spieler", 0.3)
-	self.m_JailPlayersGrid:addColumn(_"Zeit", 0.2)
+	self.m_JailPlayersGrid:addColumn(_"Süre", 0.2)
 	self.m_JailPlayersGrid:addColumn(_"Fraktion", 0.2)
-	self.m_JailPlayersGrid:addColumn(_"Firma/Gang", 0.2)
+	self.m_JailPlayersGrid:addColumn(_"Firma/çete", 0.2)
 
 	self.m_JailRefreshBtn = GUIGridIconButton:new(15, 1, FontAwesomeSymbols.Refresh, self.m_Tabs[2])
 	self.m_JailRefreshBtn.onLeftClick = function()
 		triggerServerEvent("factionStateLoadJailPlayers", root)
 	end
 
-	self.m_FreePlayerBtn = GUIGridButton:new(1, 10, 4, 1, _"Freilassen", self.m_Tabs[2]):setBackgroundColor(Color.Green):setBarEnabled(false)
+	self.m_FreePlayerBtn = GUIGridButton:new(1, 10, 4, 1, _"Serbest bırak", self.m_Tabs[2]):setBackgroundColor(Color.Green):setBarEnabled(false)
 	self.m_FreePlayerBtn:setEnabled(false)
 	self.m_FreePlayerBtn.onLeftClick = function()
 		if self.m_JailSelectedPlayer and isElement(self.m_JailSelectedPlayer) then
 			QuestionBox:new(
-				_("Möchtest du %s wirklich aus dem Knast befreien?", self.m_JailSelectedPlayer:getName()),
+				_("%s adlı oyuncuyu hapisten çıkarmak istediğine emin misin?", self.m_JailSelectedPlayer:getName()),
 				function()
 					triggerServerEvent("factionStateFreePlayer", localPlayer, self.m_JailSelectedPlayer)
 				end
 			)
 		else
-			ErrorBox:new(_"Der Spieler ist nicht mehr online!")
+			ErrorBox:new(_"Oyuncu artık çevrimiçi değil!")
 		end
 	end
 
@@ -121,14 +121,14 @@ function PolicePanel:constructor()
 	self.m_BugsGrid = GUIGridGridList:new(1, 1, 11, 5, self.m_Tabs[3])
 	self.m_BugsGrid:addColumn(_"ID", 0.1)
 	self.m_BugsGrid:addColumn(_"Status", 0.45)
-	self.m_BugsGrid:addColumn(_"Ziel", 0.2)
+	self.m_BugsGrid:addColumn(_"Hedef", 0.2)
 
 	self.m_BugRefresh = GUIGridIconButton:new(11, 1, FontAwesomeSymbols.Refresh, self.m_Tabs[3])
 	self.m_BugRefresh.onLeftClick = function()
 		triggerServerEvent("factionStateLoadBugs", root)
 	end
 
-	self.m_BugLocate = GUIGridButton:new(12, 1, 4, 1, ElementLocateBlip and _"Orten beenden" or _"Orten", self.m_Tabs[3])
+	self.m_BugLocate = GUIGridButton:new(12, 1, 4, 1, ElementLocateBlip and _"Takibi bitir" or _"Konumunu bul", self.m_Tabs[3])
 	self.m_BugLocate.onLeftClick = function()
 		if ElementLocateBlip then
 			self:stopLocating()
@@ -138,11 +138,11 @@ function PolicePanel:constructor()
 		self:checkLocateButtons(self.m_CurrentSelectedBugId ~= 0 and true or false)
 	end
 
-	self.m_BugClearLog = GUIGridButton:new(12, 2, 4, 1, _"Log löschen", self.m_Tabs[3]):setBackgroundColor(Color.Orange)
+	self.m_BugClearLog = GUIGridButton:new(12, 2, 4, 1, _"Kaydı sil", self.m_Tabs[3]):setBackgroundColor(Color.Orange)
 	self.m_BugClearLog:setEnabled(false)
 	self.m_BugClearLog.onLeftClick = function() self:bugAction("clearLog") end
 
-	self.m_BugDisable = GUIGridButton:new(12, 3, 4, 1, _"Deaktivieren", self.m_Tabs[3]):setBackgroundColor(Color.Red)
+	self.m_BugDisable = GUIGridButton:new(12, 3, 4, 1, _"Kapat", self.m_Tabs[3]):setBackgroundColor(Color.Red)
 	self.m_BugDisable:setEnabled(false)
 	self.m_BugDisable.onLeftClick = function() self:bugAction("disable") end
 
@@ -319,14 +319,14 @@ end
 function PolicePanel:checkLocateButtons(shouldBeEnabled)
 	if ElementLocateBlip then
 		self.m_BugLocate:setEnabled(true)
-		self.m_BugLocate:setText(_"Orten beenden")
+		self.m_BugLocate:setText(_"Takibi bitir")
 		self.m_LocatePlayerBtn:setEnabled(true)
-		self.m_LocatePlayerBtn:setText(_"Orten beenden")
+		self.m_LocatePlayerBtn:setText(_"Takibi bitir")
 	else
 		self.m_BugLocate:setEnabled(shouldBeEnabled)
-		self.m_BugLocate:setText(_"Orten")
+		self.m_BugLocate:setText(_"Konumunu bul")
 		self.m_LocatePlayerBtn:setEnabled(shouldBeEnabled)
-		self.m_LocatePlayerBtn:setText(_"Orten")
+		self.m_LocatePlayerBtn:setText(_"Konumunu bul")
 	end
 end
 
@@ -338,17 +338,17 @@ function PolicePanel:receiveBugs(bugTable)
 
 
 	for id, bugData in ipairs(bugTable) do
-		local owner, state, element = "-", "nicht in Benutzung"
+		local owner, state, element = "-", "kullanımda değil"
 		if bugData["element"] and isElement(bugData["element"]) then
 
 			element = bugData["element"]
 
 			if element:getType() == "vehicle" then
 				owner = element:getData("OwnerName") or "Unbekannt"
-				state = "angebracht an Fahrzeug"
+				state = "bir araca takılı"
 			elseif element:getType() == "player" then
 				owner = element:getName() or "Unbekannt"
-				state = "angebracht an Spieler"
+				state = "bir oyuncuya takılı"
 			end
 		end
 
@@ -404,23 +404,23 @@ function PolicePanel:bugAction(func)
 				if self.m_BugData[id]["element"] and isElement(self.m_BugData[id]["element"]) then
 					self:locateElement(self.m_BugData[id]["element"], "bug")
 				else
-					ErrorBox:new(_"Die Wanze wurde nicht gefunden!")
+					ErrorBox:new(_"Dinleme cihazı bulunamadı!")
 				end
 			else
 				triggerServerEvent("factionStateBugAction", localPlayer, func, id)
 			end
 		else
-			ErrorBox:new(_"Diese Wanze ist nicht aktiviert!")
+			ErrorBox:new(_"Bu dinleme cihazı etkin değil!")
 		end
 	else
-		ErrorBox:new(_"Keine Wanze ausgewählt!")
+		ErrorBox:new(_"Dinleme cihazı seçilmedi!")
 	end
 end
 
 function PolicePanel:onSelectPlayer(player)
 	local zoneName = getZoneName(player.position)
-	local locatableText = self:getPlayerLocatableState(player) == 2 and ("Ja (%s%s)"):format(zoneName:sub(0,12), (zoneName:sub(0,12) ~= zoneName) and "..." or "") or "Nein"
-	self.m_InfoTextLabel:setText(_"Ortbar\nSTVO\n Auto\n Motorrad\n LKW\n Pilot")
+	local locatableText = self:getPlayerLocatableState(player) == 2 and ("Evet (%s%s)"):format(zoneName:sub(0,12), (zoneName:sub(0,12) ~= zoneName) and "..." or "") or "Hayır"
+	self.m_InfoTextLabel:setText(_"Bulunabilir\nCeza puanı\n Otomobil\n Motosiklet\n Kamyon\n Pilot")
 	self.m_InfoDataLabel:setText(("%s\n\n%s\n%s\n%s\n%s"):format(locatableText, player:getSTVO("Driving"), player:getSTVO("Bike"), player:getSTVO("Truck"), player:getSTVO("Pilot")))
 	self.m_SelectedPlayer = player
 	for i, v in pairs(self.m_PlayerFuncElements) do
@@ -435,24 +435,24 @@ end
 
 function PolicePanel:locatePlayer()
 	local item = self.m_PlayersGrid:getSelectedItem()
-	if not item then ErrorBox:new(_"Du musst einen Spieler auswählen!") return end
+	if not item then ErrorBox:new(_"Bir oyuncu seçmelisin!") return end
 	local player = item.player
 	if isElement(player) then
-		if player:isAFK() then ErrorBox:new(_"Der Spieler ist AFK!") return false end
-		if player:getData("inAdminPrison") then ErrorBox:new(_"Der Spieler sitzt gerade eine administrative Strafe ab!") return false end
+		if player:isAFK() then ErrorBox:new(_"Oyuncu AFK!") return false end
+		if player:getData("inAdminPrison") then ErrorBox:new(_"Oyuncu şu anda admin cezası çekiyor!") return false end
 
 		if player:getPublicSync("Phone") == true then
 			self:locateElement(player, "phone")
 		else
-			ErrorBox:new(_"Der Spieler konnte nicht geortet werden!\n Sein Handy ist ausgeschaltet!")
+			ErrorBox:new(_"Oyuncunun konumu bulunamadı!\n Telefonu kapalı!")
 		end
 	else
-		ErrorBox:new(_"Spieler nicht mehr online!")
+		ErrorBox:new(_"Oyuncu artık çevrimiçi değil!")
 	end
 end
 
 function PolicePanel:locateElement(element, locationOf)
-	local elementText = locationOf == "phone" and _"Der Spieler" or _"Die Wanze"
+	local elementText = locationOf == "phone" and _"Oyuncu" or _"Dinleme cihazı"
 	local elementBlip = locationOf == "phone" and "GPS.png" or "Bug.png"
 	local elementBlipColor = locationOf == "phone" and BLIP_COLOR_CONSTANTS.Blue or {50, 100, 150}
 
@@ -464,7 +464,7 @@ function PolicePanel:locateElement(element, locationOf)
 		ElementLocateBlip:attachTo(element)
 		ElementLocateBlip:setDisplayText(elementText)
 		localPlayer.m_LocatingElement = element
-		InfoBox:new(_("%s wurde geortet! Folge dem Blip auf der Karte!", elementText))
+		InfoBox:new(_("%s bulundu! Haritadaki işareti takip et!", elementText))
 		GPSUpdateStep = 10
 		ElementLocateTimer = setTimer(function(locationOf)
 			if localPlayer.m_LocatingElement and isElement(localPlayer.m_LocatingElement) then
@@ -475,17 +475,17 @@ function PolicePanel:locateElement(element, locationOf)
 				local int = getElementInterior(localPlayer.m_LocatingElement)
 				local dim = getElementDimension(localPlayer.m_LocatingElement)
 				if int > 0 or dim > 0 then
-					ErrorBox:new(_("%s ist in einem Gebäude!", elementText))
+					ErrorBox:new(_("%s bir binanın içinde!", elementText))
 					self:stopLocating()
 				end
 				if locationOf == "bug" then
 					if not element:getData("Wanze") == true then
-						ErrorBox:new(_"Ortung beendet: Die Wanze ist nicht mehr verfügbar!")
+						ErrorBox:new(_"Takip bitti: Dinleme cihazı artık çalışmıyor!")
 						self:stopLocating()
 					end
 				elseif locationOf == "phone" then
 					if not element:getPublicSync("Phone") == true then
-						ErrorBox:new(_"Ortung beendet: Der Spieler hat sein Handy ausgeschaltet!")
+						ErrorBox:new(_"Takip bitti: Oyuncu telefonunu kapattı!")
 						self:stopLocating()
 					end
 				end
@@ -496,7 +496,7 @@ function PolicePanel:locateElement(element, locationOf)
 			end
 		end, 1000, 0, locationOf)
 	else
-		ErrorBox:new(_"Der Spieler konnte nicht geortet werden!\n Er ist in einem Gebäude!")
+		ErrorBox:new(_"Oyuncunun konumu bulunamadı!\n Bir binanın içinde!")
 	end
 end
 
@@ -525,9 +525,9 @@ function PolicePanel:giveWanteds()
 	local item = self.m_PlayersGrid:getSelectedItem()
 	if item then
 		local player = item.player
-		GiveWantedBox:new(player, 1, MAX_WANTED_LEVEL, "Wanteds geben", function(player, amount, reason) self:updateCurrentView() triggerServerEvent("factionStateGiveWanteds", localPlayer, player, amount, reason) end)
+		GiveWantedBox:new(player, 1, MAX_WANTED_LEVEL, "Aranma ver", function(player, amount, reason) self:updateCurrentView() triggerServerEvent("factionStateGiveWanteds", localPlayer, player, amount, reason) end)
 	else
-		ErrorBox:new(_"Kein Spieler ausgewählt!")
+		ErrorBox:new(_"Oyuncu seçilmedi!")
 	end
 end
 
@@ -536,12 +536,12 @@ function PolicePanel:giveSTVO(action)
 	if item then
 		local player = item.player
 		if action == "give" then
-			GiveSTVOBox:new(player, 1, 6, "STVO-Punkte geben", function(player, category, amount, reason) self:updateCurrentView() triggerServerEvent("factionStateGiveSTVO", localPlayer, player, category, amount, reason) end)
+			GiveSTVOBox:new(player, 1, 6, "Trafik ceza puanı ver", function(player, category, amount, reason) self:updateCurrentView() triggerServerEvent("factionStateGiveSTVO", localPlayer, player, category, amount, reason) end)
 		elseif action == "set" then
-			GiveSTVOBox:new(player, 0, 20, "STVO-Punkte setzen", function(player, category, amount, reason) self:updateCurrentView() triggerServerEvent("factionStateSetSTVO", localPlayer, player, category, amount, reason) end)
+			GiveSTVOBox:new(player, 0, 20, "Trafik ceza puanı ayarla", function(player, category, amount, reason) self:updateCurrentView() triggerServerEvent("factionStateSetSTVO", localPlayer, player, category, amount, reason) end)
 		end
 	else
-		ErrorBox:new(_"Kein Spieler ausgewählt!")
+		ErrorBox:new(_"Oyuncu seçilmedi!")
 	end
 end
 
@@ -561,9 +561,9 @@ function GiveWantedBox:constructor(player, min, max, title, callback)
 		self.m_Changer:addItem(tostring(i))
 	end
 
-	GUIGridLabel:new(1, 2, 3, 1, _"Grund", self.m_Window)
+	GUIGridLabel:new(1, 2, 3, 1, _"Neden", self.m_Window)
 	self.m_ReasonBox = GUIGridEdit:new(4, 2, 4, 1, self.m_Window)
-	self.m_SubmitButton = GUIGridButton:new(1, 3, 7, 1, _"Bestätigen", self.m_Window):setBarEnabled(false)
+	self.m_SubmitButton = GUIGridButton:new(1, 3, 7, 1, _"Onayla", self.m_Window):setBarEnabled(false)
 	self.m_SubmitButton.onLeftClick =
 	function()
 		callback(player, self.m_Changer:getIndex(), self.m_ReasonBox:getText())
@@ -581,11 +581,11 @@ function GiveSTVOBox:constructor(player, min, max, title, callback)
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height,  _("%s %s", player:getName(), title), true, true, self)
 
-	GUIGridLabel:new(1, 1, 3, 1, _"Kategorie", self.m_Window)
+	GUIGridLabel:new(1, 1, 3, 1, _"Kategori", self.m_Window)
 	self.m_STVOCategories = GUIGridChanger:new(4, 1, 6, 1, self.m_Window)
-	self.m_STVOCategories:addItem(_"Auto")
+	self.m_STVOCategories:addItem(_"Otomobil")
 	self.m_STVOCategories:addItem(_"Motorrad")
-	self.m_STVOCategories:addItem(_"Lastkraftwagen")
+	self.m_STVOCategories:addItem(_"Kamyon")
 	self.m_STVOCategories:addItem(_"Pilot")
 
 	GUIGridLabel:new(1, 2, 3, 1, _"Anzahl", self.m_Window)
@@ -594,9 +594,9 @@ function GiveSTVOBox:constructor(player, min, max, title, callback)
 		self.m_Changer:addItem(tostring(i))
 	end
 
-	GUIGridLabel:new(1, 3, 3, 1, _"Grund", self.m_Window)
+	GUIGridLabel:new(1, 3, 3, 1, _"Neden", self.m_Window)
 	self.m_ReasonBox = GUIGridEdit:new(4, 3, 6, 1, self.m_Window)
-	self.m_SubmitButton = GUIGridButton:new(1, 4, 9, 1, _"Bestätigen", self.m_Window):setBarEnabled(false)
+	self.m_SubmitButton = GUIGridButton:new(1, 4, 9, 1, _"Onayla", self.m_Window):setBarEnabled(false)
 	self.m_SubmitButton.onLeftClick =
 	function()
 		local categoryName, categoryIndex = self.m_STVOCategories:getIndex()

@@ -15,10 +15,10 @@ function PlayerMouseMenuGames:constructor(posX, posY, element)
 		local color = faction:getColor()
 		self:addItem(("Name: %s (%s)"):format(element:getName(), faction:getShortName())):setTextColor(rgb(color.r, color.g, color.b))
 	else
-		self:addItem(("Name: %s"):format(element:getName())):setTextColor(Color.Red)
+		self:addItem(("Ad: %s"):format(element:getName())):setTextColor(Color.Red)
 	end
 
-	self:addItem(_"<<< Zurück",
+	self:addItem(_"<<< Geri",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -27,7 +27,7 @@ function PlayerMouseMenuGames:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Schere-Stein-Papier spielen",
+	self:addItem(_"Taş kağıt makas oyna",
 		function()
 			if self:getElement() then
 				triggerServerEvent("rockPaperScissorsQuestion", localPlayer, self:getElement())
@@ -35,7 +35,7 @@ function PlayerMouseMenuGames:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Pong spielen",
+	self:addItem(_"Pong oyna",
 		function()
 			if self:getElement() then
 				triggerServerEvent("pongQuestion", localPlayer, self:getElement())
@@ -43,7 +43,7 @@ function PlayerMouseMenuGames:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Schach spielen",
+	self:addItem(_"Satranç oyna",
 		function()
 			if self:getElement() then
 				triggerServerEvent("chessQuestion", localPlayer, self:getElement())
@@ -51,7 +51,7 @@ function PlayerMouseMenuGames:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Fangen spielen",
+	self:addItem(_"Kovalamaca oyna",
 		function()
 			triggerServerEvent("catchQuestion", localPlayer, self:getElement())
 		end

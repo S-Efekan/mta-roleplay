@@ -215,7 +215,7 @@ function phpSDKKickPlayer(adminId, targetId, reason)
 	local adminName = Account.getNameFromId(adminId)
 	local targetName = Account.getNameFromId(targetId)
 
-	Admin:getSingleton():sendShortMessage(_("%s hat %s gekickt! Grund: %s", nil, adminName, targetName, reason))
+	Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncuyu attı! Neden: %s", nil, adminName, targetName, reason))
 	outputChatBox(targetName.." oyundan atıldı, atan: "..adminName,root, 200, 0, 0)
 	outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 
@@ -275,10 +275,10 @@ function phpSDKPrisonPlayer(adminId, targetId, duration, reason)
 		target:load(true)
 	end
 
-	Admin:getSingleton():sendShortMessage(_("%s hat %s für %d Minuten ins Prison gesteckt! Grund: %s", nil, adminName, targetName, duration, reason))
+	Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncuyu %d dakika admin hapsine attı! Neden: %s", nil, adminName, targetName, duration, reason))
 	Admin:getSingleton():addPunishLog(adminId, targetId, "prisonCP", reason, duration * 60)
-	outputChatBox(_("%s hat %s für %s Minuten ins Prison gesteckt!!", nil, adminName, targetName, duration), root, 200, 0, 0)
-	outputChatBox(_("Grund: %s", nil, reason), root, 200, 0, 0)
+	outputChatBox(_("%s admin hapsine attı: %s, süre: %s dakika!!", nil, adminName, targetName, duration), root, 200, 0, 0)
+	outputChatBox(_("Neden: %s", nil, reason), root, 200, 0, 0)
 	target:setPrison(duration * 60)
 
 	if tCreated then delete(target) end
@@ -325,7 +325,7 @@ function phpSDKUnprisonPlayer(adminId, targetId, reason)
 		return data:sub(2, #data-1)
 	end
 
-	Admin:getSingleton():sendShortMessage(_("%s hat %s aus dem Prison gelassen! Grund: %s", nil, adminName, targetName, reason))
+	Admin:getSingleton():sendShortMessage(_("%s admin hapsinden çıkardı: %s! Sebep: %s", nil, adminName, targetName, reason))
 	Admin:getSingleton():addPunishLog(adminId, targetId, "unPrisonCP", reason, 0)
 
 	if tCreated then
@@ -382,16 +382,16 @@ function phpSDKBanPlayer(adminId, targetId, duration, reason)
 	local targetName = Account.getNameFromId(targetId)
 
 	if duration == 0 then -- perma
-		Admin:getSingleton():sendShortMessage(_("%s hat %s permanent gebannt! Grund: %s", nil, adminName,targetName, reason))
+		Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncuyu kalıcı yasakladı! Neden: %s", nil, adminName,targetName, reason))
 		Admin:getSingleton():addPunishLog(adminId, targetId, "permabanCP", reason, 0)
-		outputChatBox(_("Der Spieler %s  wurde von %s gebannt!", nil, targetName, adminName), root, 200, 0, 0)
-		outputChatBox(_("Grund: %s", nil, reason), root, 200, 0, 0)
+		outputChatBox(_("%s yasaklandı, veren: %s!", nil, targetName, adminName), root, 200, 0, 0)
+		outputChatBox(_("Neden: %s", nil, reason), root, 200, 0, 0)
 		Ban.addBan(targetId, adminId, reason, 0, adminName)
 	else -- time
-		Admin:getSingleton():sendShortMessage(_("%s hat %s für %d Stunden gebannt! Grund: %s", nil, adminName, targetName, duration, reason))
+		Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncuyu %d saat yasakladı! Neden: %s", nil, adminName, targetName, duration, reason))
 		Admin:getSingleton():addPunishLog(adminId, targetId, "timebanCP", reason, duration * 60 * 60)
-		outputChatBox(_("Der Spieler %s  wurde von %s für %d Stunden gebannt!", nil, targetName, adminName, duration), root, 200, 0, 0)
-		outputChatBox(_("Grund: %s", nil, reason), root, 200, 0, 0)
+		outputChatBox(_("%s yasaklandı, veren: %s, süre: %d saat!", nil, targetName, adminName, duration), root, 200, 0, 0)
+		outputChatBox(_("Neden: %s", nil, reason), root, 200, 0, 0)
 		Ban.addBan(targetId, adminId, reason, duration * 60 * 60, adminName)
 	end
 
@@ -426,10 +426,10 @@ function phpSDKUnbanPlayer(adminId, targetId, reason)
 	local adminName = Account.getNameFromId(adminId)
 	local targetName = Account.getNameFromId(targetId)
 
-	Admin:getSingleton():sendShortMessage(_("%s hat %s offline entbannt!", nil, adminName, targetName))
+	Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncunun yasağını çevrimdışıyken kaldırdı!", nil, adminName, targetName))
 	Admin:getSingleton():addPunishLog(adminId, targetId, "unbanCP", reason, 0)
 	sql:queryExec("DELETE FROM ??_bans WHERE serial = ? OR player_id = ?;", sql:getPrefix(), Account.getLastSerialFromId(targetId), targetId)
-	outputChatBox(_("Der Spieler %s wurde von %s entbannt!", nil, targetName, adminName), root, 200, 0, 0)
+	outputChatBox(_("%s adlı oyuncunun yasağı kaldırıldı, kaldıran: %s!", nil, targetName, adminName), root, 200, 0, 0)
 
 	if tCreated then delete(target) end
 	if aCreated then delete(admin) end
@@ -480,10 +480,10 @@ function phpSDKAddWarn(adminId, targetId, duration, reason)
 
 	Warn.addWarn(targetId, adminId, reason, duration*60*60*24)
 	Admin:getSingleton():addPunishLog(adminId, targetId, "warnCP", reason, duration*60*60*24)
-	Admin:getSingleton():sendShortMessage(_("%s hat %s verwarnt! Ablauf in %d Tagen, Grund: %s", nil, adminName, targetName, duration, reason))
+	Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncuyu uyardı! %d gün sonra silinir, neden: %s", nil, adminName, targetName, duration, reason))
 
 	if target and isElement(target) then
-		target:sendMessage(_("Du wurdest von %s verwarnt! Ablauf in %s Tagen, Grund: %s", target, adminName, duration, reason), 255, 0, 0)
+		target:sendMessage(_("%s seni uyardı! %s gün sonra silinir, neden: %s", target, adminName, duration, reason), 255, 0, 0)
 	end
 
 	if tCreated then delete(target) end
@@ -512,7 +512,7 @@ function phpSDKRemoveWarn(adminId, targetId, warnId)
 
 	Warn.removeWarn(targetId, warnId)
 	Admin:getSingleton():addPunishLog(adminId, targetId, "removeWarnCP", nil, 0)
-	Admin:getSingleton():sendShortMessage(_("%s hat einen Warn von %s entfernt!", nil, adminName, targetName))
+	Admin:getSingleton():sendShortMessage(_("%s, %s adlı oyuncunun bir uyarısını sildi!", nil, adminName, targetName))
 
 	if tCreated then delete(target) end
 	if aCreated then delete(admin) end

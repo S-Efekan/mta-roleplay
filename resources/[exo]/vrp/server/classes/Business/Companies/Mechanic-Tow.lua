@@ -12,7 +12,7 @@ function MechanicTow:constructor()
 
 	local blip = Blip:new("CarLot.png", 2465.677, -2093.584, root, 400)
 	blip:setOptionalColor({150, 150, 150})
-	blip:setDisplayText("Autohof", BLIP_CATEGORY.VehicleMaintenance)
+	blip:setDisplayText("Araç parkı", BLIP_CATEGORY.VehicleMaintenance)
 
 	local id = self:getId()
 	local blip = Blip:new("House.png", 2481.79, -2097.76, {company = id}, 400, {companyColors[id].r, companyColors[id].g, companyColors[id].b})
@@ -66,11 +66,11 @@ function MechanicTow:respawnVehicle(vehicle)
 	end
 	if instanceof(vehicle, FactionVehicle, true) then -- respawn faction vehicles immediately
 		vehicle:respawn(true, true)
-		vehicle:getFaction():transferMoney(self, 1500, "Fahrzeug freigekauft", "Company", "VehicleFreeBought", {silent = true, allowNegative = true})
-		vehicle:getFaction():sendShortMessage(("Das Fahrzeug %s (%s) wurde vom M&T abgeschleppt und für %s an eurer Basis respawned!"):format(vehicle:getName(), vehicle:getPlateText(), toMoneyString(1500)))
+		vehicle:getFaction():transferMoney(self, 1500, "Araç geri alındı", "Company", "VehicleFreeBought", {silent = true, allowNegative = true})
+		vehicle:getFaction():sendShortMessage(("%s (%s) aracı tamirci tarafından çekildi ve %s karşılığında üssünüze getirildi!"):format(vehicle:getName(), vehicle:getPlateText(), toMoneyString(1500)))
 	else
 		if instanceof(vehicle, GroupVehicle, true) then
-			GroupManager.Map[vehicle:getOwner()]:transferMoney({"company", self:getId(), true, true}, 500, "Mech&Tow Abschleppkosten", "Company", "VehicleTowed")
+			GroupManager.Map[vehicle:getOwner()]:transferMoney({"company", self:getId(), true, true}, 500, "Tamirhane: çekme ücreti", "Company", "VehicleTowed")
 		end
 
 		if instanceof(vehicle, PermanentVehicle, true) then
@@ -82,7 +82,7 @@ function MechanicTow:respawnVehicle(vehicle)
 						player:load()
 					end
 
-					player:transferBankMoney({"company", self:getId(), true, true}, 500, "Mech&Tow Abschleppkosten", "Company", "VehicleTowed")
+					player:transferBankMoney({"company", self:getId(), true, true}, 500, "Tamirhane: çekme ücreti", "Company", "VehicleTowed")
 
 					if isOffline then
 						delete(player)
@@ -104,7 +104,7 @@ function MechanicTow:VehicleTakeGUI(vehicleType)
 		vehicleTable = VehicleManager:getSingleton():getPlayerVehicles(client)
 	elseif vehicleType == "groupVehicle" then
 		local group = client:getGroup()
-		if not group then client:sendError(_("Du bist in keiner Gruppe!", client)) return end
+		if not group then client:sendError(_("Bir grupta değilsin!", client)) return end
 		vehicleTable = group:getVehicles()
 	end
 
@@ -121,7 +121,7 @@ function MechanicTow:VehicleTakeGUI(vehicleType)
 		-- Todo: Probably better: Trigger a vehicle table with different vehicle types and add specific tabs to VehicleTakeGUI
 		client:triggerEvent("vehicleTakeMarkerGUI", vehicles, "mechanicTakeVehicle")
 	else
-		client:sendInfo(_("Keine abholbaren Fahrzeuge vorhanden!", client))
+		client:sendInfo(_("Teslim alınacak araç yok!", client))
 	end
 end
 
@@ -130,26 +130,26 @@ function MechanicTow:Event_mechanicRepair()
 		return
 	end
 	if not client:isCompanyDuty() then
-		client:sendError(_("Du bist nicht im Dienst!", client))
+		client:sendError(_("Görevde değilsin!", client))
 		return
 	end
 
 	local driver = source:getOccupant(0)
 	if not driver then
-		client:sendError(_("Jemand muss sich auf dem Fahrersitz befinden!", client))
+		client:sendError(_("Sürücü koltuğunda biri oturmalı!", client))
 		return
 	end
 	if driver == client then
-		client:sendError(_("Steige aus deinem Fahrzeug aus und stelle dich dafür an die Motorhaube!", client))
+		client:sendError(_("Araçtan in ve kaputun yanına geç!", client))
 		return
 	end
 	if source:getHealth() > 950 then
-		client:sendError(_("Dieses Fahrzeug hat keine nennenswerten Beschädigungen!", client))
+		client:sendError(_("Bu araçta kayda değer hasar yok!", client))
 		return
 	end
 
 	if not source:isRepairAllowed() then
-		client:sendError(_("Dieses Fahrzeug kann nicht repariert werden!", client))
+		client:sendError(_("Bu araç tamir edilemez!", client))
 		return
 	end
 
@@ -157,56 +157,56 @@ function MechanicTow:Event_mechanicRepair()
 	local price = math.floor((1000 - getElementHealth(source))*0.5)
 
 	if self.m_PendingQuestions[client] and not timestampCoolDown(self.m_PendingQuestions[client], 20) then
-		client:sendError(_("Du kannst nur alle 20 Sekunden eine Reparatur-Anfrage stellen!", client))
+		client:sendError(_("Yalnızca 20 saniyede bir tamir isteği gönderebilirsin!", client))
 		return
 	end
 
 	self.m_PendingQuestions[client] = getRealTime().timestamp
-	QuestionBox:new(driver,  _("Darf %s dein Fahrzeug reparieren? Dies kostet dich zurzeit %d$!\nBeim nächsten Pay'n'Spray zahlst du einen Aufschlag von +33%%!", driver, getPlayerName(client), price), "mechanicRepairConfirm", "mechanicRepairCancel", client, 20, source)
+	QuestionBox:new(driver,  _("%s aracını tamir etsin mi? Şu an ücreti %d$!\nBir sonraki Pay'n'Spray'de %%33 fazla ödersin!", driver, getPlayerName(client), price), "mechanicRepairConfirm", "mechanicRepairCancel", client, 20, source)
 end
 
 function MechanicTow:Event_mechanicRepairConfirm(vehicle)
 	local price = math.floor((1000 - getElementHealth(vehicle))*0.5)
 	if source:getBankMoney() >= price then
 		vehicle:fix()
-		source:transferBankMoney(self.m_BankAccountServer, price, "Mech&Tow Reparatur", "Company", "Repair")
+		source:transferBankMoney(self.m_BankAccountServer, price, "Tamirhane: onarım", "Company", "Repair")
 
 		if vehicle.PendingMechanic then
 			if source ~= vehicle.PendingMechanic then
 				self.m_PendingQuestions[vehicle.PendingMechanic] = getRealTime().timestamp
 
-				self.m_BankAccountServer:transferMoney({vehicle.PendingMechanic, true}, price*0.3, "Reparatur", "Company", "Repair")
+				self.m_BankAccountServer:transferMoney({vehicle.PendingMechanic, true}, price*0.3, "Onarım", "Company", "Repair")
 				vehicle.PendingMechanic:givePoints(2)
-				vehicle.PendingMechanic:sendInfo(_("Du hast das Fahrzeug von %s erfolgreich repariert! Du hast %s$ verdient!", vehicle.PendingMechanic, getPlayerName(source), price*0.3))
-				source:sendInfo(_("%s hat dein Fahrzeug erfolgreich repariert!", source, getPlayerName(vehicle.PendingMechanic)))
+				vehicle.PendingMechanic:sendInfo(_("%s adlı oyuncunun aracını tamir ettin! %s$ kazandın!", vehicle.PendingMechanic, getPlayerName(source), price*0.3))
+				source:sendInfo(_("%s aracını tamir etti!", source, getPlayerName(vehicle.PendingMechanic)))
 
-				self.m_BankAccountServer:transferMoney({"company", CompanyStaticId.MECHANIC, true, true}, price*0.6, "Reparatur", "Company", "Repair")
+				self.m_BankAccountServer:transferMoney({"company", CompanyStaticId.MECHANIC, true, true}, price*0.6, "Onarım", "Company", "Repair")
 			else
-				source:sendInfo(_("Du hat dein Fahrzeug erfolgreich repariert!", source))
+				source:sendInfo(_("Aracını tamir ettin!", source))
 			end
 			vehicle.PendingMechanic = nil
 		end
 	else
-		source:sendError(_("Du hast nicht genügend Geld! Benötigt werden %d$!", source, price))
+		source:sendError(_("Yeterli paran yok! Gereken: %d$!", source, price))
 	end
 end
 
 function MechanicTow:Event_mechanicRepairCancel(vehicle)
 	if vehicle.PendingMechanic then
-		vehicle.PendingMechanic:sendWarning(_("Der Reparaturvorgang wurde von der Gegenseite abgebrochen!", vehicle.PendingMechanic))
+		vehicle.PendingMechanic:sendWarning(_("Karşı taraf tamiri iptal etti!", vehicle.PendingMechanic))
 		vehicle.PendingMechanic = nil
 	end
 end
 
 function MechanicTow:Event_mechanicTakeVehicle()
 	if instanceof(source, GroupVehicle, true) then
-		if not client:getGroup():transferMoney(self, 1000, "Fahrzeug freigekauft", "Company", "VehicleFreeBought") then
-			client:sendError(_("In der Kasse deiner %s befindet sich nicht genügend Geld! (1000$)", client, client:getGroup():getType()))
+		if not client:getGroup():transferMoney(self, 1000, "Araç geri alındı", "Company", "VehicleFreeBought") then
+			client:sendError(_("%s kasasında yeterli para yok! (1000$)", client, client:getGroup():getType()))
 			return false
 		end
 	else
-		if not client:transferBankMoney(self, 1000, "Fahrzeug freigekauft", "Company", "VehicleFreeBought") then
-			client:sendError(_("Du hast nicht genügend Geld! (1000$)", client))
+		if not client:transferBankMoney(self, 1000, "Araç geri alındı", "Company", "VehicleFreeBought") then
+			client:sendError(_("Yeterli paran yok! (1000$)", client))
 			return false
 		end
 	end
@@ -217,18 +217,18 @@ function MechanicTow:Event_mechanicTakeVehicle()
 	source:setDimension(0)
 	source:setInterior(0)
 	local x, y, z, rotation = unpack(Randomizer:getRandomTableValue(MechanicTow.SpawnPositions))
-	local text = "im Hinterhof"
+	local text = "arka avluda"
 	if source:isAirVehicle() and source:getModel() ~= 460 then
 		x, y, z, rotation = 2008.82, -2453.75, 13, 120 -- ls airport east
-		text = "am Flughafen in Los Santos"
+		text = "Los Santos havalimanında"
 	elseif source:isWaterVehicle() or source:getModel() == 460 then
 		x, y, z, rotation = 2350.26, -2523.06, 0, 180 -- ls docks
-		text = "an den Ocean Docks"
+		text = "Ocean Docks'ta"
 	end
 
 	source:setPosition(x, y, z + source:getBaseHeight())
 	source:setRotation(0, 0, rotation)
-	client:sendSuccess(_("Fahrzeug freigekauft, es steht %s bereit! Das Geld wurde vom Konto abgezogen.", client, text))
+	client:sendSuccess(_("Araç geri alındı, seni %s bekliyor! Para hesaptan çekildi.", client, text))
 end
 
 function MechanicTow:isValidTowableVehicle(veh)
@@ -248,11 +248,11 @@ function MechanicTow:onEnterTowLot(hitElement)
 			if towingBike.Blip then
 				towingBike.Blip:delete()
 			end
-			self:addLog(hitElement, "Abschlepp-Logs", ("hat ein Fahrzeug-Wrack (%s)  abgeschleppt!"):format(towingBike:getName()))
+			self:addLog(hitElement, "Abschlepp-Logs", ("bir araç enkazı (%s)  çekti!"):format(towingBike:getName()))
 			towingBike:destroy()
 			hitElement.vehicle:setData("towingBike", nil, true)
-			hitElement:sendInfo(_("Du hast erfolgreich ein Fahrzeug-Wrack abgeschleppt!", hitElement))
-			self.m_BankAccountServer:transferMoney(hitElement, 200, "Fahrzeug-Wrack", "Company", "Towed")
+			hitElement:sendInfo(_("Bir araç enkazı çektin!", hitElement))
+			self.m_BankAccountServer:transferMoney(hitElement, 200, "Araç enkazı", "Company", "Towed")
 		else
 
 			towingBike:toggleRespawn(true)
@@ -264,14 +264,14 @@ function MechanicTow:onEnterTowLot(hitElement)
 			hitElement.vehicle:setData("towingBike", nil, true)
 
 			StatisticsLogger:getSingleton():vehicleTowLogs(hitElement, towingBike)
-			self:addLog(hitElement, "Abschlepp-Logs", ("hat ein Fahrzeug (%s) von %s abgeschleppt!"):format(towingBike:getName(), getElementData(towingBike, "OwnerName") or "Unbekannt"))
+			self:addLog(hitElement, "Abschlepp-Logs", ("bir araç (%s) çekti, sahibi: %s!"):format(towingBike:getName(), getElementData(towingBike, "OwnerName") or "Unbekannt"))
 		end
 	else
 		hitElement.vehicle:setData("towingBike", nil, true)
 	end
 
 	hitElement.m_InTowLot = true
-	hitElement:sendInfo(_("Du kannst hier abgeschleppte Fahrzeuge abladen!", hitElement))
+	hitElement:sendInfo(_("Çekilen araçları buraya bırakabilirsin!", hitElement))
 end
 
 function MechanicTow:sendWarning(text, header, withOffDuty, pos, ...)
@@ -305,7 +305,7 @@ function MechanicTow:onAttachVehicleToTow(towTruck)
 					source:toggleRespawn(false)
 					source.m_HasBeenUsed = 1 --disable despawn on logout
 				else
-					driver:sendInfo(_("Dieses Fahrzeug kann nicht abgeschleppt werden!", driver))
+					driver:sendInfo(_("Bu araç çekilemez!", driver))
 				end
 			end
 		end
@@ -323,20 +323,20 @@ function MechanicTow:onDetachVehicleFromTow(towTruck, vehicle)
 				if self:isValidTowableVehicle(source) then
 					if not source.burned then
 						self:respawnVehicle(source)
-						driver:sendInfo(_("Das Fahrzeug ist nun abgeschleppt!", driver))
+						driver:sendInfo(_("Araç çekildi!", driver))
 						StatisticsLogger:getSingleton():vehicleTowLogs(driver, source)
-						self:addLog(driver, "Abschlepp-Logs", ("hat ein Fahrzeug (%s) von %s abgeschleppt!"):format(source:getName(), getElementData(source, "OwnerName") or "Unbekannt"))
+						self:addLog(driver, "Abschlepp-Logs", ("bir araç (%s) çekti, sahibi: %s!"):format(source:getName(), getElementData(source, "OwnerName") or "Unbekannt"))
 					else
 						if source.Blip then
 							source.Blip:delete()
 						end
-						self:addLog(driver, "Abschlepp-Logs", ("hat ein Fahrzeug-Wrack (%s) abgeschleppt!"):format(source:getName()))
+						self:addLog(driver, "Abschlepp-Logs", ("bir araç enkazı (%s) çekti!"):format(source:getName()))
 						source:destroy()
-						driver:sendInfo(_("Du hast erfolgreich ein Fahrzeug-Wrack abgeschleppt!", driver))
-						self.m_BankAccountServer:transferMoney(driver, 200, "Fahrzeug-Wrack", "Company", "Towed")
+						driver:sendInfo(_("Bir araç enkazı çektin!", driver))
+						self.m_BankAccountServer:transferMoney(driver, 200, "Araç enkazı", "Company", "Towed")
 					end
 				else
-					driver:sendWarning(_("Dieses Fahrzeug kann nicht abgeschleppt werden!", driver))
+					driver:sendWarning(_("Bu araç çekilemez!", driver))
 				end
 			end
 		end
@@ -348,7 +348,7 @@ function MechanicTow:Event_mechanicDetachFuelTank(vehicle)
 		return
 	end
 	if not client:isCompanyDuty() then
-		client:sendError(_("Du bist nicht im Dienst!", client))
+		client:sendError(_("Görevde değilsin!", client))
 		return
 	end
 
@@ -362,7 +362,7 @@ function MechanicTow:Event_mechanicTakeFuelNozzle(vehicle)
 		return
 	end
 	if not client:isCompanyDuty() then
-		client:sendError(_("Du bist nicht im Dienst!", client))
+		client:sendError(_("Görevde değilsin!", client))
 		--return
 	end
 
@@ -402,12 +402,12 @@ end
 
 function MechanicTow:Event_mechanicVehicleRequestFill(vehicle, fuel)
 	if client:getCompany() ~= self then return end
-	if not client:isCompanyDuty() then client:sendError(_("Du bist nicht im Dienst!", client)) return end
+	if not client:isCompanyDuty() then client:sendError(_("Görevde değilsin!", client)) return end
 	if not vehicle then return end
 	if not vehicle.controller then return end
 
 	if vehicle.controller.fillRequest then
-		client:sendError("Der Spieler hat bereits eine Anfrage bekommen")
+		client:sendError("Oyuncuya zaten bir istek gönderildi")
 		return
 	end
 
@@ -415,19 +415,19 @@ function MechanicTow:Event_mechanicVehicleRequestFill(vehicle, fuel)
 	local price = math.floor(fuel * 1.5)
 
 	if fuel == 0 then
-		client:sendError("Das Fahrzeug ist bereits vollgetankt!")
+		client:sendError("Aracın deposu zaten dolu!")
 		return
 	end
 
 	local fuelTank = client:getPrivateSync("hasMechanicFuelNozzle")
 	local fuelTrailer = vehicle:getModel()
 	if (fuelTrailer == 611 and fuel > fuelTank:getFuel()*5) or (fuelTrailer == 584 and fuel > fuelTank:getFuel()*15) then
-		client:sendError("Im Tankanhänger ist nicht genügend Benzin!")
+		client:sendError("Yakıt römorkunda yeterli benzin yok!")
 		return
 	end
 
-	QuestionBox:new(vehicle.controller,  _("%s möchte dein Fahrzeug tanken. %s Liter zum Preis von %s$", vehicle.controller, client:getName(), fuel, price), self.m_FillAccept, self.m_FillDecline, client, 20, client, vehicle.controller, vehicle, fuel, price)
-	client:sendInfo("Dem Spieler wurde dein Service angeboten..")
+	QuestionBox:new(vehicle.controller,  _("%s aracına yakıt doldurmak istiyor. %s litre, fiyat %s$", vehicle.controller, client:getName(), fuel, price), self.m_FillAccept, self.m_FillDecline, client, 20, client, vehicle.controller, vehicle, fuel, price)
+	client:sendInfo("Hizmetin oyuncuya teklif edildi..")
 	vehicle.controller.fillRequest = true
 end
 
@@ -439,16 +439,16 @@ function MechanicTow:FillAccept(player, target, vehicle, fuel, price)
 		local fuelTrailerId = fuelTank:getModel()
 
 		if (fuelTrailerId == 611 and fuel > fuelTank:getFuel() * 5) or (fuelTrailerId == 584 and fuel > fuelTank:getFuel() * 15) then
-			player:sendError("Im Tankanhänger ist nicht genügend Benzin!")
+			player:sendError("Yakıt römorkunda yeterli benzin yok!")
 			return
 		end
 
 		if target:getBankMoney() >= price then
-			target:transferBankMoney(self.m_BankAccountServer, price, "Mech&Tow tanken", "Company", "Refill")
+			target:transferBankMoney(self.m_BankAccountServer, price, "Tamirhane: yakıt", "Company", "Refill")
 			vehicle:setFuel(vehicle:getFuel() + fuel)
 
-			self.m_BankAccountServer:transferMoney({player, true}, math.floor(price*0.3), "Mech&Tow tanken", "Company", "Refill")
-			self.m_BankAccountServer:transferMoney(self, math.floor(price*0.7), "Tanken", "Company", "Refill")
+			self.m_BankAccountServer:transferMoney({player, true}, math.floor(price*0.3), "Tamirhane: yakıt", "Company", "Refill")
+			self.m_BankAccountServer:transferMoney(self, math.floor(price*0.7), "Yakıt alma", "Company", "Refill")
 
 			local fuelDiff
 			if fuelTrailerId == 611 then
@@ -460,17 +460,17 @@ function MechanicTow:FillAccept(player, target, vehicle, fuel, price)
 			fuelTank:setFuel(fuelTank:getFuel() - fuelDiff)
 			player:triggerEvent("updateFuelTankGUI", math.floor(fuelTank:getFuel()))
 		else
-			target:sendError(_("Du hast nicht genügend Geld! Benötigt werden %d$!", target, price))
-			player:sendError(_("Der Spieler hat nicht genügend Geld!", player))
+			target:sendError(_("Yeterli paran yok! Gereken: %d$!", target, price))
+			player:sendError(_("Oyuncunun yeterli parası yok!", player))
 		end
 	else
-		player:sendError(_("Der Tankanhänger wurde nicht mehr erkannt, bitte Tankvorgang wiederholen!", player))
+		player:sendError(_("Yakıt römorku bulunamadı, lütfen dolumu yeniden başlat!", player))
 	end
 end
 
 function MechanicTow:FillDecline(player, target)
 	target.fillRequest = false
-	player:sendError(_("Der Spieler möchte deinen Service nicht nutzen.", player))
+	player:sendError(_("Oyuncu hizmetini istemiyor.", player))
 end
 
 function MechanicTow:Event_mechanicAttachBike(vehicle)
@@ -509,7 +509,7 @@ function MechanicTow:Event_mechanicAttachBike(vehicle)
 				end, 2500, 1, client.vehicle, vehicle, object
 			)
 		else
-			client:sendWarning(_("Dieses %s kann nicht abgeschleppt werden!", client, vehicle:getVehicleType() == VehicleType.Bike and "Motorrad" or "Fahrrad"))
+			client:sendWarning(_("Bu %s çekilemez!", client, vehicle:getVehicleType() == VehicleType.Bike and "Motorrad" or "Fahrrad"))
 		end
 	end
 end
@@ -520,7 +520,7 @@ function MechanicTow:Event_mechanicDetachBike()
 	if not client.vehicle then return end
 
 	if isTimer(client.vehicle.towTimer) then
-		client:sendWarning("Bitte warte einen Moment während das Fahrzeug aufgeladen wird!")
+		client:sendWarning("Araç yüklenirken lütfen biraz bekle!")
 		return
 	end
 

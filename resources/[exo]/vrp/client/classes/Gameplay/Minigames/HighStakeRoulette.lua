@@ -14,7 +14,7 @@ HighStakeRoulette.ColorNames = {
 addRemoteEvents{"highStakeRouletteOpen", "highStakeRouletteClose", "highStakeRouletteStartSpin", "highStakeRouletteRemoveTableLock"}
 
 function HighStakeRoulette:constructor()
-    ShortMessage:new((("Der Maximale Einsatz beträgt $%s"):format(convertNumber(getElementData(root, "HighStakeMaxBet") or "500000"))), "High-Stake Roulette", Color.Orange)
+    ShortMessage:new((("En yüksek bahis $%s"):format(convertNumber(getElementData(root, "HighStakeMaxBet") or "500000"))), "High-Stake Roulette", Color.Orange)
     GUIForm.constructor(self, screenWidth/2 - 1024/2, screenHeight/2-506/2, 1024, 506, false)
     self.m_CurrentNumber = 0
 
@@ -84,15 +84,15 @@ end
 
 function HighStakeRoulette:spin()
     if self.m_TableLocked then
-        ErrorBox:new(_"Der Tisch ist gesperrt!")
+        ErrorBox:new(_"Masa kapalı!")
         return
     end
 	if self:calcBet() == 0 then
-		ErrorBox:new(_"Du hast nichts gesetzt!")
+		ErrorBox:new(_"Bahis koymadın!")
         return
 	end
 	if localPlayer:getMoney() < self:calcBet() then
-		ErrorBox:new(_"Du hast nicht genug Geld dabei!")
+		ErrorBox:new(_"Üstünde yeterince para yok!")
         return
 	end
 	self.m_TableLocked = true
@@ -101,7 +101,7 @@ end
 
 function HighStakeRoulette:cheatSpin(value)
     if self.m_TableLocked then
-        ErrorBox:new(_"Der Tisch ist gesperrt!")
+        ErrorBox:new(_"Masa kapalı!")
         return
     end
 	self.m_TableLocked = true
@@ -158,7 +158,7 @@ function HighStakeRoulette:createFields()
                 for index, number in pairs(ROULETTE_WINNUMBERS[field]) do
                     self.m_Fields[number]:setColor(tocolor(255, 255, 0, 128))
                 end
-                self.m_InfoLabel:setText(("Feld \"%s\" - Du hast auf das Feld %s gesetzt!"):format(field, toMoneyString(self:calcBetOnField(field))))
+                self.m_InfoLabel:setText(("\"%s\" alanı - %s alanına bahis koydun!"):format(field, toMoneyString(self:calcBetOnField(field))))
             end)
         end
         fieldElement.onUnhover = function()
@@ -184,19 +184,19 @@ end
 
 function HighStakeRoulette:placeToken(field)
     if self.m_TableLocked then
-        ErrorBox:new(_"Der Tisch ist gesperrt!")
+        ErrorBox:new(_"Masa kapalı!")
         return
     end
 
     local color = self.m_AttachedToken
 
     if self:calcBet() + ROULETTE_TOKENS[color] > (getElementData(root, "HighStakeMaxBet") or 500000) then
-        ErrorBox:new(_("Der maximal Einsatz beträgt %s!", convertNumber(250000)))
+        ErrorBox:new(_("En yüksek bahis %s!", convertNumber(250000)))
         return
     end
 
 	if localPlayer:getMoney() < self:calcBet() + ROULETTE_TOKENS[color] then
-		ErrorBox:new(_"Du hast nicht genug Geld dabei!")
+		ErrorBox:new(_"Üstünde yeterince para yok!")
         return
 	end
 
@@ -210,8 +210,8 @@ function HighStakeRoulette:placeToken(field)
     end
     self.m_PlacedToken[field][color] =  self.m_PlacedToken[field][color] + 1
     self:updateBetGui()
-    self.m_InfoLabel:setText(("Feld \"%s\" - Du hast auf das Feld %s gesetzt!"):format(field, toMoneyString(self:calcBetOnField(field))))
-    ShortMessage:new(_("Du hast deinen %d. %sen Token auf das Feld %s gesetzt!", self.m_PlacedToken[field][color], Roulette.ColorNames[color], field), "Roulette")
+    self.m_InfoLabel:setText(("\"%s\" alanı - %s alanına bahis koydun!"):format(field, toMoneyString(self:calcBetOnField(field))))
+    ShortMessage:new(_("%d. fişini (%s'lik) %s alanına koydun!", self.m_PlacedToken[field][color], Roulette.ColorNames[color], field), "Roulette")
     setTimer(function()
         self:attachTokenToMouse(color)
     end, 75, 1)
@@ -219,7 +219,7 @@ end
 
 function HighStakeRoulette:clearTokens(output)
     if self.m_TableLocked then
-		ErrorBox:new(_"Der Tisch ist gesperrt!")
+		ErrorBox:new(_"Masa kapalı!")
         return
     end
     for field, fieldElement in pairs(self.m_Fields) do
@@ -229,13 +229,13 @@ function HighStakeRoulette:clearTokens(output)
     self.m_PlacedTokenImages = {}
     self:updateBetGui()
 	if output then
-		ShortMessage:new(_"Du hast alle Jetons vom Tisch entfernt!")
+		ShortMessage:new(_"Masadaki tüm fişlerini kaldırdın!")
 	end
 end
 
 function HighStakeRoulette:removeTokensFromField(field, output)
     if self.m_TableLocked then
-        ErrorBox:new(_"Der Tisch ist gesperrt!")
+        ErrorBox:new(_"Masa kapalı!")
         return
     end
     if self.m_PlacedTokenImages[field] then
@@ -247,12 +247,12 @@ function HighStakeRoulette:removeTokensFromField(field, output)
         self.m_PlacedToken[field] = {}
         self.m_PlacedTokenImages[field] = {}
         self:updateBetGui()
-        if output then ShortMessage:new(_("Du hast alle Jetons vom Feld %s entfernt!", field)) end
+        if output then ShortMessage:new(_("%s alanındaki tüm fişlerini kaldırdın!", field)) end
     end
 end
 
 function HighStakeRoulette:updateBetGui()
-    HighStakeRouletteGUI:getSingleton().m_BetLabel:setText(("Gesamter Einsatz:\n%s"):format(toMoneyString(self:calcBet())))
+    HighStakeRouletteGUI:getSingleton().m_BetLabel:setText(("Toplam bahis:\n%s"):format(toMoneyString(self:calcBet())))
 end
 
 function HighStakeRoulette:calcBet()
@@ -311,7 +311,7 @@ function HighStakeRoulette:createTokens()
     for color, amount in spairs(ROULETTE_TOKENS, function(t,a,b) return t[b] > t[a] end) do
         self.m_Token[color] = GUIImage:new(450+40*i, 440, 28, 28, ("files/images/Roulette/token_%s.png"):format(color), self)
         self.m_Token[color].amount = amount
-        self.m_Token[color].onHover = function() self.m_InfoLabel:setText(("%ser Jetton - Wert pro Stück: %s"):format(HighStakeRoulette.ColorNames[color], toMoneyString(amount))) end
+        self.m_Token[color].onHover = function() self.m_InfoLabel:setText(("%s'lik fiş - tanesi: %s"):format(HighStakeRoulette.ColorNames[color], toMoneyString(amount))) end
         self.m_Token[color].onUnhover = function() self.m_InfoLabel:setText("") end
         self.m_Token[color].onLeftClick = function() self:attachTokenToMouse(color) end
         i = i+1

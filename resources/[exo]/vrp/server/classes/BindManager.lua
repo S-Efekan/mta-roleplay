@@ -86,7 +86,7 @@ end
 
 function BindManager:Event_editBind(ownerType, id, func, message)
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, ownerType, "editBinds") then
-		client:sendError(_("Du bist nicht berechtigt Binds zu editieren!", client))
+		client:sendError(_("Kısayol düzenleme yetkin yok!", client))
 		return
 	end
 	id = tonumber(id)
@@ -103,16 +103,16 @@ function BindManager:Event_editBind(ownerType, id, func, message)
 		}
 		self.m_BindsPerOwner[ownerType][ownerId][id] = self.m_Binds[id]
 		sql:queryExec("UPDATE ??_binds SET Func = ?, Message = ?, Creator = ? WHERE Id = ?", sql:getPrefix(), func, message, client:getId(), id)
-		client:sendSuccess(_("Bind erfolgreich geändert!", client))
+		client:sendSuccess(_("Kısayol değiştirildi!", client))
 	else
-		client:sendError(_("Bind nicht gefunden!", client))
+		client:sendError(_("Kısayol bulunamadı!", client))
 	end
 	client:triggerEvent("bindReceive", ownerType, ownerId, self.m_BindsPerOwner[ownerType][ownerId])
 end
 
 function BindManager:Event_deleteBind(ownerType, id)
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, ownerType, "editBinds") then
-		client:sendError(_("Du bist nicht berechtigt Binds zu löschen!", client))
+		client:sendError(_("Kısayol silme yetkin yok!", client))
 		return
 	end
 	id = tonumber(id)
@@ -126,16 +126,16 @@ function BindManager:Event_deleteBind(ownerType, id)
 		self.m_Binds[id] = nil
 		self.m_BindsPerOwner[ownerType][ownerId][id] = nil
 		sql:queryExec("DELETE FROM ??_binds WHERE Id = ?", sql:getPrefix(), id)
-		client:sendSuccess(_("Bind erfolgreich gelöscht!", client))
+		client:sendSuccess(_("Kısayol silindi!", client))
 	else
-		client:sendError(_("Bind nicht gefunden!", client))
+		client:sendError(_("Kısayol bulunamadı!", client))
 	end
 	client:triggerEvent("bindReceive", ownerType, ownerId, self.m_BindsPerOwner[ownerType][ownerId])
 end
 
 function BindManager:Event_addBind(ownerType, func, message)
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, ownerType, "editBinds") then
-		client:sendError(_("Du bist nicht berechtigt Binds hinzuzufügen!", client))
+		client:sendError(_("Kısayol ekleme yetkin yok!", client))
 		return
 	end
 	local owner = self:getOwner(client, ownerType)
@@ -153,6 +153,6 @@ function BindManager:Event_addBind(ownerType, func, message)
 			["Message"] = message
 		}
 	self.m_BindsPerOwner[ownerType][ownerId][id] = self.m_Binds[id]
-	client:sendSuccess(_("Bind erfolgreich hinzugefügt!", client))
+	client:sendSuccess(_("Kısayol eklendi!", client))
 	client:triggerEvent("bindReceive", ownerType, ownerId, self.m_BindsPerOwner[ownerType][ownerId])
 end

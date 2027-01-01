@@ -19,12 +19,12 @@ function CookieClickerGUI:constructor(rangeElement)
 	self.m_Cookies = 0
 	self.m_CookiesPerClick = 0
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Weihnachtsevent: User Clicker", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Noel etkinliği: Tıklama oyunu", true, true, self)
 
-	self.m_CookieLabel = GUIGridLabel:new(8, 4, 6, 1, "Deine User:", self.m_Window):setFont(VRPFont(45))
+	self.m_CookieLabel = GUIGridLabel:new(8, 4, 6, 1, "Kullanıcıların:", self.m_Window):setFont(VRPFont(45))
 	self.m_CookieCount = GUIGridLabel:new(13, 4, 5, 1, self.m_Cookies, self.m_Window):setFont(VRPFont(45))
 
-	self.m_CookiePerClickLabel = GUIGridLabel:new(8, 6, 6, 1, "User pro Klick:", self.m_Window):setFont(VRPFont(45))
+	self.m_CookiePerClickLabel = GUIGridLabel:new(8, 6, 6, 1, "Tık başına oyuncu:", self.m_Window):setFont(VRPFont(45))
 	self.m_CookiePerClickCount = GUIGridLabel:new(13, 6, 5, 1, self.m_CookiesPerClick, self.m_Window):setFont(VRPFont(45)) 
 
 	self.m_Cookie = GUIImage:new(self.m_Width/2-288, self.m_Height/2-250, 256, 256, "files/images/Other/UserClicker.png", self.m_Window)    
@@ -54,27 +54,27 @@ function CookieClickerGUI:constructor(rangeElement)
 	self.m_UpgradeLabel = {}
 
 	self.m_UpgradeButton[1] = GUIGridButton:new(1, 12, 5, 1, "", self.m_Window)
-	self.m_UpgradeLabel[1] = GUIGridLabel:new(1, 11, 5, 1, "Keine Zensur (+ 1)", self.m_Window)
+	self.m_UpgradeLabel[1] = GUIGridLabel:new(1, 11, 5, 1, "Sansür yok (+ 1)", self.m_Window)
 	self.m_UpgradeButton[2] = GUIGridButton:new(6, 12, 5, 1, "", self.m_Window)
-	self.m_UpgradeLabel[2] = GUIGridLabel:new(6, 11, 5, 1, "Kein FUV-Einsatz (+ 4)", self.m_Window)
+	self.m_UpgradeLabel[2] = GUIGridLabel:new(6, 11, 5, 1, "FUV baskını yok (+ 4)", self.m_Window)
 	self.m_UpgradeButton[3] = GUIGridButton:new(11, 12, 5, 1, "", self.m_Window)
-	self.m_UpgradeLabel[3] = GUIGridLabel:new(11, 11, 5, 1, "Lagfreier Gangwar (+ 6)", self.m_Window)
+	self.m_UpgradeLabel[3] = GUIGridLabel:new(11, 11, 5, 1, "Takılmayan çete savaşı (+ 6)", self.m_Window)
   
 	self.m_UpgradeButton[4] = GUIGridButton:new(1, 15, 5, 1, "", self.m_Window)
-	self.m_UpgradeLabel[4] = GUIGridLabel:new(1, 14, 5, 1, "Backups (+ 8)", self.m_Window)
+	self.m_UpgradeLabel[4] = GUIGridLabel:new(1, 14, 5, 1, "Yedekler (+ 8)", self.m_Window)
 	self.m_UpgradeButton[5] = GUIGridButton:new(6, 15, 5, 1, "", self.m_Window)
-	self.m_UpgradeLabel[5] = GUIGridLabel:new(6, 14, 5, 1, "Neues Inventar (+ 10)", self.m_Window)
+	self.m_UpgradeLabel[5] = GUIGridLabel:new(6, 14, 5, 1, "Yeni envanter (+ 10)", self.m_Window)
 	self.m_UpgradeButton[6] = GUIGridButton:new(11, 15, 5, 1, "", self.m_Window)
-	self.m_UpgradeLabel[6] = GUIGridLabel:new(11, 14, 5, 1, "Updates (+ 12)", self.m_Window)
+	self.m_UpgradeLabel[6] = GUIGridLabel:new(11, 14, 5, 1, "Güncellemeler (+ 12)", self.m_Window)
 
 	for id, button in ipairs(self.m_UpgradeButton) do
 		button.onLeftClick = bind(self.onUpgradeButtonClick, self, id)
 	end
 
-	self.m_SaveButton = GUIGridButton:new(11, 16, 5, 1, "Speichern", self.m_Window)
+	self.m_SaveButton = GUIGridButton:new(11, 16, 5, 1, "Kaydet", self.m_Window)
 	self.m_SaveButton.onLeftClick = function() 
 		triggerServerEvent("CookieClicker:saveCookies", localPlayer, self.m_Cookies) 
-		SuccessBox:new(_"Gespeichert!")
+		SuccessBox:new(_"Kaydedildi!")
 	end
 
 	triggerServerEvent("CookieClicker:requestData", localPlayer, "cookies")
@@ -130,7 +130,7 @@ function CookieClickerGUI:canPlayerCollectCookie()
 
 	if cX == self.m_CursorPositions[1] and cY == self.m_CursorPositions[2] then
 		if self.m_CursorPositionsCount >= 15 then
-			ErrorBox:new(_"Bewege deine Maus!")
+			ErrorBox:new(_"Fareni hareket ettir!")
 			return false
 		else
 			self.m_CursorPositionsCount = self.m_CursorPositionsCount + 1
@@ -143,7 +143,7 @@ function CookieClickerGUI:canPlayerCollectCookie()
 	if self.m_CurrentTick + 1000 >= currentTick then
 		if self.m_ClickCount >= 20 then
 			-- TODO Add sanction if to many clicks per second
-			ErrorBox:new(_"Du klickst zu schnell!")
+			ErrorBox:new(_"Çok hızlı tıklıyorsun!")
 			return false
 		else
 			self.m_ClickCount = self.m_ClickCount + 1
@@ -159,9 +159,9 @@ CookieClickerButtonGUI = inherit(GUIButtonMenu)
 inherit(Singleton, CookieClickerButtonGUI)
 
 function CookieClickerButtonGUI:constructor(rangeElement)
-	GUIButtonMenu.constructor(self, "Weihnachtsevent: User Clicker", false, false, false, false, rangeElement)
+	GUIButtonMenu.constructor(self, "Noel etkinliği: Tıklama oyunu", false, false, false, false, rangeElement)
 
-	self:addItem("User Clicker spielen", Color.Accent, function()
+	self:addItem("Tıklama oyunu oyna", Color.Accent, function()
 		if not CookieClickerGUI:isInstantiated() then
 			delete(self)
 			CookieClickerGUI:new(rangeElement)

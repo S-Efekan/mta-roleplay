@@ -50,7 +50,7 @@ function GroupProperty:constructor(Id, Name, OwnerId, Type, Price, Pickup, Inter
 	addEventHandler("onPickupHit", self.m_Pickup, bind(self.onEnter, self))
 
 	self.m_ExitMarker = createMarker(Vector3(InteriorSpawn.x, InteriorSpawn.y, InteriorSpawn.z-1), "cylinder", 1, 255, 255, 255, 200)
-	ElementInfo:new(self.m_ExitMarker, "Ausgang", 1.2, "Walking", true)
+	ElementInfo:new(self.m_ExitMarker, "Çıkış", 1.2, "Walking", true)
 	local colshape = createColSphere(Vector3(InteriorSpawn.x, InteriorSpawn.y, InteriorSpawn.z-1), 3)
 	colshape:setInterior(InteriorId)
 	colshape:setDimension(self.m_Dimension)
@@ -61,7 +61,7 @@ function GroupProperty:constructor(Id, Name, OwnerId, Type, Price, Pickup, Inter
 			if hitElement.type == "player" and hitElement:getDimension() == source:getDimension() and hitElement:getInterior() == source:getInterior() then
 				hitElement.m_LastGroupPropertyInside = true
 				hitElement.m_LastPropertyPickup = self
-				hitElement:triggerEvent("onTryEnterExit", source, "Ausgang")
+				hitElement:triggerEvent("onTryEnterExit", source, "Çıkış")
 				--self:closeForPlayer(hitElement)
 			end
 		end
@@ -135,10 +135,10 @@ function GroupProperty:giveKey( player, client )
 				table.remove(self.m_ChangeKeyMap,bCheck2)
 			end
 			self.m_ChangeKeyMap[#self.m_ChangeKeyMap+1] = {"add",id,self.m_Id,Account.getNameFromId(id)}
-			outputChatBox(_("Du hast einen Schlüssel für die Immobilie %s erhalten!", player, self.m_Name),player,0,200,0)
+			outputChatBox(_("%s mülkü için bir anahtar aldın!", player, self.m_Name),player,0,200,0)
 		end
 	else
-		client:sendError(_("Spieler hat bereits einen Schlüssel!", client))
+		client:sendError(_("Oyuncunun zaten anahtarı var!", client))
 	end
 end
 
@@ -160,11 +160,11 @@ function GroupProperty:removeKey( player, client )
 				table.remove(self.m_ChangeKeyMap, bCheck)
 			end
 			self.m_ChangeKeyMap[#self.m_ChangeKeyMap+1] = {"remove",id,self.m_Id,Account.getNameFromId(id)}
-			outputChatBox(_("Dein Schlüssel für die Immobilie %s wurde abgenommen!", player, self.m_Name),player,200,0,0)
+			outputChatBox(_("%s mülkünün anahtarı senden alındı!", player, self.m_Name),player,200,0,0)
 			return
 		end
 	else
-		player:sendError(_("Spieler hat keinen Schlüssel!", player))
+		player:sendError(_("Oyuncunun anahtarı yok!", player))
 	end
 end
 
@@ -226,7 +226,7 @@ function GroupProperty:openForPlayer(player)
 				setTimer( bind( GroupProperty.setInside,self),2500,1, player)
 			end
 		else
-			player:sendError(_("Tür kann nicht geöffnet werden!", player))
+			player:sendError(_("Kapı açılamıyor!", player))
 		end
 	end
 end
@@ -283,7 +283,7 @@ function GroupProperty:closeForPlayer(player)
 				setTimer( bind( GroupProperty.setOutside,self),2500,1, player)
 			end
 		else
-			player:sendError(_("Tür kann nicht geöffnet werden!", player))
+			player:sendError(_("Kapı açılamıyor!", player))
 		end
 	end
 end
@@ -300,11 +300,11 @@ function GroupProperty:Event_ChangeDoor( client )
 	if self.m_Open == 1 then
 		self.m_Open = 0
 		self.m_Owner:sendMessage("["..self.m_Owner:getName().."] #ffffff"..client:getName().." kapıyı kilitledi! ("..self.m_Name..")", 0,200,200,true)
-		client:sendInfo("Tür ist nun zu!")
+		client:sendInfo("Kapı artık kilitli!")
 	else
 		self.m_Open = 1
 		self.m_Owner:sendMessage("["..self.m_Owner:getName().."] #ffffff"..client:getName().." kapının kilidini açtı! ("..self.m_Name..")", 0,200,200,true)
-		client:sendInfo("Tür ist nun offen!")
+		client:sendInfo("Kapı artık açık!")
 	end
 	client:triggerEvent("updateGroupDoorState",self.m_Open)
 end
@@ -321,7 +321,7 @@ function GroupProperty:Event_RemoveAll( client )
 		self.m_ChangeKeyMap[#self.m_ChangeKeyMap+1] = {"remove",obj.Owner,self.m_Id,Account.getNameFromId(obj.Owner)}
 	end
 	self:Event_RefreshPlayer( client )
-	client:sendInfo("Alle Schlüssel wurden zerstört!")
+	client:sendInfo("Tüm anahtarlar yok edildi!")
 end
 
 function GroupProperty:Event_keyChange( player, action, client )
@@ -337,7 +337,7 @@ function GroupProperty:Event_keyChange( player, action, client )
 				self:removeKey( player, client )
 			end
 			self:Event_RefreshPlayer( client )
-		else client:sendError(_("Spieler nicht gefunden!", client))
+		else client:sendError(_("Oyuncu bulunamadı!", client))
 		end
 	end
 end
@@ -345,7 +345,7 @@ end
 function GroupProperty:onEnter( player )
 	local bDim = getElementDimension(player) == getElementDimension( source)
 	if bDim and player:getType() == "player" and not player.vehicle then
-		local name = "Kein Besitzer"
+		local name = "Sahibi yok"
 		if self.m_Owner then
 			name = self.m_Owner.m_Name
 		end

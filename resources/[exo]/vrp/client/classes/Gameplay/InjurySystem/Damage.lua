@@ -40,7 +40,7 @@ function Damage:Event_startTreatment(time, isHealer)
 	end
 	guiSetInputEnabled(true)
 	showCursor(true)
-	self.m_Countdown = ShortCountdown:new(time, "Behandlung", "files/images/Other/Treatment.png")
+	self.m_Countdown = ShortCountdown:new(time, "Tedavi", "files/images/Other/Treatment.png")
 	if self.m_Countdown then
 		self.m_CancelGUI = InjuryTreatmentGUI:new(self.m_Countdown.m_AbsoluteX+self.m_Countdown.m_Width, self.m_Countdown.m_AbsoluteY, isHealer)
 		self.m_CancelTimer = setTimer(function() if self.m_CancelGUI then delete(self.m_CancelGUI:getSingleton()) end end, time*1000, 1)

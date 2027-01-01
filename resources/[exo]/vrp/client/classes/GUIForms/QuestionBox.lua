@@ -13,10 +13,10 @@ function QuestionBox:constructor(text, yesCallback, noCallback, rangeElement, ra
 	local textH = math.max(44, textHeight(text, 448, getVRPFont(font), 1) + 8)
 	GUIForm.constructor(self, screenWidth/2 - 240, screenHeight/2 - (textH + 112)/2, 480, textH + 112, true, false, rangeElement, range)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Frage", true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Soru", true, false, self)
 	GUILabel:new(16, 44, 448, textH, text, self.m_Window):setFont(font)
-	self.m_YesButton = GUIButton:new(16, textH + 60, 218, 36, _"Ja", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Green)
-	self.m_NoButton = GUIButton:new(246, textH + 60, 218, 36, _"Nein", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Red)
+	self.m_YesButton = GUIButton:new(16, textH + 60, 218, 36, _"Evet", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Green)
+	self.m_NoButton = GUIButton:new(246, textH + 60, 218, 36, _"Hayır", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Red)
 
 	self.m_YesCallBack = yesCallback
 	self.m_NoCallBack = noCallback

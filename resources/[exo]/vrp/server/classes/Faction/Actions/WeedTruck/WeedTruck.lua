@@ -63,22 +63,22 @@ function WeedTruck:constructor(driver)
 	self.m_WaterCheckTimer = setTimer(bind(self.isWeedTruckInWater, self), 10000, 0)
 	self.m_IsSubmerged = false
 	
-	PlayerManager:getSingleton():breakingNews("Ein Weed-Transport wurde soeben gestartet!")
-	Discord:getSingleton():outputBreakingNews("Ein Weed-Transport wurde soeben gestartet!")
-	FactionState:getSingleton():sendWarning("Ein Weed-Transport wurde gestartet!", "Neuer Einsatz", true, serialiseVector(WeedTruck.spawnPos))
+	PlayerManager:getSingleton():breakingNews("Az önce bir ot sevkiyatı başlatıldı!")
+	Discord:getSingleton():outputBreakingNews("Az önce bir ot sevkiyatı başlatıldı!")
+	FactionState:getSingleton():sendWarning("Bir ot sevkiyatı başlatıldı!", "Yeni görev", true, serialiseVector(WeedTruck.spawnPos))
 	
 	for i, faction in pairs(FactionEvil:getSingleton():getFactions()) do
 		local pos = factionDTDestination[faction:getId()][1]
 		self:addDestinationPed(faction, "evil")
 		self.m_DestinationBlips[faction:getId()] = Blip:new("Marker.png", pos.x, pos.y, {factionType = {"State", "Evil"}, duty = true}, 9999, BLIP_COLOR_CONSTANTS.Red)
-		self.m_DestinationBlips[faction:getId()]:setDisplayText(("Drogentruck-Abgabepunkt (%s)"):format(faction:getShortName()))
+		self.m_DestinationBlips[faction:getId()]:setDisplayText(("Uyuşturucu kamyonu teslim noktası (%s)"):format(faction:getShortName()))
 		self.m_DestinationBlips[faction:getId()]:setZ(pos.z)
 	end
 
 	local pos = factionDTDestination[2][1]
 	self:addDestinationPed(FactionManager:getSingleton():getFromId(2), "state")
 	self.m_DestinationBlips["state"] = Blip:new("Marker.png", pos.x, pos.y, {factionType = {"State", "Evil", duty = true}}, 9999, BLIP_COLOR_CONSTANTS.Blue)
-	self.m_DestinationBlips["state"]:setDisplayText("Drogentruck-Abgabe (Staat)")
+	self.m_DestinationBlips["state"]:setDisplayText("Uyuşturucu kamyonu teslim noktası (devlet)")
 	self.m_DestinationBlips["state"]:setZ(pos.z)
 
 	self.m_Event_onPackageClickFunc =bind(self.Event_onPackageClick,self)
@@ -131,7 +131,7 @@ end
 end]]
 
 function WeedTruck:timeUp()
-	PlayerManager:getSingleton():breakingNews("Der Weed-Transport wurde beendet! Den Verbrechern ist die Zeit ausgegangen!")
+	PlayerManager:getSingleton():breakingNews("Ot sevkiyatı bitti! Suçluların süresi doldu!")
 	delete(self)
 end
 
@@ -193,10 +193,10 @@ function WeedTruck:Event_onPackageClick(button, state, player)
 			if getDistanceBetweenPoints3D(player:getPosition(), source:getPosition()) < 3 then
 				player:attachPlayerObject(source)
 			else
-				player:sendError(_("Du bist zu weit vom Paket entfernt!", player))
+				player:sendError(_("Paketten çok uzaktasın!", player))
 			end
 		else
-			player:sendError(_("Nur Fraktionisten können Drogenpakete aufheben!",player))
+			player:sendError(_("Uyuşturucu paketlerini yalnızca birlik üyeleri alabilir!",player))
 		end
 	end
 end
@@ -204,7 +204,7 @@ end
 --Vehicle Events
 function WeedTruck:Event_OnWeedTruckStartEnter(player,seat)
 	if seat == 0 and not player:getFaction() then
-		player:sendError(_("Den Weed-Truck können nur Fraktionisten fahren!",player))
+		player:sendError(_("Ot kamyonunu yalnızca birlik üyeleri sürebilir!",player))
 		cancelEvent()
 	end
 end
@@ -213,8 +213,8 @@ function WeedTruck:Event_OnWeedTruckDestroy()
 	if self and not self.m_Destroyed then
 		self.m_Destroyed = true
 		self:Event_OnWeedTruckExit(self.m_Driver,0)
-		PlayerManager:getSingleton():breakingNews("Der Weed-LKW wurde soeben zerstört!")
-		Discord:getSingleton():outputBreakingNews("Der Weed-LKW wurde soeben zerstört!")
+		PlayerManager:getSingleton():breakingNews("Ot kamyonu az önce yok edildi!")
+		Discord:getSingleton():outputBreakingNews("Ot kamyonu az önce yok edildi!")
 		delete(self)
 	end
 end
@@ -264,11 +264,11 @@ function WeedTruck:Event_onDestinationPedClick(button, state, player)
 							elseif source.type == "state" then
 								self:onDestinationPedClick(player, source, true)
 							else
-								player:sendError(_("Du kannst hier nicht abgeben!",player))
+								player:sendError(_("Burada teslim edemezsin!",player))
 							end
 						end
 					else
-						player:sendError(_("Nur Fraktionisten können Drogenpakete abgeben!",player))
+						player:sendError(_("Uyuşturucu paketlerini yalnızca birlik üyeleri teslim edebilir!",player))
 					end
 				end
 			end
@@ -281,32 +281,32 @@ function WeedTruck:onDestinationPedClick(player, ped, stateDestination)
 	local package
 	local breakingNewsText
 
-	if player.vehicle then return player:sendInfo(_("Bitte steig aus um die Pakete abzugeben!", player)) end
+	if player.vehicle then return player:sendInfo(_("Paketleri teslim etmek için lütfen in!", player)) end
 
 	if player:getPlayerAttachedObject() then
 		if player:getPlayerAttachedObject():getModel() == 1575 and player:getPlayerAttachedObject():getData("drugPackage") then
 			if ped.faction == faction then
 				if stateDestination then
-					breakingNewsText = "Paket %d von %d wurde vom %s beschlagnahmt!"
+					breakingNewsText = "%d / %d pakete el konuldu, el koyan: %s!"
 					PlayerManager:getSingleton():breakingNews(breakingNewsText, 10-self:getRemainingPackageAmount()+1, WeedTruck.MaxPackages, faction:getShortName())
 					StateEvidence:getSingleton():addItemToEvidence(player, "Weed", WeedTruck.WeedPerPackage, false)
 				else
 					if ped.faction == player:getFaction() then
 						player:getInventory():giveItem("Weed", WeedTruck.WeedPerPackage)
-						breakingNewsText = "Paket %d von %d wurde von der/dem %s abgegeben!"
+						breakingNewsText = "%d / %d paket teslim edildi, teslim eden: %s!"
 					else
-						breakingNewsText = "Paket %d von %d wurde an das/die %s übergeben!"
+						breakingNewsText = "%d / %d paket teslim edildi, alan: %s!"
 					end
 					PlayerManager:getSingleton():breakingNews(breakingNewsText, 10-self:getRemainingPackageAmount()+1, WeedTruck.MaxPackages, ped.faction:getShortName())
 				end
 			else 
 				if stateDestination then
-					player:sendPedChatMessage(ped:getData("Ped:Name"), _("Vielen Dank für deine Kooperation mit dem Staat.", player))
+					player:sendPedChatMessage(ped:getData("Ped:Name"), _("Devletle iş birliği yaptığın için teşekkürler.", player))
 					StateEvidence:getSingleton():addItemToEvidence(player, "Weed", WeedTruck.WeedPerPackage, false)
 				else 
-					player:sendPedChatMessage(ped:getData("Ped:Name"), _("Haste noch mehr? Wenn nicht kannste wieder gehen.", player))
+					player:sendPedChatMessage(ped:getData("Ped:Name"), _("Başka var mı? Yoksa gidebilirsin.", player))
 				end
-				breakingNewsText = "Paket %d von %d wurde an das/die %s übergeben!"
+				breakingNewsText = "%d / %d paket teslim edildi, alan: %s!"
 				PlayerManager:getSingleton():breakingNews(breakingNewsText, 10-self:getRemainingPackageAmount()+1, WeedTruck.MaxPackages, ped.faction:getShortName())
 				player:giveAchievement(111) -- Snitch
 				outputDebug("giveAchievement 111")
@@ -327,7 +327,7 @@ function WeedTruck:isWeedTruckInWater()
 		if isElementInWater(self.m_Truck) then
 			self.m_WaterNotificationTimer = setTimer(
 				function()
-					PlayerManager:getSingleton():breakingNews("Neueste Quellen berichten, dass der Weed-Transporter einen Unfall hatte und ins Wasser gefahren ist!")
+					PlayerManager:getSingleton():breakingNews("Son bilgilere göre ot kamyonu kaza yapıp suya düştü!")
 				end
 			, 180000, 1)
 			self.m_IsSubmerged = true

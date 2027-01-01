@@ -36,47 +36,48 @@ function KeyBinds:constructor()
 
 	self.m_Keys = {
 		["general"] = {
-			["KeyTogglePhone"]			= {["defaultKey"] = "u", ["name"] = "Handy", ["func"] = self.m_TogglePhone};
-			["KeyTogglePolicePanel"]	= {["defaultKey"] = "F4", ["name"] = "Polizei-Computer", ["func"] = self.m_PolicePanel};
-			["KeyToggleRadioComm"]		= {["defaultKey"] = "F5", ["name"] = "Funkgerät (Staat)", ["func"] = self.m_RadioCommunication};
+			["KeyTogglePhone"]			= {["defaultKey"] = "u", ["name"] = "Telefon", ["func"] = self.m_TogglePhone};
+			["KeyTogglePolicePanel"]	= {["defaultKey"] = "F4", ["name"] = "Polis bilgisayarı", ["func"] = self.m_PolicePanel};
+			["KeyToggleRadioComm"]		= {["defaultKey"] = "F5", ["name"] = "Telsiz (devlet)", ["func"] = self.m_RadioCommunication};
 			["KeyToggleMainMenu"]		= {["defaultKey"] = "F1", ["name"] = "Ana menü", ["func"] = self.m_MainMenu};
 			["KeyToggleWallet"]			= {["defaultKey"] = "F2", ["name"] = "Cüzdan", ["func"] = self.m_Wallet};
-			["KeyToggleSelfGUI"]		= {["defaultKey"] = "N/A", ["name"] = "Self-Menü", ["func"] = self.m_SelfMenu};
-			["KeyToggleHelpGUI"]		= {["defaultKey"] = "N/A", ["name"] = "Hilfe-Menü", ["func"] = self.m_HelpMenu};
-			["KeyToggleAnimationMenu"]	= {["defaultKey"] = "F3", ["name"] = "Animations-Menü", ["func"] = self.m_AnimationMenu};
-			["KeyToggleScoreboard"]		= {["defaultKey"] = "F7", ["name"] = "Spielerliste", ["func"] = self.m_ScoreboardTrigger, ["trigger"] = "both"};
-			["KeyToggleCustomMap"]		= {["defaultKey"] = "F11", ["name"] = "Karte", ["func"] = self.m_CustomMap};
-			["KeyToggleInventory"]		= {["defaultKey"] = "tab", ["name"] = "Inventar", ["func"] = self.m_Inventory};
-			["KeyIndicatorLeft"]		= {["defaultKey"] = ",", ["name"] = "Blinker Links", ["func"] = function() Indicator:getSingleton():switchIndicatorState("left") end};
-			["KeyIndicatorRight"]		= {["defaultKey"] = ".", ["name"] = "Blinker Rechts", ["func"] = function() Indicator:getSingleton():switchIndicatorState("right") end};
-			["KeyIndicatorWarn"]		= {["defaultKey"] = "-", ["name"] = "Warnblinkanlage", ["func"] = function() Indicator:getSingleton():switchIndicatorState("warn") end};
-			["KeyToggleCursor"]			= {["defaultKey"] = "b", ["name"] = "Mauszeiger", ["load"] = function () Cursor:loadBind() end, ["unload"] = function () Cursor:unloadBind() end};
-			["KeySpeedLimit"]			= {["defaultKey"] = "k", ["name"] = "Tempolimiter", ["func"] = self.m_SpeedLimit, ["trigger"] = "both"};
+			["KeyToggleSelfGUI"]		= {["defaultKey"] = "N/A", ["name"] = "Kişisel menü", ["func"] = self.m_SelfMenu};
+			["KeyToggleHelpGUI"]		= {["defaultKey"] = "N/A", ["name"] = "Yardım menüsü", ["func"] = self.m_HelpMenu};
+			["KeyToggleAnimationMenu"]	= {["defaultKey"] = "F3", ["name"] = "Animasyon menüsü", ["func"] = self.m_AnimationMenu};
+			["KeyToggleScoreboard"]		= {["defaultKey"] = "F7", ["name"] = "Oyuncu listesi", ["func"] = self.m_ScoreboardTrigger, ["trigger"] = "both"};
+			["KeyToggleMap"]			= {["defaultKey"] = "m", ["name"] = "Harita", ["func"] = self.m_CustomMap};
+			["KeyToggleCustomMap"]		= {["defaultKey"] = "F11", ["name"] = "Harita (ikinci tuş)", ["func"] = self.m_CustomMap};
+			["KeyToggleInventory"]		= {["defaultKey"] = "tab", ["name"] = "Envanter", ["func"] = self.m_Inventory};
+			["KeyIndicatorLeft"]		= {["defaultKey"] = ",", ["name"] = "Sol sinyal", ["func"] = function() Indicator:getSingleton():switchIndicatorState("left") end};
+			["KeyIndicatorRight"]		= {["defaultKey"] = ".", ["name"] = "Sağ sinyal", ["func"] = function() Indicator:getSingleton():switchIndicatorState("right") end};
+			["KeyIndicatorWarn"]		= {["defaultKey"] = "-", ["name"] = "Dörtlü", ["func"] = function() Indicator:getSingleton():switchIndicatorState("warn") end};
+			["KeyToggleCursor"]			= {["defaultKey"] = "b", ["name"] = "Fare imleci", ["load"] = function () Cursor:loadBind() end, ["unload"] = function () Cursor:unloadBind() end};
+			["KeySpeedLimit"]			= {["defaultKey"] = "k", ["name"] = "Hız sınırlayıcı", ["func"] = self.m_SpeedLimit, ["trigger"] = "both"};
 			["KeyCruisingContro"]		= {["defaultKey"] = "c", ["name"] = "Cruise-Control", ["func"] = self.m_CruiseControl, ["trigger"] = "both"};
-			["KeyChairSitDown"]			= {["defaultKey"] = "l", ["name"] = "Hinsetzen (auf Objekte)", ["func"] = function() if localPlayer.vehicle then return false end if localPlayer:getWorldObject() then triggerServerEvent("onPlayerChairSitDown", localPlayer, localPlayer:getWorldObject()) end end};
-			["KeyToggleDisplay"]		= {["defaultKey"] = "ralt", ["name"] = "Anzeigen an/aus", ["func"] = self.m_ToggleDisplays};
-			["KeyToggleSeatbelt"]		= {["defaultKey"] = "m", ["name"] = "An/Abschnallen", ["func"] = function() if getPedOccupiedVehicle(localPlayer) then triggerServerEvent("toggleSeatBelt",localPlayer) end end, ["trigger"] =  "up"};
-			["KeyToggleGate"]			= {["defaultKey"] = "h", ["name"] = "Tore benutzen", ["func"] = function() if getElementHealth(localPlayer) > 0 and not localPlayer.m_LastGateInteraction or (getTickCount()-localPlayer.m_LastGateInteraction) > 100 then triggerServerEvent("onPlayerTryGateOpen",localPlayer) localPlayer.m_LastGateInteraction = getTickCount() end end, ["trigger"] = "down"};
-			["KeyMagnetUse"]		 	= {["defaultKey"] = "lctrl", ["name"] = "Magnet benutzen (Leviathan)", ["func"] = function() if localPlayer.vehicle and localPlayer.vehicle:getModel() == 417 then localPlayer.vehicle:magnetVehicleCheck() end end, ["trigger"] = "down"};
-			["KeyVehiclePickUp"]	 	= {["defaultKey"] = "x", ["name"] = "An Boot/Fahrzeug festhalten", ["func"] = self.m_VehiclePickUp, ["trigger"] = "down"};
-			["KeyToggleVehicleEngine"]	= {["defaultKey"] = "x", ["name"] = "Fahrzeug Motor", ["func"] = function() if localPlayer.vehicle then localPlayer.vehicle:toggleEngine() end end, ["trigger"] = "down"};
-			["KeyToggleVehicleLight"]	= {["defaultKey"] = "l", ["name"] = "Fahrzeug Licht", ["func"] = function() if localPlayer.vehicle then localPlayer.vehicle:toggleLight() end end, ["trigger"] = "down"};
-			["KeyToggleVehicleBrake"]	= {["defaultKey"] = "g", ["name"] = "Handbremse", ["func"] = function() if localPlayer.vehicle then localPlayer.vehicle:toggleHandbrake() end end, ["trigger"] = "down"};
-			["KeyToggleVehicleELS"]		= {["defaultKey"] = "z", ["name"] = "Rundumleuchten", ["func"] = self.m_VehicleELS, ["trigger"] = "down"};
-			["KeyToggleReddot"]			= {["defaultKey"] =  "N/A", ["name"] = "Rotpunktvisir umschalten", ["func"] = function() HUDUI:getSingleton().m_RedDot = not HUDUI:getSingleton().m_RedDot end, ["trigger"] = "up"};
-			["KeyEntranceUse"]			= {["defaultKey"] =  "f", ["name"] = "Betreten", ["func"] = self.m_Entrance, ["trigger"] = "up"};
-			["KeyToggleTaser"]			= {["defaultKey"] = "o", ["name"] = "Taser ziehen", ["func"] = function() if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") then triggerServerEvent("onPlayerItemUseServer", localPlayer, false, false, "Taser") end end, ["trigger"] = "down"};
-			["KeyTriggerChaseSound"]	= {["defaultKey"] = "2", ["name"] = "Polizei-Megafon", ["func"] = self.m_PoliceMegaphone, ["trigger"] = "down"};
-			["KeyToggleInfrared"]		= {["defaultKey"] = "mouse2", ["name"] = "Infrarot-Kamera (Helikopter)", ["func"] = self.m_InfraredVehicle, ["trigger"] = "down"};
-			["KeyToggleHeliDriveby"] 	= {["defaultKey"] = "rshift", ["name"] = "auf Kufen stellen (aus Helikopter)", ["func"] = self.m_ToggleHeliDriveBy, ["trigger"] = "down"};
-			["KeyToggleShamalInteior"] 	= {["defaultKey"] = "rctrl", ["name"] = "Shamal Interior betreten", ["func"] = function() if localPlayer:getData("VSE:IsPassenger") and localPlayer:getData("VSE:Vehicle"):getModel() == 519 then triggerServerEvent("toggleShamalInterior", localPlayer:getData("VSE:Vehicle")) end end, ["trigger"] = "down"};
-			["KeyToggleThermalLight"] 	= {["defaultKey"] = "h", ["name"] = "Thermalkamera-Scheinwerfer (Helikopter)", ["func"] = self.m_ThermalLightKey, ["trigger"] = "down"};
-			["KeyToggleThermalLock"] 	= {["defaultKey"] = "mouse1", ["name"] = "Thermalkamera-Kontrollmodus (Helikopter)", ["func"] = self.m_ThermaControlModeKey, ["trigger"] = "down"};
-			["KeyToggleThermalMode"] 	= {["defaultKey"] = "m", ["name"] = "Thermalkamera-Suchmodus (Helikopter)", ["func"] = self.m_ThermalModeKey, ["trigger"] = "down"};
-			["KeyToggleThermalSpeed"] 	= {["defaultKey"] = "lalt", ["name"] = "Thermalkamera umschalten (Helikopter)", ["func"] = self.m_ThermalSpeedKey, ["trigger"] = "down"};
-			["KeyNeedhelp"] 			= {["defaultKey"] = "N/A", ["name"] = "Hilferuf senden (Fraktion)", ["func"] = function() triggerServerEvent("factionPlayerNeedhelp",localPlayer) end, ["trigger"] = "down"};
-			["KeyCinemaVideoGUI"] 		= {["defaultKey"] = "x", ["name"] = "Kino Videoverwaltung öffnen", ["func"] = function() if CinemaLobby:isInstantiated() then CinemaLobby:getSingleton():openVideoGUI() end end, ["trigger"] = "down"};
-			["KeyToggleHouseGarage"] 	= {["defaultKey"] = "h", ["name"] = "Haus Garage benutzen", ["func"] = function() triggerServerEvent("toggleGarageState",localPlayer) end, ["trigger"] = "down"};
+			["KeyChairSitDown"]			= {["defaultKey"] = "l", ["name"] = "Oturma (nesnelere)", ["func"] = function() if localPlayer.vehicle then return false end if localPlayer:getWorldObject() then triggerServerEvent("onPlayerChairSitDown", localPlayer, localPlayer:getWorldObject()) end end};
+			["KeyToggleDisplay"]		= {["defaultKey"] = "ralt", ["name"] = "Göstergeleri aç/kapat", ["func"] = self.m_ToggleDisplays};
+			["KeyToggleBelt"]			= {["defaultKey"] = "j", ["name"] = "Emniyet kemeri", ["func"] = function() if getPedOccupiedVehicle(localPlayer) then triggerServerEvent("toggleSeatBelt",localPlayer) end end, ["trigger"] =  "up"};
+			["KeyToggleGate"]			= {["defaultKey"] = "h", ["name"] = "Kapıları kullan", ["func"] = function() if getElementHealth(localPlayer) > 0 and not localPlayer.m_LastGateInteraction or (getTickCount()-localPlayer.m_LastGateInteraction) > 100 then triggerServerEvent("onPlayerTryGateOpen",localPlayer) localPlayer.m_LastGateInteraction = getTickCount() end end, ["trigger"] = "down"};
+			["KeyMagnetUse"]		 	= {["defaultKey"] = "lctrl", ["name"] = "Mıknatısı kullan (Leviathan)", ["func"] = function() if localPlayer.vehicle and localPlayer.vehicle:getModel() == 417 then localPlayer.vehicle:magnetVehicleCheck() end end, ["trigger"] = "down"};
+			["KeyVehiclePickUp"]	 	= {["defaultKey"] = "x", ["name"] = "Tekneye/araca tutun", ["func"] = self.m_VehiclePickUp, ["trigger"] = "down"};
+			["KeyToggleVehicleEngine"]	= {["defaultKey"] = "x", ["name"] = "Araç motoru", ["func"] = function() if localPlayer.vehicle then localPlayer.vehicle:toggleEngine() end end, ["trigger"] = "down"};
+			["KeyToggleVehicleLight"]	= {["defaultKey"] = "l", ["name"] = "Araç farları", ["func"] = function() if localPlayer.vehicle then localPlayer.vehicle:toggleLight() end end, ["trigger"] = "down"};
+			["KeyToggleVehicleBrake"]	= {["defaultKey"] = "g", ["name"] = "El freni", ["func"] = function() if localPlayer.vehicle then localPlayer.vehicle:toggleHandbrake() end end, ["trigger"] = "down"};
+			["KeyToggleVehicleELS"]		= {["defaultKey"] = "z", ["name"] = "Tepe lambası", ["func"] = self.m_VehicleELS, ["trigger"] = "down"};
+			["KeyToggleReddot"]			= {["defaultKey"] =  "N/A", ["name"] = "Kırmızı nokta nişangâhı", ["func"] = function() HUDUI:getSingleton().m_RedDot = not HUDUI:getSingleton().m_RedDot end, ["trigger"] = "up"};
+			["KeyEntranceUse"]			= {["defaultKey"] =  "f", ["name"] = "Gir", ["func"] = self.m_Entrance, ["trigger"] = "up"};
+			["KeyToggleTaser"]			= {["defaultKey"] = "o", ["name"] = "Şok tabancasını çek", ["func"] = function() if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") then triggerServerEvent("onPlayerItemUseServer", localPlayer, false, false, "Taser") end end, ["trigger"] = "down"};
+			["KeyTriggerChaseSound"]	= {["defaultKey"] = "2", ["name"] = "Polis megafonu", ["func"] = self.m_PoliceMegaphone, ["trigger"] = "down"};
+			["KeyToggleInfrared"]		= {["defaultKey"] = "mouse2", ["name"] = "Kızılötesi kamera (helikopter)", ["func"] = self.m_InfraredVehicle, ["trigger"] = "down"};
+			["KeyToggleHeliDriveby"] 	= {["defaultKey"] = "rshift", ["name"] = "kızak üstünde dur (helikopterden)", ["func"] = self.m_ToggleHeliDriveBy, ["trigger"] = "down"};
+			["KeyToggleShamalInteior"] 	= {["defaultKey"] = "rctrl", ["name"] = "Shamal'ın içine gir", ["func"] = function() if localPlayer:getData("VSE:IsPassenger") and localPlayer:getData("VSE:Vehicle"):getModel() == 519 then triggerServerEvent("toggleShamalInterior", localPlayer:getData("VSE:Vehicle")) end end, ["trigger"] = "down"};
+			["KeyToggleThermalLight"] 	= {["defaultKey"] = "h", ["name"] = "Termal kamera projektörü (helikopter)", ["func"] = self.m_ThermalLightKey, ["trigger"] = "down"};
+			["KeyToggleThermalLock"] 	= {["defaultKey"] = "mouse1", ["name"] = "Termal kamera kontrolü (helikopter)", ["func"] = self.m_ThermaControlModeKey, ["trigger"] = "down"};
+			["KeyToggleThermalMode"] 	= {["defaultKey"] = "n", ["name"] = "Termal kamera arama kipi (helikopter)", ["func"] = self.m_ThermalModeKey, ["trigger"] = "down"};
+			["KeyToggleThermalSpeed"] 	= {["defaultKey"] = "lalt", ["name"] = "Termal kamera hızı (helikopter)", ["func"] = self.m_ThermalSpeedKey, ["trigger"] = "down"};
+			["KeyNeedhelp"] 			= {["defaultKey"] = "N/A", ["name"] = "Yardım çağrısı gönder (birlik)", ["func"] = function() triggerServerEvent("factionPlayerNeedhelp",localPlayer) end, ["trigger"] = "down"};
+			["KeyCinemaVideoGUI"] 		= {["defaultKey"] = "x", ["name"] = "Sinema video yönetimini aç", ["func"] = function() if CinemaLobby:isInstantiated() then CinemaLobby:getSingleton():openVideoGUI() end end, ["trigger"] = "down"};
+			["KeyToggleHouseGarage"] 	= {["defaultKey"] = "h", ["name"] = "Ev garajını kullan", ["func"] = function() triggerServerEvent("toggleGarageState",localPlayer) end, ["trigger"] = "down"};
 		},
 		["FMS"] = {},
 
@@ -165,6 +166,7 @@ function KeyBinds:togglePhone()
 end
 
 function KeyBinds:customMap()
+	if getKeyState("lalt") then return end -- Alt + M yerdeki silahı alır
 	CustomF11Map:getSingleton():toggle()
 end
 
@@ -315,7 +317,7 @@ function KeyBinds:vehicleELS(__, keyState)
 					triggerServerEvent("vehicleELSToggleRequest",localPlayer.vehicle.towedByVehicle, not localPlayer.vehicle.towedByVehicle.m_ELSActive) 
 				end
 			else
-				WarningBox:new(_"Um die Rundumleuchten zu sehen musst du diese in den Einstellungen (F2) aktivieren.")
+				WarningBox:new(_"Tepe lambalarını görmek için ayarlardan (F2) açmalısın.")
 			end
 		end
 	end

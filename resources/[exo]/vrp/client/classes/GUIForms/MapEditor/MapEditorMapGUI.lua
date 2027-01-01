@@ -16,46 +16,46 @@ function MapEditorMapGUI:constructor()
 	self.m_Height = grid("y", 13)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, false)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Map Editor: Map Verwaltung", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Harita düzenleyici: Harita yönetimi", true, true, self)
 	
 	self.m_GridList = GUIGridGridList:new(1, 1, 8, 10, self.m_Window)
 	self.m_GridList:addColumn("ID", 0.1)
 	self.m_GridList:addColumn("Name", 0.55)
 	self.m_GridList:addColumn("Status", 0.35)
 	
-	self.m_EditMap = GUIGridButton:new(1, 11, 4, 1, "Bearbeiten", self.m_Window)
-	self.m_MapStatus = GUIGridButton:new(5, 11, 4, 1, "Deaktivieren", self.m_Window)
+	self.m_EditMap = GUIGridButton:new(1, 11, 4, 1, "Düzenle", self.m_Window)
+	self.m_MapStatus = GUIGridButton:new(5, 11, 4, 1, "Kapat", self.m_Window)
 
-	self.m_EditingPlayers = GUIGridButton:new(1, 12, 8, 1, "Derzeit bearbeitende Spieler", self.m_Window)
+	self.m_EditingPlayers = GUIGridButton:new(1, 12, 8, 1, "Şu anda düzenleyenler", self.m_Window)
 	
-	self.m_Headline = GUIGridLabel:new(9, 1, 11, 1, "Informationen zu Map", self.m_Window):setHeader()
+	self.m_Headline = GUIGridLabel:new(9, 1, 11, 1, "Harita bilgisi", self.m_Window):setHeader()
 
-	self.m_EditMapSettings = GUIGridButton:new(16, 1, 4, 1, "Map Einstellungen", self.m_Window)
+	self.m_EditMapSettings = GUIGridButton:new(16, 1, 4, 1, "Harita ayarları", self.m_Window)
 	
 	self.m_NameLabel = GUIGridLabel:new(9, 2, 11, 1, "Name: -", self.m_Window)
-	self.m_CreatorLabel = GUIGridLabel:new(9, 3, 11, 1, "Ersteller: -", self.m_Window)
+	self.m_CreatorLabel = GUIGridLabel:new(9, 3, 11, 1, "Yapan: -", self.m_Window)
 	self.m_ObjectGrid = GUIGridGridList:new(9, 4, 11, 5, self.m_Window)
 	
 	self.m_ObjectGrid:addColumn("Typ", 0.1)
 	self.m_ObjectGrid:addColumn("ID", 0.1)
 	self.m_ObjectGrid:addColumn("Name", 0.45)
-	self.m_ObjectGrid:addColumn("Ersteller", 0.35)
+	self.m_ObjectGrid:addColumn("Oluşturan", 0.35)
 
-	self.m_EditObject = GUIGridButton:new(9, 9, 5, 1, "Bearbeiten", self.m_Window):setBackgroundColor(Color.Green)
-	self.m_DeleteObject = GUIGridButton:new(15, 9, 5, 1, "Löschen", self.m_Window):setBackgroundColor(Color.Red)
+	self.m_EditObject = GUIGridButton:new(9, 9, 5, 1, "Düzenle", self.m_Window):setBackgroundColor(Color.Green)
+	self.m_DeleteObject = GUIGridButton:new(15, 9, 5, 1, "Sil", self.m_Window):setBackgroundColor(Color.Red)
 	
-	self.m_ShowBoundingBox = GUIGridButton:new(9, 10, 5, 1, "Rahmen für Alle anzeigen", self.m_Window):setBackgroundColor(Color.Orange)
-	self.m_ShowAllObjects = GUIGridButton:new(15, 10, 5, 1, "Alle auf Karte anzeigen", self.m_Window):setBackgroundColor(Color.Orange)
+	self.m_ShowBoundingBox = GUIGridButton:new(9, 10, 5, 1, "Hepsinin çerçevesini göster", self.m_Window):setBackgroundColor(Color.Orange)
+	self.m_ShowAllObjects = GUIGridButton:new(15, 10, 5, 1, "Hepsini haritada göster", self.m_Window):setBackgroundColor(Color.Orange)
 	
-	self.m_CreateNewLabel = GUIGridLabel:new(9, 11, 5, 1, "Neue Map anlegen", self.m_Window):setHeader()
+	self.m_CreateNewLabel = GUIGridLabel:new(9, 11, 5, 1, "Yeni harita oluştur", self.m_Window):setHeader()
 	self.m_NewNameLabel = GUIGridEdit:new(9, 12, 6, 1, self.m_Window):setCaption("Name"):setMaxLength(30)
-	self.m_CreateNewButton = GUIGridButton:new(15, 12, 5, 1, "Map anlegen", self.m_Window):setBackgroundColor(Color.Green)
+	self.m_CreateNewButton = GUIGridButton:new(15, 12, 5, 1, "Harita oluştur", self.m_Window):setBackgroundColor(Color.Green)
 
 	self.m_EditMap.onLeftClick = function()
 		if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["openMapEditor"] then
 			self:startMapEditing(localPlayer)
 		else
-			ErrorBox:new("Du bist nicht berechtigt!")
+			ErrorBox:new("Bunun için yetkin yok!")
 		end
 	end
 
@@ -67,13 +67,13 @@ function MapEditorMapGUI:constructor()
 				end, "mapeditor"
 			)
 		else
-			ErrorBox:new("Du bist nicht berechtigt!")
+			ErrorBox:new("Bunun için yetkin yok!")
 		end
 	end
 
 	self.m_MapStatus.onLeftClick = function()
 		if not self.m_GridList:getSelectedItem() then
-			ErrorBox:new("Keine Map ausgewählt!")
+			ErrorBox:new("Harita seçilmedi!")
 			return
 		end
 		local id = tonumber(self.m_GridList:getSelectedItem():getColumnText(1))
@@ -82,7 +82,7 @@ function MapEditorMapGUI:constructor()
 
 	self.m_EditingPlayers.onLeftClick = function()
 		if localPlayer:getRank() < ADMIN_RANK_PERMISSION["openMapEditor"] then
-			ErrorBox:new("Du bist nicht berechtigt!")
+			ErrorBox:new("Bunun için yetkin yok!")
 			return
 		end
 		self:close()
@@ -91,11 +91,11 @@ function MapEditorMapGUI:constructor()
 
 	self.m_EditMapSettings.onLeftClick = function()
 		if localPlayer:getRank() < ADMIN_RANK_PERMISSION["setMapStatus"] then
-			ErrorBox:new("Du bist nicht berechtigt!")
+			ErrorBox:new("Bunun için yetkin yok!")
 			return
 		end
 		if not self.m_GridList:getSelectedItem() then
-			ErrorBox:new("Keine Map ausgewählt!")
+			ErrorBox:new("Harita seçilmedi!")
 			return
 		end
 		local id = tonumber(self.m_GridList:getSelectedItem():getColumnText(1))
@@ -105,7 +105,7 @@ function MapEditorMapGUI:constructor()
 	self.m_ShowBoundingBox.onLeftClick = function()
 		local state = not MapEditor:getSingleton():areAllBoundingBoxesEnabled()
 		MapEditor:getSingleton():setAllBoundingBoxesEnabled(state)
-		InfoBox:new(("Der Begrenzungsrahmen ist nun für alle Objekte der Map %s!"):format(state and "aktiviert" or "deaktiviert"))
+		InfoBox:new(("Sınır çerçevesi bu haritanın tüm nesnelerinde: %s!"):format(state and "açık" or "kapalı"))
 	end
 
 	self.m_ShowAllObjects.onLeftClick = function()
@@ -117,7 +117,7 @@ function MapEditorMapGUI:constructor()
 
 	self.m_CreateNewButton.onLeftClick = function()
 		if #self.m_NewNameLabel:getText() < 5 then
-			ErrorBox:new("Bitte gib der Map einen vernünftigen Namen!")
+			ErrorBox:new("Lütfen haritaya düzgün bir isim ver!")
 			return
 		end
 		triggerServerEvent("MapEditor:createNewMap", localPlayer, self.m_NewNameLabel:getText())
@@ -168,14 +168,14 @@ function MapEditorMapGUI:receiveInfos(mapTable)
 	self.m_GridList:clear()
 	self.m_MapInfos = mapTable
 	for key, infoTable in pairs(mapTable) do
-		local item = self.m_GridList:addItem(key, string.short(infoTable[1], 20), infoTable[3] == 1 and "aktiviert" or "deaktiviert")
+		local item = self.m_GridList:addItem(key, string.short(infoTable[1], 20), infoTable[3] == 1 and "açık" or "kapalı")
 
 		item.onLeftClick = function()
 			self.m_ObjectGrid:clear()
-			self.m_Headline:setText(("Informationen zu Map #%s"):format(key))
-			self.m_NameLabel:setText(("Name: %s"):format(infoTable[1]))
-			self.m_CreatorLabel:setText(("Ersteller: %s"):format(infoTable[2]))
-			self.m_MapStatus:setText(infoTable[3] == 1 and "Deaktivieren" or "Aktivieren")
+			self.m_Headline:setText(("Harita bilgisi #%s"):format(key))
+			self.m_NameLabel:setText(("Ad: %s"):format(infoTable[1]))
+			self.m_CreatorLabel:setText(("Oluşturan: %s"):format(infoTable[2]))
+			self.m_MapStatus:setText(infoTable[3] == 1 and "Kapat" or "Aç")
 			self.m_MapStatus:setBackgroundColor(infoTable[3] == 1 and Color.Red or Color.Green)
 			triggerServerEvent("MapEditor:requestObjectInfos", localPlayer, key)
 		end
@@ -243,7 +243,7 @@ end
 
 function MapEditorMapGUI:startMapEditing(player)
 	if not self.m_GridList:getSelectedItem() then
-		ErrorBox:new("Keine Map ausgewählt!")
+		ErrorBox:new("Harita seçilmedi!")
 		return
 	end
 	local id = tonumber(self.m_GridList:getSelectedItem():getColumnText(1))

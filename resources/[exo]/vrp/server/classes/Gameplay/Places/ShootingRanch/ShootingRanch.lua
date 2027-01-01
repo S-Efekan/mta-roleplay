@@ -25,7 +25,7 @@ ShootingRanch.Trainings = {
 }
 
 function ShootingRanch:constructor()
-	InteriorEnterExit:new(Vector3(-7188.08, -2488.68, 32.36), Vector3(252.13, 117.37, 1003), 0, 270, 10, 0, 0, 0):setCustomText("Ausgang", "Waffentraining")
+	InteriorEnterExit:new(Vector3(-7188.08, -2488.68, 32.36), Vector3(252.13, 117.37, 1003), 0, 270, 10, 0, 0, 0):setCustomText("Çıkış", "Silah eğitimi")
 
 
 	self.m_ShootingRanchMarker = createMarker(-7190.96, -2482.61, 31.4, "cylinder", 1, 0, 255, 0, 200)
@@ -82,7 +82,7 @@ function ShootingRanch:warpPlayerWaffenbox(player)
 		player:setRotation(0, 0, 270, "default", true)
 		return true
 	else
-		player:sendError(_("Keine freie Waffenbox! Bitte warte ein wenig!", player))
+		player:sendError(_("Boş silah kutusu yok! Lütfen biraz bekle!", player))
 		--setElementDimension(player,0)
 		--setElementInterior(player,6)
 		--player:setPosition(244.16,69.11,1003.64)

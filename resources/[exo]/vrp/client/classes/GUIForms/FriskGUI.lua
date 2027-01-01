@@ -18,15 +18,15 @@ function FriskGUI:constructor(player, weapons, drugs)
 	self.m_CloseButton.onLeftClick = function() self:delete() end
 
 	local tabWeapons = self.m_TabPanel:addTab(_("Waffen"))
-	local tabDrugs = self.m_TabPanel:addTab(_("Illegales"))
+	local tabDrugs = self.m_TabPanel:addTab(_("Yasa dışı"))
 
 	self.m_WeaponList = GUIGridList:new(10, 10, self.m_Width-20, self.m_Height-50, tabWeapons)
 	self.m_WeaponList:addColumn("Waffen", .6)
 	self.m_WeaponList:addColumn("Munition", .4)
 
 	self.m_DrugList = GUIGridList:new(10, 10, self.m_Width-20, self.m_Height-50, tabDrugs)
-	self.m_DrugList:addColumn("Illegales", .6)
-	self.m_DrugList:addColumn("Gewicht / Anzahl", .4)
+	self.m_DrugList:addColumn("Yasa dışı", .6)
+	self.m_DrugList:addColumn("Ağırlık / Adet", .4)
 
 	for weaponID, totalAmmo in pairs(weapons) do
 		self.m_WeaponList:addItem(WEAPON_NAMES[weaponID], totalAmmo)

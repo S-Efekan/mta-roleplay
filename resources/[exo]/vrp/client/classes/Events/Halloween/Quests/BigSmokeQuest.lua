@@ -22,23 +22,23 @@ end
 
 function BigSmokeQuest:startQuest()
     self:createDialog(bind(self.onStart, self),
-        "Du kommst wie gerufen!",
-        "Ich habe Informationen zu einem Geist der in einem Haus in Idlewood sein Unwesen treibt!",
-        "Nimm den Geistvertreiber und vertreibe ihn!"
+        "Tam zamanında geldin!",
+        "Idlewood'da bir evde dolaşan bir hayalet hakkında bilgim var!",
+        "Hayalet kovucuyu al ve onu kov!"
     )
 end
 
 function BigSmokeQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Vertreibe den Geist aus dem Haus in Idlewood!", "Halloween: Quest", Color.Orange, -1, false, false, Vector2(2058.01, -1697.27), {{path="Marker.png", pos=Vector2(2058.01, -1697.27)}}, true)
+    self.m_QuestMessage = ShortMessage:new("Hayaleti Idlewood'daki evden kov!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, Vector2(2058.01, -1697.27), {{path="Marker.png", pos=Vector2(2058.01, -1697.27)}}, true)
 end
 
 function BigSmokeQuest:onClientColShapeHit(hitElement)
     if hitElement == localPlayer then
         toggleAllControls(false)
         self:createDialog(bind(self.removeDisguise, self), 
-            "Ich wusste, dass du kommen wirst.",
-            "Du wirst uns nicht an unserem Plan hindern."
+            "Geleceğini biliyordum.",
+            "Planımızı engelleyemeyeceksin."
         )
         self.m_ColShape:destroy()
     end
@@ -60,7 +60,7 @@ function BigSmokeQuest:removeDisguise()
     setTimer(
         function()
             self:createDialog(bind(self.moveGhost, self), 
-                "Wenn Du mich nun entschuldigen würdest, Ich muss los."
+                "İzninle, artık gitmem gerek."
             )
         end
     , 700, 1)
@@ -71,14 +71,14 @@ function BigSmokeQuest:moveGhost()
     
     toggleAllControls(true)
     delete(self.m_QuestMessage)
-    self.m_QuestMessage = ShortMessage:new("Kehre nun zum Friedhof zurück!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Şimdi mezarlığa geri dön!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
     self:setSucceeded()
 end
 
 function BigSmokeQuest:endQuest()
     self:createDialog(false, 
-        "Der Geist hat von einem Plan gesprochen und ist anschließend geflohen?",
-        "Merkwürdig...",
-        "Dennoch, eine Belohnung für deine Arbeit!"
+        "Hayalet bir plandan söz edip sonra kaçtı mı?",
+        "Tuhaf...",
+        "Yine de emeğin için bir ödül!"
     )
 end

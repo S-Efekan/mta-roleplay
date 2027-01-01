@@ -24,18 +24,18 @@ function MapEditorObjectCreateGUI:constructor(onlyChangeExisting)
 	self.m_Height = grid("y", 27)
 
 	GUIForm.constructor(self, 0, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, onlyChangeExisting and "Map Editor: Model ändern" or "Map Editor: Objekt erstellen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, onlyChangeExisting and "Harita düzenleyici: Modeli değiştir" or "Harita düzenleyici: Nesne oluştur", true, true, self)
     
-    self.m_SearchEdit = GUIGridEdit:new(1, 1, 11, 1, self.m_Window):setCaption("Suche")
+    self.m_SearchEdit = GUIGridEdit:new(1, 1, 11, 1, self.m_Window):setCaption("Ara")
 
-    self.m_ComboBox = GUIGridCombobox:new(1, 2, 11, 1, "Kategorie Auswahl", self.m_Window)
+    self.m_ComboBox = GUIGridCombobox:new(1, 2, 11, 1, "Kategori seç", self.m_Window)
 
 	self.m_GridList = GUIGridGridList:new(1, 3, 11, 23, self.m_Window)
 	self.m_GridList:addColumn("ID", 0.2)
 	self.m_GridList:addColumn("Name", 0.8)
 	
-	self.m_CreateButton = GUIGridButton:new(1, 26, 5, 1, onlyChangeExisting and "Ändern" or "Erstellen", self.m_Window):setBackgroundColor(Color.Green)
-    self.m_AbortButton = GUIGridButton:new(7, 26, 5, 1, "Abbrechen", self.m_Window):setBackgroundColor(Color.Red)
+	self.m_CreateButton = GUIGridButton:new(1, 26, 5, 1, onlyChangeExisting and "Değiştir" or "Oluştur", self.m_Window):setBackgroundColor(Color.Green)
+    self.m_AbortButton = GUIGridButton:new(7, 26, 5, 1, "İptal", self.m_Window):setBackgroundColor(Color.Red)
 
     self.m_SearchEdit.onChange = function()
         if #self.m_SearchEdit:getText() >= 3 then

@@ -21,26 +21,26 @@ end
 
 function GhostFinderQuest:startQuest()
     self:createDialog(bind(self.onStart, self), 
-        "Du! Ich brauche deine Hilfe!",
-        "In meinem Haus spukt es und Ich bin zu alt, um den Geist zu vertreiben!",
-        "Hier, nimm diesen Geistvertreiber und treib den Geist aus!"
+        "Sen! Yardımına ihtiyacım var!",
+        "Evimde hayalet var ve ben onu kovamayacak kadar yaşlıyım!",
+        "Al bu hayalet kovucuyu, hayaleti kov!"
     )
 end
 
 function GhostFinderQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Vertreibe den Geist aus dem Haus des Fremden!", "Halloween: Quest", Color.Orange, -1, false, false, Vector2(2751.914, -1962.834), {{path="Marker.png", pos=Vector2(2751.914, -1962.834)}}, true)
+    self.m_QuestMessage = ShortMessage:new("Hayaleti yabancının evinden kov!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, Vector2(2751.914, -1962.834), {{path="Marker.png", pos=Vector2(2751.914, -1962.834)}}, true)
 end
 
 function GhostFinderQuest:onGhostKill()
     delete(self.m_QuestMessage)
-    self.m_QuestMessage = ShortMessage:new("Kehre nun zum Friedhof zurück!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Şimdi mezarlığa geri dön!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
     self:setSucceeded()
 end
 
 function GhostFinderQuest:endQuest()
     self:createDialog(false, 
-        "Ich danke dir vielmals für deine Hilfe!",
-        "Hier, eine Belohnung für deine Arbeit!"
+        "Yardımın için çok teşekkür ederim!",
+        "Al, emeğin için bir ödül!"
     )
 end

@@ -29,9 +29,9 @@ function ShopVehicleRob:constructor(robber, vehicle)
 	self:startPickingLock(self.m_Robber)
 
 	StatisticsLogger:getSingleton():addActionLog("ShopVehicle-Rob", "start", self.m_Robber, self.m_Gang, "group")
-	PlayerManager:getSingleton():breakingNews("%s meldet einen Überfall durch eine Straßengang!", self.m_Shop:getName())
-	Discord:getSingleton():outputBreakingNews(string.format("%s meldet einen Überfall durch eine Straßengang!", self.m_Shop:getName()))
-	FactionState:getSingleton():sendWarning("Die Alarmanlage von %s meldet einen Überfall! Die Täterbeschreibung passt zu Mitgliedern der Gang %s", "Neuer Einsatz", false, serialiseVector(self.m_Vehicle:getPosition()), self.m_Shop:getName(), self.m_Gang:getName())
+	PlayerManager:getSingleton():breakingNews("%s bir sokak çetesinin soygununu bildiriyor!", self.m_Shop:getName())
+	Discord:getSingleton():outputBreakingNews(string.format("%s bir sokak çetesinin soygununu bildiriyor!", self.m_Shop:getName()))
+	FactionState:getSingleton():sendWarning("%s alarmı soygun bildiriyor! Eşkâl %s çetesinin üyelerine uyuyor", "Yeni görev", false, serialiseVector(self.m_Vehicle:getPosition()), self.m_Shop:getName(), self.m_Gang:getName())
 
 	self.m_onVehicleEnter = bind(self.Event_onVehicleEnter, self)
 	self.m_onVehicleExit = bind(self.Event_onVehicleExit, self)
@@ -91,12 +91,12 @@ function ShopVehicleRob:destructor()
 end
 
 function ShopVehicleRob:onTimeUp()
-	PlayerManager:getSingleton():breakingNews("%s Überfall: Die Täter haben sich zu viel Zeit gelassen!", self.m_Shop:getName())
+	PlayerManager:getSingleton():breakingNews("%s soygunu: Soyguncular çok oyalandı!", self.m_Shop:getName())
 	delete(self)
 end
 
 function ShopVehicleRob:Event_onVehicleExplode()
-	PlayerManager:getSingleton():breakingNews("%s Überfall: Das Fahrzeug wurde zerstört!", self.m_Shop:getName())
+	PlayerManager:getSingleton():breakingNews("%s soygunu: Araç yok edildi!", self.m_Shop:getName())
 	self.m_Shop:decreaseVehicleStock(self.m_Vehicle:getModel(), self.m_VehicleIndex)
 	delete(self)
 end
@@ -108,21 +108,21 @@ function ShopVehicleRob:addMarkerAndBlips()
 
 	self.m_Gang:attachPlayerMarkers()
 	self.m_EvilBlip = Blip:new("Marker.png", evilPos.x, evilPos.y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Red)
-	self.m_EvilBlip:setDisplayText("Fahrzeug-Abgabepunkt")
+	self.m_EvilBlip:setDisplayText("Araç teslim noktası")
 	self.m_EvilBlip:setZ(evilPos.z)
 	self.m_StateBlip = Blip:new("PoliceRob.png", statePos.x, statePos.y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Yellow)
-	self.m_StateBlip:setDisplayText("Fahrzeug-Abgabe (Staat)")
+	self.m_StateBlip:setDisplayText("Araç teslim (devlet)")
 	self.m_StateBlip:setZ(statePos.z)
 
 	self.m_MechanicBlip = {}
 	self.m_MechanicBlip[1] = Blip:new("PayNSpray.png", mechanicPos[1][1].x, mechanicPos[1][1].y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Red)
-	self.m_MechanicBlip[1]:setDisplayText("Gutachter")
+	self.m_MechanicBlip[1]:setDisplayText("Eksper")
 	self.m_MechanicBlip[1]:setZ(mechanicPos[1][1].z)
 	self.m_MechanicBlip[2] = Blip:new("PayNSpray.png", mechanicPos[2][1].x, mechanicPos[2][1].y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Red)
-	self.m_MechanicBlip[2]:setDisplayText("Gutachter")
+	self.m_MechanicBlip[2]:setDisplayText("Eksper")
 	self.m_MechanicBlip[2]:setZ(mechanicPos[2][1].z)
 	self.m_MechanicBlip[3] = Blip:new("PayNSpray.png", mechanicPos[3][1].x, mechanicPos[3][1].y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Red)
-	self.m_MechanicBlip[3]:setDisplayText("Gutachter")
+	self.m_MechanicBlip[3]:setDisplayText("Eksper")
 	self.m_MechanicBlip[3]:setZ(mechanicPos[3][1].z)
 
 	self.m_MechanicMarker = {}
@@ -153,29 +153,29 @@ end
 
 function ShopVehicleRob:Event_onVehicleEnter(player, seat)
 	if seat == 0 and player and isElement(player) then
-		player:triggerEvent("Countdown", math.floor(self.m_StartTime + SHOP_VEHICLE_ROB_MAX_TIME - getRealTime().timestamp), "Fahrzeugdiebstahl")
+		player:triggerEvent("Countdown", math.floor(self.m_StartTime + SHOP_VEHICLE_ROB_MAX_TIME - getRealTime().timestamp), "Araç hırsızlığı")
 	end
 end
 
 function ShopVehicleRob:Event_onVehicleExit(player, seat)
 	if seat == 0 and player and isElement(player) then
-		player:triggerEvent("CountdownStop", "Fahrzeugdiebstahl")
+		player:triggerEvent("CountdownStop", "Araç hırsızlığı")
 
 		if isElementWithinMarker(source, self.m_StateMarker) then
 			if player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty() then
-				ShopVehicleRobManager:getSingleton().m_BankAccountServer:transferMoney({player, true}, 2500, "Wiederbeschaffungsprämie", "Gameplay", "ShopVehicleRob")
-				PlayerManager:getSingleton():breakingNews("%s Überfall: Das Fahrzeug wurde sichergestellt!", self.m_Shop:getName())
+				ShopVehicleRobManager:getSingleton().m_BankAccountServer:transferMoney({player, true}, 2500, "Geri getirme primi", "Gameplay", "ShopVehicleRob")
+				PlayerManager:getSingleton():breakingNews("%s soygunu: Araca el konuldu!", self.m_Shop:getName())
 			elseif player:getGroup() == self.m_Gang then
-				return player:sendError(_("Du kannst hier nicht abgeben!", player))
+				return player:sendError(_("Burada teslim edemezsin!", player))
 			else return end
 
 		elseif isElementWithinMarker(source, self.m_EvilMarker) then
 			if player:getGroup() == self.m_Gang and not player:isFactionDuty() then
-				ShopVehicleRobManager:getSingleton().m_BankAccountServer:transferMoney(player, self:calcPrice(), "Fahrzeugdiebstahl", "Gameplay", "ShopVehicleRob")
-				PlayerManager:getSingleton():breakingNews("%s Überfall: Die Täter sind mit dem Fahrzeug entkommen!", self.m_Shop:getName())
+				ShopVehicleRobManager:getSingleton().m_BankAccountServer:transferMoney(player, self:calcPrice(), "Araç hırsızlığı", "Gameplay", "ShopVehicleRob")
+				PlayerManager:getSingleton():breakingNews("%s soygunu: Soyguncular araçla kaçtı!", self.m_Shop:getName())
 				self.m_Shop:decreaseVehicleStock(self.m_Vehicle:getModel(), self.m_VehicleIndex)
 			elseif player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty() then
-				return player:sendError(_("Du kannst hier nicht abgeben!", player))
+				return player:sendError(_("Burada teslim edemezsin!", player))
 			else return end
 
 		else return end
@@ -205,7 +205,7 @@ function ShopVehicleRob:getRandomPos(tbl, number)
 end
 
 function ShopVehicleRob:startPickingLock(player)
-	if isTimer(self.m_LockPickingTimer) then return player:sendError(_("Jemand ist bereits dabei das Schloss zu knacken.", player)) end
+	if isTimer(self.m_LockPickingTimer) then return player:sendError(_("Biri zaten kilidi kırmaya çalışıyor.", player)) end
 	local time = (self.m_Shop.m_VehicleList[self.m_Vehicle:getModel()][self.m_VehicleIndex].price / 2)
 	
 	self.m_LockPickingTimer = setTimer(bind(self.finishPickingLock, self, player), time, 1)
@@ -240,9 +240,9 @@ function ShopVehicleRob:Event_onEstimateMarkerHit(hitElement, matchingDim)
 	if hitElement.type == "player" then
 		if hitElement.vehicle and hitElement.vehicle == self.m_Vehicle and hitElement.vehicleSeat == 0  then
 			if not self.m_UsedEstimateMarker[source] then
-				hitElement:sendInfo(_("Klicke auf den NPC, um das Fahrzeug schätzen zu lassen.", hitElement))
+				hitElement:sendInfo(_("Aracın değerini öğrenmek için NPC'ye tıkla.", hitElement))
 			else
-				hitElement:sendWarning(_("Du hast das Fahrzeug hier bereits schätzen lassen.", hitElement))
+				hitElement:sendWarning(_("Aracın değerini burada zaten öğrendin.", hitElement))
 			end
 		end
 	end
@@ -251,7 +251,7 @@ end
 function ShopVehicleRob:Event_onDeliveryMarkerHit(hitElement, matchingDim)
 	if hitElement.type == "player" then
 		if hitElement.vehicle == self.m_Vehicle and hitElement.vehicleSeat == 0 then
-			hitElement:sendInfo(_("Steige aus, um das Fahrzeug abzugeben.", hitElement))
+			hitElement:sendInfo(_("Aracı teslim etmek için in.", hitElement))
 		end
 	end
 end
@@ -282,7 +282,7 @@ function ShopVehicleRob:onEstimatePedClick(button, state, player)
 					if not self.m_UsedEstimateMarker[source.marker] then
 
 						local freezeTime = 0
-						player:sendInfo(_("Der Wert des Fahrzeugs wird nun geschätzt.", player))
+						player:sendInfo(_("Aracın değeri hesaplanıyor.", player))
 						self.m_Vehicle:setFrozen(true)
 						self.m_Vehicle.m_DisableToggleHandbrake = true
 						self.m_UsedEstimateMarker[source.marker] = true
@@ -299,14 +299,14 @@ function ShopVehicleRob:onEstimatePedClick(button, state, player)
 						setTimer(function()
 							self.m_Vehicle:setFrozen(false)
 							self.m_Vehicle.m_DisableToggleHandbrake = false
-							player:sendInfo(_("Der Wert des Fahrzeugs wurde auf %s$ geschätzt.", player, self.m_VehicleEstimated))
+							player:sendInfo(_("Aracın değeri %s$ olarak hesaplandı.", player, self.m_VehicleEstimated))
 						end, freezeTime, 1)
 					else
-						player:sendError(_("Du hast das Fahrzeug hier bereits schätzen lassen.", player))
+						player:sendError(_("Aracın değerini burada zaten öğrendin.", player))
 					end
 				end
 			else
-				player:sendError(_("Fahre zuerst in den Marker.", player))
+				player:sendError(_("Önce işaretin içine gir.", player))
 			end
 		end
 	end

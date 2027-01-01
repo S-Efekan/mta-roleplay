@@ -33,7 +33,7 @@ function CookieClickerManager:constructor()
 			GlobalTimer:getSingleton():registerEvent(function()
 				for key, player in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
 					player:triggerEvent("CookieClicker:forceCloseGUI")
-					player:sendInfo(_("Das Cookie Clicker Event ist nun beendet. \nInfos bezüglicher der Gewinner und Gewinne werden zeitnah im Forum bekannt gegeben.\nVielen Dank an alle Teilnehmer."))
+					player:sendInfo(_("Cookie Clicker etkinliği sona erdi. \nKazananlar ve ödüller yakında duyurulacak.\nKatılan herkese teşekkürler."))
 					self.m_IsActive = false
 				end
 			end, "End Cookie Clicker Event", nil, 23, 59)
@@ -60,17 +60,17 @@ function CookieClickerManager:addCookieClickerBan(player, cmd, playerToBan, ...)
 					sql:queryExec("UPDATE ??_cookie_clicker SET BanReason = ? WHERE UserId = ?", sql:getPrefix(), args or "", userId)
 				
 					if bPlayer then
-						bPlayer:sendError(_("Du wurdest vom Cookie Clicker gesperrt! Grund: %s", bPlayer, args or ""))
+						bPlayer:sendError(_("Cookie Clicker'dan yasaklandın! Sebep: %s", bPlayer, args or ""))
 						bPlayer:triggerEvent("CookieClicker:forceCloseGUI", false)
 					end
 				else
-					player:sendError(_("Der Spieler hat bereits eine Sperre!", player))
+					player:sendError(_("Oyuncunun zaten yasağı var!", player))
 				end
 			else
-				player:sendError(_("Fehler: Spieler nicht gefunden!", player))
+				player:sendError(_("Hata: Oyuncu bulunamadı!", player))
 			end
 		else
-			outputChatBox(_("Syntax: userId, reason", player), player, 200, 0,0)
+			outputChatBox(_("Kullanım: userId, sebep", player), player, 200, 0,0)
 		end
 	end
 end
@@ -118,11 +118,11 @@ function CookieClickerManager:sendCookieData(player)
 			end
 			player:triggerEvent("CookieClicker:sendCookieData", self.m_PlayerCookies[player:getId()], self.m_PlayerCookieUpgrades[player:getId()], CookieClickerManager.Upgrades)
 		else
-			player:sendError(_("Du wurdest vom Cookie Clicker ausgeschlossen!\nGrund: %s", player, self.m_CookieClickerBans[player:getId()]))
+			player:sendError(_("Cookie Clicker'dan çıkarıldın!\nSebep: %s", player, self.m_CookieClickerBans[player:getId()]))
 			player:triggerEvent("CookieClicker:forceCloseGUI", true)
 		end
 	else
-		player:sendError(_("Derzeit läuft kein Cookie Clicker Event!", player))
+		player:sendError(_("Şu anda Cookie Clicker etkinliği yok!", player))
 		player:triggerEvent("CookieClicker:forceCloseGUI", true)
 	end
 end

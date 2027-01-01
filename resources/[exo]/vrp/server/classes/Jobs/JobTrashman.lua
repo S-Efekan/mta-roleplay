@@ -63,7 +63,7 @@ end
 
 function JobTrashman:checkRequirements(player)
 	if not (player:getJobLevel() >= JOB_LEVEL_TRASHMAN) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_TRASHMAN))
+		player:sendError(_("Bu iş için en az %d. meslek seviyesi gerekli", player, JOB_LEVEL_TRASHMAN))
 		return false
 	end
 	return true
@@ -93,7 +93,7 @@ function JobTrashman:Event_trashcanCollect(containerNum)
 		-- Increment the can counter now
 		client:setData("Trashman:Cans", client:getData("Trashman:Cans") + containerNum)
 	else
-		client:sendError(_("Du musst im Müll-Fahrzeug sitzen!", client))
+		client:sendError(_("Çöp kamyonunda oturmalısın!", client))
 	end
 end
 
@@ -107,13 +107,13 @@ function JobTrashman:dumpCans(hitElement, matchingDimension)
 
 				hitElement:setData("Trashman:Cans", 0)
 				hitElement:triggerEvent("trashcanReset")
-				QuestionBox:new(hitElement, _("Möchtest du weiter arbeiten?", hitElement), "JobTrashmanAgain", "JobTrashmanStop", false, false, hitElement)
+				QuestionBox:new(hitElement, _("Çalışmaya devam etmek istiyor musun?", hitElement), "JobTrashmanAgain", "JobTrashmanStop", false, false, hitElement)
 
 			else
-				hitElement:sendInfo(_("Du hast keinen Müll aufgeladen!", hitElement))
+				hitElement:sendInfo(_("Çöp yüklemedin!", hitElement))
 			end
 		else
-			hitElement:sendError(_("Du musst im Müll-Fahrzeug sitzen!", hitElement))
+			hitElement:sendError(_("Çöp kamyonunda oturmalısın!", hitElement))
 		end
 	end
 end

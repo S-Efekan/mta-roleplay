@@ -3,7 +3,7 @@ PayNSpray = inherit(Object)
 function PayNSpray:constructor(x, y, z, garageId)
 	self.m_FixShape = createColSphere(x, y, z, 4)
 	self.m_Blip = Blip:new("PayNSpray.png", x, y, root, 600)
-	self.m_Blip:setDisplayText("Pay'N'Spray Autoreparatur", BLIP_CATEGORY.VehicleMaintenance)
+	self.m_Blip:setDisplayText("Pay'n'Spray oto tamir", BLIP_CATEGORY.VehicleMaintenance)
 	self.m_Blip:setOptionalColor({67, 121, 98})
 	self.m_BankAccountServer = BankServer.get("vehicle.paynspray")
 	if garageId then
@@ -22,18 +22,18 @@ function PayNSpray:constructor(x, y, z, garageId)
 					return
 				end
 				if vehicle.m_IsAutoLesson then
-					return hitElement:sendError(_("Du kannst dieses Fahrzeug nicht reparieren!", hitElement))
+					return hitElement:sendError(_("Bu aracı onaramazsın!", hitElement))
 				end
 				local costs = (100 - vehicle:getHealthInPercent()) * 5 -- max. 500$, maybe improve this later to get higher costs based on maxHealth (armor)
 				if not hitElement:isFactionDuty() and not hitElement:isCompanyDuty() and hitElement:getBankMoney() < costs then
-					hitElement:sendError(_("Du benötigst %d$ auf deinem Bankkonto um dein Fahrzeug zu reparieren", hitElement, costs))
+					hitElement:sendError(_("Aracını onarmak için banka hesabında %d$ olmalı", hitElement, costs))
 					return
 				end
 				if hitElement:getFaction() and hitElement:isFactionDuty() and vehicle:getFaction() == hitElement:getFaction() and hitElement:getFaction():getMoney() < costs then
-					hitElement:sendError(_("Deine Fraktion benötigt %d$ in der Kasse, um dein Fahrzeug zu reparieren", hitElement, costs))
+					hitElement:sendError(_("Aracını onarmak için birliğinin kasasında %d$ olmalı", hitElement, costs))
 					return
 				elseif hitElement:getCompany() and hitElement:isCompanyDuty() and instanceof(vehicle, CompanyVehicle) and vehicle:getCompany() == hitElement:getCompany() and hitElement:getCompany():getMoney() < costs then
-						hitElement:sendError(_("Dein Unternehmen benötigt %d$ in der Kasse, um dein Fahrzeug zu reparieren", hitElement, costs))
+						hitElement:sendError(_("Aracını onarmak için şirketinin kasasında %d$ olmalı", hitElement, costs))
 					return
 				end
 
@@ -67,7 +67,7 @@ function PayNSpray:constructor(x, y, z, garageId)
 									hitElement:getFaction():transferMoney(self.m_BankAccountServer, costs, "Pay'N'Spray", "Vehicle", "Repair")
 								end
 							else
-								return hitElement:sendError(_("Deine Fraktion benötigt %d$ in der Kasse, um dein Fahrzeug zu reparieren", hitElement, costs))
+								return hitElement:sendError(_("Aracını onarmak için birliğinin kasasında %d$ olmalı", hitElement, costs))
 							end
 						elseif hitElement:getCompany() and hitElement:isCompanyDuty() and instanceof(vehicle, CompanyVehicle) and vehicle:getCompany() == hitElement:getCompany() then
 							if hitElement:getCompany():getMoney() >= costs then
@@ -75,7 +75,7 @@ function PayNSpray:constructor(x, y, z, garageId)
 									hitElement:getCompany():transferMoney(self.m_BankAccountServer, costs, "Pay'N'Spray", "Vehicle", "Repair")
 								end
 							else
-								return hitElement:sendError(_("Dein Unternehmen benötigt %d$ in der Kasse, um dein Fahrzeug zu reparieren", hitElement, costs))
+								return hitElement:sendError(_("Aracını onarmak için şirketinin kasasında %d$ olmalı", hitElement, costs))
 							end
 						else
 							if hitElement:getBankMoney() >= costs then
@@ -83,7 +83,7 @@ function PayNSpray:constructor(x, y, z, garageId)
 									hitElement:transferBankMoney(self.m_BankAccountServer, costs, "Pay'N'Spray", "Vehicle", "Repair")
 								end
 							else
-								return hitElement:sendError(_("Du benötigst %d$ auf deinem Bankkonto um dein Fahrzeug zu reparieren", hitElement, costs))
+								return hitElement:sendError(_("Aracını onarmak için banka hesabında %d$ olmalı", hitElement, costs))
 							end
 						end
 						vehicle:fix()

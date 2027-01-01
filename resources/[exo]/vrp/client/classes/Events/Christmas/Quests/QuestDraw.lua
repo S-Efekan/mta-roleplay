@@ -65,20 +65,20 @@ function QuestDrawGUI:constructor(id, name)
 	local slider = GUIGridSlider:new(13, 11, 5, 1, self.m_Window):setRange(10, 300)
 	slider.onUpdate = function(size) self.m_Skribble:setDrawSize(size) end
 
-	local save = GUIGridButton:new(18, 11, 3, 1, _"Einsenden", self.m_Window)
+	local save = GUIGridButton:new(18, 11, 3, 1, _"Gönder", self.m_Window)
 	save.onLeftClick = function()
 		if not dxGetStatus().AllowScreenUpload then
-			ErrorBox:new(_"Bitte aktiviere die Option \"Erlauben von Screenshots\" unter MTA -> Einstellungen um die Quest zu machen!")
+			ErrorBox:new(_"Görevi yapmak için lütfen MTA -> Ayarlar altında \"Ekran görüntüsüne izin ver\" seçeneğini aç!")
 			return
 		end
-		QuestionBox:new(_"Möchtest du das Bild wirklich einsenden? Warnung: Du kannst nur ein einziges Bild für das Event einsenden!", function()
+		QuestionBox:new(_"Resmi gerçekten göndermek istiyor musun? Uyarı: Etkinliğe yalnızca bir resim gönderebilirsin!", function()
 			if not dxGetStatus().AllowScreenUpload then
-				ErrorBox:new(_"Bitte aktiviere die Option \"Erlauben von Screenshots\" unter MTA -> Einstellungen um die Quest zu machen!")
+				ErrorBox:new(_"Görevi yapmak için lütfen MTA -> Ayarlar altında \"Ekran görüntüsüne izin ver\" seçeneğini aç!")
 				return
 			end
 			self.m_Skribble:setDrawingEnabled(false)
 
-			self:showInfoText("Das Bild wird gespeichert...")
+			self:showInfoText("Resim kaydediliyor...")
 
 			local options = {
 				["postData"] =  ("secret=%s&playerId=%d&contest=%s&img=%s"):format("", localPlayer:getPrivateSync("Id"), name, encodeString("base64", self.m_Skribble:getImage("png"))),
@@ -90,17 +90,17 @@ function QuestDrawGUI:constructor(id, name)
 					responseData = fromJSON(responseData)
 					if responseData then
 						if not responseData["error"] then
-							self:showInfoText("Das Bild wurde erfolgreich gespeichert!")
+							self:showInfoText("Resim kaydedildi!")
 							triggerServerEvent("questDrawPictureSaved", localPlayer)
 						else
 							if responseData["error"] == "Already sent a image" then
-								self:showInfoText("Fehler: Du hast bereits ein Bild zu dieser Aufgabe eingesendet!")
+								self:showInfoText("Hata: Bu göreve zaten bir resim gönderdin!")
 							else
-								self:showInfoText("Fehler: "..responseData["error"])
+								self:showInfoText("Hata: "..responseData["error"])
 							end
 						end
 					else
-						self:showInfoText("Fehler: Das Bild konnte nicht gespeichert werden! Melde dich im TS")
+						self:showInfoText("Hata: Resim kaydedilemedi! Yönetime haber ver")
 						outputConsole(inspect({data = responseData}))
 					end
 
@@ -174,10 +174,10 @@ function QuestDrawAdminGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Draw-Quest Admin GUI", true, true, self)
 
-	self.m_ContestNameLabel = GUIGridLabel:new(1, 1, 10, 1, "Aktuelle Aufgabe: -", self.m_Window)
+	self.m_ContestNameLabel = GUIGridLabel:new(1, 1, 10, 1, "Şu anki görev: -", self.m_Window)
 
 	self.m_PlayersGrid = GUIGridGridList:new(1, 2, 5, 11, self.m_Window)
-	self.m_PlayersGrid:addColumn(_"Zeichnungen", 1)
+	self.m_PlayersGrid:addColumn(_"Çizimler", 1)
 
 	self.m_Image = GUIGridWebView:new(6, 2, 20, 10, PICUPLOAD_PATH.."/drawContest/index.htm", true, self.m_Window)
 	self.m_Background = GUIGridRectangle:new(6, 2, 20, 10, Color.Clear, self.m_Window)
@@ -186,20 +186,20 @@ function QuestDrawAdminGUI:constructor()
 	self.m_SelectedPlayerId = 0
 	self.m_SelectedPlayerName = ""
 
-	self:showInfoText("Bestätige nur Zeichnungen, die auch die Aufgabe richtig und schön gezeichnet haben!")
+	self:showInfoText("Yalnızca görevi doğru ve güzel çizen resimleri onayla!")
 
-	self.m_AcceptDrawBtn = GUIGridButton:new(22, 12, 4, 1, "akzeptieren", self.m_Window):setBackgroundColor(Color.Green)
+	self.m_AcceptDrawBtn = GUIGridButton:new(22, 12, 4, 1, "kabul et", self.m_Window):setBackgroundColor(Color.Green)
 	self.m_AcceptDrawBtn:setVisible(false)
 	self.m_AcceptDrawBtn.onLeftClick = function()
-		QuestionBox:new(_("Möchtest du das Bild von %s akzeptieren?", self.m_SelectedPlayerName),
-		function() triggerServerEvent("questDrawReceiveAcceptImage", localPlayer, self.m_SelectedDrawId) self:resetOverview("Wähle ein Bild aus") end)
+		QuestionBox:new(_("%s adlı oyuncunun resmini kabul etmek istiyor musun?", self.m_SelectedPlayerName),
+		function() triggerServerEvent("questDrawReceiveAcceptImage", localPlayer, self.m_SelectedDrawId) self:resetOverview("Bir resim seç") end)
 	end
 
-	self.m_DeclineDrawBtn = GUIGridButton:new(17, 12, 4, 1, "ablehnen", self.m_Window):setBackgroundColor(Color.Red)
+	self.m_DeclineDrawBtn = GUIGridButton:new(17, 12, 4, 1, "reddet", self.m_Window):setBackgroundColor(Color.Red)
 	self.m_DeclineDrawBtn:setVisible(false)
 	self.m_DeclineDrawBtn.onLeftClick = function()
-		QuestionBox:new(_("Möchtest du das Bild von %s ablehnen?", self.m_SelectedPlayerName),
-		function() triggerServerEvent("questDrawReceiveDeclineImage", localPlayer, self.m_SelectedDrawId) self:resetOverview("Wähle ein Bild aus") end)
+		QuestionBox:new(_("%s adlı oyuncunun resmini reddetmek istiyor musun?", self.m_SelectedPlayerName),
+		function() triggerServerEvent("questDrawReceiveDeclineImage", localPlayer, self.m_SelectedDrawId) self:resetOverview("Bir resim seç") end)
 	end
 	addEvent("questDrawReceivePlayers", true)
 
@@ -234,7 +234,7 @@ end
 
 function QuestDrawAdminGUI:onReceivePlayers(contestName, players)
 	self.m_Contest = contestName
-	self.m_ContestNameLabel:setText(_("Aktuelle Aufgabe: %s", contestName))
+	self.m_ContestNameLabel:setText(_("Şu anki görev: %s", contestName))
 	self.m_AcceptDrawBtn:setVisible(false)
 	self.m_DeclineDrawBtn:setVisible(false)
 

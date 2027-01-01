@@ -85,7 +85,7 @@ function CinemaManager:getPasswordValidationResponse(validation, lobbyHost)
         self:addPlayerToLobby(lobbyHost)
         self:closeGUI()
     else
-        ErrorBox:new(_"Falsches Passwort!")    
+        ErrorBox:new(_"Yanlış şifre!")    
     end
 end  
 

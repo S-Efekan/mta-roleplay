@@ -90,7 +90,7 @@ CutscenePlayer:getSingleton():registerCutscene("ZombieSurvivalCutscene", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 1750;
 			duration = 3000;
-			text = "Stranger: Hello my Friend. Komm mal her!";
+			text = "Yabancı: Merhaba dostum. Gelsene buraya!";
 		};
 		{
 			action = "Ped.setAnimation";
@@ -125,7 +125,7 @@ CutscenePlayer:getSingleton():registerCutscene("ZombieSurvivalCutscene", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 6500;
 			duration = 3000;
-			text = "You: Wer sind Sie? Was wollen Sie von mir?";
+			text = "Sen: Kimsin? Benden ne istiyorsun?";
 		};
 		{
 			action = "Ped.setAnimation";
@@ -146,13 +146,13 @@ CutscenePlayer:getSingleton():registerCutscene("ZombieSurvivalCutscene", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 10000;
 			duration = 3000;
-			text = "Stranger: Ich will dir was anbieten, hast du interesse an bisschen Spaß?";
+			text = "Yabancı: Sana bir teklifim var, biraz eğlenmek ister misin?";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 13000;
 			duration = 3000;
-			text = "Stranger: Ich habe das was besonderes aus meinem Garten, nennt sich \"Orange Haze\"";
+			text = "Yabancı: Bahçemden özel bir şey getirdim, adı \"Orange Haze\"";
 		};
 		{
 			action = "Ped.setAnimation";
@@ -173,7 +173,7 @@ CutscenePlayer:getSingleton():registerCutscene("ZombieSurvivalCutscene", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 16000;
 			duration = 3000;
-			text = "You: Hab ich noch nie gehört und Ich bin eigentlich nicht interessiert an Drogen!";
+			text = "Sen: Hiç duymadım, aslında uyuşturucuyla da ilgilenmiyorum!";
 		};
 		{
 			action = "Ped.setAnimation";
@@ -202,7 +202,7 @@ CutscenePlayer:getSingleton():registerCutscene("ZombieSurvivalCutscene", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 22000;
 			duration = 5000;
-			text = "Stranger: Eigentlich? Siehst du Ich hab dir was hingelegt, der erste Joint ist sogar kostenlos!";
+			text = "Yabancı: Aslında mı? Bak, sana bir tane bıraktım, ilki bedava!";
 		};
 		{
 			action = "Ped.setAnimation";
@@ -223,13 +223,13 @@ CutscenePlayer:getSingleton():registerCutscene("ZombieSurvivalCutscene", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 27000;
 			duration = 2000;
-			text = "You: Na gut! Probieren kann man es ja mal.";
+			text = "Sen: Peki! Denemekten zarar gelmez.";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 29000;
 			duration = 1000;
-			text = "Stranger: Viel Spaß! Und pass auf die Zomb...";
+			text = "Yabancı: İyi eğlenceler! Bu arada zombi...";
 		};
 		{
 			action = "General.fade";

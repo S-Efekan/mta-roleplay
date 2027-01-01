@@ -45,23 +45,23 @@ function ObjectPlacer:constructor(model, callback, hideObject, placeAnywhere)
 	--do not indent as it will destroy the short message design
 	if localPlayer:getRank() > 2 then
 	addEventHandler("onClientKey", root, self.m_Key)
-	self.m_ShortMessage = ShortMessage:new(_[[Bewege das Objekt mit deiner Maus
-Weitere Funktionen:
-  [Mausrad] - Objekt drehen (10°)
-  [Shift] - Objekt schneller drehen (45°)
-  [Alt] - Objekt langsamer drehen (5°)
-  [W/S] - Auf und Ab 
-  [Hoch/Runter/Links/Rechts] - Nach vorne und hinten
-Linksklick zum Platzieren
-Rechtsklick zum Abbrechen]], "Objektplatzierung", Color.DarkBlue, 0)
+	self.m_ShortMessage = ShortMessage:new(_[[Nesneyi farenle taşı
+Diğer işlevler:
+  [Fare tekeri] - Nesneyi döndür (10°)
+  [Shift] - Daha hızlı döndür (45°)
+  [Alt] - Daha yavaş döndür (5°)
+  [W/S] - Yukarı ve aşağı 
+  [Ok tuşları] - İleri ve geri
+Yerleştirmek için sol tık
+İptal için sağ tık]], "Eşya yerleştirme", Color.DarkBlue, 0)
 	else 
-		self.m_ShortMessage = ShortMessage:new(_[[Bewege das Objekt mit deiner Maus
-Weitere Funktionen:
-  [Mausrad] - Objekt drehen (10°)
-  [Shift] - Objekt schneller drehen (45°)
-  [Alt] - Objekt langsamer drehen (5°)
-Linksklick zum Platzieren
-Rechtsklick zum Abbrechen]], "Objektplatzierung", Color.DarkBlue, 0)
+		self.m_ShortMessage = ShortMessage:new(_[[Nesneyi farenle taşı
+Diğer işlevler:
+  [Fare tekeri] - Nesneyi döndür (10°)
+  [Shift] - Daha hızlı döndür (45°)
+  [Alt] - Daha yavaş döndür (5°)
+Yerleştirmek için sol tık
+İptal için sağ tık]], "Eşya yerleştirme", Color.DarkBlue, 0)
 	end
 
 end
@@ -148,14 +148,14 @@ function ObjectPlacer:Event_Click(btn, state)
 
 	if btn == "left" then
 		if self.m_HitElement and isElement(self.m_HitElement) and (self.m_HitElement:getType() == "player" or self.m_HitElement:getType() == "ped") then
-			return ErrorBox:new(_"Du kannst Objekte nicht an Spielern platzieren.")
+			return ErrorBox:new(_"Oyuncuların üstüne nesne yerleştiremezsin.")
 		end
 		if self.m_HitElement and isElement(self.m_HitElement) and self.m_HitElement:getType() == "vehicle" then
-			return ErrorBox:new(_"Du kannst Objekte nicht an Fahrzeugen platzieren.")
+			return ErrorBox:new(_"Araçların üstüne nesne yerleştiremezsin.")
 		end
 		if self.m_Callback then
 			if not self.m_PlaceAnywhere and (self.m_Object:getPosition() - localPlayer:getPosition()).length > 20 then
-				ErrorBox:new(_"Du musst in der Nähe der Zielposition sein!")
+				ErrorBox:new(_"Hedefin yakınında olmalısın!")
 				return
 			end
 			self.m_Callback(self.m_Object:getPosition(), self.m_Object:getRotation().z)

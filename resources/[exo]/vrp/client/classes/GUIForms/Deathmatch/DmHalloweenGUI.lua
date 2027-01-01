@@ -30,14 +30,14 @@ function DmHalloweenGUI:constructor(playerData, roundData)
 		grid:setVisible(false)
 	end
 
-	self.m_LeaveButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Lobby verlassen", self.m_Window):setBackgroundColor(Color.Red)
+	self.m_LeaveButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Odadan çık", self.m_Window):setBackgroundColor(Color.Red)
 	self.m_LeaveButton.onLeftClick = bind(self.leaveLobby, self)
 
 	self.m_CountdownElements = {
-		["DescLabel"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.96, self.m_Height*0.08, "Die Runde startet in", self.m_Window),
+		["DescLabel"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.96, self.m_Height*0.08, "Tur başlıyor, kalan", self.m_Window),
 		["CountdownLabel"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.2, self.m_Width*0.96, self.m_Height*0.2, "--", self.m_Window),
-		["SecondsLabel"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.4, self.m_Width*0.96, self.m_Height*0.08, "Sekunden", self.m_Window),
-		["PlayerAmount"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.96, self.m_Height*0.08, "1 Spieler in der Lobby", self.m_Window),
+		["SecondsLabel"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.4, self.m_Width*0.96, self.m_Height*0.08, "saniye", self.m_Window),
+		["PlayerAmount"] = GUILabel:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.96, self.m_Height*0.08, "Odada 1 oyuncu", self.m_Window),
 	}
 
 	for key, element in pairs(self.m_CountdownElements) do
@@ -45,7 +45,7 @@ function DmHalloweenGUI:constructor(playerData, roundData)
 	end
 
 	self.m_MarkerBG = GUIRectangle:new(0, 0, self.m_Width, 50, Color.Primary, self):setVisible(false)
-	self.m_MarkerText = GUILabel:new(self.m_Width*0.02, 5, self.m_Width*0.96, 20, "Marker gehört: Bewohner", self.m_MarkerBG)
+	self.m_MarkerText = GUILabel:new(self.m_Width*0.02, 5, self.m_Width*0.96, 20, "İşaretin sahibi: Sakinler", self.m_MarkerBG)
 	self.m_Progress = GUIProgressBar:new(self.m_Width*0.02, 25, self.m_Width*0.96, 20, self.m_MarkerBG)
 
 	self:refresh(playerData, roundData)
@@ -71,7 +71,7 @@ end
 
 function DmHalloweenGUI:leaveLobby()
 	if localPlayer:isDead() then
-		ErrorBox:new(_"Bitte warte bis du wieder gespawnt bist!")
+		ErrorBox:new(_"Lütfen yeniden doğana kadar bekle!")
 		return
 	end
 	triggerServerEvent("deathmatchLeaveLobby", localPlayer)
@@ -122,14 +122,14 @@ function DmHalloweenGUI:refresh(playerData, roundData)
 				self.m_CountdownAmount = self.m_CountdownAmount - 1
 			end, 1000, self.m_CountdownAmount)
 		end
-		self.m_CountdownElements["PlayerAmount"]:setText(_("%s Spieler in der Lobby", roundData.playersCount))
+		self.m_CountdownElements["PlayerAmount"]:setText(_("Odada %s oyuncu", roundData.playersCount))
 	end
 end
 
 function DmHalloweenGUI:refreshMarker(markerData)
 	if markerData then
 		self.m_MarkerBG:setVisible(true)
-		self.m_MarkerText:setText(_("Marker gehört: %s", markerData.Owner))
+		self.m_MarkerText:setText(_("İşaretin sahibi: %s", markerData.Owner))
 		local p
 		if markerData.AttackerTeam == "Zombies" then
 			p = markerData.Score * -10

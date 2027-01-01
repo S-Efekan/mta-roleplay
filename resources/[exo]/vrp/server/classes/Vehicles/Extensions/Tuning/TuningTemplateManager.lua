@@ -110,19 +110,19 @@ function TuningTemplateManager:Event_onApplyTemplate(name, model)
                 if self.m_Templates[model][name]:getVehicle() == model then 
                     if self:applyTemplate(name, vehicle) then 
                         playSoundFrontEnd(client, 46)
-                        client:sendInfo(_("Vorlage wurde angewendet!", client))
+                        client:sendInfo(_("Şablon uygulandı!", client))
                     else 
-                        client:sendError(_("Vorlage nicht kompatibel mit diesem Fahrzeug!", client))
+                        client:sendError(_("Şablon bu araçla uyumlu değil!", client))
                     end
                 else 
-                    client:sendError(_("Vorlage nicht kompatibel mit diesem Fahrzeug!", client))
+                    client:sendError(_("Şablon bu araçla uyumlu değil!", client))
                 end
             end
         else 
-            client:sendError(_("Vorlage nicht kompatibel mit diesem Fahrzeug!", client))
+            client:sendError(_("Şablon bu araçla uyumlu değil!", client))
         end
     else 
-        client:sendError(_("Vorlage nicht kompatibel mit diesem Fahrzeug!", client))
+        client:sendError(_("Şablon bu araçla uyumlu değil!", client))
     end
 end
 
@@ -132,27 +132,27 @@ function TuningTemplateManager:Event_onSaveTemplate(name, model, vehicle, forceS
         if forceSave then 
             if vehicle:getModel() == model then 
                 self:overwriteTemplate(name, vehicle:getHandling(), vehicle:getModel(), client:getId())
-                client:sendInfo(_("Vorlage (%s) wurde überschrieben!", client, name))
+                client:sendInfo(_("Şablonun (%s) üzerine yazıldı!", client, name))
                 client:triggerEvent("onReceiveHandlingTemplates", self.m_Templates)
                 return
             else 
-                client:sendError(_("Vorlage (%s) ist nicht kompatibel mit diesem Modell!", client, name))
+                client:sendError(_("Şablon (%s) bu modelle uyumlu değil!", client, name))
                 return
             end
         end
         self:addTemplate(name, data, vehicle:getModel(), client:getId())
-        client:sendInfo(_("Vorlage (%s) wurde erstellt!", client, name))
+        client:sendInfo(_("Şablon (%s) oluşturuldu!", client, name))
         client:triggerEvent("onReceiveHandlingTemplates", self.m_Templates)
     end
 end
 
 function TuningTemplateManager:Event_onDeleteTemplate(name, model)
     if self:removeTemplate(name, model) then
-        client:sendInfo(_("Vorlage (%s) wurde gelöscht!", client, name))
+        client:sendInfo(_("Şablon (%s) silindi!", client, name))
         client:triggerEvent("onReceiveHandlingTemplates", self.m_Templates)
         return
     end
-    client:sendError(_("Vorlage (%s) konnte nicht gelöscht werden!", client, name))
+    client:sendError(_("Şablon (%s) silinemedi!", client, name))
 end
 
 

@@ -42,30 +42,30 @@ end
 
 function TotemCleanseQuest:startQuest()
     self:createDialog(bind(self.onStart, self),
-        "Sieh dich nach weiteren Totems um!",
-        "Ich vermute, dass sie in Verbindung zu dem riesigen Totem stehen!",
-        "Vielleicht kannst Du dich dem Totem nähern, wenn Du die kleinen Totems zerstörst?"
+        "Başka totem ara!",
+        "Dev totemle bir bağları olduğunu sanıyorum!",
+        "Küçük totemleri yok edersen belki toteme yaklaşabilirsin?"
     )
 end
 
 function TotemCleanseQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Zerstöre die Totems! (20 verbleibend)", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Totemleri yok et! (20 kaldı)", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
 end
 
 function TotemCleanseQuest:onTotemBreak()
     self.m_TotemsBroken = self.m_TotemsBroken + 1
-    self.m_QuestMessage:setText(("Zerstöre die Totems! (%s verbleibend)"):format(#self.m_Totems-self.m_TotemsBroken))
+    self.m_QuestMessage:setText(("Totemleri yok et! (%s kaldı)"):format(#self.m_Totems-self.m_TotemsBroken))
     if self.m_TotemsBroken == #self.m_Totems then
         delete(self.m_QuestMessage)
-        self.m_QuestMessage = ShortMessage:new("Kehre nun zum Friedhof zurück!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+        self.m_QuestMessage = ShortMessage:new("Şimdi mezarlığa geri dön!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
         self:setSucceeded()
     end
 end
 
 function TotemCleanseQuest:endQuest()
     self:createDialog(false, 
-        "Hast Du weitere Totems gefunden?",
-        "Vielleicht kannst Du dich dem Totem jetzt nähern?"
+        "Başka totem buldun mu?",
+        "Belki şimdi toteme yaklaşabilirsin?"
     )
 end

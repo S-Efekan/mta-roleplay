@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareKeepMove = inherit(Object)
-WareKeepMove.modeDesc = "Bleib in Bewegung!"
+WareKeepMove.modeDesc = "Hareket et, durma!"
 WareKeepMove.timeScale = 0.4
 
 addRemoteEvents{"Ware:clientStoppedMove"}

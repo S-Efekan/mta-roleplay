@@ -18,25 +18,25 @@ function VehicleScrapper:constructor()
 	self.m_PlaneScrapMarker = createMarker(2075.95, -2637.55, 12.5, "cylinder", 4, 58, 186, 242, 100)
 	self.m_PlaneScrapCol = createColSphere(2075.95, -2637.55, 14.5, 5)
 
-	ElementInfo:new(self.m_VehicleScrapMarker, "Verschrottung", 1.2, "Car", true)
-	ElementInfo:new(self.m_BoatScrapMarker, "Verschrottung", 1.2, "Ship", true)
-	ElementInfo:new(self.m_PlaneScrapMarker, "Verschrottung", 1.2, "Plane", true)
+	ElementInfo:new(self.m_VehicleScrapMarker, "Hurdaya ayırma", 1.2, "Car", true)
+	ElementInfo:new(self.m_BoatScrapMarker, "Hurdaya ayırma", 1.2, "Ship", true)
+	ElementInfo:new(self.m_PlaneScrapMarker, "Hurdaya ayırma", 1.2, "Plane", true)
 	addEventHandler("onMarkerHit", self.m_VehicleScrapMarker, function(hE, dim)
 		if (source:getDimension() == hE:getDimension()) and (hE:getInterior() == source:getInterior()) and hE.vehicle then
-			hE:triggerEvent("onTryEnterExit", self.m_VehicleScrapMarker, "Verschrottung", "files/images/Other/info.png", 5, true) 
+			hE:triggerEvent("onTryEnterExit", self.m_VehicleScrapMarker, "Hurdaya ayırma", "files/images/Other/info.png", 5, true) 
 		end
 	end)
 	addEventHandler("onColShapeHit", self.m_BoatScrapCol, function(hE, dim)
 		if (source:getDimension() == hE:getDimension()) and (hE:getInterior() == source:getInterior()) and hE.vehicle then
-			hE:triggerEvent("onTryEnterExit", self.m_BoatScrapCol, "Verschrottung", "files/images/Other/info.png", 10, true) 
+			hE:triggerEvent("onTryEnterExit", self.m_BoatScrapCol, "Hurdaya ayırma", "files/images/Other/info.png", 10, true) 
 		end
 	end)
 	addEventHandler("onColShapeHit", self.m_PlaneScrapCol, function(hE, dim)
 		if (source:getDimension() == hE:getDimension()) and (hE:getInterior() == source:getInterior()) and hE.vehicle then
 			if hE.vehicle:getVehicleType() == VehicleType.Plane or hE.vehicle:getVehicleType() == VehicleType.Helicopter then
-				hE:triggerEvent("onTryEnterExit", self.m_PlaneScrapCol, "Verschrottung", "files/images/Other/info.png", 10, true) 
+				hE:triggerEvent("onTryEnterExit", self.m_PlaneScrapCol, "Hurdaya ayırma", "files/images/Other/info.png", 10, true) 
 			else
-				hE:sendError(_("Du kannst hier nur Flugzeuge und Helikopter verschrotten.", hE))
+				hE:sendError(_("Burada yalnızca uçak ve helikopter hurdaya verebilirsin.", hE))
 			end
 		end
 	end)
@@ -65,14 +65,14 @@ function VehicleScrapper:Event_onRequestScrap()
 			if client.vehicle:getOwner() == client:getId() then 
 				local price = client.vehicle:getBuyPrice()
 				if price then
-					ShortMessageQuestion:new(client, client, _("Möchtest du dieses Fahrzeug für $%s verschrotten?", client, convertNumber(price*.1)), function(player)
+					ShortMessageQuestion:new(client, client, _("Bu aracı $%s karşılığında hurdaya vermek istiyor musun?", client, convertNumber(price*.1)), function(player)
 						self:Event_onConfirmScrap(player)
 					end, function() end, tocolor(0, 94, 255), client)
 				else 
-					client:sendError(_("Du kannst dieses Fahrzeug nicht Verschrotten!", client))
+					client:sendError(_("Bu aracı hurdaya veremezsin!", client))
 				end 
 			else 
-				client:sendError(_("Dieses Fahrzeug gehört dir nicht!", client))
+				client:sendError(_("Bu araç sana ait değil!", client))
 			end
 		end
 	else return end
@@ -83,7 +83,7 @@ function VehicleScrapper:Event_onConfirmScrap(player)
 		if player.vehicle:getOwner() == player:getId() then 
 			local price = player.vehicle:getBuyPrice()
 			if price then
-				QuestionBox:new(player, _("Möchtest du dieses Fahrzeug wirklich für $%s verschrotten?", player, convertNumber(price*.1)), function(player) 
+				QuestionBox:new(player, _("Bu aracı gerçekten $%s karşılığında hurdaya vermek istiyor musun?", player, convertNumber(price*.1)), function(player) 
 					self:Event_onScrap(player)
 				end, function() end, false, false, player)
 			end 
@@ -102,19 +102,19 @@ function VehicleScrapper:Event_onScrap(player)
 					if not player.vehicle.m_Premium then 
 						StatisticsLogger:getSingleton():addVehicleTradeLog(player.vehicle, player, 0, price, "server (Verschrottung)")
 						player.vehicle:purge()
-						self.m_BankAccountServer:transferMoney(player, price, "Fahrzeug-Verkauf", "Vehicle", "SellToServer (Scrap)")
+						self.m_BankAccountServer:transferMoney(player, price, "Araç satışı", "Vehicle", "SellToServer (Scrap)")
 						VehicleManager:getSingleton():Event_vehicleRequestInfo(player)
 					else 
-						player:sendError(_("Dieses Fahrzeug kann nicht verschrottet werden!", player))
+						player:sendError(_("Bu araç hurdaya verilemez!", player))
 					end
 				else 
-					player:sendError(_("Diese Fahrzeug hat keinen richtig ermittelbaren Preis!", player))
+					player:sendError(_("Bu aracın fiyatı belirlenemiyor!", player))
 				end
 			else 
-				player:sendError(_("Diese Fahrzeug gehört nicht dir!", player))
+				player:sendError(_("Bu araç sana ait değil!", player))
 			end
 		else
-			player:sendError(_("Du musst in einem Fahrzeug sitzen!", player))
+			player:sendError(_("Bir araçta oturmalısın!", player))
 		end
 	end
 end

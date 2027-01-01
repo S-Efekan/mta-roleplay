@@ -21,24 +21,24 @@ function Roulette:spin(bets)
 	local bet = self:calcBet()
 
 	if (bet > ROULETTE_MAX_BET) and not (Sewers:getSingleton().m_CasinoMembers[self.m_Player] and SlotGame.HighStake) then
-        self.m_Player:sendError(_("Maximal-Einsatz überschritten! (%s)", self.m_Player, toMoneyString(ROULETTE_MAX_BET)))
+        self.m_Player:sendError(_("En yüksek bahis aşıldı! (%s)", self.m_Player, toMoneyString(ROULETTE_MAX_BET)))
         self.m_Bets = nil
         return
     elseif bet == 0 then
-		self.m_Player:sendError(_("Du hast nichts gesetzt!", self.m_Player))
+		self.m_Player:sendError(_("Bahis koymadın!", self.m_Player))
         self.m_Bets = nil
         return
 	end
 
 	if self.m_Player:getMoney() < bet then
-		self.m_Player:sendError(_("Du hast nicht genug Geld für deinen Einsatz dabei!", self.m_Player))
+		self.m_Player:sendError(_("Üstünde bu bahis için yeterli para yok!", self.m_Player))
 		self.m_Bets = nil
 		return false
     end
     if RouletteManager.Limits[self.m_Player:getId()] then
         RouletteManager.Limits[self.m_Player:getId()].Bets = RouletteManager.Limits[self.m_Player:getId()].Bets + bet
     end
-    self.m_Player:transferMoney(self.m_BankAccountServer, bet, "Roulette-Einsatz", "Gameplay", "Roulett")
+    self.m_Player:transferMoney(self.m_BankAccountServer, bet, "Rulet bahsi", "Gameplay", "Roulett")
 	RouletteManager:getSingleton():setStats(-bet, true)
 	self.m_Random = math.random(0, 36)
 
@@ -68,7 +68,7 @@ function Roulette:spinDone(clientNumber)
     end
 
     if not self.m_Bets then
-		self.m_Player:sendError(_("Du hast nichts gesetzt!", self.m_Player))
+		self.m_Player:sendError(_("Bahis koymadın!", self.m_Player))
         return false
     end
 
@@ -82,11 +82,11 @@ function Roulette:spinDone(clientNumber)
     end
 
 	if win > 0 then
-		self.m_Player:sendShortMessage(_("Du hast %s gewonnen!", self.m_Player, toMoneyString(win)), "Roulette")
-        self.m_BankAccountServer:transferMoney(self.m_Player, win, "Roulette-Gewinn", "Gameplay", "Roulett")
+		self.m_Player:sendShortMessage(_("%s kazandın!", self.m_Player, toMoneyString(win)), "Roulette")
+        self.m_BankAccountServer:transferMoney(self.m_Player, win, "Rulet kazancı", "Gameplay", "Roulett")
 		RouletteManager:getSingleton():setStats(win, false)
 	else
-		self.m_Player:sendShortMessage(_("Du hast nichts gewonnen!", self.m_Player), "Roulette")
+		self.m_Player:sendShortMessage(_("Bir şey kazanamadın!", self.m_Player), "Roulette")
 	end
 
 	--[[

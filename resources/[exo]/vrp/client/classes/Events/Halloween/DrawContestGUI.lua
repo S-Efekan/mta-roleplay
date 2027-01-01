@@ -14,7 +14,7 @@ function DrawContestGUI:constructor(contest)
 	self.m_Height = grid("y", 12)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Halloween Zeichenwettbewerb", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Cadılar Bayramı çizim yarışması", true, true, self)
 
 	self.m_Skribble = GUIGridSkribble:new(1, 1, 20, 10, self.m_Window)
 	self.m_Skribble:setDrawingEnabled(true)
@@ -51,12 +51,12 @@ function DrawContestGUI:constructor(contest)
 	local slider = GUIGridSlider:new(13, 11, 5, 1, self.m_Window):setRange(10, 300)
 	slider.onUpdate = function(size) self.m_Skribble:setDrawSize(size) end
 
-	local save = GUIGridButton:new(18, 11, 3, 1, "Einsenden", self.m_Window)
+	local save = GUIGridButton:new(18, 11, 3, 1, "Gönder", self.m_Window)
 	save.onLeftClick = function()
-		QuestionBox:new("Möchtest du das Bild wirklich einsenden? Warnung: Du kannst nur ein einziges Bild für das Event einsenden!", function()
+		QuestionBox:new("Resmi gerçekten göndermek istiyor musun? Uyarı: Etkinliğe yalnızca bir resim gönderebilirsin!", function()
 			self.m_Skribble:setDrawingEnabled(false)
 
-			self:showInfoText("Das Bild wird gespeichert...")
+			self:showInfoText("Resim kaydediliyor...")
 
 			local options = {
 				["postData"] =  ("secret=%s&playerId=%d&contest=%s&data=%s"):format("", localPlayer:getPrivateSync("Id"), contest, toJSON(self.m_Skribble:getSyncData()))
@@ -67,12 +67,12 @@ function DrawContestGUI:constructor(contest)
 					--outputConsole(inspect({data = responseData, info = responseInfo}))
 					responseData = fromJSON(responseData)
 					if not responseData["error"] then
-						self:showInfoText("Das Bild wurde erfolgreich gespeichert!")
+						self:showInfoText("Resim kaydedildi!")
 					else
 						if responseData["error"] == "Already sent a image" then
-							self:showInfoText("Fehler: Du hast bereits ein Bild zu dieser Aufgabe eingesendet!")
+							self:showInfoText("Hata: Bu göreve zaten bir resim gönderdin!")
 						else
-							self:showInfoText("Fehler: "..responseData["error"])
+							self:showInfoText("Hata: "..responseData["error"])
 						end
 					end
 

@@ -13,13 +13,13 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 	local templateName = getElementData(element, "TemplateName") or ""
 	local hasLocalPlayerKey = table.find(getElementData(element, "VehicleKeys") or {}, localPlayer:getId()) ~= nil
 	if owner then
-		self:addItem(_("Besitzer: %s", owner, element:getName())):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s", owner, element:getName())):setTextColor(Color.Red)
 	end
 
 	if element:getData("Burned") then
-		self:addItem(_"Fahrzeug-Wrack"):setTextColor(Color.Red)
+		self:addItem(_"Araç enkazı"):setTextColor(Color.Red)
 	else
-		self:addItem(_("Marke: %s", element:getName())):setTextColor(Color.LightBlue)
+		self:addItem(_("Marka: %s", element:getName())):setTextColor(Color.LightBlue)
 	end
 	--[[if templateName ~= "" then
 		self:addItem(_("Fabrikat: %s ", templateName)):setTextColor(Color.LightBlue)
@@ -29,7 +29,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 	--self:addItem(_("Klasse: %s", element:getCategoryName())):setTextColor(Color.LightBlue)
 	if not element:isBlown() then
 		if element:getVehicleType() ~= VehicleType.Bike and element:getVehicleType() ~= VehicleType.Trailer then
-			self:addItem(_("%sschließen", element:isLocked() and "Auf" or "Zu"),
+			self:addItem(_("kilidini %s", element:isLocked() and "Aç" or "Kilitle"),
 				function()
 					if self:getElement() then
 						triggerServerEvent("vehicleLock", self:getElement())
@@ -39,7 +39,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		end
 		if getElementData(element, "lastDrivers") then
 			local lastDriver = getElementData(element, "lastDrivers")[#getElementData(element, "lastDrivers")]
-			self:addItem(_("Letzter Fahrer: %s", lastDriver),
+			self:addItem(_("Son sürücü: %s", lastDriver),
 				function()
 						if self:getElement() then
 							delete(self)
@@ -53,11 +53,11 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				if getElementData(element, "isRented") ~= true then
 					if getElementData(element, "forRent") ~= true then
 						if getElementData(element, "forSale") == true then
-							self:addItem(_"Firma: Verkauf beenden",
+							self:addItem(_"Firma: Satışı bitir",
 								function()
 									if self:getElement() then
 										delete(self)
-										QuestionBox:new("Möchtest du den Verkauf des Fahrzeuges beenden?",
+										QuestionBox:new("Aracın satışını bitirmek istiyor musun?",
 										function ()
 											triggerServerEvent("groupStopVehicleForSale", self:getElement())
 										end)
@@ -65,16 +65,16 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 								end
 							):setIcon(FontAwesomeSymbols.Cart_Down)
 						else
-							self:addItem(_"Firma: zum Verkauf anbieten",
+							self:addItem(_"Firma: satışa çıkar",
 								function()
 									if self:getElement() then
 										delete(self)
-										InputBox:new("Fahrzeug zum Verkauf anbieten", "Für welchen Betrag möchtest du das Fahrzeug anbieten?",
+										InputBox:new("Aracı satışa çıkar", "Aracı hangi fiyata satışa çıkarmak istiyorsun?",
 										function (amount)
 											if amount and #amount > 0 and tonumber(amount) > 0 and tonumber(amount) <= 15000000 then
 												triggerServerEvent("groupSetVehicleForSale", self:getElement(), tonumber(amount))
 											else
-												ErrorBox:new(_("Der Betrag muss zwischen 1$ und 10.000.000$ liegen!"))
+												ErrorBox:new(_("Tutar 1$ ile 10.000.000$ arasında olmalı!"))
 											end
 										end, true)
 									end
@@ -85,11 +85,11 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 					if getElementData(element, "forSale") ~= true then
 						if getElementData(element, "forRent") == true then
-							self:addItem(_"Firma: Vermieten beenden",
+							self:addItem(_"Firma: Kiralamayı bitir",
 								function()
 									if self:getElement() then
 										delete(self)
-										QuestionBox:new("Möchtest du die Vermietung des Fahrzeuges beenden?",
+										QuestionBox:new("Aracın kiralanmasını bitirmek istiyor musun?",
 										function ()
 											triggerServerEvent("groupStopVehicleForRent", self:getElement())
 										end)
@@ -97,16 +97,16 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 								end
 							):setIcon(FontAwesomeSymbols.HandHoldingUSD)
 						else
-							self:addItem(_"Firma: zum Mieten anbieten",
+							self:addItem(_"Firma: kiraya ver",
 								function()
 									if self:getElement() then
 										delete(self)
-										InputBox:new("Fahrzeug zum Mieten anbieten", "Für welchen Betrag pro Stunde möchtest du das Fahrzeug anbieten?",
+										InputBox:new("Aracı kiraya ver", "Aracı saatliği kaça kiraya vermek istiyorsun?",
 										function (amount)
 											if amount and #amount > 0 and tonumber(amount) > 0 and tonumber(amount) <= 25000 then
 												triggerServerEvent("groupSetVehicleForRent", self:getElement(), tonumber(amount))
 											else
-												ErrorBox:new(_("Der Betrag muss zwischen 1$ und 25.000$ pro Stunde liegen!"))
+												ErrorBox:new(_("Tutar saat başına 1$ ile 25.000$ arasında olmalı!"))
 											end
 										end, true)
 									end
@@ -117,16 +117,16 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				end
 			end
 			if getElementData(element, "Special") == VehicleSpecial.Soundvan then
-				self:addItem(_"Musik abspielen",
+				self:addItem(_"Müzik çal",
 					function()
 						if self:getElement() then
-							StreamGUI:new("Soundvan Musik ändern", function(url) triggerServerEvent("soundvanChangeURL", self:getElement(), url) end, function() triggerServerEvent("soundvanStopSound", self:getElement()) end)
+							StreamGUI:new("Müzik aracının müziğini değiştir", function(url) triggerServerEvent("soundvanChangeURL", self:getElement(), url) end, function() triggerServerEvent("soundvanStopSound", self:getElement()) end)
 						end
 					end
 				):setIcon(FontAwesomeSymbols.Music)
 			end
 			if getElementData(element, "OwnerType") ~= "faction" and getElementData(element, "OwnerType") ~= "company" and not hasLocalPlayerKey then
-				self:addItem(_"Respawnen / Parken >>>",
+				self:addItem(_"Yenile / park et >>>",
 					function()
 						if self:getElement() then
 							delete(self)
@@ -147,7 +147,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 		if element:getModel() == 544 and localPlayer:getFaction() and localPlayer:getFaction():isRescueFaction() and localPlayer:getPublicSync("Faction:Duty") == true then
 			if localPlayer.vehicle == element and localPlayer.vehicleSeat == 0 then
-				self:addItem(_"Leiter Modus wechseln",
+				self:addItem(_"Merdiven modunu değiştir",
 					function()
 						if self:getElement() then
 							triggerServerEvent("factionRescueToggleLadder", self:getElement())
@@ -159,17 +159,17 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		if (element:getModel() == 544 or element:getModel() == 407 or element:getModel() == 563) and 
 		localPlayer:getFaction() and localPlayer:getFaction():isRescueFaction() and 
 		localPlayer:getPublicSync("Faction:Duty") and localPlayer:getPublicSync("Rescue:Type") == "fire" then
-			self:addItem(_"Feuerlöscher auffüllen",
+			self:addItem(_"Yangın tüpünü doldur",
 				function()
 					if self:getElement() then 
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
 							if localPlayer:getWeapon(9) == 42 then
 								if getPedTotalAmmo(localPlayer, 9)  < 10000 then
 									triggerServerEvent("factionRescueFillFireExtinguisher", self:getElement())
-									SuccessBox:new(_"Feuerlöscher aufgefüllt.")
+									SuccessBox:new(_"Yangın tüpü dolduruldu.")
 								end
 							else
-								ErrorBox:new(_"Du hast kein Feuerlöscher dabei.")
+								ErrorBox:new(_"Yanında yangın tüpü yok.")
 							end
 						end
 					end
@@ -179,7 +179,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		if element:getData("EPT_Taxi") and element:getModel() == 420 or element:getModel() == 438 then -- Taxis
 			if localPlayer:getCompany() and localPlayer:getCompany():getId() == 4 and localPlayer:getPublicSync("Company:Duty") == true then
 				if localPlayer.vehicle == element and localPlayer.vehicleSeat == 0 then
-					self:addItem(_"Taxileuchte bedienen",
+					self:addItem(_"Taksi lambasını aç/kapat",
 						function()
 							if self:getElement() then
 								triggerServerEvent("publicTransportSwitchTaxiLight", self:getElement())
@@ -191,7 +191,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		end
 		if element:getData("VehicleTransporterWithRamp") then
 			if localPlayer:getCompany() and localPlayer:getCompany():getId() == 4 and localPlayer:getPublicSync("Company:Duty") == true then
-				self:addItem(_"Laderampe bedienen",
+				self:addItem(_"Yükleme rampasını kullan",
 				function()
 					if self:getElement() then
 						triggerServerEvent("vehicleToggleLoadingRamp", self:getElement())
@@ -204,7 +204,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 			if localPlayer:getCompany() and localPlayer:getCompany():getId() == 4 and localPlayer:getPublicSync("Company:Duty") == true then
 				if PermissionsManager:getSingleton():hasPlayerPermissionsTo("company", "startBusTour") then
 					if localPlayer.vehicle == element and localPlayer.vehicleSeat == 0 then
-						self:addItem(_"Busfahrer >>>",
+						self:addItem(_"Otobüs şoförü >>>",
 							function()
 								if self:getElement() then
 									delete(self)
@@ -216,7 +216,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				end
 			end -- don't use elseif as it will prevent the bus driver from seeing the UI
 			if element:getData("EPT_bus_duty") then
-				self:addItem(_"Fahrplan anzeigen",
+				self:addItem(_"Sefer tarifesini göster",
 					function()
 						if self:getElement() then
 							delete(self)
@@ -230,49 +230,49 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 			if element:getData("ShopVehicle") then
 				if not element:getData("Vehicle:Stolen") then
 					if localPlayer:getGroupType() == "Gang" then
-						self:addItem(_"Fahrzeug stehlen",
+						self:addItem(_"Aracı çal",
 							function()
-								if localPlayer.vehicle then return ErrorBox:new(_"Steige aus, um das Schloss zu knacken.") end
-								if localPlayer:getPrivateSync("isAttachedToVehicle") then return ErrorBox:new(_"Steige vom Fahrzeug ab, um das Schloss zu knacken.") end
-								if Damage:getSingleton().m_InTreatment then return ErrorBox:new(_"Du kannst während einer Behandlung kein Schloss knacken.") end
+								if localPlayer.vehicle then return ErrorBox:new(_"Kilidi kırmak için araçtan in.") end
+								if localPlayer:getPrivateSync("isAttachedToVehicle") then return ErrorBox:new(_"Kilidi kırmak için araçtan in.") end
+								if Damage:getSingleton().m_InTreatment then return ErrorBox:new(_"Tedavi sırasında kilit kıramazsın.") end
 								if not localPlayer.m_IsPickingLockand then
 									if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 2 then
 										triggerServerEvent("ShopVehicleRob:onTryingSteal", self:getElement())
 									else
-										ErrorBox:new(_"Du bist zuweit von der Tür entfernt.")
+										ErrorBox:new(_"Kapıdan çok uzaktasın.")
 									end
 								else 
-									ErrorBox:new(_"Du knackst bereits ein Schloss")
+									ErrorBox:new(_"Zaten bir kilit kırıyorsun")
 								end
 							end
 						):setIcon(FontAwesomeSymbols.Lock_Open)
 					end
 				else
 					if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") and not localPlayer.vehicle then
-						self:addItem(_"Fahrzeug entsperren",
+						self:addItem(_"Aracın kilidini aç",
 							function()
 								if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 2 then
 									triggerServerEvent("ShopVehicleRob:onPoliceUnlockVehicle", self:getElement())
 								else
-									ErrorBox:new(_"Du bist zuweit von der Tür entfernt.")
+									ErrorBox:new(_"Kapıdan çok uzaktasın.")
 								end
 							end
 						):setIcon(FontAwesomeSymbols.Lock_Open)
 					else
 						if not element:getData("Vehicle:LockIsPicked") then
-							self:addItem(_"Schloss knacken",
+							self:addItem(_"Kilidi kır",
 								function()
-									if localPlayer.vehicle then return ErrorBox:new(_"Steige aus, um das Schloss zu knacken.") end
-									if localPlayer:getPrivateSync("isAttachedToVehicle") then return ErrorBox:new(_"Steige vom Fahrzeug ab, um das Schloss zu knacken.") end
-									if Damage:getSingleton().m_InTreatment then return ErrorBox:new(_"Du kannst während einer Behandlung kein Schloss knacken.") end
+									if localPlayer.vehicle then return ErrorBox:new(_"Kilidi kırmak için araçtan in.") end
+									if localPlayer:getPrivateSync("isAttachedToVehicle") then return ErrorBox:new(_"Kilidi kırmak için araçtan in.") end
+									if Damage:getSingleton().m_InTreatment then return ErrorBox:new(_"Tedavi sırasında kilit kıramazsın.") end
 									if not localPlayer.m_IsPickingLock then
 										if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 2 then
 											triggerServerEvent("ShopVehicleRob:continuePickingLock", self:getElement())
 										else
-											ErrorBox:new(_"Du bist zuweit von der Tür entfernt.")
+											ErrorBox:new(_"Kapıdan çok uzaktasın.")
 										end
 									else 
-										ErrorBox:new(_"Du knackst bereits ein Schloss")
+										ErrorBox:new(_"Zaten bir kilit kırıyorsun")
 									end
 								end
 							):setIcon(FontAwesomeSymbols.Lock_Open)
@@ -283,7 +283,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		end
 		if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") == true then
 			if getElementData(element, "StateVehicle") then
-				self:addItem(_("Items >>>"),
+				self:addItem(_("Eşyalar >>>"),
 					function()
 						if self:getElement() then
 							delete(self)
@@ -293,7 +293,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				):setIcon(FontAwesomeSymbols.List)
 			end
 			
-			self:addItem(_("Fraktion >>>"),
+			self:addItem(_("Birlik >>>"),
 				function()
 					if self:getElement() then
 						delete(self)
@@ -303,7 +303,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 			):setIcon(FontAwesomeSymbols.List)
 		end
 		if getElementData(element, "OwnerName") == localPlayer.name and getElementData(element, "OwnerType") == "player" then
-			self:addItem(_"Schlüssel",
+			self:addItem(_"Anahtar",
 				function()
 					if self:getElement() then
 						VehicleKeyGUI:new(self:getElement())
@@ -313,7 +313,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		end
 
 		if element:getVehicleType() ~= VehicleType.Trailer then
-			self:addItem(_"Fahrzeug leeren",
+			self:addItem(_"Aracı boşalt",
 				function()
 					if self:getElement() then
 						triggerServerEvent("vehicleEmpty", self:getElement())
@@ -326,20 +326,20 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				(element:getData("OwnerType") == "faction" and (localPlayer:getFaction() and element:getData("OwnerName") == localPlayer:getFaction():getName()) and localPlayer:getPublicSync("Faction:Duty")) then 
 				if not localPlayer:getData("RcVehicle") then
 					if localPlayer.vehicle == element and (localPlayer.vehicleSeat == 2 or localPlayer.vehicleSeat == 3) then
-						self:addItem(_"RC Fahrzeug benutzen >>>",
+						self:addItem(_"Uzaktan kumandalı araç kullan >>>",
 							function()
 								if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
 									if localPlayer.vehicle then
 										ClickHandler:getSingleton():addMouseMenu(MouseMenuRcVehicle:new(posX, posY, element), element)
 									else
-										ErrorBox:new(_"Du musst im RC Van sitzen.")
+										ErrorBox:new(_"RC minibüsünde oturmalısın.")
 									end
 								end
 							end
 						):setIcon(FontAwesomeSymbols.Plane)
 					end
 				else
-					self:addItem(_("%s nicht mehr benutzen", localPlayer.vehicle:getName()),
+					self:addItem(_("%s kullanmayı bırak", localPlayer.vehicle:getName()),
 					function()
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
 							if self:getElement() then
@@ -354,7 +354,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 		if getElementData(element,"WeaponTruck") or VEHICLE_BOX_LOAD[element.model] then
 			if #self:getAttachedElement(2912, element) > 0 then
-				self:addItem(_"Kiste abladen",
+				self:addItem(_"Kasayı indir",
 					function()
 						--triggerServerEvent("weaponTruckDeloadBox", self:getElement(), element)
 						triggerServerEvent("vehicleDeloadObject", self:getElement(), element, "weaponBox")
@@ -362,7 +362,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				):setIcon(FontAwesomeSymbols.Double_Down)
 			end
 			if #self:getAttachedElement(2912, localPlayer) > 0 then
-				self:addItem(_"Kiste aufladen",
+				self:addItem(_"Kasayı yükle",
 					function()
 						--triggerServerEvent("weaponTruckLoadBox", self:getElement(), element)
 						triggerServerEvent("vehicleLoadObject", self:getElement(), element, "weaponBox")
@@ -373,14 +373,14 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 		if VEHICLE_BAG_LOAD[element.model] then
 			if #self:getAttachedElement(1550, element) > 0 then
-				self:addItem(_"Geldsack abladen",
+				self:addItem(_"Para çuvalını indir",
 					function()
 						triggerServerEvent("vehicleDeloadObject", self:getElement(), element, "moneyBag")
 					end
 				):setIcon(FontAwesomeSymbols.Double_Down)
 			end
 			if #self:getAttachedElement(1550, localPlayer) > 0 then
-				self:addItem(_"Geldsack aufladen",
+				self:addItem(_"Para çuvalını yükle",
 					function()
 						triggerServerEvent("vehicleLoadObject", self:getElement(), element, "moneyBag")
 					end
@@ -390,14 +390,14 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 		if getElementData(element,"WeedTruck") or VEHICLE_PACKAGE_LOAD[element.model] then
 			if #self:getAttachedElement(1575, element) > 0 then
-				self:addItem(_"Drogenpaket abladen",
+				self:addItem(_"Uyuşturucu paketini indir",
 					function()
 						triggerServerEvent("vehicleDeloadObject", self:getElement(), element, "drugPackage")
 					end
 				):setIcon(FontAwesomeSymbols.Double_Down)
 			end
 			if #self:getAttachedElement(1575, localPlayer) > 0 then
-				self:addItem(_"Drogenpaket aufladen",
+				self:addItem(_"Uyuşturucu paketini yükle",
 					function()
 						triggerServerEvent("vehicleLoadObject", self:getElement(), element, "drugPackage")
 					end
@@ -407,14 +407,14 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 		if getElementData(element,"ChristmasTruck:Truck") then
 			if #self:getAttachedElement(2912, element) > 0 then
-				self:addItem(_"Geschenk vom Truck nehmen",
+				self:addItem(_"Kamyondan hediye al",
 					function()
 						triggerServerEvent("vehicleDeloadObject", self:getElement(), element, "christmasPresent")
 					end
 				):setIcon(FontAwesomeSymbols.Double_Down)
 			end
 			if #self:getAttachedElement(2912, localPlayer) > 0 then
-				self:addItem(_"Geschenk auf den Truck laden",
+				self:addItem(_"Kamyona hediye yükle",
 					function()
 						triggerServerEvent("vehicleLoadObject", self:getElement(), element, "christmasPresent")
 					end
@@ -424,7 +424,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 		if localPlayer:getCompany() and localPlayer:getCompany():getId() == CompanyStaticId.MECHANIC and localPlayer:getPublicSync("Company:Duty") then
 			if element:getHealth() < 950 then
-				self:addItem(_"Mechaniker: Reparieren",
+				self:addItem(_"Tamirci: Tamir et",
 					function()
 						if self:getElement() then
 							triggerServerEvent("mechanicRepair", self:getElement())
@@ -433,7 +433,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 				):setIcon(FontAwesomeSymbols.Wrench)
 			end
 			if getElementData(element, "Handbrake") == true and (element:getModel() ~= 611 or element:getModel() ~= 584) then
-				self:addItem(_"Mechaniker: Handbremse lösen",
+				self:addItem(_"Tamirci: El frenini indir",
 					function()
 						if self:getElement() then
 							triggerServerEvent("vehicleToggleHandbrake", self:getElement())
@@ -445,7 +445,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 			if localPlayer.vehicle and localPlayer.vehicle:getData("OwnerName") == localPlayer:getCompany():getName() then
 				if (element:getVehicleType() == VehicleType.Bike or VEHICLE_BIKES[element:getModel()]) and element:isEmpty() and not localPlayer.vehicle:getData("towingBike") then
-					self:addItem(_("Mechaniker: %s aufladen", element:getVehicleType() == VehicleType.Bike and "Motorrad" or "Fahrrad"),
+					self:addItem(_("Tamirci: %s yükle", element:getVehicleType() == VehicleType.Bike and "Motorrad" or "Fahrrad"),
 						function()
 							if self:getElement() then
 								triggerServerEvent("mechanicAttachBike", localPlayer, self:getElement())
@@ -455,7 +455,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 					):setIcon(FontAwesomeSymbols.Cogs)
 				end
 				if element == localPlayer.vehicle and localPlayer.vehicle:getData("towingBike") then
-					self:addItem(_("Mechaniker: %s abladen", localPlayer.vehicle:getData("towingBike"):getVehicleType() == VehicleType.Bike and "Motorrad" or "Fahrrad"),
+					self:addItem(_("Tamirci: %s indir", localPlayer.vehicle:getData("towingBike"):getVehicleType() == VehicleType.Bike and "Motorrad" or "Fahrrad"),
 						function()
 							if self:getElement() then
 								triggerServerEvent("mechanicDetachBike", localPlayer, self:getElement())
@@ -467,14 +467,14 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 			end
 
 			if not localPlayer.vehicle and element.towingVehicle and not element.towingVehicle.controller ~= localPlayer and (element:getModel() == 611 or element:getModel() == 584) and not localPlayer:getPrivateSync("hasGasStationFuelNozzle") then -- fuel tank
-				self:addItem(_("Mechaniker: Zapfpistole %s", localPlayer:getPrivateSync("hasMechanicFuelNozzle") and "einhängen" or "nehmen"),
+				self:addItem(_("Tamirci: Yakıt tabancasını %s", localPlayer:getPrivateSync("hasMechanicFuelNozzle") and "yerine as" or "eline al"),
 					function()
 						if self:getElement() then
 							triggerServerEvent("mechanicTakeFuelNozzle", localPlayer, element)
 						end
 					end
 				):setIcon(FontAwesomeSymbols.Cogs)
-				self:addItem(_"Mechaniker: Entkoppeln",
+				self:addItem(_"Tamirci: Bağlantıyı çöz",
 					function()
 						if self:getElement() then
 							triggerServerEvent("mechanicDetachFuelTank", localPlayer, element.towingVehicle)
@@ -495,7 +495,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		):setIcon(FontAwesomeSymbols.Star)
 	end
 	if (element.occupants and table.size(element.occupants) > 0) or (element:getData("VSE:Passengers") and table.size(element:getData("VSE:Passengers")) > 0) then
-		self:addItem(_"Insassen >>>",
+		self:addItem(_"Yolcular >>>",
 			function()
 				if self:getElement() then
 					delete(self)
@@ -505,7 +505,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		):setIcon(FontAwesomeSymbols.Group)
 	end
 
-	self:addItem(_"Details >>>",
+	self:addItem(_"Ayrıntılar >>>",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -516,7 +516,7 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 
 
 	if element:getVehicleType() == VehicleType.Helicopter and element == localPlayer.vehicle and localPlayer.vehicleSeat ~= 0 then
-		self:addItem(_"Abseilen",
+		self:addItem(_"İple in",
 			function()
 				if self:getElement() then
 					delete(self)
@@ -527,12 +527,12 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 	end
 
 	if getElementData(element, "OwnerType") == "group" and getElementData(element, "forSale") == true then
-		self:addItem(_"Fahrzeug kaufen",
+		self:addItem(_"Aracı satın al",
 			function()
 				if self:getElement() then
 					delete(self)
 					QuestionBox:new(
-						_("Möchtest du das Fahrzeug für %d$ kaufen?", getElementData(element, "forSalePrice")),
+						_("Aracı %d$ karşılığında almak istiyor musun?", getElementData(element, "forSalePrice")),
 						function() 	triggerServerEvent("groupBuyVehicle", self:getElement()) end
 					)
 				end
@@ -541,17 +541,17 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 	end
 
 	if getElementData(element, "OwnerType") == "group" and getElementData(element, "forRent") == true then
-		self:addItem(_"Fahrzeug mieten",
+		self:addItem(_"Aracı kirala",
 			function()
 				if self:getElement() then
 					delete(self)
 
-					InputBox:new(_("Möchtest du das Fahrzeug für %d$ pro Stunde mieten?", getElementData(element, "forRentRate")), "Für wie viele Stunden möchtest du es mieten? Zusätzlich kommt noch eine Kaution von 2000$ dazu, welche zum Begleichen von Kosten vom Tanken, Schäden und/oder Abschleppen verwendet wird.",
+					InputBox:new(_("Aracı saatliği %d$ karşılığında kiralamak istiyor musun?", getElementData(element, "forRentRate")), "Kaç saatliğine kiralamak istiyorsun? Buna ek olarak 2000$ depozito alınır; yakıt, hasar ve/veya çekici masrafları bundan karşılanır.",
 					function (duration)
 						if duration and #duration > 0 and tonumber(duration) > 0 and tonumber(duration) <= 24 then
 							triggerServerEvent("groupRentVehicle", self:getElement(), tonumber(duration))
 						else
-							ErrorBox:new(_("Es muss länger als 1 Stunde sein und maximal 24 Stunden!"))
+							ErrorBox:new(_("En az 1, en fazla 24 saat olmalı!"))
 						end
 					end, true, 1)
 				end
@@ -565,12 +565,12 @@ function VehicleMouseMenu:constructor(posX, posY, element)
 		local hours = math.floor(rentedUntil / 60)
 		if minutes < 10 then minutes = "0" .. minutes end
 
-		self:addItem(_("Gemietet von: %s", getElementData(element, "rentedByName"))):setTextColor(Color.White)
-		self:addItem(_("Noch %s:%s vermietet", hours, minutes)):setTextColor(Color.White)
+		self:addItem(_("Kiralayan: %s", getElementData(element, "rentedByName"))):setTextColor(Color.White)
+		self:addItem(_("Kalan kira süresi %s:%s", hours, minutes)):setTextColor(Color.White)
 	end
 
 	if VEHICLE_MODEL_SPAWNS[element:getModel()] and getElementData(element, "OwnerName") == localPlayer.name then
-		self:addItem(_"Als Spawnpunkt festlegen",
+		self:addItem(_"Doğma noktası yap",
 			function()
 				if self:getElement() then
 					triggerServerEvent("onPlayerUpdateSpawnLocation", self:getElement(), SPAWN_LOCATIONS.VEHICLE)

@@ -11,14 +11,14 @@ addRemoteEvents{"onClientPreviewVehicleChecked"}
 function PaintjobPreviewGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-screenWidth*0.38/2, screenHeight/2-screenHeight*0.4/2, screenWidth*0.38, screenHeight*0.4)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Speziallack - Vorschau", true, true, self)
-	GUILabel:new(self.m_Width*0.3, self.m_Height*0.31, self.m_Width*0.7, self.m_Height*0.07, _"Bitte füge unten deine URL welche mit .png oder .jpg endet ein:", self.m_Window):setColor(Color.White)
-	GUILabel:new(self.m_Width*0.3, self.m_Height*0.4, self.m_Width*0.7, self.m_Height*0.07, _"Achtung dies ist nur eine Vorschau welche du selbst siehst!", self.m_Window):setColor(Color.White)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Özel boya - önizleme", true, true, self)
+	GUILabel:new(self.m_Width*0.3, self.m_Height*0.31, self.m_Width*0.7, self.m_Height*0.07, _"Lütfen aşağıya .png veya .jpg ile biten bir adres gir:", self.m_Window):setColor(Color.White)
+	GUILabel:new(self.m_Width*0.3, self.m_Height*0.4, self.m_Width*0.7, self.m_Height*0.07, _"Dikkat, bu yalnızca senin gördüğün bir önizlemedir!", self.m_Window):setColor(Color.White)
 
 
-	GUILabel:new(self.m_Width*0.3, self.m_Height*0.49, self.m_Width*0.7, self.m_Height*0.07, _"URL:", self.m_Window)
+	GUILabel:new(self.m_Width*0.3, self.m_Height*0.49, self.m_Width*0.7, self.m_Height*0.07, _"Adres:", self.m_Window)
 	self.m_PreviewURL = GUIEdit:new(self.m_Width*0.02, self.m_Height*0.51, self.m_Width*0.4, self.m_Height*0.07,  self.m_Window)
-	self.m_PreviewButton = GUIButton:new(self.m_Width*0.3, self.m_Height*0.6, self.m_Width*0.4, self.m_Height*0.07, _"Vorschau", self.m_Window):setBarEnabled(true)
+	self.m_PreviewButton = GUIButton:new(self.m_Width*0.3, self.m_Height*0.6, self.m_Width*0.4, self.m_Height*0.07, _"Önizle", self.m_Window):setBarEnabled(true)
 	self.m_PreviewButton.onLeftClick = bind(self.PreviewButton_Click, self)
 	self.m_CallBackEvent = bind(self.Event_OnCallBackDownload, self)
 	addEventHandler("onClientPreviewVehicleChecked", localPlayer, bind(self.Event_onCheckedVehicle, self))

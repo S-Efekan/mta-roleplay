@@ -196,7 +196,7 @@ function Core:afterLogin()
 	end
 
 	for i = 1,#GUNBOX_CRATES do
-		ElementInfo:new(GUNBOX_CRATES[i], "Waffenbox", 2)
+		ElementInfo:new(GUNBOX_CRATES[i], "Silah dolabı", 2)
 	end
 	if DEBUG then
 		Debugging:new()
@@ -221,8 +221,8 @@ function Core:afterLogin()
 	TextureReplacer.loadBacklog()
 
 	addCommandHandler("self", function() KeyBinds:getSingleton():selfMenu() end)
-	addCommandHandler("fraktion", function() if localPlayer:getFaction() then FactionGUI:getSingleton():open() end end)
-	addCommandHandler("unternehmen", function() if localPlayer:getCompany() then CompanyGUI:getSingleton():open() end end)
+	addCommandHandler("teskilat", function() if localPlayer:getFaction() then FactionGUI:getSingleton():open() end end)
+	addCommandHandler("sirket", function() if localPlayer:getCompany() then CompanyGUI:getSingleton():open() end end)
 	addCommandHandler("report", function() Destek.ac() end)
 	addCommandHandler("tickets", function() Destek.ac() end)
 	addCommandHandler("bug", function() Destek.ac() end)

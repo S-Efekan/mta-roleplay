@@ -106,7 +106,7 @@ function HalloweenEasterEggs:createMotherGhost()
             function()
                 self.m_MotherGhost:kill()
                 DialogGUI:new(false, 
-                    "Auf dem Grabstein steht Beverly Johnson..."
+                    "Mezar taşında Beverly Johnson yazıyor..."
                 )
                 triggerServerEvent("Halloween:giveEasterEggReward", localPlayer, 3)
             end

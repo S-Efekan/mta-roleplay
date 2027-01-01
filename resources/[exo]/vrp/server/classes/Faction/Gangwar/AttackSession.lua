@@ -243,7 +243,7 @@ function AttackSession:onPurposlyDisqualify( player, bAfk, bPick)
 			reason = "(AFK)"
 		end
 		if bPick then
-			reason = "(Nicht eingeteilt)"
+			reason = "(Seçilmedi)"
 		end
 		self:disqualifyPlayer( player )
 		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFF"..getPlayerName(player).." çete savaşına katılmıyor! "..reason, 100, 120, 100, true)
@@ -348,7 +348,7 @@ function AttackSession:onSubmitPick( participants )
 				self.m_PickTick = getTickCount()
 				self:synchronizeLists( )
 			else 
-				client:sendError(_("Du hast keine Berechtigung die Spieler einzuteielen!", client))
+				client:sendError(_("Oyuncu seçme yetkin yok!", client))
 			end
 		end
 	end
@@ -393,25 +393,25 @@ end
 function AttackSession:notifyFactions()
 	if self.endReason == 1 then
 		for k, v in ipairs(self.m_Faction1:getOnlinePlayers()) do
-			v:sendInfo(_("Alle Mitglieder sind gefallen!",v))
+			v:sendInfo(_("Tüm üyeler düştü!",v))
 		end
 		for k, v in ipairs(self.m_Faction2:getOnlinePlayers()) do
-			v:sendInfo(_("Alle Gegner sind eliminiert!",v))
+			v:sendInfo(_("Tüm rakipler etkisiz hâle getirildi!",v))
 		end
 	elseif self.endReason == 2 then
 		for k, v in ipairs(self.m_Faction1:getOnlinePlayers()) do
-			v:sendInfo(_("Alle Gegner sind eliminiert!",v))
+			v:sendInfo(_("Tüm rakipler etkisiz hâle getirildi!",v))
 		end
 		for k, v in ipairs(self.m_Faction2:getOnlinePlayers()) do
-			v:sendInfo(_("Alle Mitglieder sind gefallen!",v))
+			v:sendInfo(_("Tüm üyeler düştü!",v))
 		end
-		self.m_Faction1:sendMessage("[Gangwar] #FFFFFFAlle Gegner wurden eliminiert!",200,0,0,true)
+		self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFFTüm rakipler etkisiz hâle getirildi!",200,0,0,true)
 	elseif self.endReason == 3 then
 		for k, v in ipairs(self.m_Faction1:getOnlinePlayers()) do
-			v:sendInfo(_("Die Flagge wurde nicht gehalten!",v))
+			v:sendInfo(_("Bayrak tutulamadı!",v))
 		end
 		for k, v in ipairs(self.m_Faction2:getOnlinePlayers()) do
-			v:sendInfo(_("Die Gegner haben die Flagge nicht gehalten!",v))
+			v:sendInfo(_("Rakipler bayrağı tutamadı!",v))
 		end
 	end
 end
@@ -479,8 +479,8 @@ function AttackSession:attackLose() --// loose for team1
 		v:givePoints(20)
 	end
 	self.m_AreaObj:update()
-	self.m_Faction1:sendMessage("[Gangwar] #FFFFFFDer Angriff ist gescheitert!",200,0,0,true)
-	self.m_Faction2:sendMessage("[Gangwar] #FFFFFFDas Gebiet wurde verteidigt!",0,180,40,true)
+	self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFFSaldırı başarısız oldu!",200,0,0,true)
+	self.m_Faction2:sendMessage("[Çete savaşı] #FFFFFFBölge savunuldu!",0,180,40,true)
 	self:logSession(self.m_Faction2)
 	self.m_AreaObj:attackEnd(  )
 	self:stopClients()
@@ -497,8 +497,8 @@ function AttackSession:attackWin() --// win for team1
 	end
 	self.m_AreaObj:update()
 
-	self.m_Faction2:sendMessage("[Gangwar] #FFFFFFDas Gebiet ist verloren!",2000,0,0,true)
-	self.m_Faction1:sendMessage("[Gangwar] #FFFFFFDer Angriff war erfolgreich!",0,180,40,true)
+	self.m_Faction2:sendMessage("[Çete savaşı] #FFFFFFBölge kaybedildi!",2000,0,0,true)
+	self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFFSaldırı başarılı oldu!",0,180,40,true)
 	self:logSession(self.m_Faction1)
 	self.m_AreaObj:attackEnd(  )
 	self:stopClients()
@@ -575,7 +575,7 @@ function AttackSession:onVehicleEnter( pEnter )
 	if pEnter.m_Faction == self.m_Faction1 then
 	
 	else
-		pEnter:sendError(_("Sie sind kein Angreifer!", pEnter))
+		pEnter:sendError(_("Saldıran değilsin!", pEnter))
 		cancelEvent()
 	end
 end
@@ -599,7 +599,7 @@ function AttackSession:createWeaponBox()
 	addEventHandler("ClientBox:onCloseWeaponBox", root, self.m_BindCloseWeaponFunc )
 	self.m_BindBoxTimer = function() self:destroyWeaponBox() end
 	self.m_WeaponBoxTimer = setTimer(self.m_BindBoxTimer, 60000,1)
-	self.m_Faction1:sendMessage("[Gangwar] #FFFFFFDie Waffenbox ist für eine Minute vorhanden!",0,204,204,true)
+	self.m_Faction1:sendMessage("[Çete savaşı] #FFFFFFSilah dolabı bir dakika boyunca burada!",0,204,204,true)
 end
 
 function AttackSession:generateWeapons( )
@@ -659,7 +659,7 @@ function AttackSession:takeWeaponFromBox( key )
 		local weaponId = self.m_BoxWeapons[key][1]
 
 		if client:getWeaponLevel() < MIN_WEAPON_LEVELS[weaponId] then
-			client:sendError(_("Dein Waffenlevel ist zu niedrig! (Benötigt: %i)", client, MIN_WEAPON_LEVELS[weaponId]))
+			client:sendError(_("Silah seviyen çok düşük! (Gereken: %i)", client, MIN_WEAPON_LEVELS[weaponId]))
 			return
 		end
 		giveWeapon( source, weaponId, self.m_BoxWeapons[key][2], true )

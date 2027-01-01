@@ -34,7 +34,7 @@ function VehicleFuel:constructor(vehicle, confirmCallback, confirmWithSpace, gas
 	local __,__,__,__,__,bbz2 = getElementBoundingBox(vehicle)
 	pos = pos + vehicle.matrix.up*(bbz2 + 0.5)
 	GUIForm3D.constructor(self, pos, vehicle:getRotation(), Vector2(1, 0.34), Vector2(200,70), 30, true)
-	self.m_ShortMessage = ShortMessage:new(_("Halte die Linke Maustaste gedrückt und schaue dabei auf das Fahrzeug, um zu tanken (der Mauszeiger darf nicht aktiv sein). %s", confirmWithSpace and "\nDrücke die Leertaste, um den Kunden zum Bezahlen aufzufordern." or ""), "Fahrzeug befüllen", {230, 100, 0}, -1)
+	self.m_ShortMessage = ShortMessage:new(_("Yakıt doldurmak için araca bakarken sol fare tuşunu basılı tut (imleç kapalı olmalı). %s", confirmWithSpace and "\nMüşteriden ödeme istemek için boşluk tuşuna bas." or ""), "Aracı doldur", {230, 100, 0}, -1)
 
 	bindKey("mouse1", "both", self.m_HandleClick)
 	bindKey("lshift", "both", self.m_HandleShift)
@@ -82,9 +82,9 @@ function VehicleFuel:handleClick(__, state)
 
 	if self.m_MouseDown then
 		if localPlayer:getWorldVehicle() ~= self.m_Vehicle then return end
-		if self.m_Vehicle:getData("syncEngine") then WarningBox:new("Bitte schalte den Motor aus!") return end
+		if self.m_Vehicle:getData("syncEngine") then WarningBox:new("Lütfen motoru kapat!") return end
 		if self.m_Vehicle:getFuelType() ~= "universal" and not localPlayer:getPrivateSync("hasMechanicFuelNozzle") and localPlayer:getPrivateSync("hasGasStationFuelNozzle") ~= self.m_Vehicle:getFuelType() then
-			WarningBox:new(_("In diesen Tank solltest du nur %s füllen.", FUEL_NAME[self.m_Vehicle:getFuelType()])) return end
+			WarningBox:new(_("Bu depoya yalnızca %s koymalısın.", FUEL_NAME[self.m_Vehicle:getFuelType()])) return end
 
 		local time = self.m_Vehicle:getFuelTankSize()*1.5
 		self.m_FuelProgress:startAnimation((100-(self.m_FuelOffset+self.m_Fuel))*time, "Linear", 100 - self.m_FuelOffset)

@@ -78,15 +78,41 @@ function turkce(metin)
 	return bul(metin) or metin
 end
 
+-- Ekrana giden bir tablonun görünen alanlarını çevirir, asıl tabloya dokunmaz
+local GORUNEN = {ad = true, alt = true, metin = true, baslik = true, sag = true, ["not"] = true, etiket = true, aciklama = true, bilgi = true, evet = true, hayir = true, kullan = true, ikinci = true, yer = true, e = true}
+function turkceTablo(t, derin)
+	if type(t) ~= "table" or (derin or 0) > 8 then return t end
+	local y = {}
+	for k, v in pairs(t) do
+		if type(v) == "table" then y[k] = turkceTablo(v, (derin or 0) + 1)
+		elseif type(v) == "string" and GORUNEN[k] then y[k] = bul(v) or v
+		else y[k] = v end
+	end
+	return y
+end
+
+-- Tabloda olmayan kalıplar ("%s: %s", Türkçe yazılanlar) da oyuncuya gider; içine konan eşya, birlik ve yer adları çevrilir.
+-- SQL, adres ve dosya yolu kalıplarına dokunulmaz.
+local kalipTuru = {}
+local function metinKalibi(kalip)
+	local t = kalipTuru[kalip]
+	if t == nil then
+		t = type(kalip) == "string" and kalip:find("%s", 1, true) ~= nil and kalip:find("[ \n]") ~= nil and not kalip:find("[`?=;{}]") and not kalip:find("://", 1, true)
+			and not kalip:find("SELECT ", 1, true) and not kalip:find("UPDATE ", 1, true) and not kalip:find("INSERT ", 1, true) and not kalip:find("DELETE ", 1, true)
+		kalipTuru[kalip] = t
+	end
+	return t
+end
+
 function string.format(kalip, ...)
-	local ceviri = TR[kalip] or (turkceKalip[kalip] and kalip)
+	local ceviri = TR[kalip] or ((turkceKalip[kalip] or metinKalibi(kalip)) and kalip)
 	if not ceviri then
 		return hamFormat(kalip, ...)
 	end
 	local sayi, degerler = select("#", ...), {...}
 	for i = 1, sayi do
 		if type(degerler[i]) == "string" then
-			degerler[i] = TR[degerler[i]] or degerler[i]
+			degerler[i] = bul(degerler[i]) or degerler[i]
 		end
 	end
 	return hamFormat(ceviri, unpack(degerler, 1, sayi))
@@ -94,7 +120,7 @@ end
 
 local hamSohbet = outputChatBox
 function outputChatBox(metin, ...)
-	return hamSohbet(TR[metin] or metin, ...)
+	return hamSohbet(bul(metin) or metin, ...)
 end
 
 if triggerServerEvent then -- istemci

@@ -103,12 +103,12 @@ function CompanyManager:Event_companyQuit()
 	if not company then return end
 
 	if company:getPlayerRank(client) == CompanyRank.Leader then
-		client:sendWarning(_("Als Leader kannst du nicht das Unternehmen verlassen!", client))
+		client:sendWarning(_("Lider olarak şirketten ayrılamazsın!", client))
 		return
 	end
 	company:removePlayer(client)
-	client:sendSuccess(_("Du hast das Unternehmen erfolgreich verlassen!", client))
-    company:addLog(client, "Unternehmen", "hat das Unternehmen verlassen!")
+	client:sendSuccess(_("Şirketten ayrıldın!", client))
+    company:addLog(client, "Unternehmen", "şirketten ayrıldı!")
 
 	self:sendInfosToClient(client)
 	Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(client.m_Id)
@@ -119,12 +119,12 @@ function CompanyManager:Event_companyDeposit(amount)
 	if not company then return end
     if not amount then return end
 
-	if client:transferMoney(company, amount, "Unternehmen-Einlage", "Company", "Deposit") then
-		company:addLog(client, "Kasse", toMoneyString(amount).." kasaya koydu!")
+	if client:transferMoney(company, amount, "Şirkete yatırma", "Company", "Deposit") then
+		company:addLog(client, "Kasa", toMoneyString(amount).." kasaya koydu!")
 		self:sendInfosToClient(client)
 		company:refreshBankAccountGUI(client)
 	else
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 	end
 end
 
@@ -134,17 +134,17 @@ function CompanyManager:Event_companyWithdraw(amount)
     if not amount then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "withdrawMoney") then
-		client:sendError(_("Du bist nicht berechtigt Geld abzuheben!", client))
+		client:sendError(_("Para çekme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
-	if company:transferMoney(client, amount, "Unternehmen-Auslage", "Company", "Withdraw") then
-		company:addLog(client, "Kasse", toMoneyString(amount).." kasadan aldı!")
+	if company:transferMoney(client, amount, "Şirketten çekme", "Company", "Withdraw") then
+		company:addLog(client, "Kasa", toMoneyString(amount).." kasadan aldı!")
 		self:sendInfosToClient(client)
 		company:refreshBankAccountGUI(client)
 	else
-		client:sendError(_("In der Unternehmenskasse befindet sich nicht genügend Geld!", client))
+		client:sendError(_("Şirket kasasında yeterli para yok!", client))
 	end
 end
 
@@ -154,13 +154,13 @@ function CompanyManager:Event_companyAddPlayer(player)
 	if not company then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "invite"	) then
-		client:sendError(_("Du bist nicht berechtigt Mitglieder hinzuzufügen!", client))
+		client:sendError(_("Üye ekleme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if player:getCompany() then
-		client:sendError(_("Dieser Benutzer ist bereits in einem Unternehmen!", client))
+		client:sendError(_("Bu kullanıcı zaten bir şirkette!", client))
 		return
 	end
 
@@ -169,12 +169,12 @@ function CompanyManager:Event_companyAddPlayer(player)
 			company:invitePlayer(player)
             company:addLog(client, "Unternehmen", player:getName().." adlı oyuncuyu şirkete davet etti!")
 		else
-			client:sendError(_("Dieser Benutzer hat bereits eine Einladung!", client))
+			client:sendError(_("Bu kullanıcının zaten bir daveti var!", client))
 		end
 		--company:addPlayer(player)
 		--client:triggerEvent("companyRetrieveInfo", company:getId(),company:getName(), company:getPlayerRank(client), company:getMoney(), company:getPlayers())
 	else
-		client:sendError(_("Dieser Spieler ist bereits im Unternehmen!", client))
+		client:sendError(_("Bu oyuncu zaten şirkette!", client))
 	end
 end
 
@@ -184,24 +184,24 @@ function CompanyManager:Event_companyDeleteMember(playerId, reasonInternaly, rea
 	if not company then return end
 
 	if client:getId() == playerId then
-		client:sendError(_("Du kannst dich nicht selbst aus dem Unternehmen werfen!", client))
+		client:sendError(_("Kendini şirketten atamazsın!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "uninvite") then
-		client:sendError(_("Du kannst den Spieler nicht rauswerfen!", client))
+		client:sendError(_("Bu oyuncuyu atamazsın!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if company:getPlayerRank(client) <= company:getPlayerRank(playerId) then
-		client:sendError(_("Du kannst den Spieler nicht rauswerfen!", client))
+		client:sendError(_("Bu oyuncuyu atamazsın!", client))
 		return
 	end
 
 	if company:getPlayerRank(playerId) == CompanyRank.Leader then
-		client:sendError(_("Du kannst den Unternehmensleiter nicht rauswerfen!", client))
+		client:sendError(_("Şirket liderini atamazsın!", client))
 		return
 	end
 
@@ -218,7 +218,7 @@ end
 function CompanyManager:Event_companyInvitationAccept(companyId)
 	local company = self:getFromId(companyId)
 	if not company then
-		client:sendError(_("Company not found!", client))
+		client:sendError(_("Şirket bulunamadı!", client))
 		return
 	end
 
@@ -226,18 +226,18 @@ function CompanyManager:Event_companyInvitationAccept(companyId)
 		if not client:getCompany() then
 			company:addPlayer(client)
 
-			company:sendMessage(_("#008888Unternehmen: #FFFFFF%s ist soeben dem Unternehmen beigetreten!", client, getPlayerName(client)),200,200,200,true)
-			company:addLog(client, "Unternehmen", "ist dem Unternehmen beigetreten!")
+			company:sendMessage(_("#008888Şirket: #FFFFFF%s az önce şirkete katıldı!", client, getPlayerName(client)),200,200,200,true)
+			company:addLog(client, "Unternehmen", "şirkete katıldı!")
 			HistoryPlayer:getSingleton():addJoinEntry(client.m_Id, company:hasInvitation(client), company.m_Id, "company")
 
 			self:sendInfosToClient(client)
 			Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(client.m_Id)
 		else
-			client:sendError(_("Du bisd bereits in einem Unternehmen!", client))
+			client:sendError(_("Zaten bir şirkettesin!", client))
 		end
 		company:removeInvitation(client)
 	else
-		client:sendError(_("Du hast keine Einladung für dieses Unternehmen", client))
+		client:sendError(_("Bu şirket için davetin yok", client))
 	end
 end
 
@@ -247,11 +247,11 @@ function CompanyManager:Event_companyInvitationDecline(companyId)
 
 	if company:hasInvitation(client) then
 		company:removeInvitation(client)
-		company:sendMessage(_("%s hat die Unternehmenseinladung abgelehnt", client, getPlayerName(client)))
-        company:addLog(client, "Unternehmen", "hat die Einladung abgelehnt!")
+		company:sendMessage(_("%s şirket davetini reddetti", client, getPlayerName(client)))
+        company:addLog(client, "Unternehmen", "daveti reddetti!")
 		self:sendInfosToClient(client)
 	else
-		client:sendError(_("Du hast keine Einladung für dieses Unternehmen", client))
+		client:sendError(_("Bu şirket için davetin yok", client))
 	end
 end
 
@@ -265,24 +265,24 @@ function CompanyManager:Event_companyRankUp(playerId, leaderSwitch)
 	end
 
 	if client:getId() == playerId then
-		client:sendError(_("Du kannst nicht deinen eigenen Rang verändern!", client))
+		client:sendError(_("Kendi rütbeni değiştiremezsin!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "changeRank") then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if company:getPlayerRank(client) ~= CompanyRank.Leader and company:getPlayerRank(client) <= company:getPlayerRank(playerId) + 1 then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		return
 	end
 
 	if company:getPlayerRank(playerId) + 1 >= CompanyRank.Manager then
 		if LeaderCheck:getSingleton():hasPlayerLeaderBan(playerId) then
-			client:sendError(_("Dieser Spieler kann aufgrund einer Leadersperre nicht befördert werden!", client))
+			client:sendError(_("Bu oyuncu lider yasağı yüzünden yükseltilemez!", client))
 			return
 		end
 	end
@@ -298,17 +298,17 @@ function CompanyManager:Event_companyRankUp(playerId, leaderSwitch)
 			company:addLog(client, "Unternehmen", Account.getNameFromId(playerId).." adlı oyuncuyu "..company:getPlayerRank(playerId)..". rütbeye yükseltti!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
-				player:sendShortMessage(_("Du wurdest von %s auf Rang %d befördert!", player, client:getName(), company:getPlayerRank(playerId)), company:getName())
+				player:sendShortMessage(_("%s seni %d. rütbeye yükseltti!", player, client:getName(), company:getPlayerRank(playerId)), company:getName())
 				player:setPublicSync("CompanyRank", company:getPlayerRank(playerId))
 			end
 			self:sendInfosToClient(client)
 			PermissionsManager:getSingleton():onRankChange("up", client, playerId, "company")
 			Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(playerId)
 		else
-			client:sendError(_("Mit deinem Rang kannst du Spieler maximal auf Rang %d befördern!", client, company:getPlayerRank(client)))
+			client:sendError(_("Kendi rütbenle oyuncuları en fazla %d. rütbeye yükseltebilirsin!", client, company:getPlayerRank(client)))
 		end
 	else
-		client:sendError(_("Du kannst Spieler nicht höher als auf Rang 5 befördern!", client))
+		client:sendError(_("Oyuncuları 5. rütbeden yukarı yükseltemezsin!", client))
 	end
 end
 
@@ -318,23 +318,23 @@ function CompanyManager:Event_companyRankDown(playerId)
 	if not company then return end
 
 	if not company:isPlayerMember(client) or not company:isPlayerMember(playerId) then
-		client:sendError(_("Du oder das Ziel sind nicht mehr im Unternehmen!", client))
+		client:sendError(_("Sen veya hedef artık şirkette değilsiniz!", client))
 		return
 	end
 
 	if client:getId() == playerId then
-		client:sendError(_("Du kannst nicht deinen eigenen Rang verändern!", client))
+		client:sendError(_("Kendi rütbeni değiştiremezsin!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "changeRank") then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if company:getPlayerRank(client) ~= CompanyRank.Leader and company:getPlayerRank(client) <= company:getPlayerRank(playerId) then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		return
 	end
 
@@ -345,14 +345,14 @@ function CompanyManager:Event_companyRankDown(playerId)
 			company:addLog(client, "Unternehmen", Account.getNameFromId(playerId).." adlı oyuncuyu "..company:getPlayerRank(playerId)..". rütbeye düşürdü!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
-				player:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, client:getName(), company:getPlayerRank(playerId), company:getName()))
+				player:sendShortMessage(_("%s seni %d. rütbeye düşürdü!", player, client:getName(), company:getPlayerRank(playerId), company:getName()))
 				player:setPublicSync("CompanyRank", company:getPlayerRank(playerId))
 			end
 			self:sendInfosToClient(client)
 			PermissionsManager:getSingleton():onRankChange("down", client, playerId, "company")
 			Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(playerId)
 		else
-			client:sendError(_("Du kannst ranghöhere Mitglieder nicht degradieren!", client))
+			client:sendError(_("Rütbesi senden yüksek üyeleri düşüremezsin!", client))
 		end
 	end
 end
@@ -366,7 +366,7 @@ function CompanyManager:switchLeaders(oldLeader, newLeader)
 			company:addLog(newLeader, "Unternehmen", oldLeader:getName().." adlı oyuncuyu "..company:getPlayerRank(oldLeader)..". rütbeye düşürdü!")
 
 			if isElement(oldLeader) then
-				oldLeader:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, Account.getNameFromId(newLeader), company:getPlayerRank(oldLeader)), company:getName())
+				oldLeader:sendShortMessage(_("%s seni %d. rütbeye düşürdü!", player, Account.getNameFromId(newLeader), company:getPlayerRank(oldLeader)), company:getName())
 				oldLeader:setPublicSync("CompanyRank", company:getPlayerRank(oldLeader))
 			end
 			
@@ -389,10 +389,10 @@ function CompanyManager:Event_companyRespawnVehicles(instant)
 					company:startRespawnAnnouncement(client)
 				end
 			else
-				client:sendError(_("Es wurde bereits eine Respawn Ankündigung erstellt.", client))
+				client:sendError(_("Zaten bir yenileme duyurusu yapıldı.", client))
 			end
 		else
-			client:sendError(_("Dazu bist du nicht berechtigt.", client))
+			client:sendError(_("Bunun için yetkin yok.", client))
 		end
 	end
 end
@@ -401,7 +401,7 @@ function CompanyManager:Event_companySaveRank(rank,loan)
 	local company = client:getCompany()
 	if company then
         if tonumber(loan) > COMPANY_MAX_RANK_LOANS[rank] then
-			client:sendError(_("Der maximale Lohn für diesen Rang beträgt %d$", client, COMPANY_MAX_RANK_LOANS[rank]))
+			client:sendError(_("Bu rütbe için en yüksek maaş %d$", client, COMPANY_MAX_RANK_LOANS[rank]))
 			return
 		end
 
@@ -410,13 +410,13 @@ function CompanyManager:Event_companySaveRank(rank,loan)
 				if company:getPlayerRank(client) > rank or company:getPlayerRank(client) == CompanyRank.Leader then
 					company:setRankLoan(rank,loan)
 					company:save()
-					client:sendInfo(_("Die Einstellungen für Rang %d wurden gespeichert!", client, rank))
+					client:sendInfo(_("%d. rütbenin ayarları kaydedildi!", client, rank))
 					company:addLog(client, "Unternehmen", rank..". rütbenin ayarlarını değiştirdi!")
 				else
-					client:sendError(_("Du kannst das Gehalt von dem Rang nicht verändern!", client))
+					client:sendError(_("Bu rütbenin maaşını değiştiremezsin!", client))
 				end
 			else
-				client:sendError(_("Du bist nicht berechtigt das Gehalt zu ändern", client))
+				client:sendError(_("Maaş değiştirme yetkin yok", client))
 			end
 		end
 
@@ -433,7 +433,7 @@ end
 function CompanyManager:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, player)
 	if not client then client = player end
 	if getPedOccupiedVehicle(client) and not wasted then
-		return client:sendError("Steige erst aus dem Fahrzeug aus!")
+		return client:sendError("Önce araçtan in!")
 	end
 	local company = client:getCompany()
 	if company then
@@ -444,7 +444,7 @@ function CompanyManager:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, 
 				end
 				client:setCompanyDuty(false)
 				company:updateCompanyDutyGUI(client)
-				client:sendInfo(_("Du bist nicht mehr im Unternehmens-Dienst!", client))
+				client:sendInfo(_("Şirket görevinden çıktın!", client))
 				client:setPublicSync("Company:Duty",false)
 				takeAllWeapons(client)
 				client:restoreStorage()
@@ -461,7 +461,7 @@ function CompanyManager:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, 
 				client:setCompanyDuty(true)
 
 				company:updateCompanyDutyGUI(client)
-				client:sendInfo(_("Du bist nun im Dienst deines Unternehmens!", client))
+				client:sendInfo(_("Artık şirketinin görevindesin!", client))
 				client:setPublicSync("Company:Duty",true)
 				client:createStorage()
 				if company.m_Id == CompanyStaticId.SANNEWS then
@@ -472,10 +472,10 @@ function CompanyManager:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, 
 				end
 			end
 		else
-			client:sendError(_("Du bist zu weit entfernt!", client))
+			client:sendError(_("Çok uzaktasın!", client))
 		end
 	else
-		client:sendError(_("Du bist in keinem Unternehmen!", client))
+		client:sendError(_("Bir şirkette değilsin!", client))
         return false
 	end
 end
@@ -486,26 +486,26 @@ function CompanyManager:Event_toggleLoan(playerId)
 	if not company then return end
 
 	if not company:isPlayerMember(client) or not company:isPlayerMember(playerId) then
-		client:sendError(_("Du oder das Ziel sind nicht mehr im Unternehmen!", client))
+		client:sendError(_("Sen veya hedef artık şirkette değilsiniz!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "toggleLoan") then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
 	local current = company:isPlayerLoanEnabled(playerId)
 	
 	if company:getPlayerRank(client) <= company:getPlayerRank(playerId) and company:getPlayerRank(client) ~= CompanyRank.Leader then
-		client:sendError(_("Du kannst das Gehalt vom dem Spieler nicht %saktivieren", client, current and "de" or ""))
+		client:sendError(_("Oyuncunun maaşını %saçamazsın", client, current and "de" or ""))
 		return
 	end
 	
 	company:setPlayerLoanEnabled(playerId, current and 0 or 1)
 	self:sendInfosToClient(client)
 
-	company:addLog(client, "Unternehmen", ("hat das Gehalt von Spieler %s %saktiviert!"):format(Account.getNameFromId(playerId), current and "de" or ""))
+	company:addLog(client, "Unternehmen", ("maaş ayarını değiştirdi: %s, %saçıldı!"):format(Account.getNameFromId(playerId), current and "de" or ""))
 end
 
 function CompanyManager:Event_getCompanies()
@@ -517,7 +517,7 @@ end
 
 function CompanyManager:Event_requestSkins()
 	if not client:getCompany() then
-		client:sendError(_("Du gehörst keinem Unternehmen an!", client))
+		client:sendError(_("Bir şirkete üye değilsin!", client))
 		return false
 	end
 	local c = client:getCompany()
@@ -527,30 +527,30 @@ end
 
 function CompanyManager:Event_setPlayerDutySkin(skinId)
 	if not client:getCompany() then
-		client:sendError(_("Du gehörst keinem Unternehmen an!", client))
+		client:sendError(_("Bir şirkete üye değilsin!", client))
 		return false
 	end
 	if not client:isCompanyDuty() then
-		client:sendError(_("Du bist nicht im Dienst deines Unternehmens aktiv!", client))
+		client:sendError(_("Şirketinin görevinde değilsin!", client))
 		return
 	end
-	client:sendInfo(_("Kleidung gewechselt.", client))
+	client:sendInfo(_("Kıyafet değiştirildi.", client))
 	client:getCompany():changeSkin(client, skinId)
 end
 
 function CompanyManager:Event_UpdateSkinPermissions(skinTable)
 	if not client:getCompany() then
-		client:sendError(_("Du gehörst keinem Unternehmen an!", client))
+		client:sendError(_("Bir şirkete üye değilsin!", client))
 		return false
 	end
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "editRankSkins") then
-		client:sendError(_("Dein Rang ist zu niedrig!", client))
+		client:sendError(_("Rütben çok düşük!", client))
 		return false
 	end
 	for i, v in pairs(skinTable) do
 		client:getCompany():setSetting("Skin", i, v)
 	end
-	client:sendSuccess(_("Einstellungen gespeichert!", client))
+	client:sendSuccess(_("Ayarlar kaydedildi!", client))
 
 	local c = client:getCompany()
 	local r = c:getPlayerRank(client)

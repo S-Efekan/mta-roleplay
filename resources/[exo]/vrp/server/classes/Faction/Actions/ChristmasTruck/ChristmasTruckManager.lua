@@ -69,7 +69,7 @@ function ChristmasTruckManager:onTreeClick(button, state, player)
                         box:destroy()
                     end
                 else
-                    player:sendError(_("Sei artig und bringe die Geschenke zum Weihnachtsbaum deiner Fraktion!", player))
+                    player:sendError(_("Uslu ol ve hediyeleri birliğinin Noel ağacına götür!", player))
                 end
             else
                 if player:getFaction() and player:getFaction():getId() == source.FactionId then
@@ -91,19 +91,19 @@ function ChristmasTruckManager:onStartMarkerHit(hitElement, matchingDimension)
 			if (faction:isEvilFaction() or faction:isStateFaction()) then
                 if hitElement:isFactionDuty() then	
                     if ActionsCheck:getSingleton():isActionAllowed(hitElement) then
-                        QuestionBox:new(hitElement, "Möchtest du einen Weihnachtstruck starten?", 
+                        QuestionBox:new(hitElement, "Bir Noel kamyonu başlatmak ister misin?", 
                         function()
                             self:startChristmasTruck(hitElement)
                         end, function() end, source, 10)
                     end
                 else
-                    hitElement:sendError(_("Du bist nicht im Dienst!", hitElement))
+                    hitElement:sendError(_("Görevde değilsin!", hitElement))
                 end
 			else
-				hitElement:sendError(_("Den Weihnachtstruck können nur Mitglieder einer Fraktion starten!", hitElement))
+				hitElement:sendError(_("Noel kamyonunu yalnızca bir birliğin üyeleri başlatabilir!", hitElement))
 			end
 		else
-			hitElement:sendError(_("Den Weihnachtstruck können nur Fraktions-Mitglieder starten!", hitElement))
+			hitElement:sendError(_("Noel kamyonunu yalnızca birlik üyeleri başlatabilir!", hitElement))
 		end
 	end
 end
@@ -115,48 +115,48 @@ function ChristmasTruckManager:startChristmasTruck(player)
 		if faction:isEvilFaction() then
 			if player:isFactionDuty() then
 				if FactionState:getSingleton():countPlayers() < ChristmasTruckManager.MinPlayers and not DEBUG then
-					player:sendError(_("Es müssen mindestens 3 Staatsfraktionisten online sein!", player))
+					player:sendError(_("En az 3 devlet birliği üyesi çevrimiçi olmalı!", player))
 					return
 				end
 			else
-				player:sendError(_("Du trägst nicht deine Fraktionsfarben!",player))
+				player:sendError(_("Birliğinin renklerini giymiyorsun!",player))
 				return
 			end
 		elseif faction:isStateFaction() then
 			if player:isFactionDuty() then
 				if FactionEvil:getSingleton():countPlayers() < ChristmasTruckManager.MinPlayers and not DEBUG then
-					player:sendError(_("Es müssen mindestens 3 Spieler böser Fraktionen online sein!", player))
+					player:sendError(_("Yasa dışı birliklerden en az 3 oyuncu çevrimiçi olmalı!", player))
 					return
                 end
 			else
-				player:sendError(_("Du bist nicht im Dienst!",player))
+				player:sendError(_("Görevde değilsin!",player))
 				return
 			end
 		else
-			player:sendError(_("Ungültige Fraktion!",player))
+			player:sendError(_("Geçersiz birlik!",player))
             return
 		end
 
         if self:getPresentsCount(faction) >= ChristmasTruckManager.MaxPresents then
-            player:sendError("Sei nicht so gierig!\nDer Weihnachtsbaum deiner Fraktion ist voll!")
+            player:sendError("Bu kadar açgözlü olma!\nBirliğinin Noel ağacı dolu!")
             return
         end
 
 		if faction then
             if ActionsCheck:getSingleton():isActionAllowed(player) then
-                if faction:transferMoney(self.m_BankAccount, ChristmasTruckManager.Price, "Weihnachts-Truck", "Action", "ChristmasTruck") then
+                if faction:transferMoney(self.m_BankAccount, ChristmasTruckManager.Price, "Noel kamyonu", "Action", "ChristmasTruck") then
                     ActionsCheck:getSingleton():setAction("Weihnachtstruck")
                     if self.m_Current then delete(self.m_Current) end
                     self.m_Current = ChristmasTruck:new(player)
-                    PlayerManager:getSingleton():breakingNews("Ein Truck mit Geschenken ist unterwegs")
-                    Discord:getSingleton():outputBreakingNews("Ein Weihnachtstruck wurde gestartet")
-                    FactionState:getSingleton():sendWarning("Ein Weihnachtstruck wurde gestartet", "Neuer Einsatz", true, ChristmasTruck.spawnPos)
-                    FactionEvil:getSingleton():sendWarning("Ein Weihnachtstruck wurde gestartet", "Neue Aktion", true, ChristmasTruck.spawnPos)
+                    PlayerManager:getSingleton():breakingNews("Hediye yüklü bir kamyon yolda")
+                    Discord:getSingleton():outputBreakingNews("Bir Noel kamyonu yola çıktı")
+                    FactionState:getSingleton():sendWarning("Bir Noel kamyonu yola çıktı", "Yeni görev", true, ChristmasTruck.spawnPos)
+                    FactionEvil:getSingleton():sendWarning("Bir Noel kamyonu yola çıktı", "Yeni eylem", true, ChristmasTruck.spawnPos)
                     StatisticsLogger:getSingleton():addActionLog("Weihnachtstruck", "start", player, player:getFaction(), "faction")
                 end
             end
 		else
-			player:sendError(_("Du bist in keiner Fraktion!",player))
+			player:sendError(_("Bir birlikte değilsin!",player))
 		end
 	end
 end
@@ -167,7 +167,7 @@ function ChristmasTruckManager:checkPresents()
             for index, timestamp in pairs(self.m_FactionPresents[faction:getId()]) do
                 if timestamp <= getRealTime().timestamp - ChristmasTruckManager.ExpireTime then
                     self.m_FactionPresents[faction:getId()][index] = nil
-                    faction:sendShortMessage("Die Zeit eines Geschenks ist abgelaufen!\nDas Geschenk wurde entfernt!")
+                    faction:sendShortMessage("Bir hediyenin süresi doldu!\nHediye kaldırıldı!")
                 end
             end
         end

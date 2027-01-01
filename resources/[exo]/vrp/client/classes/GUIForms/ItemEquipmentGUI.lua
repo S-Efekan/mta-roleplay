@@ -18,20 +18,20 @@ function ItemEquipmentGUI:constructor(id, element)
 	self.m_Height = grid("y", 11)
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, element)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Ausrüstungslager", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Ekipman deposu", true, true, self)
 	GUIGridRectangle:new(10, 2, 5, 1, Color.Grey, self.m_Window)
 
 	self.m_GridInventar = GUIGridGridList:new(1, 2, 9, 8, self.m_Window)
-	self.m_GridInventar:addColumn(_"Ausrüstung", 0.7)
-	self.m_GridInventar:addColumn(_"Stück", 0.3)
+	self.m_GridInventar:addColumn(_"Ekipman", 0.7)
+	self.m_GridInventar:addColumn(_"Adet", 0.3)
 	GUIGridRectangle:new(1, 1, 9, 1, Color.Grey, self.m_Window)
-	GUIGridLabel:new(1, 1, 9, 1, "Inventar", self.m_Window):setAlignX("center")
+	GUIGridLabel:new(1, 1, 9, 1, "Envanter", self.m_Window):setAlignX("center")
 
 	self.m_GridDepot = GUIGridGridList:new(11, 2, 10, 8, self.m_Window)
-	self.m_GridDepot:addColumn(_"Ausrüstung", 0.7)
-	self.m_GridDepot:addColumn(_"Stück", 0.3)
+	self.m_GridDepot:addColumn(_"Ekipman", 0.7)
+	self.m_GridDepot:addColumn(_"Adet", 0.3)
 	GUIGridRectangle:new(11, 1, 10, 1, Color.Grey, self.m_Window)
-	GUIGridLabel:new(11, 1, 10, 1, "Lager", self.m_Window):setAlignX("center")
+	GUIGridLabel:new(11, 1, 10, 1, "Depo", self.m_Window):setAlignX("center")
 
     self.m_ButtonAdd = GUIGridButton:new(10, 2, 1, 2, ">", self.m_Window):setBackgroundColor(Color.Green)
     self.m_ButtonAdd.onLeftClick = function() self:addItem(1) end

@@ -23,7 +23,7 @@ function ItemDefuseKit:use(player)
             player:setAnimation("bomber", "bom_plant_loop", -1, true, false, false, false, 250, true)
             setPedAnimationSpeed(player, "bom_plant_loop", .5)
             toggleAllControls(player, false)
-            player:triggerEvent("Countdown", 10, "Entschärft in")
+            player:triggerEvent("Countdown", 10, "İmhaya kalan")
             player:getInventory():removeItem(self:getName(), 1)
 
             addEventHandler("onPedWasted", player, bind(self.onWasted, self))
@@ -46,7 +46,7 @@ function ItemDefuseKit:defuse(player, slam)
 end
 
 function ItemDefuseKit:onWasted()
-    source:triggerEvent("CountdownStop", "Entschärft in")
+    source:triggerEvent("CountdownStop", "İmhaya kalan")
     killTimer(self.m_DefuseTimer) 
     removeEventHandler("onPedWasted", player, bind(self.onWasted, self))
 end

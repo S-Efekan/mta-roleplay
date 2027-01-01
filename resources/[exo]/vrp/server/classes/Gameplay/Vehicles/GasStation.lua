@@ -109,7 +109,7 @@ end
 
 function GasStation:takeFuelNozzle(player, element, fuelType)
 	if not self:hasPlayerAccess(player) then
-		player:sendError(_("Du bist nicht berechtigt diese Tankstelle zu nutzen!", player))
+		player:sendError(_("Bu benzinliği kullanma yetkin yok!", player))
 		return
 	end
 
@@ -122,7 +122,7 @@ function GasStation:takeFuelNozzle(player, element, fuelType)
 		end
 	end
 	if playersInUse >= self.m_Stations[element].maxHoses then
-		player:sendError(_("Diese Zapfsäule ist bereits belegt!", player))
+		player:sendError(_("Bu pompa zaten dolu!", player))
 		return
 	end
 

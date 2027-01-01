@@ -169,38 +169,38 @@ end
 function GroupManager:Event_Create(name, type)
 	if type ~= "Gang" and type ~= "Firma" then return end
 	if type == "Firma" and client:getMoney() < GROUP_CREATE_COSTS then
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 		return
 	end
 
 	if client:getGroup() then
-		client:sendError(_("Du bist bereits in einer Firma/Gang!", client))
+		client:sendError(_("Zaten bir firmada veya çetedesin!", client))
 		return
 	end
 
 	if string.find(name, " ") == 1 then
-		client:sendError(_("Der Name darf nicht mit einem Leerzeichen anfangen.", client))
+		client:sendError(_("İsim boşlukla başlayamaz.", client))
 		return
 	end
 
 	if string.len(name) < GROUP_NAME_MIN then
-		client:sendError(_("Der Name muss mindestens 5 Zeichen lang sein!", client))
+		client:sendError(_("İsim en az 5 karakter olmalı!", client))
 		return
 	end
 
 	if string.len(name) > GROUP_NAME_MAX then
-		client:sendError(_("Dein eingegebener Name ist zu lang! (Max. 24 Zeichen)", client))
+		client:sendError(_("Girdiğin isim çok uzun! (En fazla 24 karakter)", client))
 		return
 	end
 
 	if not name:match(GROUP_NAME_MATCH) then
-		client:sendError(_("Name enthält ungültige Zeichen!", client))
+		client:sendError(_("Ad geçersiz karakter içeriyor!", client))
 		return
 	end
 
 	-- Does the group already exist?
 	if self:getByName(name) then
-		client:sendError(_("Eine Gang oder Firma mit diesem Namen existiert bereits!", client))
+		client:sendError(_("Bu isimde bir çete veya firma zaten var!", client))
 		return
 	end
 
@@ -212,7 +212,7 @@ function GroupManager:Event_Create(name, type)
 
 	-- Check Group Type
 	if not GroupManager.GroupTypes[type] then
-		client:sendError(_("Ungültiger Typ!", client))
+		client:sendError(_("Geçersiz tür!", client))
 		return false
 	end
 	local typeInt = GroupManager.GroupTypes[type]
@@ -223,14 +223,14 @@ function GroupManager:Event_Create(name, type)
 		client:giveAchievement(60)
 
 		group:addPlayer(client, GroupRank.Leader)
-		client:transferMoney(self.m_BankAccountServer, GROUP_CREATE_COSTS, "Firmen/Gang Gründung", "Group", "Creation")
-		client:sendSuccess(_("Herzlichen Glückwunsch! Du bist nun Leiter der %s %s", client, type, name))
-		group:addLog(client, "Gang/Firma", name.." grubunu kurdu ("..type..")!")
+		client:transferMoney(self.m_BankAccountServer, GROUP_CREATE_COSTS, "Firma/çete kuruluşu", "Group", "Creation")
+		client:sendSuccess(_("Tebrikler! Artık liderisin: %s %s", client, type, name))
+		group:addLog(client, "Çete/firma", name.." grubunu kurdu ("..type..")!")
 		self:sendInfosToClient(client)
 
 		self:addActiveGroup(group)
 	else
-		client:sendError(_("Interner Fehler beim Erstellen der %s", client, type))
+		client:sendError(_("Oluşturulurken iç hata oldu: %s", client, type))
 	end
 end
 
@@ -239,18 +239,18 @@ function GroupManager:Event_Quit()
 	if not group then return end
 
 	if group:getPlayerRank(client) == GroupRank.Leader then
-		client:sendWarning(_("Als Leader kannst du nicht die %s verlassen!", client, group:getType()))
+		client:sendWarning(_("Lider olarak ayrılamazsın: %s!", client, group:getType()))
 		return
 	end
-	group:sendMessage(_("%s hat soeben eure %s verlassen!", client, getPlayerName(client), group:getType()))
-	group:addLog(client, "Gang/Firma", "ayrıldı ("..group:getType()..")!")
+	group:sendMessage(_("%s az önce ayrıldı, grubunuz: %s!", client, getPlayerName(client), group:getType()))
+	group:addLog(client, "Çete/firma", "ayrıldı ("..group:getType()..")!")
 	group:removePlayer(client)
 
 	if #group:getOnlinePlayers() == 0 then
 		self:removeActiveGroup(group)
 	end
 
-	client:sendSuccess(_("Du hast die Firma/Gang erfolgreich verlassen!", client))
+	client:sendSuccess(_("Firmadan/çeteden ayrıldın!", client))
 	self:sendInfosToClient(client)
 end
 
@@ -259,7 +259,7 @@ function GroupManager:Event_Delete()
 	if not group then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "deleteGroup") then
-		client:sendError(_("Du bist nicht berechtigt die Firma/Gang zu löschen!", client))
+		client:sendError(_("Firmayı/çeteyi silme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
@@ -290,9 +290,9 @@ function GroupManager:Event_Delete()
 			amount = leaderAmount
 		end
 
-		group:transferMoney({"player", playerId, true}, amount, "Gang/Firmen Auflösung", "Group", "Delete")
+		group:transferMoney({"player", playerId, true}, amount, "Çete/firma kapatma", "Group", "Delete")
 	end
-	group:addLog(client, "Gang/Firma", "grubu sildi ("..group:getType()..")!")
+	group:addLog(client, "Çete/firma", "grubu sildi ("..group:getType()..")!")
 
 	client:sendShortMessage(_("Grubun az önce silindi ("..group:getType()..")", client))
 
@@ -307,12 +307,12 @@ function GroupManager:Event_Deposit(amount)
 	if not amount then return end
 
 	if client:getMoney() < amount then
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 		return
 	end
 
-	client:transferMoney(group, amount, "Firmen/Gang Einzahlung", "Group", "Deposit")
-	group:addLog(client, "Kasse", toMoneyString(amount).." kasaya koydu!")
+	client:transferMoney(group, amount, "Firma/çete para yatırma", "Group", "Deposit")
+	group:addLog(client, "Kasa", toMoneyString(amount).." kasaya koydu!")
 	self:sendInfosToClient(client)
 	self:sendMoneyToClient(client)
 end
@@ -323,18 +323,18 @@ function GroupManager:Event_Withdraw(amount)
 	if not amount then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "withdrawMoney") then
-		client:sendError(_("Du bist nicht berechtigt Geld abzuheben!", client))
+		client:sendError(_("Para çekme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if group:getMoney() < amount then
-		client:sendError(_("In der Firma/Gangkasse befindet sich nicht genügend Geld!", client))
+		client:sendError(_("Firma/çete kasasında yeterli para yok!", client))
 		return
 	end
 
-	group:transferMoney(client, amount, "Firmen/Gang Auszahlung", "Group", "Deposit")
-	group:addLog(client, "Kasse", toMoneyString(amount).." kasadan aldı!")
+	group:transferMoney(client, amount, "Firma/çete para çekme", "Group", "Deposit")
+	group:addLog(client, "Kasa", toMoneyString(amount).." kasadan aldı!")
 
 	self:sendInfosToClient(client)
 	self:sendMoneyToClient(client)
@@ -346,27 +346,27 @@ function GroupManager:Event_AddPlayer(player)
 	if not group then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "invite"	) then
-		client:sendError(_("Du bist nicht berechtigt Firmen/Gang Mitglieder hinzuzufügen!", client))
+		client:sendError(_("Firma/çete üyesi ekleme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if player:getGroup() then
-		client:sendError(_("Dieser Benutzer ist bereits in einer Firma oder Gang!", client))
+		client:sendError(_("Bu kullanıcı zaten bir firmada veya çetede!", client))
 		return
 	end
 
 	if not group:isPlayerMember(player) then
 		if not group:hasInvitation(player) then
 			group:invitePlayer(player)
-			group:addLog(client, "Gang/Firma", player:getName().." adlı oyuncuyu davet etti ("..group:getType()..")!")
+			group:addLog(client, "Çete/firma", player:getName().." adlı oyuncuyu davet etti ("..group:getType()..")!")
 		else
-			client:sendError(_("Dieser Benutzer hat bereits eine Einladung!", client))
+			client:sendError(_("Bu kullanıcının zaten bir daveti var!", client))
 		end
 		--group:addPlayer(player)
 		--client:triggerEvent("groupRetrieveInfo", group:getName(), group:getPlayerRank(client), group:getMoney(), group:getPlayers())
 	else
-		client:sendError(_("Dieser Spieler ist bereits in deiner Firma/Gang!", client))
+		client:sendError(_("Bu oyuncu zaten firmanda/çetende!", client))
 	end
 end
 
@@ -376,23 +376,23 @@ function GroupManager:Event_DeleteMember(playerId)
 	if not group then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "uninvite") then
-		client:sendError(_("Du bist nicht berechtigt Geld abzuheben!", client))
+		client:sendError(_("Para çekme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if group:getPlayerRank(client) <= group:getPlayerRank(playerId) then
-		client:sendError(_("Du kannst den Spieler nicht rauswerfen!", client))
+		client:sendError(_("Bu oyuncuyu atamazsın!", client))
 		return
 	end
 
 	if group:getPlayerRank(playerId) == GroupRank.Leader then
-		client:sendError(_("Du kannst den Firmen/Gang Leader nicht rauswerfen!", client))
+		client:sendError(_("Firma/çete liderini atamazsın!", client))
 		return
 	end
 
 	group:removePlayer(playerId)
-	group:addLog(client, "Gang/Firma", Account.getNameFromId(playerId).." adlı oyuncuyu attı ("..group:getType()..")!")
+	group:addLog(client, "Çete/firma", Account.getNameFromId(playerId).." adlı oyuncuyu attı ("..group:getType()..")!")
 
 	self:sendInfosToClient(client)
 end
@@ -408,14 +408,14 @@ function GroupManager:Event_InvitationAccept(groupId)
 			if problem then return client:sendError(problem) end
 			group:addPlayer(client)
 			group:removeInvitation(client)
-			group:sendMessage(_("%s ist soeben der %s beigetreten!", client, getPlayerName(client), group:getType()),200,200,200)
-			group:addLog(client, "Gang/Firma", "katıldı ("..group:getType()..")!")
+			group:sendMessage(_("%s az önce katıldı: %s!", client, getPlayerName(client), group:getType()),200,200,200)
+			group:addLog(client, "Çete/firma", "katıldı ("..group:getType()..")!")
 			self:sendInfosToClient(client)
 		else
-			client:sendError(_("Du bist bereits in einer Firma/Gang!", client))
+			client:sendError(_("Zaten bir firmada veya çetedesin!", client))
 		end
 	else
-		client:sendError(_("Du hast keine Einladung für diese %s", client, group:getType()))
+		client:sendError(_("Bunun için davetin yok: %s", client, group:getType()))
 	end
 end
 
@@ -425,11 +425,11 @@ function GroupManager:Event_InvitationDecline(groupId)
 
 	if group:hasInvitation(client) then
 		group:removeInvitation(client)
-		group:sendMessage(_("%s hat die Einladung in die %s abgelehnt", client, getPlayerName(client), group:getType()))
-		group:addLog(client, "Gang/Firma", "hat die Einladung abgelehnt!")
+		group:sendMessage(_("%s daveti reddetti: %s", client, getPlayerName(client), group:getType()))
+		group:addLog(client, "Çete/firma", "daveti reddetti!")
 
 	else
-		client:sendError(_("Du hast keine Einladung für diese %s", client, group:getType()))
+		client:sendError(_("Bunun için davetin yok: %s", client, group:getType()))
 	end
 end
 
@@ -443,37 +443,37 @@ function GroupManager:Event_RankUp(playerId)
 	end
 
 	if client:getId() == playerId then
-		client:sendError(_("Du kannst nicht deinen eigenen Rang verändern!", client))
+		client:sendError(_("Kendi rütbeni değiştiremezsin!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "changeRank") then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if group:getPlayerRank(client) ~= GroupRank.Leader and group:getPlayerRank(client) <= group:getPlayerRank(playerId) + 1 then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		return
 	end
 
 	if group:getPlayerRank(playerId) < GroupRank.Leader then
 		if group:getPlayerRank(playerId) < group:getPlayerRank(client:getId()) then
 			group:setPlayerRank(playerId, group:getPlayerRank(playerId) + 1)
-			group:addLog(client, "Gang/Firma", Account.getNameFromId(playerId).." adlı oyuncuyu "..group:getPlayerRank(playerId)..". rütbeye yükseltti!")
+			group:addLog(client, "Çete/firma", Account.getNameFromId(playerId).." adlı oyuncuyu "..group:getPlayerRank(playerId)..". rütbeye yükseltti!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
-				player:sendShortMessage(_("Du wurdest von %s auf Rang %d befördert!", player, client:getName(), group:getPlayerRank(playerId)), group:getName())
+				player:sendShortMessage(_("%s seni %d. rütbeye yükseltti!", player, client:getName(), group:getPlayerRank(playerId)), group:getName())
 				player:setPublicSync("GroupRank", group:getPlayerRank(playerId) or 0)
 			end
 			self:sendInfosToClient(client)
 			PermissionsManager:getSingleton():onRankChange("up", client, playerId, "group")
 		else
-			client:sendError(_("Du kannst den Spieler nicht up-ranken!", client))
+			client:sendError(_("Oyuncunun rütbesini yükseltemezsin!", client))
 		end
 	else
-		client:sendError(_("Du kannst Spieler nicht höher als auf Rang 6 setzen!", client))
+		client:sendError(_("Oyuncuları 6. rütbeden yukarı çıkaramazsın!", client))
 	end
 end
 
@@ -487,34 +487,34 @@ function GroupManager:Event_RankDown(playerId)
 	end
 
 	if client:getId() == playerId then
-		client:sendError(_("Du kannst nicht deinen eigenen Rang verändern!", client))
+		client:sendError(_("Kendi rütbeni değiştiremezsin!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "changeRank") then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if group:getPlayerRank(client) ~= GroupRank.Leader and group:getPlayerRank(client) <= group:getPlayerRank(playerId) then
-		client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+		client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 		return
 	end
 
 	if group:getPlayerRank(playerId)-1 >= GroupRank.Normal then
 		if group:getPlayerRank(client:getId()) == GroupRank.Leader or group:getPlayerRank(playerId) < group:getPlayerRank(client:getId()) then
 			group:setPlayerRank(playerId, group:getPlayerRank(playerId) - 1)
-			group:addLog(client, "Gang/Firma", Account.getNameFromId(playerId).." adlı oyuncuyu "..group:getPlayerRank(playerId)..". rütbeye düşürdü!")
+			group:addLog(client, "Çete/firma", Account.getNameFromId(playerId).." adlı oyuncuyu "..group:getPlayerRank(playerId)..". rütbeye düşürdü!")
 			local player = DatabasePlayer.getFromId(playerId)
 			if player and isElement(player) and player:isActive() then
-				player:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, client:getName(), group:getPlayerRank(playerId)), group:getName())
+				player:sendShortMessage(_("%s seni %d. rütbeye düşürdü!", player, client:getName(), group:getPlayerRank(playerId)), group:getName())
 				player:setPublicSync("GroupRank", group:getPlayerRank(playerId) or 0)
 			end
 			self:sendInfosToClient(client)
 			PermissionsManager:getSingleton():onRankChange("down", client, playerId, "group")
 		else
-			client:sendError(_("Du kannst den Spieler nicht down-ranken!", client))
+			client:sendError(_("Oyuncunun rütbesini düşüremezsin!", client))
 		end
 	end
 end
@@ -529,54 +529,54 @@ function GroupManager:Event_ChangeName(name)
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "renameGroup") then
-		client:sendError(_("Du bist nicht berechtigt den Gruppennamen zu verändern!", client))
+		client:sendError(_("Grup adını değiştirme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if self:getByName(name) then
-		client:sendError(_("Es existiert bereits eine Firma/Gang mit diesem Namen!", client))
+		client:sendError(_("Bu isimde bir firma/çete zaten var!", client))
 		return
 	end
 
 	if client:getMoney() < GROUP_RENAME_COSTS then
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 		return
 	end
 
 	if string.find(name, " ") == 1 then
-		client:sendError(_("Der Name darf nicht mit einem Leerzeichen anfangen.", client))
+		client:sendError(_("İsim boşlukla başlayamaz.", client))
 		return
 	end
 
 	if name:len() < GROUP_NAME_MIN then
-		client:sendError(_("Der Name muss mindestens 5 Zeichen lang sein!", client))
+		client:sendError(_("İsim en az 5 karakter olmalı!", client))
 		return
 	end
 
 	if name:len() > GROUP_NAME_MAX then
-		client:sendError(_("Dein eingegebener Name ist zu lang! (Max. 24 Zeichen)", client))
+		client:sendError(_("Girdiğin isim çok uzun! (En fazla 24 karakter)", client))
 		return
 	end
 
 	if not name:match(GROUP_NAME_MATCH) then
-		client:sendError(_("Name enthält ungültige Zeichen!", client))
+		client:sendError(_("Ad geçersiz karakter içeriyor!", client))
 		return
 	end
 
 	if (getRealTime().timestamp - group.m_LastNameChange) < GROUP_RENAME_TIMEOUT then
-		client:sendError(_("Du kannst deine %s nur alle %d Tage umbennen!", client, group:getType(), GROUP_RENAME_TIMEOUT/24/60/60))
+		client:sendError(_("%s adını yalnızca %d günde bir değiştirebilirsin!", client, group:getType(), GROUP_RENAME_TIMEOUT/24/60/60))
 		return
 	end
 
 	if group:setName(name) then
-		client:transferMoney(self.m_BankAccountServer, GROUP_RENAME_COSTS, "Firmen/Gang Änderung", "Group", "Rename")
-		client:sendSuccess(_("Deine %s heißt nun\n%s!", client, group:getType(), group:getName()))
-		group:addLog(client, "Gang/Firma", "grubun adını değiştirdi, yeni ad: "..group:getName())
+		client:transferMoney(self.m_BankAccountServer, GROUP_RENAME_COSTS, "Firma/çete değişikliği", "Group", "Rename")
+		client:sendSuccess(_("Yeni ad (%s):\n%s!", client, group:getType(), group:getName()))
+		group:addLog(client, "Çete/firma", "grubun adını değiştirdi, yeni ad: "..group:getName())
 
 		self:sendInfosToClient(client)
 	else
-		client:sendError(_("Es ist ein unbekannter Fehler aufgetreten!", client))
+		client:sendError(_("Bilinmeyen bir hata oluştu!", client))
 	end
 end
 
@@ -589,10 +589,10 @@ function GroupManager:Event_SaveRank(rank,name,loan)
 				if group:getPlayerRank(client) > rank or group:getPlayerRank(client) == GroupRank.Leader then
 					group:setRankName(rank, name)
 				else
-					client:sendError(_("Du kannst den Rangnamen von dem Rang nicht verändern!", client))
+					client:sendError(_("Bu rütbenin adını değiştiremezsin!", client))
 				end
 			else
-				client:sendError(_("Du bist nicht berechtigt die Rangnamen zu ändern", client))
+				client:sendError(_("Rütbe adlarını değiştirme yetkin yok", client))
 			end
 		end
 		
@@ -601,17 +601,17 @@ function GroupManager:Event_SaveRank(rank,name,loan)
 				if group:getPlayerRank(client) >= rank then
 					group:setRankLoan(rank,loan)
 				else
-					client:sendError(_("Du kannst das Gehalt von dem Rang nicht verändern!", client))
+					client:sendError(_("Bu rütbenin maaşını değiştiremezsin!", client))
 				end
 			else
-				client:sendError(_("Du bist nicht berechtigt das Gehalt zu ändern", client))
+				client:sendError(_("Maaş değiştirme yetkin yok", client))
 				return
 			end
 		end
 
 		group:saveRankSettings()
 		client:sendInfo(_(rank..". rütbenin ayarları kaydedildi!", client))
-		group:addLog(client, "Gang/Firma", rank..". rütbenin ayarlarını değiştirdi!")
+		group:addLog(client, "Çete/firma", rank..". rütbenin ayarlarını değiştirdi!")
 		group:updateRankNameSync()
 		self:sendInfosToClient(client)
 	end
@@ -626,24 +626,24 @@ function GroupManager:Event_ConvertVehicle(veh)
 					if not veh:getData("RcVehicleUser") or #veh:getData("RcVehicleUser") == 0 then
 						local status, newVeh = GroupVehicle.convertVehicle(veh, group)
 						if status then
-							client:sendInfo(_("Das Fahrzeug ist nun im Besitz der Firma/Gang!", client))
+							client:sendInfo(_("Araç artık firmanın/çetenin!", client))
 							group:addLog(client, "Fahrzeuge", newVeh.getNameFromModel(newVeh:getModel()).." aracını ekledi!")
 							group.m_VehiclesSpawned = true
 							self:sendInfosToClient(client)
 						else
-							client:sendError(_("Es ist ein Fehler aufgetreten (ist das Fahrzeug in Benutzung?)!", client))
+							client:sendError(_("Bir hata oluştu (araç kullanımda mı?)!", client))
 						end
 					else
-						client:sendError(_("Das Fahrzeug ist in Benutzung!", client))
+						client:sendError(_("Araç kullanımda!", client))
 					end
 				else
-					client:sendError(_("Dazu bist du nicht berechtigt!", client))
+					client:sendError(_("Bunun için yetkin yok!", client))
 				end
 			else
-				client:sendError(_("Das ist nicht dein Fahrzeug!", client))
+				client:sendError(_("Bu senin aracın değil!", client))
 			end
 		else
-			client:sendError(_("Error no Vehicle!", client))
+			client:sendError(_("Hata: araç yok!", client))
 		end
 	end
 end
@@ -653,7 +653,7 @@ function GroupManager:Event_RespawnAllVehicles(veh)
 	local group = client:getGroup()
 	if group then
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "vehicleRespawnAll") then
-			client:sendError(_("Dazu bist du nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 			return
 		end
 		group:respawnVehicles(client)
@@ -664,29 +664,29 @@ function GroupManager:Event_RemoveVehicle(veh)
 	local group = client:getGroup()
 	if group and veh then
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "removeVehicle") then
-			client:sendError(_("Dazu bist du nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 			return
 		end
 
 		if veh:isGroupPremiumVehicle() then
 			if veh.m_Premium and veh.m_PremiumId ~= client:getId() then
-				client:sendError(_("Du kannst dieses Premium Fahrzeug nicht entfernen!", client))
+				client:sendError(_("Bu Premium aracı çıkaramazsın!", client))
 				return
 			end
 		end
 		
 		if veh:getData("RcVehicleUser") and #veh:getData("RcVehicleUser") ~= 0 then
-			client:sendError(_("Das Fahrzeug ist in Benutzung!", client))
+			client:sendError(_("Araç kullanımda!", client))
 			return
 		end
 
 		local status, newVeh = PermanentVehicle.convertVehicle(veh, client, group)
 		if status then
-			client:sendInfo(_("Das Fahrzeug ist nun in deinem Besitz!", client))
+			client:sendInfo(_("Araç artık senin!", client))
 			group:addLog(client, "Fahrzeuge", newVeh.getNameFromModel(newVeh:getModel()).." aracını çıkardı!")
 			self:sendInfosToClient(client)
 		else
-			client:sendError(_("Das Fahrzeug ist in Benutzung oder dein Maximaler Fahrzeug-Slot ist erreicht!", client))
+			client:sendError(_("Araç kullanımda ya da araç yerlerin dolu!", client))
 		end
 	end
 end
@@ -706,27 +706,27 @@ end
 function GroupManager:Event_SetVehicleForSale(amount)
 	local group = client:getGroup()
 	if source:getOccupant(0) then
-		client:sendError(_("Es sitzt jemand im Fahrzeug!", client))
+		client:sendError(_("Araçta biri oturuyor!", client))
 		return
 	end
 	if source.m_ForRent or source.m_ForSale or source.m_IsRented then
-		client:sendInfo(_("Es ist ein Fehler aufgetreten!", client))
+		client:sendInfo(_("Bir hata oluştu!", client))
 		return
 	end
 	if group and group == source:getGroup() and tonumber(amount) > 0 and tonumber(amount) <= 15000000 then
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "setVehicleForSale") then
-			client:sendError(_("Dazu bist du nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 			return
 		end
 		if source:isGroupPremiumVehicle() then
-			client:sendError(_("Premium-Fahrzeuge können nicht zum Verkauf angeboten werden!", client))
+			client:sendError(_("Premium araçlar satışa çıkarılamaz!", client))
 			return
 		end
 		if getVehicleEngineState(source) then
 			source:setEngineState(false)
 		end
-		group:addLog(client, "Fahrzeugverkauf", source.getNameFromModel(source:getModel()).." aracını "..amount.."$ fiyatla satışa çıkardı!")
-		client:sendInfo(_("Du hast das Fahrzeug für %d$ angeboten!", client, amount))
+		group:addLog(client, "Araç satışı", source.getNameFromModel(source:getModel()).." aracını "..amount.."$ fiyatla satışa çıkardı!")
+		client:sendInfo(_("Aracı %d$ fiyatla satışa çıkardın!", client, amount))
 		source:setForSale(true, tonumber(amount))
 	end
 end
@@ -737,7 +737,7 @@ function GroupManager:Event_StopVehicleForSale()
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "stopVehicleForSale") then
 			source:setForSale(false, 0)
 		else
-			client:sendError(_("Dazu bist du nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 		end
 	end
 end
@@ -753,27 +753,27 @@ end
 function GroupManager:Event_SetVehicleForRent(amount)
 	local group = client:getGroup()
 	if source:getOccupant(0) then
-		client:sendError(_("Es sitzt jemand im Fahrzeug!", client))
+		client:sendError(_("Araçta biri oturuyor!", client))
 		return
 	end
 	if source.m_ForRent or source.m_ForSale or source.m_IsRented then
-		client:sendInfo(_("Es ist ein Fehler aufgetreten!", client))
+		client:sendInfo(_("Bir hata oluştu!", client))
 		return
 	end
 	if group and group == source:getGroup() and tonumber(amount) > 0 and tonumber(amount) <= 25000 then
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "setVehicleForRent") then
-			client:sendError(_("Dazu bist du nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 			return
 		end
 		if source:isGroupPremiumVehicle() then
-			client:sendError(_("Premium-Fahrzeuge können nicht vermietet werden!", client))
+			client:sendError(_("Premium araçlar kiraya verilemez!", client))
 			return
 		end
 		if getVehicleEngineState(source) then
 			source:setEngineState(false)
 		end
-		group:addLog(client, "Fahrzeugverleih", source.getNameFromModel(source:getModel()).." aracını saatlik "..amount.."$ ücretle kiraya çıkardı!")
-		client:sendInfo(_("Du hast das Fahrzeug für %d$ pro Stunde angeboten!", client, amount))
+		group:addLog(client, "Araç kiralama", source.getNameFromModel(source:getModel()).." aracını saatlik "..amount.."$ ücretle kiraya çıkardı!")
+		client:sendInfo(_("Aracı saatlik %d$ ücretle kiraya çıkardın!", client, amount))
 		source:setForRent(true, tonumber(amount))
 	end
 end
@@ -784,7 +784,7 @@ function GroupManager:Event_StopVehicleForRent()
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "stopVehicleForRent") then
 			source:setForRent(false)
 		else
-			client:sendError(_("Dazu bist du nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 		end
 	end
 end
@@ -797,7 +797,7 @@ end
 function GroupManager:Event_ChangeType()
 	local group = client:getGroup()
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "changeGroupType") then
-		client:sendError(_("Du bist nicht berechtigt den Gruppentyp zu ändern!", client))
+		client:sendError(_("Grup türünü değiştirme yetkin yok!", client))
 		return
 	end
 	if group:getType() == "Firma" then
@@ -806,13 +806,13 @@ function GroupManager:Event_ChangeType()
 		if true then return end
 
 		if #group:getShops() > 0 then
-			client:sendError(_("Deine Firma besitzt noch Geschäfte! Bitte verkaufe diese erst!", client))
+			client:sendError(_("Firmanın hâlâ dükkânları var! Önce onları sat!", client))
 			return
 		end
 
 		for key, vehicle in pairs(group:getVehicles() or {}) do
 			if vehicle.m_ForSale == true then
-				client:sendError(_("Du bietest noch Fahrzeuge zum Verkauf an! Beende diese erst!", client))
+				client:sendError(_("Hâlâ satışta araçların var! Önce satışı durdur!", client))
 				return
 			end
 		end
@@ -825,16 +825,16 @@ function GroupManager:Event_ChangeType()
 	]]
 
 	if group:getMoney() < 20000 then
-		client:sendError(_("In der Kasse befindet sich nicht genug Geld! (20.000$)", client))
+		client:sendError(_("Kasada yeterli para yok! (20.000$)", client))
 		return
 	end
 
 	local oldType = group:getType()
 	local newType = oldType == "Firma" and "Gang" or "Firma"
-	group:transferMoney(self.m_BankAccountServer, 20000, "Typ Änderung", "Group", "TypeChange")
+	group:transferMoney(self.m_BankAccountServer, 20000, "Tür değişikliği", "Group", "TypeChange")
 	group:setType(newType)
-	group:addLog(client, "Gang/Firma", "grup türünü değiştirdi: "..oldType..", yeni: "..newType)
-	group:sendShortMessage(_("%s hat deine %s in eine %s umgewandelt!", client, client:getName(), oldType, newType))
+	group:addLog(client, "Çete/firma", "grup türünü değiştirdi: "..oldType..", yeni: "..newType)
+	group:sendShortMessage(_("%s türü değiştirdi: %s artık %s!", client, client:getName(), oldType, newType))
 	self:sendInfosToClient(client)
 
 	local typeInt = GroupManager.GroupTypes[newType]
@@ -851,21 +851,21 @@ function GroupManager:Event_ToggleLoan(playerId)
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "toggleLoan") then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
 	local current = group:isPlayerLoanEnabled(playerId)
 
 	if group:getPlayerRank(client) <= group:getPlayerRank(playerId) and group:getPlayerRank(client) ~= GroupRank.Leader then
-		client:sendError(_("Du kannst das Gehalt vom dem Spieler nicht %saktivieren", client, current and "de" or ""))
+		client:sendError(_("Oyuncunun maaşını %saçamazsın", client, current and "de" or ""))
 		return
 	end
 
 	group:setPlayerLoanEnabled(playerId, current and 0 or 1)
 	self:sendInfosToClient(client)
 
-	group:addLog(client, "Gang/Firma", ("hat das Gehalt von Spieler %s %saktiviert!"):format(Account.getNameFromId(playerId), current and "de" or ""))
+	group:addLog(client, "Çete/firma", ("maaş ayarını değiştirdi: %s, %saçıldı!"):format(Account.getNameFromId(playerId), current and "de" or ""))
 end
 
 function GroupManager:checkPayDay()
@@ -889,7 +889,7 @@ function GroupManager:rentedVehiclePulse()
 					local minutes = math.ceil((vehicle.m_RentedUntil - getRealTime().timestamp) / 60)
 					if minutes == 10 or minutes == 5 or minutes == 2 then
 						if player and isElement(player) then
-							outputChatBox(_("Dein gemietetes Fahrzeug despawnt in %s Minuten.", player, minutes), player, 244, 182, 66)
+							outputChatBox(_("Kiraladığın araç %s dakika sonra kaybolacak.", player, minutes), player, 244, 182, 66)
 						end
 					end
 				end
@@ -918,21 +918,21 @@ function GroupManager:Event_ShowRentedVehicles()
 					local blip = Blip:new("Marker.png", x, y, client, 9999, {200, 0, 0})
 					blip:setZ(z)
 
-					client:sendShortMessage(_("Das Fahrzeug (%s von %s) befindet sich in %s!", client, name, groupName, getZoneName(x, y, z, false)))
+					client:sendShortMessage(_("Araç (%s, sahibi %s) şurada: %s!", client, name, groupName, getZoneName(x, y, z, false)))
 					setTimer(function () delete(blip) end, 60000, 1)
 				else
-					client:sendShortMessage(_("Das Fahrzeug (%s von %s) ist zerstört!", client, name, groupName))
+					client:sendShortMessage(_("Araç (%s, sahibi %s) hasar görüp yok oldu!", client, name, groupName))
 				end
 			elseif vehicle:getPositionType() == VehiclePositionType.Garage then
-				client:sendShortMessage(_("Das Fahrzeug (%s von %s) befindet sich in deiner Garage!", client, name, groupName))
+				client:sendShortMessage(_("Araç (%s, sahibi %s) garajında!", client, name, groupName))
 			elseif vehicle:getPositionType() == VehiclePositionType.Mechanic then
-				client:sendShortMessage(_("Das Fahrzeug (%s von %s) befindet sich im Autohof (Mechanic Base)!", client, name, groupName))
+				client:sendShortMessage(_("Araç (%s, sahibi %s) çekici otoparkında (tamirci üssü)!", client, name, groupName))
 			elseif vehicle:getPositionType() == VehiclePositionType.Hangar then
-				client:sendShortMessage(_("Das Fahrzeug (%s von %s) befindet sich im Hangar!", client, name, groupName))
+				client:sendShortMessage(_("Araç (%s, sahibi %s) hangarda!", client, name, groupName))
 			elseif vehicle:getPositionType() == VehiclePositionType.Harbor then
-				client:sendShortMessage(_("Das Boot (%s von %s) befindet sich im Industrie-Hafen (Logistik-Job)!", client, name, groupName))
+				client:sendShortMessage(_("Tekne (%s, sahibi %s) sanayi limanında (nakliyeci işi)!", client, name, groupName))
 			else
-				client:sendShortMessage(_("Es ist ein interner Fehler aufgetreten!", client))
+				client:sendShortMessage(_("Bir iç hata oluştu!", client))
 			end
 		end
 	end

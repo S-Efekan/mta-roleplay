@@ -37,7 +37,7 @@ function StreetRaceEvent:onStart()
 
 			self.m_DestinationBlip = Blip:new("Marker.png", pos.x, pos.y,root,9999)
 			self.m_DestinationBlip:setColor(BLIP_COLOR_CONSTANTS.Red)
-			self.m_DestinationBlip:setDisplayText("Ziel")
+			self.m_DestinationBlip:setDisplayText("Hedef")
 			self.m_ColShape = createColSphere(pos, 20)
 			addEventHandler("onColShapeHit", self.m_ColShape, bind(self.colShapeHit, self))
 
@@ -48,7 +48,7 @@ function StreetRaceEvent:onStart()
 			end
 
 			-- Tell player that we started the event
-			self:sendMessage("Das Event wurde gestartet!", 255, 255, 0)
+			self:sendMessage("Etkinlik başladı!", 255, 255, 0)
 
 			-- Set time out after 10min
 			self.m_TimeoutTimer = setTimer(function() delete(self) end, 10*60*1000, 1)
@@ -60,7 +60,7 @@ end
 
 function StreetRaceEvent:onPlayerExit()
 	if source:getData("inEvent") then
-		source:sendError("Du wurdest disqualifiziert!")
+		source:sendError("Diskalifiye oldun!")
 		self:quit(source)
 		removeEventHandler("onPlayerVehicleExit", source, self.m_onExitFunc)
 	end
@@ -94,19 +94,19 @@ function StreetRaceEvent:colShapeHit(hitElement, matchingDimension)
 		self.m_Ranks[#self.m_Ranks+1] = hitElement
 
 		-- Tell all players that someone reached the destination
-		self:sendMessage("%s hat das Ziel als %d. erreicht", 255, 255, 0, getPlayerName(hitElement), #self.m_Ranks)
+		self:sendMessage("%s hedefe %d. sırada ulaştı", 255, 255, 0, getPlayerName(hitElement), #self.m_Ranks)
 
 		-- Give him some money
 		local moneyAmount = 100 * #self.m_Players / #self.m_Ranks
 		self.m_BankAccountServer:transferMoney(hitElement, math.ceil(moneyAmount), "Event", "Event", "Streetrace")
-		hitElement:sendSuccess(_("Du hast beim Straßenrennen %d$ gewonnen!", hitElement, moneyAmount))
+		hitElement:sendSuccess(_("Sokak yarışında %d$ kazandın!", hitElement, moneyAmount))
 
 		-- Quit the hitting player
 		self:quit(hitElement)
 
 		-- Start countdown when the first player has reached the destination
 		if #self.m_Ranks == 1 then
-			self:sendMessage("Der erste Spieler hat das Ziel erreicht. Du hast du noch 1 Minute Zeit, um das Ziel zu erreichen!", 255, 255, 0)
+			self:sendMessage("İlk oyuncu hedefe ulaştı. Hedefe ulaşmak için 1 dakikan kaldı!", 255, 255, 0)
 
 			-- Give him an Achievement
 			hitElement:giveAchievement(16)
@@ -130,11 +130,11 @@ function StreetRaceEvent.getRandomPosition()
 end
 
 function StreetRaceEvent:getName()
-	return "Straßenrennen"
+	return "Sokak yarışı"
 end
 
 function StreetRaceEvent:getDescription(player)
-	return _([[Straßenrennen gegen andere Spieler
+	return _([[Diğer oyunculara karşı sokak yarışı
 	]], player)
 end
 

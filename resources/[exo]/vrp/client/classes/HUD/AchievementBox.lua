@@ -19,7 +19,7 @@ function AchievementBox:constructor (text, xp)
 	AchievementBox.active = true
 
 	self.m_XP = xp or "0"
-	self.m_Text = text or "An error occured"
+	self.m_Text = text or "Bir hata oldu"
 
 	self.ms_startPosition = Vector3((screenWidth)/2, (screenHeight - 75) - 20, 0)
 	self.ms_endPosition = Vector3((screenWidth - 400)/2, (screenHeight - 75) - 20, 0)

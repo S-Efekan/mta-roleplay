@@ -80,7 +80,7 @@ function GasStationManager:confirmTransaction(vehicle, fuel, station, opticalFue
 		if instanceof(vehicle, PermanentVehicle, true) or instanceof(vehicle, GroupVehicle, true) or instanceof(vehicle, FactionVehicle, true) or instanceof(vehicle, CompanyVehicle, true) then
 			local fuel = vehicle:getFuel() + fuel > 100 and 100 - vehicle:getFuel() or fuel
 			if fuel == 0 then
-				client:sendError(_("Dein Fahrzeug ist bereits vollgetankt!", client))
+				client:sendError(_("Aracının deposu zaten dolu!", client))
 				return
 			end
 			local price = math.round(price)
@@ -90,36 +90,36 @@ function GasStationManager:confirmTransaction(vehicle, fuel, station, opticalFue
 				local company = client:getCompany()
 				if faction and (faction:isEvilFaction() or client:isFactionDuty()) and instanceof(vehicle, FactionVehicle, true) then
 					if faction:getMoney() >= price then
-						client:sendInfo(_("Das Fahrzeug wurde getankt!", client))
-						faction:transferMoney(self.m_BankAccountServer, price, "Tanken", "Vehicle", "Refill")
-						faction:addLog(client, "Tanken", ("hat das Fahrzeug %s (%s) für %s$ betankt!"):format(vehicle:getName(), vehicle:getPlateText(), price))
+						client:sendInfo(_("Araca yakıt dolduruldu!", client))
+						faction:transferMoney(self.m_BankAccountServer, price, "Yakıt alma", "Vehicle", "Refill")
+						faction:addLog(client, "Yakıt alma", ("%s (%s) aracına yakıt doldurdu, tutar: %s$!"):format(vehicle:getName(), vehicle:getPlateText(), price))
 						vehicle:setFuel(vehicle:getFuel() + fuel)
 
 						client:triggerEvent("gasStationReset")
 					else
-						client:sendError(_("In der Fraktionskasse ist nicht genug Geld!", client))
+						client:sendError(_("Birlik kasasında yeterli para yok!", client))
 						return
 					end
 				elseif company and client:isCompanyDuty() and instanceof(vehicle, CompanyVehicle, true) then
 					if company:getMoney() >= price then
-						company:transferMoney(self.m_BankAccountServer, price, "Tanken", "Vehicle", "Refill")
-						client:sendInfo(_("Das Fahrzeug wurde getankt!", client))
-						company:addLog(client, "Tanken", ("hat das Fahrzeug %s (%s) für %s$ betankt!"):format(vehicle:getName(), vehicle:getPlateText(), price))
+						company:transferMoney(self.m_BankAccountServer, price, "Yakıt alma", "Vehicle", "Refill")
+						client:sendInfo(_("Araca yakıt dolduruldu!", client))
+						company:addLog(client, "Yakıt alma", ("%s (%s) aracına yakıt doldurdu, tutar: %s$!"):format(vehicle:getName(), vehicle:getPlateText(), price))
 						vehicle:setFuel(vehicle:getFuel() + fuel)
 
 						client:triggerEvent("gasStationReset")
 					else
-						client:sendError(_("In der Unternehmenskasse ist nicht genug Geld!", client))
+						client:sendError(_("Şirket kasasında yeterli para yok!", client))
 						return
 					end
 				elseif client:getMoney() >= price then
 					playedPayed = true
-					client:transferMoney(self.m_BankAccountServer, price, "Tanken", "Vehicle", "Refill")
+					client:transferMoney(self.m_BankAccountServer, price, "Yakıt alma", "Vehicle", "Refill")
 					vehicle:setFuel(vehicle:getFuel() + fuel)
 
 					client:triggerEvent("gasStationReset")
 				else
-					client:sendError(_("Du hast nicht genügend Geld dabei!", client))
+					client:sendError(_("Üstünde yeterli para yok!", client))
 					return
 				end
 
@@ -128,32 +128,32 @@ function GasStationManager:confirmTransaction(vehicle, fuel, station, opticalFue
 					if not playedPayed then
 						shopMoney = price * GAS_STATION_SHOP_FCT_CMP_PAYMENT / 100
 					end
-					client:sendInfo(_("%s bedankt sich für deinen Einkauf!", client, station:getName()))
-					self.m_BankAccountServer:transferMoney(station:getShop().m_BankAccount, shopMoney, "Betankung", "Vehicle", "Refill")
+					client:sendInfo(_("%s alışverişin için teşekkür eder!", client, station:getName()))
+					self.m_BankAccountServer:transferMoney(station:getShop().m_BankAccount, shopMoney, "Yakıt alma", "Vehicle", "Refill")
 				end
 			elseif station:isFactionFuelStation() then
-				if not instanceof(vehicle, FactionVehicle, true) then client:sendWarning("Dieses Fahrzeug darf hier nicht getankt werden!") return end
+				if not instanceof(vehicle, FactionVehicle, true) then client:sendWarning("Bu araca burada yakıt doldurulamaz!") return end
 
 				if station:hasPlayerAccess(client) then
 					local faction = client:getFaction()
 					if faction:getMoney() >= price then
-						client:sendInfo(_("Das Fahrzeug wurde getankt!", client))
-						faction:transferMoney(self.m_BankAccountServer, price, "Tanken", "Vehicle", "Refill")
-						faction:addLog(client, "Tanken", ("hat das Fahrzeug %s (%s) für %s$ betankt!"):format(vehicle:getName(), vehicle:getPlateText(), price))
+						client:sendInfo(_("Araca yakıt dolduruldu!", client))
+						faction:transferMoney(self.m_BankAccountServer, price, "Yakıt alma", "Vehicle", "Refill")
+						faction:addLog(client, "Yakıt alma", ("%s (%s) aracına yakıt doldurdu, tutar: %s$!"):format(vehicle:getName(), vehicle:getPlateText(), price))
 						vehicle:setFuel(vehicle:getFuel() + fuel)
 
 						client:triggerEvent("gasStationReset")
 					end
 				end
 			elseif station:isCompanyFuelStation() then
-				if not instanceof(vehicle, CompanyVehicle, true) then client:sendWarning("Dieses Fahrzeug darf hier nicht getankt werden!") return end
+				if not instanceof(vehicle, CompanyVehicle, true) then client:sendWarning("Bu araca burada yakıt doldurulamaz!") return end
 
 				if station:hasPlayerAccess(client) then
 					local company = client:getCompany()
 					if company:getMoney() >= price then
-						client:sendInfo(_("Das Fahrzeug wurde getankt!", client))
-						company:transferMoney(self.m_BankAccountServer, price, "Tanken", "Vehicle", "Refill")
-						company:addLog(client, "Tanken", ("hat das Fahrzeug %s (%s) für %s$ betankt!"):format(vehicle:getName(), vehicle:getPlateText(), price))
+						client:sendInfo(_("Araca yakıt dolduruldu!", client))
+						company:transferMoney(self.m_BankAccountServer, price, "Yakıt alma", "Vehicle", "Refill")
+						company:addLog(client, "Yakıt alma", ("%s (%s) aracına yakıt doldurdu, tutar: %s$!"):format(vehicle:getName(), vehicle:getPlateText(), price))
 						vehicle:setFuel(vehicle:getFuel() + fuel)
 						client:triggerEvent("gasStationReset")
 					end
@@ -168,7 +168,7 @@ function GasStationManager:serviceStationRepairVehicle(element)
 		if not client.vehicle then return end
 
 		if (client.vehicle.position - element.position).length > 10 then
-			client:sendError(_("Du bist zu weit entfernt!", client))
+			client:sendError(_("Çok uzaktasın!", client))
 			return
 		end
 
@@ -176,7 +176,7 @@ function GasStationManager:serviceStationRepairVehicle(element)
 
 		client.vehicle:fix()
 		if price > 0 then
-			client:getFaction():transferMoney(self.m_BankAccountServer, price, "Fahrzeug-Reparatur", "Vehicle", "Repair")
+			client:getFaction():transferMoney(self.m_BankAccountServer, price, "Araç onarımı", "Vehicle", "Repair")
 		end
 	end
 end
@@ -407,7 +407,7 @@ GAS_STATIONS = {
 		fuelTypes = {"petrol_plus", "jetfuel"},
 	},
 	{
-		name = "LV-Dock Tankstelle",
+		name = "LV liman benzinliği",
 		stations = {
 			{Vector3(2288.69, 522.70, 2.30), 180, 1}
 		},
@@ -417,7 +417,7 @@ GAS_STATIONS = {
 		blipPosition = Vector2(2288.69, 522.70)
 	},
 	{
-		name = "LV-Airport Tankstelle",
+		name = "LV havalimanı benzinliği",
 		stations = {
 			{Vector3(1597.314, 1448.198, 11.42), 270, 1}
 		},
@@ -437,7 +437,7 @@ GAS_STATIONS = {
 
 	},
 	{
-		name = "SF-Airport Tankstelle",
+		name = "SF havalimanı benzinliği",
 		stations = {
 			{Vector3(-1131.73, -167.53, 14.650), 45, 1}
 		},
@@ -459,7 +459,7 @@ GAS_STATIONS = {
 	},
 	-- Faction fuelstations
 	{
-		name = "Staat Service Station",
+		name = "Devlet benzinliği",
 		stations = {
 			{Vector3(1573.6995, -1620.3545, 14.05274), 0, 1}, -- LSPD #1
 			{Vector3(1553.4237 ,-1620.3545, 14.10274), 0, 1}, -- LSPD #2

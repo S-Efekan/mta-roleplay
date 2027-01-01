@@ -49,7 +49,7 @@ end
 
 function JobLogistician:checkRequirements(player)
 	if not (player:getJobLevel() >= JOB_LEVEL_LOGISTICAN) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_LOGISTICAN))
+		player:sendError(_("Bu iş için en az %d. meslek seviyesi gerekli", player, JOB_LEVEL_LOGISTICAN))
 		return false
 	end
 	return true
@@ -77,7 +77,7 @@ end
 function JobLogistician:setNewDestination(player, targetMarker, crane)
 
 	local pos = targetMarker:getPosition()
-	player:sendInfo(_("Ein Container wird aufgeladen! Bringe ihn nach %s!", player, getZoneName(pos)))
+	player:sendInfo(_("Konteyner yükleniyor! Şuraya götür: %s!", player, getZoneName(pos)))
 	-- Destroy the old waypoint blip and create a new one
 	if player:getData("Logistician:Blip") then
 		delete(player:getData("Logistician:Blip"))
@@ -85,7 +85,7 @@ function JobLogistician:setNewDestination(player, targetMarker, crane)
 	player:startNavigationTo(pos)
 
 	local blip = Blip:new("Marker.png", pos.x, pos.y, player,9999, BLIP_COLOR_CONSTANTS.Red)
-		blip:setDisplayText("Container-Abgabepunkt")
+		blip:setDisplayText("Konteyner teslim noktası")
 	player:setData("Logistician:Blip", blip)
 
 	player:setData("Logistician:TargetMarker", targetMarker)
@@ -137,11 +137,11 @@ function JobLogistician:onMarkerHit(hitElement, dim)
 							Market.supply("elektronik", 6, "sf")
 						end)
 					else
-						hitElement:sendError(_("Du bist am falschen Kran!", hitElement))
+						hitElement:sendError(_("Yanlış vinçtesin!", hitElement))
 					end
 				else
 					if crane.m_Busy then
-						hitElement:sendInfo(_("Der Kran ist aktuell beschäftigt! Bitte warte einen kleinen Moment!", hitElement))
+						hitElement:sendInfo(_("Vinç şu anda meşgul! Lütfen biraz bekle!", hitElement))
 					else
 						crane:loadContainer(veh, hitElement)
 						hitElement.m_CargoScore, hitElement.m_CargoSpecial = nil, PlayerEconomy.rollSpecial(hitElement, "kamyoncu")
@@ -156,10 +156,10 @@ function JobLogistician:onMarkerHit(hitElement, dim)
 					end
 				end
 			else
-				hitElement:sendError(_("Internal Error! No Crane settet to Marker!", hitElement))
+				hitElement:sendError(_("İç hata! İşarete vinç bağlı değil!", hitElement))
 			end
 		else
-			hitElement:sendError(_("Du sitzt in keinem Job Fahrzeug!", hitElement))
+			hitElement:sendError(_("İş aracında oturmuyorsun!", hitElement))
 		end
 	end
 end
@@ -195,11 +195,11 @@ end
 
 function Crane:dropContainer(vehicle, player, callback)
 	if self.m_Busy then
-		player:sendInfo(_("Der Kran ist aktuell beschäftigt! Bitte warte einen kleinen Moment!", player))
+		player:sendInfo(_("Vinç şu anda meşgul! Lütfen biraz bekle!", player))
 		return false
 	end
 	if getAttachedElements(vehicle)[1] and getElementType(getAttachedElements(vehicle)[1]) == "player" then
-		player:sendError(_("Es darf sich kein Spieler am LKW festhalten!", player))
+		player:sendError(_("Kamyona tutunan oyuncu olmamalı!", player))
 		return
 	end
 
@@ -258,7 +258,7 @@ end
 
 function Crane:loadContainer(vehicle, player, callback)
 	if self.m_Busy then
-		player:sendInfo(_("Der Kran ist aktuell beschäftigt! Bitte warte einen kleinen Moment!", player))
+		player:sendInfo(_("Vinç şu anda meşgul! Lütfen biraz bekle!", player))
 		return false
 	end
 	self.m_Busy = true

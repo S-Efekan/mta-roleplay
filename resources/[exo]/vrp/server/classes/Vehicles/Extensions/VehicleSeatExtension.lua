@@ -53,7 +53,7 @@ function VehicleSeatExtension:vsePressEnterExitKey(player, key, keystate, enter)
 	if self:isBroken() then return end
 	if player:getData("isTasered") then return end
 
-	if self:getSpeed() > 15 then return player:sendWarning(_("Dieses Fahrzeug ist zu schnell!", player)) end
+	if self:getSpeed() > 15 then return player:sendWarning(_("Bu araç çok hızlı!", player)) end
 	self:vseEnterExit(player, enter)
 end
 
@@ -110,13 +110,13 @@ function VehicleSeatExtension:vseEnterExit(player, state)
 					player:setData("VSE:Vehicle", self, true)
 					setTimer(function() bindKey(player, "g", "down", self.m_SeatExtensionEnterExit, false) end, 250, 1)
 				else
-					player:sendError(_("Du kannst nicht 2x einsteigen o.O", player))
+					player:sendError(_("İki kez binemezsin o.O", player))
 				end
 			else
-				player:sendInfo(_("Das Flugzeug ist voll.", player))
+				player:sendInfo(_("Uçak dolu.", player))
 			end
 		else
-			player:sendError(_("Das Flugzeug ist abgeschlossen!", player))
+			player:sendError(_("Uçak kilitli!", player))
 		end
 	elseif state == "death" then
 		table.removevalue(self.m_SeatExtensionPassengers, player)

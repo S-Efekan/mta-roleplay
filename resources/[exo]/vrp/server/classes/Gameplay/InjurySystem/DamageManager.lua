@@ -33,19 +33,19 @@ end
 
 function DamageManager:Event_requestTreat(player, data)
 	if player ~= client then
-		ShortMessageQuestion:new(client, player, ("Der Spieler %s möchte deine Wunden behandeln!"):format(client:getName()), "Damage:onTreat", "Damage:onDeclineTreat", nil, client, player, data)
-		client:sendInfo(_("Deine Anfrage wurde an den Spieler gesendet!", client))
+		ShortMessageQuestion:new(client, player, ("%s adlı oyuncu yaralarını tedavi etmek istiyor!"):format(client:getName()), "Damage:onTreat", "Damage:onDeclineTreat", nil, client, player, data)
+		client:sendInfo(_("İsteğin oyuncuya gönderildi!", client))
 	else
 		if table.size(data) > 0 then 
 			self:Event_TreatPlayer(client, player, data)
 		else
-			client:sendError(_("Wähle eine oder mehrere Wunden zur Behandlung aus!", client))
+			client:sendError(_("Tedavi için bir veya daha fazla yara seç!", client))
 		end
 	end
 end
 
 function DamageManager:Event_OnDeclineTreat(healer) 
-	healer:sendInfo(_("Der Spieler hat eine Behandlung abgelehnt!", healer))
+	healer:sendInfo(_("Oyuncu tedaviyi reddetti!", healer))
 end
 
 
@@ -62,12 +62,12 @@ function DamageManager:Event_TreatPlayer(healer, player, data)
 
 	if player.m_TreatedBy then
 		if isElement(player.m_TreatedBy) then 
-			return client:sendInfo(_("Dieser Spieler wird bereits behandelt!", client))
+			return client:sendInfo(_("Bu oyuncu zaten tedavi ediliyor!", client))
 		end
 	end
 	if player.m_Treating then 
 		if isElement(player.m_Treating) then 
-			return client:sendInfo(_("Dieser Spieler behandelt zurzeit jemanden!", client))
+			return client:sendInfo(_("Bu oyuncu şu anda birini tedavi ediyor!", client))
 		end
 	end
 	if not self:validate(player, client) then return end
@@ -182,11 +182,11 @@ function DamageManager:cancelQueue(player, healer, noOutput)
 			end
 		end
 		if healer ~= player and not noOutput then
-			player:sendInfo(_("Deine Behandlung wurde abgebrochen!", player))
+			player:sendInfo(_("Tedavin yarıda kesildi!", player))
 		end
 		if healer and isElement(healer)  then 
 			if not noOutput then
-				healer:sendInfo(_("Die Behandlung wurde abgebrochen!", healer))
+				healer:sendInfo(_("Tedavi yarıda kesildi!", healer))
 			end
 		end
 		if healer and isElement(healer) then 
@@ -227,13 +227,13 @@ function DamageManager:treat(data, healer)
 			else 
 				player:setHealth(100)
 				player:setArmor(((healSum - (100-health)))*0.5 + armor)
-				player:sendInfo(_("Der verursachte Schaden an deiner Schutzweste wurde zur Hälfte repariert!", player))
+				player:sendInfo(_("Çelik yeleğindeki hasarın yarısı onarıldı!", player))
 			end
 		else 
 			player:setArmor(armor + (healSum*0.5))
-			player:sendInfo(_("Der verursachte Schaden an deiner Schutzweste wurde zur Hälfte repariert!", player))
+			player:sendInfo(_("Çelik yeleğindeki hasarın yarısı onarıldı!", player))
 		end
-		StatisticsLogger:getSingleton():addHealLog(player, healSum, ("Wundbehandlung von %s"):format(healer:getName()))
+		StatisticsLogger:getSingleton():addHealLog(player, healSum, ("Yara tedavisi: %s"):format(healer:getName()))
 	end
 	if not nextTimer then 
 		healer:triggerEvent("Damage:finishTreatment")

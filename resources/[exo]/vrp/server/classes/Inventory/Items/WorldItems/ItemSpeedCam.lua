@@ -48,18 +48,18 @@ function ItemSpeedCam:use(player)
 						addEventHandler("onColShapeHit", object.radarDetectorCol, self.m_RadarDetectorFunc)
 
 						local pos = player:getPosition()
-						FactionState:getSingleton():sendShortMessage(_("%s hat einen Blitzer bei %s/%s aufgestellt!", player, player:getName(), getZoneName(pos), getZoneName(pos, true)))
+						FactionState:getSingleton():sendShortMessage(_("%s bir radar kurdu, yer: %s/%s!", player, player:getName(), getZoneName(pos), getZoneName(pos, true)))
 						StatisticsLogger:getSingleton():itemPlaceLogs( player, "Blitzer", pos.x..","..pos.y..","..pos.z)
 					end
 				)
 			else
-				player:sendError(_("Du bist nicht berechtigt Blitzer aufzustellen!", player))
+				player:sendError(_("Radar kurma yetkin yok!", player))
 			end
 		else
-			player:sendError(_("Es sind bereits %d/%d Anlagen aufgestellt!", player, self:count(), MAX_SPEEDCAMS))
+			player:sendError(_("Zaten %d/%d radar kurulu!", player, self:count(), MAX_SPEEDCAMS))
 		end
 	else
-		player:sendError(_("Du bist nicht berechtigt! Das Item wurde abgenommen!", player))
+		player:sendError(_("Yetkin yok! Eşya senden alındı!", player))
 		player:getInventory():removeAllItem(self:getName())
 	end
 end
@@ -84,8 +84,8 @@ function ItemSpeedCam:onColShapeHit(element, dim)
 					local speed = math.floor(element:getSpeed())
 					local costs = (speed-80)*COST_FACTOR
 
-					player:transferBankMoney({FactionManager:getSingleton():getFromId(1), nil, true}, costs, "Blitzer-Strafe", "Gameplay", "Speedcam")
-					player:sendShortMessage(_("Du wurdest mit %d km/h geblitzt!\nStrafe: %d$", player, speed, costs), "SA Police Department")
+					player:transferBankMoney({FactionManager:getSingleton():getFromId(1), nil, true}, costs, "Radar cezası", "Gameplay", "Radar")
+					player:sendShortMessage(_("%d km/h ile radara yakalandın!\nCeza: %d$", player, speed, costs), "SA Police Department")
 
 					player:giveAchievement(62)
 					if speed > 180 then
@@ -110,7 +110,7 @@ function ItemSpeedCam:onRadarDetectorColShapeHit(element, dim)
 		if element:getType() == "vehicle" then
 			if element:getOccupant() and element:hasRadarDetector() then
 				local player = element:getOccupant()
-				player:sendWarning(_("Achtung! Das Radarwarngerät meldet einen Blitzer in der Nähe!", player))
+				player:sendWarning(_("Dikkat! Radar uyarı cihazı yakında bir radar bildiriyor!", player))
 			end
 		end
 	end

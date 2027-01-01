@@ -74,16 +74,16 @@ end
 
 function VehicleImportManager:startTransport(shopId, model, variant, reloadListForClient)
 	if not client or not client:getCompany() or not client:isCompanyDuty() or client:getCompany():getId() ~= CompanyStaticId.EPT then 
-		if client then client:sendError("Du darfst den Transport nicht starten.") end
+		if client then client:sendError("Taşımayı başlatamazsın.") end
 		return 
 	end
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "startVehicleImport") then
-		client:sendError(_("Du bist nicht berechtigt einen Fahrzeugimport zu starten!", client))
+		client:sendError(_("Araç ithalatı başlatma yetkin yok!", client))
 		return
 	end
 	-- check if vehicle is valid shop vehicle
 	if not ShopManager.VehicleShopsMap[shopId] or not ShopManager.VehicleShopsMap[shopId].m_VehicleList[model] or not ShopManager.VehicleShopsMap[shopId].m_VehicleList[model][variant] then
-		client:sendError("Ungültiges Shop-Fahrzeug. Bitte öffne die Fahrzeugliste erneut.")
+		client:sendError("Geçersiz galeri aracı. Lütfen araç listesini yeniden aç.")
 		return
 	end
 
@@ -93,13 +93,13 @@ function VehicleImportManager:startTransport(shopId, model, variant, reloadListF
 	local max = ShopManager.VehicleShopsMap[shopId].m_VehicleList[model][variant].maxStock
 	local current = ShopManager.VehicleShopsMap[shopId].m_VehicleList[model][variant].currentStock + currentlyTransported
 	if current >= max then
-		client:sendError("Der Shop benötigt keine weiteren Fahrzeuge.")
+		client:sendError("Galerinin başka araca ihtiyacı yok.")
 		return
 	end
 
 	CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT)
-			:sendShortMessage(("%s hat den Transport für das Fahrzeug '%s' gestartet."):format(getPlayerName(client), VehicleCategory:getSingleton():getModelName(model)))
-	CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT):addLog(client, "Import", ("hat den Fahrzeugtransport für das Fahrzeug '%s' gestartet!"):format(VehicleCategory:getSingleton():getModelName(model)))
+			:sendShortMessage(("%s, '%s' aracının taşınmasını başlattı."):format(getPlayerName(client), VehicleCategory:getSingleton():getModelName(model)))
+	CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT):addLog(client, "Import", ("'%s' aracının taşınmasını başlattı!"):format(VehicleCategory:getSingleton():getModelName(model)))
 	
 	local payment = math.round(math.pow(ShopManager.VehicleShopsMap[shopId].m_VehicleList[model][variant].price, VehicleImportManager.VehiclePriceToPaymentPower))
 
@@ -188,7 +188,7 @@ function VehicleImportManager:internalOnVehicleTransporterDamage(transporter, lo
 	end
 
 	if transporter.controller and vehiclesDetached > 0 then
-		transporter.controller:sendWarning("Der Aufprall des Transporters hat die Fahrzeuge weggeschleudert! Lade sie schnell wieder auf, oder der Transport schlägt fehl!")
+		transporter.controller:sendWarning("Çarpmanın etkisiyle araçlar taşıyıcıdan savruldu! Onları hemen yeniden yükle, yoksa taşıma başarısız olur!")
 	end
 end
 
@@ -231,7 +231,7 @@ function VehicleImportManager:internalOnVehicleColHit(hitElem, dim)
 
 	if hitElem.destroyTimer and isTimer(hitElem.destroyTimer) then killTimer(hitElem.destroyTimer) end
 	if hitElem.controller and isElement(hitElem.controller) then
-		hitElem.controller:triggerEvent("CountdownStop", "Lieferung beendet")
+		hitElem.controller:triggerEvent("CountdownStop", "Teslimat bitti")
 	end
 end
 
@@ -246,7 +246,7 @@ function VehicleImportManager:internalOnVehicleColLeave(hitElem, dim)
 	end
 	hitElem.destroyTimer = setTimer(hitElem.destroyOnColLeaveFunc, VehicleImportManager.TransportMissionEndCountdown*1000, 1)
 	if hitElem.controller and isElement(hitElem.controller) then
-		hitElem.controller:triggerEvent("Countdown", VehicleImportManager.TransportMissionEndCountdown, "Lieferung beendet")
+		hitElem.controller:triggerEvent("Countdown", VehicleImportManager.TransportMissionEndCountdown, "Teslimat bitti")
 	end
 end
 
@@ -285,7 +285,7 @@ function VehicleImportManager:internalDestroyVehicle(veh, missionSuccess)
 	assert(self.m_ActiveVehicles[veh], "bad argument @internalDestroyVehicle: vehicle is not an import vehicle")
 	if not missionSuccess then
 		CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT)
-		:sendShortMessage(("Die Lieferung des Fahrzeuges '%s' wurde abgebrochen."):format(veh:getName()))
+		:sendShortMessage(("'%s' aracının teslimatı iptal edildi."):format(veh:getName()))
 	end
 	self.m_ActiveVehiclesByShop[veh.transportShopId][veh:getModel()][veh.transportShopVariant] = self.m_ActiveVehiclesByShop[veh.transportShopId][veh:getModel()][veh.transportShopVariant] - 1
 	if isElement(veh) then
@@ -304,7 +304,7 @@ function VehicleImportManager:internalVehicleDeliveryColHit(col, dim)
 	
 	if col == source.destinationCol then
 		if source.controller and isElement(source.controller) then
-			source.controller:sendInfo("Steige aus dem Fahrzeug aus, um die Lieferung abzuschließen.")
+			source.controller:sendInfo("Teslimatı tamamlamak için araçtan in.")
 		end
 	end
 end
@@ -325,26 +325,26 @@ function VehicleImportManager:internalOnVehicleExit(player, seat)
 	player:triggerEvent("destroyVehicleTransportDestinationBlips")
 	if veh.destinationCol and isElement(veh.destinationCol) and isElementWithinColShape(veh, veh.destinationCol) then
 		if not player:getCompany() or player:getCompany():getId() ~= CompanyStaticId.EPT then 
-			player:sendError(_("Du kannst das Fahrzeug nicht abgeben.", player))
+			player:sendError(_("Aracı teslim edemezsin.", player))
 			return false
 		end
 		if veh:getVelocity().length > 0.001 then 
-			player:sendWarning("Fahre langsamer um das Fahrzeug abzugeben.")
+			player:sendWarning("Aracı teslim etmek için yavaşla.")
 			return false 
 		end
 		if veh:getEngineState() then 
-			player:sendWarning("Schalte den Motor aus um das Fahrzeug abzugeben.")
+			player:sendWarning("Aracı teslim etmek için motoru kapat.")
 			return false 
 		end
 		local moneyTotal = veh.transportPayment * ((veh:getHealth()-900)/100)
 		local moneyEarnedPlayer = math.round(veh.transportPayment * (VehicleImportManager.PaymentForDriverFactor))
 		local moneyEarnedCompany = veh.transportPayment - moneyEarnedPlayer
 		local eptInstance = CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT)
-		eptInstance:sendShortMessage(("%s hat das Fahrzeug '%s' abgeliefert (+%s)."):format(getPlayerName(player), veh:getName(), toMoneyString(moneyEarnedCompany)))
-		eptInstance:addLog(player, "Import", ("hat das Fahrzeug '%s' abgeliefert (+%s)!"):format(veh:getName(), toMoneyString(moneyEarnedCompany)))
+		eptInstance:sendShortMessage(("%s, '%s' aracını teslim etti (+%s)."):format(getPlayerName(player), veh:getName(), toMoneyString(moneyEarnedCompany)))
+		eptInstance:addLog(player, "Import", ("'%s' aracını teslim etti (+%s)!"):format(veh:getName(), toMoneyString(moneyEarnedCompany)))
 		self:increaseShopStockByVehicle(veh.transportShopId, veh:getModel(), veh.transportShopVariant)
 
-		player:giveCombinedReward("Fahrzeug abgeliefert", {
+		player:giveCombinedReward("Araç teslim edildi", {
 			money = {
 				mode = "give",
 				bank = true,
@@ -355,7 +355,7 @@ function VehicleImportManager:internalOnVehicleExit(player, seat)
 			},
 			points = 5,
 		})
-		self.m_BankAccountServer:transferMoney({eptInstance, true, true}, moneyEarnedCompany, "Fahrzeug abgeliefert", "Action", "Vehicle Import")
+		self.m_BankAccountServer:transferMoney({eptInstance, true, true}, moneyEarnedCompany, "Araç teslim edildi", "Action", "Vehicle Import")
 		self:internalDestroyVehicle(veh, true)
 	end
 end
@@ -365,7 +365,7 @@ function VehicleImportManager:internalOnVehicleDamage(vehicle, loss)
 	
 	local controller = vehicle.controller or  (vehicle:getAttachedTo() and vehicle:getAttachedTo().controller)
 	if controller then
-		controller:sendError(("Das Fahrzeug '%s' ist so kaputt, dass das Autohaus es nicht mehr annimmt!"):format(vehicle:getName()))
+		controller:sendError(("'%s' aracı o kadar hasarlı ki galeri artık kabul etmiyor!"):format(vehicle:getName()))
 	end
 	
 	self:internalDestroyVehicle(vehicle)

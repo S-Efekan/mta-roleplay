@@ -8,7 +8,7 @@
 AppContacts = inherit(PhoneApp)
 
 function AppContacts:constructor()
-	PhoneApp.constructor(self, "Kontakte", "IconContacts.png")
+	PhoneApp.constructor(self, "Kişiler", "IconContacts.png")
 end
 
 function AppContacts:onOpen(form)
@@ -19,7 +19,7 @@ function AppContacts:onOpen(form)
 	self.m_ButtonRemoveContact = GUIButton:new(10, form.m_Height-40, 30, 30, "-", form):setBackgroundColor(Color.Red):setBarEnabled(false)
 	self.m_ButtonRemoveContact.onLeftClick = bind(self.ButtonRemoveContact_Click, self)
 
-	self.m_ButtonCallPlayers = GUIButton:new(form.m_Width-110, form.m_Height-40, 100, 30, _"Anrufen", form):setBackgroundColor(Color.Green):setBarEnabled(false)
+	self.m_ButtonCallPlayers = GUIButton:new(form.m_Width-110, form.m_Height-40, 100, 30, _"Ara", form):setBackgroundColor(Color.Green):setBarEnabled(false)
 	self.m_ButtonCallPlayers.onLeftClick = bind(self.ButtonCallPlayer_Click, self)
 
 	self:refreshContacts()
@@ -41,12 +41,12 @@ function AppContacts:ButtonCallPlayer_Click()
 	local player = getPlayerFromName(self.m_ContactListGrid:getSelectedItem().Owner)
 
 	if not player then
-		ErrorBox:new(_"Dieser Spieler ist nicht online!")
+		ErrorBox:new(_"Bu oyuncu çevrimiçi değil!")
 		return
 	end
 
 	if player == localPlayer then
-		ErrorBox:new(_"Du kannst dich nicht selbst anrufen!")
+		ErrorBox:new(_"Kendini arayamazsın!")
 		return
 	end
 

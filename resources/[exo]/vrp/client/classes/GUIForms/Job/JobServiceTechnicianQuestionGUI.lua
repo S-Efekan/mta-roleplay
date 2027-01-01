@@ -14,7 +14,7 @@ function JobServiceTechnicianQuestionGUI:constructor()
 	self.m_CurrentQuestionId = false
 	self.m_Answers = {}
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Hilfe, hilfe, große Not!", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"İmdat, imdat, durum kötü!", true, true, self)
 	self.m_QuestionLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.9, self.m_Height*0.25, "", self.m_Window):setFont(VRPFont(self.m_Height*0.07))
 	self.m_AnswerGroup = GUIRadioButtonGroup:new(self.m_Width*0.02, self.m_Height*0.35, self.m_Width*0.9, self.m_Height*0.55, self.m_Window)
 	self.m_AnswersRadio = {}
@@ -23,7 +23,7 @@ function JobServiceTechnicianQuestionGUI:constructor()
 	self.m_AnswersRadio[3] = GUIRadioButton:new(0, self.m_Height*0.24, self.m_Width, self.m_Height*0.07, "", self.m_AnswerGroup)
 	self.m_AnswersRadio[4] = GUIRadioButton:new(0, self.m_Height*0.36, self.m_Width, self.m_Height*0.07, "", self.m_AnswerGroup)
 
-	self.m_NextButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.85, self.m_Width*0.3, self.m_Height*0.1, _"Weiter", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_NextButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.85, self.m_Width*0.3, self.m_Height*0.1, _"İleri", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
     self.m_NextButton.onLeftClick = bind(self.NextButton_Click, self)
 end
 

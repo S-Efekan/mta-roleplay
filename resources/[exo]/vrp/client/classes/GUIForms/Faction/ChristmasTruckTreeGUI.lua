@@ -14,14 +14,14 @@ function ChristmasTruckTreeGUI:constructor(rangeElement, data)
 	self.m_Height = grid("y", 15)
     GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, rangeElement)
 
-    self.m_Window = GUIWindow:new(0, 0,  self.m_Width, self.m_Height, _"Geschenke unterm Weihnachtsbaum", true, true, self)
+    self.m_Window = GUIWindow:new(0, 0,  self.m_Width, self.m_Height, _"Noel ağacının altındaki hediyeler", true, true, self)
     
     self.m_Grid = GUIGridGridList:new(1, 1, 9, 14, self.m_Window)
-    self.m_Grid:addColumn(_"Geschenke", 0.4)
-    self.m_Grid:addColumn(_"Ablaufdatum", 0.6)
+    self.m_Grid:addColumn(_"Hediyeler", 0.4)
+    self.m_Grid:addColumn(_"Son tarih", 0.6)
 
     for index, expireStamp in pairs(data) do
-        self.m_Grid:addItem(_("Geschenk Nr. %d", index), getOpticalTimestamp(expireStamp))
+        self.m_Grid:addItem(_("Hediye No. %d", index), getOpticalTimestamp(expireStamp))
     end
 end
 

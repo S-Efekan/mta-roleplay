@@ -9,11 +9,11 @@ function AdminVehicleTextureEditGUI:constructor(vehicle, textures)
 	self.m_Vehicle = vehicle
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Texturen editieren", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kaplamaları düzenle", true, true, self)
 
 	self.m_Grid = GUIGridGridList:new(1, 1, 11, 4, self.m_Window)
-	self.m_Grid:addColumn("Texturname", 0.4)
-	self.m_Grid:addColumn("Bildpfad", 0.6)
+	self.m_Grid:addColumn("Kaplama adı", 0.4)
+	self.m_Grid:addColumn("Resim yolu", 0.6)
 
 	if textures then
 		for i,v in pairs(textures) do
@@ -27,7 +27,7 @@ function AdminVehicleTextureEditGUI:constructor(vehicle, textures)
 
 	self.m_NameEdit = GUIGridEdit:new(1, 5, 5, 1, self.m_Window):setCaption("Name")
 	self.m_NameEdit:setText("vehiclegrunge256")
-	self.m_PathEdit = GUIGridEdit:new(6, 5, 5, 1, self.m_Window):setCaption("Pfad")
+	self.m_PathEdit = GUIGridEdit:new(6, 5, 5, 1, self.m_Window):setCaption("Yol")
 	self.m_AddButton = GUIGridIconButton:new(11, 5, FontAwesomeSymbols.Plus, self.m_Window):setBackgroundColor(Color.Green)
 	self.m_AddButton.onLeftClick = function()
 		self.m_Grid:addItem(self.m_NameEdit:getText(), self.m_PathEdit:getText())

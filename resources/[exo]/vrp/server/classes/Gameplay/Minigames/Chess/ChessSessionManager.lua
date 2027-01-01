@@ -60,7 +60,7 @@ function ChessSessionManager:Event_GetSurrender()
 				else
 					winner = gObject.m_Players[1]
 				end
-				gObject:endGame( winner, "Kapitulation!" )
+				gObject:endGame( winner, "Pes etti!" )
 			end
 		end
 	end
@@ -93,7 +93,7 @@ addEventHandler("chessQuestionAccept", root,
 addEventHandler("chessQuestionDecline", root,
 	function(host)
 		if host.chessSendRequest then
-			host:sendError(_("Der Spieler %s hat abgelehnt!", host, client.name))
+			host:sendError(_("%s adlı oyuncu reddetti!", host, client.name))
 			host.chessSendRequest = false
 		end
 	end
@@ -101,9 +101,9 @@ addEventHandler("chessQuestionDecline", root,
 
 addEventHandler("chessQuestion", root,
     function(target)
-		if client.chessSendRequest then client:sendError(_("Du hast dem Spieler bereits eine Anfrage gesendet", client)) return end
-		client:sendShortMessage(_("Du hast eine Schach-Anfrage an %s gesendet!", client, target:getName()))
+		if client.chessSendRequest then client:sendError(_("Oyuncuya zaten istek gönderdin", client)) return end
+		client:sendShortMessage(_("%s adlı oyuncuya satranç isteği gönderdin!", client, target:getName()))
 		client.chessSendRequest = true
-		target:triggerEvent("onAppDashboardGameInvitation", client, "Schach", "chessQuestionAccept", "chessQuestionDecline", client)
+		target:triggerEvent("onAppDashboardGameInvitation", client, "Satranç", "chessQuestionAccept", "chessQuestionDecline", client)
 	end
 )

@@ -21,8 +21,8 @@ function InactivityManager:clearHouses()
 			local house = HouseManager:getSingleton().m_Houses[v.HouseID]
 			local price = math.floor(house.m_BuyPrice*0.75)
 
-			BankServer.get("server.house"):transferMoney({"player", v.UserID, true}, price, "Hausräumung durch Inaktivität", "House", "Cleared")
-			house.m_BankAccount:transferMoney({"player", v.UserID, true}, house.m_BankAccount:getMoney(), "Auszahlung der Hauskasse", "House", "Cleared")
+			BankServer.get("server.house"):transferMoney({"player", v.UserID, true}, price, "Etkin olunmadığı için ev boşaltıldı", "House", "Cleared")
+			house.m_BankAccount:transferMoney({"player", v.UserID, true}, house.m_BankAccount:getMoney(), "Ev kasası ödemesi", "House", "Cleared")
 			house:clearHouse()
 
 			sqlLogs:queryExec("INSERT INTO ??_HousesFreed (Date, UserID, HouseID) VALUES (Now(), ?, ?)",

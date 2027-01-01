@@ -22,17 +22,17 @@ function WearableClothes:use(player, itemId, bag, place, itemName)
 		local skinID = tonumber(value)
 		if skinID then
 			if player:getData("isInDeathMatch") then
-				player:sendError(_("Du kannst deine Kleidung nicht während des Aufenthaltes in einer DM-Lobby wechseln!", player))
+				player:sendError(_("Ölüm maçı odasındayken kıyafet değiştiremezsin!", player))
 				return false
 			end
 			if not player:isFactionDuty() then
 				player:setSkin(skinID, true)
-				player:meChat(true, "wechselt seine Kleidung.")
+				player:meChat(true, "üstünü değiştiriyor.")
 			else
 				if player:getFaction():isEvilFaction() then
-					player:sendError(_("Du musst die Farben deiner Fraktion tragen!", player))
+					player:sendError(_("Birliğinin renklerini giymelisin!", player))
 				else
-					player:sendError(_("Du kannst im Dienst nicht deine Kleidung wechseln!", player))
+					player:sendError(_("Görevdeyken kıyafet değiştiremezsin!", player))
 				end
 			end
 		end

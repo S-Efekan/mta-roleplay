@@ -139,7 +139,7 @@ function PlayHouse:Event_checkClubCard()
                 if value and tonumber(value) then 
                     if tonumber(value) <= getRealTime().timestamp then 
                         client:getInventory():removeAllItem("Clubkarte")
-                        client:sendShortMessage(_("Deine Spielhaus-Clubkarte ist abgelaufen und wurde entfernt!", client))
+                        client:sendShortMessage(_("Kulüp kartının süresi doldu ve kartın silindi!", client))
                     end
                 end
             end
@@ -168,12 +168,12 @@ function PlayHouse:Event_buyItem(item, price, cardDuration)
         if price then 
             if price <= client:getMoney() then 
                 if item:find("karte") and client:getInventory():getItemAmount("Clubkarte") and client:getInventory():getItemAmount("Clubkarte") > 0 then 
-                    return  client:sendError(_("Du besitzt bereits eine Clubkarte!", client))
+                    return  client:sendError(_("Zaten bir kulüp kartın var!", client))
                 end
                 if client:getInventory():giveItem(item:find("karte") and "Clubkarte" or item, 1, (cardDuration and tonumber(cardDuration) and getRealTime().timestamp + cardDuration) or nil) then 
-                    if not client:transferMoney(self.m_BankAccountServer, price, "Item-Kauf (Spielhaus)", "Gameplay", "PlayHouse") then
+                    if not client:transferMoney(self.m_BankAccountServer, price, "Eşya alımı (kulüp)", "Gameplay", "PlayHouse") then
                         client:getInventory():removeAllItem("Clubkarte")
-                        client:sendError(_("Etwas ist fehlgeschlagen!", client))
+                        client:sendError(_("Bir şeyler ters gitti!", client))
                     else 
                         self:onPlayerMoney(client, -price)
                         if item:find("karte")  then 
@@ -181,10 +181,10 @@ function PlayHouse:Event_buyItem(item, price, cardDuration)
                         end
                     end
                 else 
-                    client:sendError(_("Du hast zu wenig Platz!", client))
+                    client:sendError(_("Yeterli yerin yok!", client))
                 end
             else 
-                client:sendError(_("Du hast zu wenig Geld!", client))
+                client:sendError(_("Paran yetmiyor!", client))
             end 
         end
     end

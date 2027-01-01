@@ -8,15 +8,15 @@
 TattooSelectionGUI = inherit(GUIButtonMenu)
 
 TattooSelectionGUI.Values = {
-	[4] = "Linker Oberarm",
-	[5] = "Linker Unterarm",
-	[6] = "Rechter Oberarm",
-	[7] = "Rechter Unterarm",
-	[8] = "Rücken",
-	[9] = "Linke Brust",
-	[10] = "Rechte Brust",
-	[11] = "Bauch",
-	[12] = "Unterer Rücken"
+	[4] = "Sol üst kol",
+	[5] = "Sol ön kol",
+	[6] = "Sağ üst kol",
+	[7] = "Sağ ön kol",
+	[8] = "Sırt",
+	[9] = "Sol göğüs",
+	[10] = "Sağ göğüs",
+	[11] = "Karın",
+	[12] = "Bel"
 }
 
 inherit(Singleton, TattooSelectionGUI)
@@ -24,7 +24,7 @@ inherit(Singleton, TattooSelectionGUI)
 addRemoteEvents{"showTattooSelectionGUI"}
 
 function TattooSelectionGUI:constructor(shopId)
-	GUIButtonMenu.constructor(self, _("Tattoo-Auswahl"), 300, 450, false, false, localPlayer.position)
+	GUIButtonMenu.constructor(self, _("Dövme seçimi"), 300, 450, false, false, localPlayer.position)
 
 	self.m_ShopId = shopId
 

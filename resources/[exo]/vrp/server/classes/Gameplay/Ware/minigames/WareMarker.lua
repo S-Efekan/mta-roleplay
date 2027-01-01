@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareMarker = inherit(Object)
-WareMarker.modeDesc = "Bleib im Marker!"
+WareMarker.modeDesc = "İşaretin içinde kal!"
 WareMarker.timeScale = 1
 
 function WareMarker:constructor( super )

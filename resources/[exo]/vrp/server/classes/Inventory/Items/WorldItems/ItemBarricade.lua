@@ -28,7 +28,7 @@ function ItemBarricade:use(player)
 			end
 		)
 	else
-		player:sendError(_("Du bist nicht im Dienst!", player))
+		player:sendError(_("Görevde değilsin!", player))
 		player:getInventory():removeAllItem(self:getName())
 	end
 end
@@ -61,14 +61,14 @@ function ItemBarricade:toggleBlinkingLight(object, player)
 			end
 			object.m_MarkerVisible = not object.m_MarkerVisible
 		end, 500, 0)
-		if player then player:sendShortMessage(_("Licht angeschaltet", player), nil, nil, 1000) end
+		if player then player:sendShortMessage(_("Işık açıldı", player), nil, nil, 1000) end
 	else
 		if (object.m_LightTimer and isTimer(object.m_LightTimer)) then killTimer(object.m_LightTimer) end
 		if isElement(object.m_Marker) then object.m_Marker:destroy() end
 		object.m_LightTimer = nil
 		object.m_MarkerVisible = nil
 		object.m_Marker = nil
-		if player then player:sendShortMessage(_("Licht ausgeschaltet", player), nil, nil, 1000) end
+		if player then player:sendShortMessage(_("Işık kapatıldı", player), nil, nil, 1000) end
 	end
 end
 

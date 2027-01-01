@@ -5,7 +5,7 @@ function Halloween:constructor()
 
 	WareClient:new()
 
-	Blip:new("Ghost.png", 945.57, -1103.55, 400):setDisplayText("Halloween-Friedhof")
+	Blip:new("Ghost.png", 945.57, -1103.55, 400):setDisplayText("Cadılar Bayramı mezarlığı")
 
 	--[[Drawing Contest
 	local ped = Ped.create(151, Vector3(906.59998, -1065.7, 24.8), 270)
@@ -27,7 +27,7 @@ function Halloween:constructor()
 	local ped = Ped.create(68, Vector3(934.79999, -1070.5, 25), 118)
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Halloween", "Ware-Games")
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Halloween", "Mini oyunlar")
 	ped.SpeakBubble:setBorderColor(Color.Orange)
 	ped.SpeakBubble:setTextColor(Color.Orange)
 	setElementData(ped, "clickable", true)
@@ -42,7 +42,7 @@ function Halloween:constructor()
 	local ped = Ped.create(264, Vector3(813.40002, -1103.1, 25.8), 270)
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Halloween", "Prämien-Shop")
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Halloween", "Ödül dükkânı")
 	ped.SpeakBubble:setBorderColor(Color.Orange)
 	ped.SpeakBubble:setTextColor(Color.Orange)
 	setElementData(ped, "clickable", true)
@@ -252,7 +252,7 @@ end
 function Halloween:startQuest()
 	if not self.m_Quests[self.m_QuestState+1] then
 		DialogGUI:new(false,
-			"Merkwürdig, diese Ereignisse hier, nicht wahr?"
+			"Buradaki olaylar tuhaf, değil mi?"
 		)
 		return
 	end
@@ -265,7 +265,7 @@ function Halloween:abortQuest()
 	if self.m_Quest then
 		delete(self.m_Quest)
 		self.m_Quest = nil
-		ErrorBox:new(_"Quest fehlgeschlagen!")
+		ErrorBox:new(_"Görev başarısız!")
 		removeEventHandler("onClientPlayerWasted", localPlayer, self.m_WastedBind)
 	end
 end

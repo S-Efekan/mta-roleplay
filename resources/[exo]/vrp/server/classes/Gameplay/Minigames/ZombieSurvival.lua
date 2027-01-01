@@ -113,7 +113,7 @@ function ZombieSurvival:addPlayer(player)
 			source:setHealth(source:getHealth()-loss*15)
 		end
 	end)
-	outputDebugString("ZombieSurvival: Spieler "..player:getName().." hinzugefügt - Dimension"..self.m_Dimension)
+	outputDebugString("ZombieSurvival: Spieler "..player:getName().." eklendi - Boyut"..self.m_Dimension)
 end
 
 function ZombieSurvival:removePlayer(player)
@@ -134,7 +134,7 @@ function ZombieSurvival:removePlayer(player)
 			player:fadeCamera(true, 1)
 			player:setAlpha(255)
 			player:triggerEvent("CountdownStop", "Respawn in")
-			player:sendInfo(_("Du bist gestorben! Das Zombie Survival wurde beendet! Score: %d", player, score))
+			player:sendInfo(_("Öldün! Zombi modu bitti! Skor: %d", player, score))
 			MinigameManager:getSingleton().m_ZombieSurvivalHighscore:addHighscore(player:getId(), score)
 		end
 	end, 10000, 1, self.m_ZombieKills[player])

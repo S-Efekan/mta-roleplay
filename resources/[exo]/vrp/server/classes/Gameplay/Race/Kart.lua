@@ -24,7 +24,7 @@ local lapPackDiscount = 4
 
 function Kart:constructor()
 	self.m_Blip = Blip:new("Kart.png", 1300.59, 140.70)
-	self.m_Blip:setDisplayText("Kartbahn", BLIP_CATEGORY.Leisure)
+	self.m_Blip:setDisplayText("Karting pisti", BLIP_CATEGORY.Leisure)
 	self.m_Blip:setOptionalColor({0, 200, 50})
 
 	self.m_Polygon = createColPolygon(1269, 66, 1269.32, 66.64, 1347.71, 31.07, 1382.18, 41.35, 1413.99, 117.01, 1314.21, 163.72)
@@ -224,7 +224,7 @@ function Kart:startFinishMarkerHit(hitElement, matchingDimension)
 
 	if playerPointer.state == "Flying" then
 		if #playerPointer.checkpoints == #self.m_Checkpoints then
-			player:sendShortMessage(_("Einführungsrunde abgeschlossen!", player))
+			player:sendShortMessage(_("Tanıtım turu tamamlandı!", player))
 			playerPointer.state = "Running"
 			playerPointer.startTick = getTickCount()
 			playerPointer.checkpoints = {}
@@ -291,7 +291,7 @@ function Kart:checkpointHit(hitElement, matchingDimension)
 	if not self.m_Players[player] then return end
 	local playerPointer = self.m_Players[player]
 
-	if player.m_SupMode then return player:sendError(_("Bitte deaktiviere den Support Modus!", player)) end
+	if player.m_SupMode then return player:sendError(_("Lütfen destek modunu kapat!", player)) end
 	if hitElement.model ~= 571 then return end
 
 	for _, v in pairs(self.m_Checkpoints) do
@@ -340,10 +340,10 @@ function Kart:startTimeRace(laps, index)
 	price = price - (price/100*discount)
 
 	if client:getMoney() < price then
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 		return
 	end
-	client:transferMoney(self.m_BankAccount, price, ("Kart Zeitrennen (%s Runden)"):format(laps), "Gameplay", "Kart")
+	client:transferMoney(self.m_BankAccount, price, ("Karting zaman yarışı (%s tur)"):format(laps), "Gameplay", "Kart")
 	client:triggerEvent("showKartGUI", false)
 
 	local spawnpoint = self:getRandomSpawnpoint()
@@ -370,13 +370,13 @@ function Kart:startTimeRace(laps, index)
 	self.m_Players[client] = {vehicle = vehicle, laps = 1, selectedLaps = selectedLaps, state = "Flying", checkpoints = {}, startTick = getTickCount()}
 	client:triggerEvent("showRaceHUD", true, true)
 	client:triggerEvent("KartStart", self.m_StartFinishMarker, self.m_Checkpoints, selectedLaps, self.m_MapRespawnEnabled, self.m_Toptimes:getMapID())
-	client:sendInfo("Vollende eine Einführungsrunde!")
+	client:sendInfo("Bir tanıtım turu tamamla!")
 
 	self:syncToptimes(client)
 end
 
 function Kart:onTimeRaceDone(player, vehicle)
-	player:sendInfo(_("Du hast alle Runden abgeschlossen!", player))
+	player:sendInfo(_("Tüm turları tamamladın!", player))
 	player:triggerEvent("HUDRaceUpdate", false)
 	player:triggerEvent("KartStop")
 	vehicle:setEngineState(false)
@@ -460,7 +460,7 @@ function Kart:onKartZoneEnter(hitElement, matchingDimension)
 	end
 
 	if hitElement.controller then
-		hitElement.controller:sendError(_("Du darfst die Kartbahn nicht mit einem Fahrzeug betreten!", hitElement.controller))
+		hitElement.controller:sendError(_("Karting pistine araçla giremezsin!", hitElement.controller))
 	end
 
 	hitElement:setPosition(1268.794, 196.042, 19.414)

@@ -9,16 +9,16 @@ ItemAlcohol = inherit(Item)
 
 ItemAlcohol.Settings = {
 	["Bier"] =
-		{	["Health"] = 0, ["Model"] = 1486, ["Text"] = "trinkt ein Bier", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.25,
+		{	["Health"] = 0, ["Model"] = 1486, ["Text"] = "bir bira içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.25,
 			["Attach"] = {12, -0.05, 0.05, 0.09, 0, -90, 0},
 		},
-	["Whiskey"] =			{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Whiskey", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 1.2},
-	["Sex on the Beach"] =	{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Sex on the Beach", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.5,},
-	["Pina Colada"] =	{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Pina Colada", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.7},
-	["Monster"] =		{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Monster Cocktail", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 2.1},
-	["Shot"] =			{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Shot", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 1.4},
-	["Cuba-Libre"] =	{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Cuba Libre", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.8},
-	["Gluehwein"] =		{["Health"] = 0, ["Model"] = 1455, ["Text"] = "trinkt einen Glühwein", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.4},
+	["Whiskey"] =			{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir viski içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 1.2},
+	["Sex on the Beach"] =	{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir Sex on the Beach içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.5,},
+	["Pina Colada"] =	{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir Pina Colada içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.7},
+	["Monster"] =		{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir Monster kokteyl içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 2.1},
+	["Shot"] =			{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir shot içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 1.4},
+	["Cuba-Libre"] =	{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir Cuba Libre içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.8},
+	["Gluehwein"] =		{["Health"] = 0, ["Model"] = 1455, ["Text"] = "bir sıcak şarap içiyor", ["Animation"] = {"BAR", "dnk_stndM_loop", 4500}, ["Alcohol"] = 0.4},
 }
 
 function ItemAlcohol:constructor()
@@ -60,7 +60,7 @@ function ItemAlcohol:use(player)
 		item:destroy()
 		if self:getName() == "Bier" then
 			player:getInventory():giveItem("Flasche", 1)
-			player:sendInfo(_("Du hast eine leere Flasche erhalten!", player))
+			player:sendInfo(_("Boş bir şişe aldın!", player))
 		end
 		if ItemSettings["Health"] > 0 then
 			player:setHealth(player:getHealth()+ItemSettings["Health"])

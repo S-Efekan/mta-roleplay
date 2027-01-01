@@ -76,13 +76,13 @@ PLANES_JUMBO_JET = {
 	
 CAR_COLORS_FROM_ID =
 {
-	"weiß","hell-blau","dunkel-rot","grau","lila","oranger","hell-blau", "weiß","grau","grau-blau","grau","grau-blau","grau","weiß","grau", "dunkel-grün","rot","pupurn", "grau",
-	"blau", "pupurn", "violett", "weiß", "grau", "grau", "weiß", "grau", "grau-blau", "grau", "braun", "braun-rot", "hell-blau", "grau", "grau", "grau", "schwarz-grau", "grau-grün", "hell-blau", "grau-blau", 
-	"dunkel-grau", "grau", "rot", "dunkel-rot", "dunkel-grün", "dunkel-rot", "grau", "grau", "grau", "hell-grau", "dunkel-grau", "grau-grün", "grau-blau", "dunke-blau", "dunkel-blau", "braun", "hell-blau", "grau-braun", "dunkel-rot", "dunkel-blau", 
-	"grau", "braun", "dunkel-rot", "hell-blau", "grau-weiß", "ocker", "dunkel-braun", "hell-blau", "grau", "rosa", "rot", "blau", "grau", "hell-grau", "rot", "dunkel-grau", "grau", "hell-grau", "rot", "blau", 
-	"rosa", "grau", "rot", "grau", "braun", "lila", "grün", "blau", "dunkel-rot", "grau", "hell-grau", "dunkel-blau", "grau", "blau", "dunkel-blau", "dunke-blau", "hell-grau", "hell-grau", "grau", "braun", 
-	"blau", "dunkel-grau", "hell-braun", "blau", "hell-braun", "grau", "blau", "hell-grau", "blau", "grau", "braun", "hell-grau", "blau", "braun", "grau-grün", "dunkel-rot", "dunkel-blau", "dunkel-rot", "hell-blau", "grau",
-	"hell-grau", "dunkel-rot", "grau", "braun", "dunkel-rot", "dunkel-blau", "pink", [0] = "schwarz"
+	"weiß","açık mavi","koyu kırmızı","grau","lila","turuncu","açık mavi", "weiß","grau","gri mavi","grau","gri mavi","grau","weiß","grau", "koyu yeşil","rot","mor", "grau",
+	"blau", "mor", "menekşe", "weiß", "grau", "grau", "weiß", "grau", "gri mavi", "grau", "braun", "braun-rot", "açık mavi", "grau", "grau", "grau", "siyah gri", "gri yeşil", "açık mavi", "gri mavi", 
+	"koyu gri", "grau", "rot", "koyu kırmızı", "koyu yeşil", "koyu kırmızı", "grau", "grau", "grau", "açık gri", "koyu gri", "gri yeşil", "gri mavi", "koyu mavi", "koyu mavi", "braun", "açık mavi", "gri kahverengi", "koyu kırmızı", "koyu mavi", 
+	"grau", "braun", "koyu kırmızı", "açık mavi", "gri beyaz", "ocker", "koyu kahverengi", "açık mavi", "grau", "rosa", "rot", "blau", "grau", "açık gri", "rot", "koyu gri", "grau", "açık gri", "rot", "blau", 
+	"rosa", "grau", "rot", "grau", "braun", "lila", "grün", "blau", "koyu kırmızı", "grau", "açık gri", "koyu mavi", "grau", "blau", "koyu mavi", "koyu mavi", "açık gri", "açık gri", "grau", "braun", 
+	"blau", "koyu gri", "açık kahverengi", "blau", "açık kahverengi", "grau", "blau", "açık gri", "blau", "grau", "braun", "açık gri", "blau", "braun", "gri yeşil", "koyu kırmızı", "koyu mavi", "koyu kırmızı", "açık mavi", "grau",
+	"açık gri", "koyu kırmızı", "grau", "braun", "koyu kırmızı", "koyu mavi", "pink", [0] = "schwarz"
 }
 
 
@@ -106,7 +106,7 @@ VEHICLE_OBJECT_ATTACH_POSITIONS = {
 		loadMarkerPos = Vector3(0, -3.5, 0),
 		vehicleDoors = {4, 5},
 		objectId = 1550, -- money bag
-		objectNames = {"Geldsack", "Geldsäcke"},
+		objectNames = {"Para çantası", "Para çuvalları"},
         randomRotation = true, --random z-rotaion on attach to provide some variety
         positions = { -- in loading order, e.g. the first row is the first object position to load
             Vector3(0.3, -1, 0.2),
@@ -126,7 +126,7 @@ VEHICLE_OBJECT_ATTACH_POSITIONS = {
 	loadMarkerPos = Vector3(0, -5.25, 0),
 	vehicleDoors = {1},
 	objectId = 1575, -- drug package
-	objectNames = {"Drogenpaket", "Drogenpakete"},
+	objectNames = {"Uyuşturucu paketi", "Uyuşturucu paketleri"},
 	randomRotation = false, --random z-rotaion on attach to provide some variety
 	positions = { -- in loading order, e.g. the first row is the first object position to load
 	Vector3(0.5, -0.1, 0.03), Vector3(-0.6, -0.1, 0.03),
@@ -149,12 +149,12 @@ FUEL_PRICE_RANGE = { --price per liter
 
 }
 FUEL_NAME = { --display name
-	["petrol"] = "Super",
-	["petrol_plus"] = "Super Plus",
-	["diesel"] = "Diesel",
-	["jetfuel"] = "Kerosin",
-	["universal"] = "Universal-Kraftstoff",
-	["nofuel"] = "kein Kraftstoff",
+	["petrol"] = "Süper",
+	["petrol_plus"] = "Süper plus",
+	["diesel"] = "Dizel",
+	["jetfuel"] = "Jet yakıtı",
+	["universal"] = "Genel yakıt",
+	["nofuel"] = "yakıt yok",
 
 }
 FUEL_PRICE_MULTIPLICATOR = 2
@@ -224,71 +224,71 @@ VEHICLE_VARIANTS = {
 VEHICLE_SPEEDO_MAXVELOCITY_OFFSET = 16.066834862484
 
 VEHICLE_TUNINGKIT_CATEGORIES = {
-	["Motor"] = {{"maxVelocity","Topspeed"}, {"engineAcceleration","Beschleunigung"}, {"engineInertia", "Trägheitsmoment"}, {"driveType", "Antrieb"}},
-	["Reifen"] = {{"tractionMultiplier", "Bodenhaftung"}, {"tractionBias", "Haftungsverlagerung"}, {"tractionLoss", "Haftungsstabilität"}},
-	["Fahrwerk"] = {{"suspensionForceLevel", "Federungsresistenz"}, {"suspensionFrontRearBias", "Federungsverlagerung"}, {"suspensionDamping", "Federungs-Dämpfung"}, {"suspensionLowerLimit", "Tieferlegung"}, {"steeringLock", "Lenkbereich"} },
-	["Bremsen"] = {{"brakeDeceleration", "Bremskraft"}, {"brakeBias", "Bremsverlagerung"}},
+	["Motor"] = {{"maxVelocity","En yüksek hız"}, {"engineAcceleration","Hızlanma"}, {"engineInertia", "Eylemsizlik momenti"}, {"driveType", "Çekiş"}},
+	["Reifen"] = {{"tractionMultiplier", "Yol tutuşu"}, {"tractionBias", "Tutuş dağılımı"}, {"tractionLoss", "Yol tutuş dengesi"}},
+	["Fahrwerk"] = {{"suspensionForceLevel", "Süspansiyon sertliği"}, {"suspensionFrontRearBias", "Süspansiyon dağılımı"}, {"suspensionDamping", "Süspansiyon sönümleme"}, {"suspensionLowerLimit", "Alçaltma"}, {"steeringLock", "Direksiyon açısı"} },
+	["Bremsen"] = {{"brakeDeceleration", "Fren gücü"}, {"brakeBias", "Fren dağılımı"}},
 }
 
 VEHICLE_TUNINGKIT_DESCRIPTION = {
 	["engineAcceleration"] = { 
 		{0, 60}, -- range
-		"Die Beschleunigung deines Fahrzeuges in m/s²", -- tooltip-description
+		"Aracının m/s² cinsinden hızlanması", -- tooltip-description
 		"m/s²" -- unit
 	},
 	["maxVelocity"] = { 
 		{0.1, 400}, -- range
-		"Die maximale Geschwindigkeit deines Fahrzeuges in km/h", -- tooltip-description
+		"Aracının km/h cinsinden en yüksek hızı", -- tooltip-description
 		"km/h" -- unit
 	},
 	["engineInertia"] = { 
 		{-30, 30}, -- range
-		"Die Trägheit des Fahrzeuges!",
+		"Aracın eylemsizliği!",
 	},
 	["driveType"] = { 
 		{0, 2}, -- range
-		"Der Antrieb deines Fahrzeuges: Hinter, Vorder- oder Allrad!",
+		"Aracının çekişi: arkadan, önden veya dört çeker!",
 	},
 	["tractionMultiplier"] = { 
 		{-5, 5}, -- range
-		"Der Grip deiner Reifen auf der Oberfläche der Fahrbahn!",
+		"Lastiklerinin yola tutunması!",
 	},
 	["tractionBias"] = { 
 		{0, 1}, -- range
-		"Die Verlagerung des Grips!",
+		"Tutuşun ön arka dağılımı!",
 	},
 	["tractionLoss"] = { 
 		{0, 3}, -- range
-		"Die Stabilität bezüglich der Bodenhaftung beim Bremsen/Anfahren!",
+		"Fren yaparken ve kalkarken yol tutuş dengesi!",
 	},
 	["suspensionForceLevel"] = { 
 		{0, 10}, -- range
-		"Die Resistenz deiner Fahrzeug-Feder!",
+		"Araç yaylarının direnci!",
 	},
 	["suspensionDamping"] = { 
 		{0, 1}, -- range
-		"Die Dämpffähigkeit deiner Federung!",
+		"Süspansiyonunun sönümleme gücü!",
 	},
 	["suspensionLowerLimit"] = { 
 		{-0.2, 0.2}, -- range
-		"Die Länge deiner Federung und damit Höhe des Fahrwerks!",
+		"Süspansiyonunun uzunluğu, yani aracın yerden yüksekliği!",
 	},
 	["suspensionFrontRearBias"] = { 
 		{0, 1}, -- range
-		"Die Verlagerung der Federung!",
+		"Süspansiyonun ön arka dağılımı!",
 	},
 	["steeringLock"] = { 
 		{0, 90}, -- range
-		"Der Lenkradius deines Fahrzeuges in Grad!",
+		"Aracının derece cinsinden direksiyon açısı!",
 		"°"
 	},
 	["brakeDeceleration"] = { 
 		{0.1, 10}, -- range
-		"Die Bremskraft deines Fahrzeuges in m/s²!",
+		"Aracının m/s² cinsinden fren gücü!",
 	},
 	["brakeBias"] = { 
 		{0, 1}, -- range
-		"Die Bremskraftverlagerung!",
+		"Fren gücünün ön arka dağılımı!",
 	},
 }
 

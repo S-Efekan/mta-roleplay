@@ -210,7 +210,7 @@ function TextureReplacer:addToLoadingQueue()
 		TextureReplacer.Queue.m_Count = (TextureReplacer.Queue.m_Count or 0) + 1
 
 		TextureReplacer.Queue.m_CurrentLoaded = 0
-		TinyInfoLabel:getSingleton():setText(_"Achtung: 0 / 1 Custom Textur(en) werden geladen")
+		TinyInfoLabel:getSingleton():setText(_"Dikkat: 0 / 1 özel kaplama yükleniyor")
 
 		local thread = Thread:new(TextureReplacer.loadTextures, 75)
 		nextframe(function() thread:start() end)
@@ -226,11 +226,11 @@ function TextureReplacer.loadTextures()
 		if instance.m_Element then
 			local status = instance:load()
 			if stauts == TextureReplacer.Status.FAILURE or status == TextureReplacer.Status.DENIED then
-				ErrorBox:new(_("Folgende Custom-Textur konnte nicht geladen werden: {%s, %s}", instance.m_FileName, inspect(instance.m_Element)))
+				ErrorBox:new(_("Şu özel kaplama yüklenemedi: {%s, %s}", instance.m_FileName, inspect(instance.m_Element)))
 			end
 
 			TextureReplacer.Queue.m_CurrentLoaded = TextureReplacer.Queue.m_CurrentLoaded + 1
-			TinyInfoLabel:getSingleton():setText(_("Achtung: %s / %s Custom Textur(en) werden geladen", TextureReplacer.Queue.m_CurrentLoaded, TextureReplacer.Queue.m_Count))
+			TinyInfoLabel:getSingleton():setText(_("Dikkat: %s / %s özel kaplama yükleniyor", TextureReplacer.Queue.m_CurrentLoaded, TextureReplacer.Queue.m_Count))
 
 			Thread.pause()
 		end

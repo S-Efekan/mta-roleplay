@@ -62,14 +62,14 @@ function MinigameGUI:constructor(game)
 	self.m_Image = GUIImage:new(10, 40, 300, 200, data["image"], self)
 	self.m_Description = GUILabel:new(320, 40, 270, 100, data["description"], self):setFont(VRPFont(24))
 
-	self.m_PlayButton = GUIButton:new(320, 210, 270, 30, _"Spielen", self):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_PlayButton = GUIButton:new(320, 210, 270, 30, _"Oyna", self):setBackgroundColor(Color.Green):setBarEnabled(true)
 	self.m_PlayButton.onLeftClick = function()
 		data["startFunction"]()
 		delete(self)
 	end
 
 	if data["highscore"] then
-		self.m_HighscoreButton = GUIButton:new(320, 175, 270, 30, _"Highscore zeigen", self):setBackgroundColor(Color.Accent):setBarEnabled(true)
+		self.m_HighscoreButton = GUIButton:new(320, 175, 270, 30, _"Rekorları göster", self):setBackgroundColor(Color.Accent):setBarEnabled(true)
 		self.m_HighscoreButton.onLeftClick = function()
 			HighscoreGUI:new(game)
 			delete(self)

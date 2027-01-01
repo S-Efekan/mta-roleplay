@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareButtons = inherit(Object)
-WareButtons.modeDesc = "Klicke der Reihe nach auf die Buttons!"
+WareButtons.modeDesc = "Düğmelere sırayla tıkla!"
 WareButtons.timeScale = 0.4
 
 addRemoteEvents{"Ware:clientButtonPress"}

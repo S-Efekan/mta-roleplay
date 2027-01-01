@@ -34,7 +34,7 @@ function VehicleInteraction:doInteractions(door)
 
 			client:triggerEvent("onDoorOpened", getElementPosition(client))
 		else
-			client:sendError(_("Du hast kein Schlüssel für das Fahrzeug!", client))
+			client:sendError(_("Aracın anahtarı sende yok!", client))
 		end
    end
 end
@@ -56,7 +56,7 @@ function VehicleInteraction:doLock(vehicle)
 			end
 		end
 	else
-		client:sendError(_("Du hast kein Schlüssel für das Fahrzeug!", client))
+		client:sendError(_("Aracın anahtarı sende yok!", client))
 	end
 end
 
@@ -68,19 +68,19 @@ function VehicleInteraction:repairVehicle(player, veh)
 	local fullRepair = false
 
 	if veh:getHealth() > 950 then
-		player:sendError(_("Dieses Fahrzeug hat keine nennenswerten Beschädigungen!", player))
+		player:sendError(_("Bu araçta kayda değer hasar yok!", player))
 		return
 	end
 
 	if player.m_IsRepairingVehicle then
-		player:sendError(_("Du reparierst bereits ein Fahrzeug!", player))
+		player:sendError(_("Zaten bir araç onarıyorsun!", player))
 		return
 	end
 
 	if player:getCompany() and player:getCompany():getId() == CompanyStaticId.MECHANIC and player:isCompanyDuty() then
 		local price = math.floor(((1000 - getElementHealth(veh))*0.5)*0.6)
-		if not player:transferMoney({"company", CompanyStaticId.MECHANIC, true, true}, price*0.6, "Eigenreparatur", "Company", "Repair") then
-			player:sendError(_("Du hast nicht genug Geld! (%d$)", player, price))
+		if not player:transferMoney({"company", CompanyStaticId.MECHANIC, true, true}, price*0.6, "Kendi onarımın", "Company", "Repair") then
+			player:sendError(_("Yeterli paran yok! (%d$)", player, price))
 			return
 		end
 		fullRepair = true
@@ -89,16 +89,16 @@ function VehicleInteraction:repairVehicle(player, veh)
 		if veh.isBroken and veh:isBroken() then
 			player:getInventory():removeItem("Reparaturkit", 1)
 		else
-			player:sendError(_("Das Fahrzeug hat keinen Totalschaden!", player))
+			player:sendError(_("Araç tamamen hurda değil!", player))
 			return
 		end
 
 	else
-		player:sendError(_("Du hast kein Reparaturkit oder bist kein Mechaniker im Dienst!"))
+		player:sendError(_("Tamir kitin yok ya da görevde bir tamirci değilsin!"))
 		return
 	end
 
-	player:sendInfo(_("Das Fahrzeug wird repariert! Bitte warten!", player))
+	player:sendInfo(_("Araç onarılıyor! Lütfen bekle!", player))
 	player:setAnimation("BAR", "Barserve_give", 0, true)
 	player.m_IsRepairingVehicle = true
 
@@ -112,7 +112,7 @@ function VehicleInteraction:repairVehicle(player, veh)
 			end
 			
 			if isElement(player) then
-				player:sendInfo(_("Das Fahrzeug wurde erfolgreich repariert!", player))
+				player:sendInfo(_("Araç onarıldı!", player))
 				player:setAnimation(false)
 				player:setAnimation("carry", "crry_prtial", 1, false, true, true, false) -- Stop Animation Work Arround
 				player.m_IsRepairingVehicle = false
@@ -143,15 +143,15 @@ function VehicleInteraction:doAction(door)
 							veh:getTrunk():open(client)
 						end
 					else
-						client:sendError(_("Du hast kein Schlüssel für das Fahrzeug!", client))
+						client:sendError(_("Aracın anahtarı sende yok!", client))
 					end
 				end
 			elseif door == 0 then
 				self:repairVehicle(client, veh)
 			end
 		else
-			if door == 1 then doorname = "Der Kofferraum" else doorname="Die Motorhaube" end
-			client:sendError(_("%s ist nicht geöffnet!", client, doorname))
+			if door == 1 then doorname = "Bagaj" else doorname="Motor kapağı" end
+			client:sendError(_("%s açık değil!", client, doorname))
 		end
 
 	end
@@ -168,7 +168,7 @@ end
 function VehicleInteraction:doStateAction(vehicle)
 	if not vehicle.isTuningChecked then
 		vehicle.isTuningChecked = true
-		client:meChat(true, "schaut im Motorraum nach einem Radarwarngerät.")
+		client:meChat(true, "motor bölmesinde radar uyarı cihazı arıyor.")
 		client:setAnimation("BAR", "Barserve_give", 0, true)
 		toggleAllControls(client, false)
 

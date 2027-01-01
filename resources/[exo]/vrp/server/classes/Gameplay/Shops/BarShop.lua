@@ -91,7 +91,7 @@ end
 function BarShop:changeMusic(player, stream)
 
 	if not self:isOwnerMember(player) then
-		player:sendError(_("Du bist nicht berechtigt!", player))
+		player:sendError(_("Bunun için yetkin yok!", player))
 		-- Todo: Report possible cheat attempt
 		return
 	end
@@ -99,7 +99,7 @@ function BarShop:changeMusic(player, stream)
 	self.m_SoundUrl = stream
 	for index, playerItem in pairs(self:getPlayerInBar()) do
 		if playerItem:getDimension() == self.m_Dimension and playerItem:getInterior() == self.m_Interior then
-			playerItem:sendShortMessage(_("%s hat die Musik in der Bar gewechselt!", playerItem, player:getName()))
+			playerItem:sendShortMessage(_("%s barın müziğini değiştirdi!", playerItem, player:getName()))
 			playerItem:triggerEvent("barUpdateMusic", self.m_SoundUrl)
 		end
 	end
@@ -108,7 +108,7 @@ end
 function BarShop:stopMusic(player)
 
 	if not self:isOwnerMember(player) then
-		player:sendError(_("Du bist nicht berechtigt!", player))
+		player:sendError(_("Bunun için yetkin yok!", player))
 		-- Todo: Report possible cheat attempt
 		return
 	end
@@ -116,7 +116,7 @@ function BarShop:stopMusic(player)
 	self.m_SoundUrl = ""
 	for index, playerItem in pairs(self:getPlayerInBar()) do
 		if playerItem:getDimension() == self.m_Dimension and playerItem:getInterior() == self.m_Interior then
-			playerItem:sendShortMessage(_("%s hat die Musik in der Bar gestoppt!", playerItem, player:getName()))
+			playerItem:sendShortMessage(_("%s barın müziğini durdurdu!", playerItem, player:getName()))
 			playerItem:triggerEvent("barUpdateMusic")
 		end
 	end
@@ -171,7 +171,7 @@ end]]
 function BarShop:stopStripper(player, force)
 	if not force then
 		if not self:isOwnerMember(player) then
-			player:sendError(_("Du bist nicht berechtigt!", player))
+			player:sendError(_("Bunun için yetkin yok!", player))
 			-- Todo: Report possible cheat attempt
 			return
 		end
@@ -187,13 +187,13 @@ function BarShop:stopStripper(player, force)
 		if self.m_StripperTimer and isTimer(self.m_StripperTimer) then killTimer(self.m_StripperTimer) end
 
 		if force then
-			self:sendShortMessage("Die Stripperinnen sind gegangen, da nicht weiter gezahlt wurde.")
+			self:sendShortMessage("Ödeme yapılmadığı için dansçılar gitti.")
 		else
-			self:sendShortMessage(_("%s hat Stripperinnen für diese Bar entlassen!", player, player:getName()))
+			self:sendShortMessage(_("%s bu bardaki dansçıların işine son verdi!", player, player:getName()))
 		end
 	else
 		if not force then
-			player:sendError(_("Es sind keine Stripperinnen engagiert!", player))
+			player:sendError(_("Tutulmuş dansçı yok!", player))
 		end
 	end
 end
@@ -215,22 +215,22 @@ end
 
 function BarShop:rentStrippers(player, minutes)
 	if minutes <= 0 then
-		return player:sendError(_("Ungültige Zahl.", player))
+		return player:sendError(_("Geçersiz sayı.", player))
 	end
 
 	if self.m_StripperPositions then
 		if self:isOwnerMember(player) then
 			if self:getMoney() >= (minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount)) / 2 then
-				self.m_BankAccount:transferMoney(self.m_BankAccountServer, (minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount)) / 2, "Stripper Anteil", "Shop", "BarStripper")
+				self.m_BankAccount:transferMoney(self.m_BankAccountServer, (minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount)) / 2, "Dansçı payı", "Shop", "BarStripper")
 			else
-				return player:sendError(_("Nicht genügend Geld in der Kasse!", player))
+				return player:sendError(_("Kasada yeterli para yok!", player))
 			end
 		else
 			if player:getMoney() >= minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount) then
 				player:transferMoney(self.m_BankAccount, minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount), "Stripper", "Shop", "BarStripper")
-				self.m_BankAccount:transferMoney(self.m_BankAccountServer, (minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount)) / 2, "Stripper Anteil", "Shop", "BarStripper")
+				self.m_BankAccount:transferMoney(self.m_BankAccountServer, (minutes * (SHOP_ITEM_STRIPPER_PRICE * self.m_StripperCount)) / 2, "Dansçı payı", "Shop", "BarStripper")
 			else
-				return player:sendError(_("Nicht genügend Geld auf der Hand!", player))
+				return player:sendError(_("Üstünde yeterli nakit yok!", player))
 			end
 		end
 

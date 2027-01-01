@@ -12,7 +12,7 @@ addRemoteEvents{"showFactionWeaponShopGUI","updateFactionWeaponShopGUI"}
 
 function FactionWeaponShopGUI:constructor(pickup)
 	GUIForm.constructor(self, screenWidth/2-370, screenHeight/2-230, 740, 460, true, false, pickup)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fraktions Waffenshop - "..localPlayer:getFaction():getShortName(), true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Birlik silah dükkânı - "..localPlayer:getFaction():getShortName(), true, true, self)
 	self.m_Window:deleteOnClose(true)
 	self.m_Cart = {}
 
@@ -28,14 +28,14 @@ function FactionWeaponShopGUI:constructor(pickup)
 	self.m_WaffenRow = 0
 	self.m_WaffenColumn = 0
 
-	GUILabel:new(500, 35, 230, 35, "Warenkorb:", self.m_Window)
+	GUILabel:new(500, 35, 230, 35, "Sepet:", self.m_Window)
 	self.m_CartGrid = GUIGridList:new(500, 70, 210, 350, self.m_Window)
 	self.m_CartGrid:addColumn(_"Ware", 0.7)
 	self.m_CartGrid:addColumn(_"Anzahl", 0.3)
-	self.m_del = GUIButton:new(500, 425, 100, 25,_"Entfernen", self.m_Window)
+	self.m_del = GUIButton:new(500, 425, 100, 25,_"Kaldır", self.m_Window)
 	self.m_del:setBackgroundColor(Color.Red)
 	self.m_del.onLeftClick = bind(self.deleteItemFromCart,self)
-	self.m_buy = GUIButton:new(610, 425, 100, 25,_"Bestätigen", self.m_Window)
+	self.m_buy = GUIButton:new(610, 425, 100, 25,_"Onayla", self.m_Window)
 	self.m_buy.onLeftClick = bind(self.factionWeaponShopBuy,self)
 
 	addEventHandler("updateFactionWeaponShopGUI", root, bind(self.Event_updateFactionWeaponShopGUI, self))
@@ -96,12 +96,12 @@ function FactionWeaponShopGUI:addWeaponToGUI(weaponID,Waffen,Munition)
 	self.m_WeaponsImage[weaponID] = GUIImage:new(20+self.m_WaffenRow*120, 35+self.m_WaffenColumn*200, 60, 60, FileModdingHelper:getSingleton():getWeaponImage(weaponID), self.m_WeaponArea)
 	self.m_WeaponsMenge[weaponID] = GUILabel:new(self.m_WaffenRow*120, 100+self.m_WaffenColumn*200, 100, 20, "Silah deposu: "..Waffen, self.m_WeaponArea)
 	self.m_WeaponsMenge[weaponID]:setAlignX("center")
-	self.m_WeaponsBuyGun[weaponID] = GUIButton:new(self.m_WaffenRow*120, 135+self.m_WaffenColumn*200, 100, 20,"+ Waffe", self.m_WeaponArea)
+	self.m_WeaponsBuyGun[weaponID] = GUIButton:new(self.m_WaffenRow*120, 135+self.m_WaffenColumn*200, 100, 20,"+ Silah", self.m_WeaponArea)
 	self.m_WeaponsBuyGun[weaponID]:setBackgroundColor(Color.Red):setFontSize(1)
 	self.m_WeaponsBuyGun[weaponID].onLeftClick = bind(self.addItemToCart,self,"weapon",weaponID)
 
 	if weaponID >=22 and weaponID <= 43 then
-		self.m_WeaponsBuyMunition[weaponID] = GUIButton:new(self.m_WaffenRow*120, 160+self.m_WaffenColumn*200, 100, 20,"+ Magazin", self.m_WeaponArea)
+		self.m_WeaponsBuyMunition[weaponID] = GUIButton:new(self.m_WaffenRow*120, 160+self.m_WaffenColumn*200, 100, 20,"+ Şarjör", self.m_WeaponArea)
 		self.m_WeaponsBuyMunition[weaponID]:setBackgroundColor(Color.Blue):setFontSize(1)
 		self.m_WeaponsBuyMunition[weaponID].onLeftClick = bind(self.addItemToCart,self,"munition",weaponID)
 		if not self.m_playerWeapons[weaponID] then
@@ -205,7 +205,7 @@ function FactionWeaponShopGUI:updateCart()
 				if typ == "Waffe" then
 					name = WEAPON_NAMES[weaponID]
 				elseif typ == "Munition" then
-					name = WEAPON_NAMES[weaponID].." Magazin"
+					name = WEAPON_NAMES[weaponID].." Şarjör"
 				end
 				item = self.m_CartGrid:addItem(name,amount)
 				item.typ = typ
@@ -250,7 +250,7 @@ function FactionWeaponShopGUI:factionWeaponShopBuy()
 	if self.m_Cart[27] and not localPlayer:getData("Faction:InSpecialDuty") and not localPlayer:getFaction():isEvilFaction() then
 		self.m_Cart[27]["Waffe"] = 0
 		self.m_Cart[27]["Munition"] = 0
-		ErrorBox:new(_"SPAZ-12 konnte nicht entnommen werden")
+		ErrorBox:new(_"SPAZ-12 alınamadı")
 	end
 
 	triggerServerEvent("factionWeaponShopBuy",root,self.m_Cart)

@@ -19,15 +19,15 @@ function PublicTransportTaxoMeterGUI:constructor(type)
 		self.m_Driver = true
 		self.m_CustomerName, self.m_CustomerDistance, self.m_CustomerPrice = {}, {}, {}
 		for i = 1, 3 do
-			self.m_CustomerName[i] = GUILabel:new(50+120*(i-1), 75, 195, 20, _"kein Kunde", self)
+			self.m_CustomerName[i] = GUILabel:new(50+120*(i-1), 75, 195, 20, _"müşteri yok", self)
 			self.m_CustomerDistance[i] = GUILabel:new(50+120*(i-1), 95, 195, 20, "0 km", self)
 			self.m_CustomerPrice[i] = GUILabel:new(50+120*(i-1), 115, 195, 20, "0 $", self)
 		end
 	else
 		self.m_Driver = false
-		GUILabel:new(50, 75, 195, 30, _"Zurückgelegte Strecke:", self)
+		GUILabel:new(50, 75, 195, 30, _"Gidilen yol:", self)
 		self.m_Distance = GUILabel:new(270, 75, 80, 30, _"0 km", self):setAlignX("right")
-		GUILabel:new(50, 100, 195, 30, _"Fahrpreis:", self)
+		GUILabel:new(50, 100, 195, 30, _"Ücret:", self)
 		self.m_Price = GUILabel:new(270, 100, 80, 30, _"0 $", self):setAlignX("right")
 	end
 	self.m_Vehicle = localPlayer:getOccupiedVehicle()
@@ -50,7 +50,7 @@ function PublicTransportTaxoMeterGUI:syncDriverTaxoMeter(customerTable)
 				self.m_CustomerDistance[i]:setText(_("%s km", math.round(customerTable[i]["diff"],2)))
 				self.m_CustomerPrice[i]:setText(_("%d $", customerTable[i]["price"]))
 			else
-				self.m_CustomerName[i]:setText("kein Kunde")
+				self.m_CustomerName[i]:setText("müşteri yok")
 				self.m_CustomerDistance[i]:setText("0 km")
 				self.m_CustomerPrice[i]:setText("0 $")
 			end

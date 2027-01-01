@@ -27,7 +27,7 @@ Inventory.Tabs = {
 
 function Inventory:constructor()
 	GUIForm.constructor(self, screenWidth/2 - 330/2, screenHeight/2 - (160+106+80)/2, 330, (80+106+80))
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Inventar", true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Envanter", true, false, self)
 	self.m_CurrentTab = 1
 
 	-- Upper Area (Tabs)
@@ -46,7 +46,7 @@ function Inventory:constructor()
 	self.m_Tabs[4] = self:addTab("files/images/Inventory/drogen.png", tabArea)
 	self:addItemSlots(7, self.m_Tabs[4])
 
-	self.m_InfoText1 = GUILabel:new(0, self.m_Height-45, self.m_Width, 20, _"Info: Zum Löschen von Items Control und Linksklick!", self.m_Window):setAlignX("center")
+	self.m_InfoText1 = GUILabel:new(0, self.m_Height-45, self.m_Width, 20, _"Bilgi: Eşya silmek için Ctrl ve sol tık!", self.m_Window):setAlignX("center")
 	self.m_InfoText2 = GUILabel:new(0, self.m_Height-25, self.m_Width, 20, "", self.m_Window):setAlignX("center")
 
 	self.m_func1 = bind(self.Event_loadPlayerInventarClient,  self)
@@ -287,7 +287,7 @@ function Inventory:addItemEvents(item)
 			item:setColor(Inventory.Color.ItemBackgroundHover)
 			if item.Item then
 				local itemName = item.ItemName
-				self.m_InfoText1:setText(_("%s - Menge: %s", itemName, tostring(item.Amount)))
+				self.m_InfoText1:setText(_("%s - Miktar: %s", itemName, tostring(item.Amount)))
 				if itemName == "Kleidung" and item.Value and SkinInfo[tonumber(item.Value)] then
 					self.m_InfoText2:setText(SkinInfo[tonumber(item.Value)][1])
 				else
@@ -301,7 +301,7 @@ function Inventory:addItemEvents(item)
 
 	item.onUnhover = function()
 		item:setColor(Inventory.Color.ItemBackground)
-		self.m_InfoText1:setText(_"Info: Zum Löschen von Items Control und Linksklick!")
+		self.m_InfoText1:setText(_"Bilgi: Eşya silmek için Ctrl ve sol tık!")
 		self.m_InfoText2:setText("")
 	end
 
@@ -311,19 +311,19 @@ function Inventory:addItemEvents(item)
 			local itemDelete = false
 			if self.m_ItemData[itemName]["Verbraucht"] == 1 then itemDelete = true end
 			if not self.m_IsDeleteKeyDown then
-				if localPlayer:getData("isTied") or localPlayer:getPublicSync("cuffed") or localPlayer:getData("Admin:IsFrozen") then return ErrorBox:new(_"Du kannst derzeit nichts benutzen.") end
+				if localPlayer:getData("isTied") or localPlayer:getPublicSync("cuffed") or localPlayer:getData("Admin:IsFrozen") then return ErrorBox:new(_"Şu anda bir şey kullanamazsın.") end
 				triggerServerEvent("onPlayerItemUseServer", localPlayer, item.Id, Inventory.Tabs[self.m_CurrentTab], itemName, item.Place, itemDelete)
 			else
-				if localPlayer:getData("isTied") or localPlayer:getPublicSync("cuffed") or localPlayer:getData("Admin:IsFrozen") then return ErrorBox:new(_"Du kannst derzeit nichts wegwerfen.") end
+				if localPlayer:getData("isTied") or localPlayer:getPublicSync("cuffed") or localPlayer:getData("Admin:IsFrozen") then return ErrorBox:new(_"Şu anda bir şey atamazsın.") end
 				if self.m_InventoryActionPrompt then
 					self.m_InventoryActionPrompt:close()
 				end
 				local bThrowAway = self.m_ItemData[item.ItemName]["Wegwerf"] == 1
 				if bThrowAway then
 					self.m_ItemPromptReference = item
-					self.m_InventoryActionPrompt = InventoryActionGUI:new("Löschen")
+					self.m_InventoryActionPrompt = InventoryActionGUI:new("Sil")
 				else
-					ErrorBox:new(_"Du kannst dieses Item nicht zerstören!")
+					ErrorBox:new(_"Bu eşyayı yok edemezsin!")
 				end
 			end
 		end
@@ -331,7 +331,7 @@ function Inventory:addItemEvents(item)
 
 	item.onRightClick = function()
 		if item.Item then
-			if localPlayer:getData("isTied") or localPlayer:getPublicSync("cuffed") or localPlayer:getData("Admin:IsFrozen") then return ErrorBox:new(_"Du kannst derzeit nichts benutzen.") end
+			if localPlayer:getData("isTied") or localPlayer:getPublicSync("cuffed") or localPlayer:getData("Admin:IsFrozen") then return ErrorBox:new(_"Şu anda bir şey kullanamazsın.") end
 			local itemName = item.ItemName
 			triggerServerEvent("onPlayerSecondaryItemUseServer", localPlayer, item.Id, Inventory.Tabs[self.m_CurrentTab], itemName, item.Place)
 		end
@@ -352,7 +352,7 @@ function Inventory:acceptPrompt( bObj )
 					if bThrowAway then
 						triggerServerEvent("throwItem", localPlayer, item, bag, id, place, name)
 					else
-						ErrorBox:new(_"Du kannst dieses Item nicht zerstören!")
+						ErrorBox:new(_"Bu eşyayı yok edemezsin!")
 					end
 				end
 			end

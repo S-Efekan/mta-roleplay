@@ -39,13 +39,13 @@ function DrawContestOverviewGUI:constructor()
 	self.m_Height = grid("y", 13)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Halloween Zeichenwettbewerb", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Cadılar Bayramı çizim yarışması", true, true, self)
 
-	self.m_ContestNameLabel = GUIGridLabel:new(1, 1, 10, 1, "Aktuelle Aufgabe: -", self.m_Window)
-	self.m_ContestTypeLabel = GUIGridLabel:new(13, 1, 10, 1, "Aktuelle Phase: -", self.m_Window)
+	self.m_ContestNameLabel = GUIGridLabel:new(1, 1, 10, 1, "Şu anki görev: -", self.m_Window)
+	self.m_ContestTypeLabel = GUIGridLabel:new(13, 1, 10, 1, "Şu anki bölüm: -", self.m_Window)
 
 	self.m_PlayersGrid = GUIGridGridList:new(1, 2, 5, 11, self.m_Window)
-	self.m_PlayersGrid:addColumn(_"Zeichnungen", 1)
+	self.m_PlayersGrid:addColumn(_"Çizimler", 1)
 
 	self.m_Skribble = GUIGridSkribble:new(6, 2, 20, 10, self.m_Window)
 	self.m_Background = GUIGridRectangle:new(6, 2, 20, 10, Color.Clear, self.m_Window)
@@ -56,10 +56,10 @@ function DrawContestOverviewGUI:constructor()
 
 	self:showInfoText("Cadılar Bayramı çizim yarışması!\nVerilen konuda bir resim çiz.\n(Her oyuncu her konuya yalnızca bir resim gönderebilir)\nSon gönderim tarihinden bir gün sonra oyuncular resmi puanlayabilir.\nHer yarışmada 50 balkabağı ve 1000 şeker kazanılabilir!")
 
-	self.m_RatingLabel = GUIGridLabel:new(6, 12, 4, 1, "Deine Bewertung:", self.m_Window)
+	self.m_RatingLabel = GUIGridLabel:new(6, 12, 4, 1, "Puanın:", self.m_Window)
 	self.m_Rating = GUIGridRating:new(10, 12, 5, 1, 5, self.m_Window)
 	self.m_Rating.onChange = function(ratingValue)
-		QuestionBox:new(_("Möchtest du das Bild von %s mit %d Stern/en bewerten?", self.m_SelectedPlayerName, ratingValue),
+		QuestionBox:new(_("%s adlı oyuncunun resmine %d yıldız vermek istiyor musun?", self.m_SelectedPlayerName, ratingValue),
 		function() triggerServerEvent("drawContestRateImage", localPlayer, self.m_SelectedDrawId, ratingValue) self.m_SelectedDrawItem:setColor(Color.Orange) self.m_SelectedDrawItem.vote = ratingValue end,
 		function() self.m_Rating:reset() end
 	)
@@ -70,13 +70,13 @@ function DrawContestOverviewGUI:constructor()
 	self.m_Rating:setVisible(false)
 	self.m_RatingAdmin:setVisible(false)
 
-	self.m_HideAdmin = GUIGridIconButton:new(25, 12, FontAwesomeSymbols.Trash, self.m_Window):setTooltip(_"Admin: Bild deaktivieren", "bottom"):setBackgroundColor(Color.Red)
+	self.m_HideAdmin = GUIGridIconButton:new(25, 12, FontAwesomeSymbols.Trash, self.m_Window):setTooltip(_"Admin: Resmi kapat", "bottom"):setBackgroundColor(Color.Red)
 	self.m_HideAdmin:setVisible(false)
 	self.m_HideAdmin.onLeftClick = function()
-		QuestionBox:new(_("Möchtest du das Bild von %s deaktivieren?", self.m_SelectedPlayerName),
-		function() triggerServerEvent("drawContestHideImage", localPlayer, self.m_SelectedDrawId) self:resetOverview("Wähle ein Bild aus") end)
+		QuestionBox:new(_("%s adlı oyuncunun resmini kapatmak istiyor musun?", self.m_SelectedPlayerName),
+		function() triggerServerEvent("drawContestHideImage", localPlayer, self.m_SelectedDrawId) self:resetOverview("Bir resim seç") end)
 	end
-	self.m_AddDrawBtn = GUIGridButton:new(6, 12, 5, 1, "Eigenes Bild malen", self.m_Window)
+	self.m_AddDrawBtn = GUIGridButton:new(6, 12, 5, 1, "Kendi resmini çiz", self.m_Window)
 	self.m_AddDrawBtn:setVisible(false)
 	self.m_AddDrawBtn.onLeftClick = function()
 		if self.m_Contest and self.m_ContestType == "draw" then
@@ -118,8 +118,8 @@ end
 function DrawContestOverviewGUI:onReceivePlayers(contestName, contestType, players)
 	self.m_Contest = contestName
 	self.m_ContestType = contestType
-	self.m_ContestNameLabel:setText(_("Aktuelle Aufgabe: %s", contestName))
-	self.m_ContestTypeLabel:setText(_("Aktuelle Phase: %s", contestType == "draw" and "Zeichenphase" or "Abstimmungsphase"))
+	self.m_ContestNameLabel:setText(_("Şu anki görev: %s", contestName))
+	self.m_ContestTypeLabel:setText(_("Şu anki aşama: %s", contestType == "draw" and "Çizim zamanı" or "Oylama zamanı"))
 
 	if self.m_ContestType == "draw" then
 		self.m_AddDrawBtn:setVisible(true)
@@ -151,13 +151,13 @@ function DrawContestOverviewGUI:onReceivePlayers(contestName, contestType, playe
 				self.m_SelectedPlayerName = drawing.name
 				self.m_SelectedPlayerId = id
 
-				self:resetOverview("Das Bild wird geladen...")
+				self:resetOverview("Resim yükleniyor...")
 				localPlayer.LastRequest = true
 
 				triggerServerEvent("drawContestRequestRating", localPlayer, drawing.drawId)
 				fetchRemote((INGAME_WEB_PATH .. "/ingame/drawContest/getData.php?playerId=%s&contest=%s"):format(id, contestName), bind(self.onReceiveImage, self))
 			else
-				WarningBox:new("Bitte warte bis die letzte Anfrage verarbeitet wurde")
+				WarningBox:new("Lütfen son istek işlenene kadar bekle")
 			end
 		end
 	end

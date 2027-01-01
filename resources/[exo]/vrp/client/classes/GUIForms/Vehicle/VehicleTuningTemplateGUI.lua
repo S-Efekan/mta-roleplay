@@ -17,11 +17,11 @@ function VehicleTuningTemplateGUI:constructor()
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Admin: Fahrzeug-Menü", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Admin: Araç menüsü", true, true, self)
 
 	self.m_Window:addBackButton(function ()  delete(self) AdminGUI:getSingleton():show() end)
 
-	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Vorlagen", "Entwicklung", "Shop-Fahrzeuge"})
+	self.m_Tabs, self.m_TabPanel = self.m_Window:addTabPanel({"Şablonlar", "Geliştirme", "Galeri araçları"})
 	if self.m_TabPanel then
 		self.m_TabPanel:updateGrid()
 		self:setupTemplateTab()
@@ -35,15 +35,15 @@ function VehicleTuningTemplateGUI:constructor()
 end
 
 function VehicleTuningTemplateGUI:setupTemplateTab()
-	self.m_InfoLabel = GUIGridLabel:new(1, 1, 16, 1, "Es wurden 0 Performance-Tunings gefunden für 0 Modelle!", self.m_Tabs[1])
-	self.m_NameSearch = GUIGridEdit:new(1, 2, 11, 1, self.m_Tabs[1]):setCaption("Vorlage-Name")
+	self.m_InfoLabel = GUIGridLabel:new(1, 1, 16, 1, "0 model için 0 performans ayarı bulundu!", self.m_Tabs[1])
+	self.m_NameSearch = GUIGridEdit:new(1, 2, 11, 1, self.m_Tabs[1]):setCaption("Şablon adı")
 	self.m_NameSearch.onChange = function () self:onSearch() end
 
-	self.m_ModelSearch = GUIGridEdit:new(12, 2, 2, 1, self.m_Tabs[1]):setCaption("Modell"):setNumeric(true)
+	self.m_ModelSearch = GUIGridEdit:new(12, 2, 2, 1, self.m_Tabs[1]):setCaption("Model"):setNumeric(true)
 	self.m_ModelSearch.onChange = function () self:onSearch() end
 
-	self.m_SearchButton = GUIGridIconButton:new(14, 2, FontAwesomeSymbols.Search, self.m_Tabs[1]):setTooltip("Nach Vorlage anhand von Modell & Name suchen!", "top")
-	self.m_RefreshButton = GUIGridIconButton:new(15, 2, FontAwesomeSymbols.Refresh, self.m_Tabs[1]):setTooltip("Vorlagen manuell vom Server aktualisieren!", "top")
+	self.m_SearchButton = GUIGridIconButton:new(14, 2, FontAwesomeSymbols.Search, self.m_Tabs[1]):setTooltip("Modele ve ada göre şablon ara!", "top")
+	self.m_RefreshButton = GUIGridIconButton:new(15, 2, FontAwesomeSymbols.Refresh, self.m_Tabs[1]):setTooltip("Şablonları sunucudan elle güncelle!", "top")
 	self.m_SearchButton.onLeftClick = function () self:onSearch() end
 	self.m_RefreshButton.onLeftClick = function() self:refresh() end
 
@@ -52,18 +52,18 @@ function VehicleTuningTemplateGUI:setupTemplateTab()
 	self.m_TemplateGrid:addColumn(_"Name", 0.6)
 	self.m_TemplateGrid:addColumn(_"Model", 0.3)
 	GUIGridRectangle:new(1, 10, 11, 1, Color.Grey, self.m_Tabs[1])
-	self.m_TemplateInfoLabel = GUIGridLabel:new(1, 10, 11, 1, "Vorlage #", self.m_Tabs[1]):setAlignX("center")
+	self.m_TemplateInfoLabel = GUIGridLabel:new(1, 10, 11, 1, "Şablon #", self.m_Tabs[1]):setAlignX("center")
 
-	self.m_ApplyButton = GUIGridIconButton:new(12, 10, FontAwesomeSymbols.Check, self.m_Tabs[1]):setTooltip("Auf aktuelles Fahrzeug anwenden", "bottom"):setBackgroundColor(Color.Green)
+	self.m_ApplyButton = GUIGridIconButton:new(12, 10, FontAwesomeSymbols.Check, self.m_Tabs[1]):setTooltip("Şu anki araca uygula", "bottom"):setBackgroundColor(Color.Green)
 	self.m_ApplyButton.onLeftClick = function() self:applyClick() end
 
-	self.m_ResetButton = GUIGridIconButton:new(13, 10, FontAwesomeSymbols.Erase, self.m_Tabs[1]):setTooltip("Aktuelles Fahrzeug auf Original resetten", "bottom"):setBackgroundColor(Color.Orange)
+	self.m_ResetButton = GUIGridIconButton:new(13, 10, FontAwesomeSymbols.Erase, self.m_Tabs[1]):setTooltip("Şu anki aracı orijinaline döndür", "bottom"):setBackgroundColor(Color.Orange)
 	self.m_ResetButton.onLeftClick = function() self:resetClick() end
 
-	self.m_TemplateSave = GUIGridIconButton:new(14, 10, FontAwesomeSymbols.Save, self.m_Tabs[1]):setTooltip("Vorlage überschreiben", "bottom"):setBackgroundColor(Color.Red)
+	self.m_TemplateSave = GUIGridIconButton:new(14, 10, FontAwesomeSymbols.Save, self.m_Tabs[1]):setTooltip("Şablonun üzerine yaz", "bottom"):setBackgroundColor(Color.Red)
 	self.m_TemplateSave.onLeftClick = function() self:saveClick() end
 
-	self.m_TemplateDelete = GUIGridIconButton:new(15, 10, FontAwesomeSymbols.Trash, self.m_Tabs[1]):setTooltip("Vorlage löschen", "bottom"):setBackgroundColor(Color.Red)
+	self.m_TemplateDelete = GUIGridIconButton:new(15, 10, FontAwesomeSymbols.Trash, self.m_Tabs[1]):setTooltip("Şablonu sil", "bottom"):setBackgroundColor(Color.Red)
 	self.m_TemplateDelete.onLeftClick = function() self:deleteClick() end
 
 	self.m_SelectedName = ""
@@ -71,25 +71,25 @@ function VehicleTuningTemplateGUI:setupTemplateTab()
 end
 
 function VehicleTuningTemplateGUI:setupShop()
-	self.m_ShopInfoLabel = GUIGridLabel:new(1, 1, 16, 1, "Es wurden 0 Shops gefunden mit 0 Fahrzeugen!", self.m_Tabs[3])
+	self.m_ShopInfoLabel = GUIGridLabel:new(1, 1, 16, 1, "0 araçlı 0 galeri bulundu!", self.m_Tabs[3])
 
-	self.m_ShopTemplateEdit = GUIGridEdit:new(1, 10, 3, 1, self.m_Tabs[3]):setCaption("Vorlagen-ID"):setNumeric(true)
-	local btn = GUIGridIconButton:new(4, 10, FontAwesomeSymbols.Save, self.m_Tabs[3]):setTooltip("Vorlage anwenden", "bottom"):setBackgroundColor(Color.Green)
+	self.m_ShopTemplateEdit = GUIGridEdit:new(1, 10, 3, 1, self.m_Tabs[3]):setCaption("Şablon no"):setNumeric(true)
+	local btn = GUIGridIconButton:new(4, 10, FontAwesomeSymbols.Save, self.m_Tabs[3]):setTooltip("Şablonu uygula", "bottom"):setBackgroundColor(Color.Green)
 	btn.onLeftClick = function() self:onShopEditClick( "template-add" ) end
 
-	local btn = GUIGridIconButton:new(5, 10, FontAwesomeSymbols.Trash, self.m_Tabs[3]):setTooltip("Vorlage entfernen", "bottom"):setBackgroundColor(Color.Orange)
+	local btn = GUIGridIconButton:new(5, 10, FontAwesomeSymbols.Trash, self.m_Tabs[3]):setTooltip("Şablonu kaldır", "bottom"):setBackgroundColor(Color.Orange)
 	btn.onLeftClick = function() self:onShopEditClick( "template-remove" ) end
 
-	self.m_ShopPriceEdit = GUIGridEdit:new(6, 10, 3, 1, self.m_Tabs[3]):setCaption("Preis"):setNumeric(true)
-	local btn  = GUIGridIconButton:new(9, 10, FontAwesomeSymbols.Money, self.m_Tabs[3]):setTooltip("Preis anwenden", "bottom"):setBackgroundColor(Color.Green)
+	self.m_ShopPriceEdit = GUIGridEdit:new(6, 10, 3, 1, self.m_Tabs[3]):setCaption("Fiyat"):setNumeric(true)
+	local btn  = GUIGridIconButton:new(9, 10, FontAwesomeSymbols.Money, self.m_Tabs[3]):setTooltip("Fiyatı uygula", "bottom"):setBackgroundColor(Color.Green)
 	btn.onLeftClick = function() self:onShopEditClick( "price" ) end
 
 	self.m_ShopLevelEdit  = GUIGridEdit:new(10, 10, 2, 1, self.m_Tabs[3]):setCaption("Level"):setNumeric(true)
-	local btn = GUIGridIconButton:new(12, 10, FontAwesomeSymbols.Check, self.m_Tabs[3]):setTooltip("Level anwenden", "bottom"):setBackgroundColor(Color.Green)
+	local btn = GUIGridIconButton:new(12, 10, FontAwesomeSymbols.Check, self.m_Tabs[3]):setTooltip("Seviyeyi uygula", "bottom"):setBackgroundColor(Color.Green)
 	btn.onLeftClick = function() self:onShopEditClick( "level" ) end
 
-	self.m_ShopModelEdit = GUIGridEdit:new(13, 10, 2, 1, self.m_Tabs[3]):setCaption("Modell"):setNumeric(true)
-	local btn = GUIGridIconButton:new(15, 10, FontAwesomeSymbols.Check, self.m_Tabs[3]):setTooltip("Modell anwenden", "bottom"):setBackgroundColor(Color.Green)
+	self.m_ShopModelEdit = GUIGridEdit:new(13, 10, 2, 1, self.m_Tabs[3]):setCaption("Model"):setNumeric(true)
+	local btn = GUIGridIconButton:new(15, 10, FontAwesomeSymbols.Check, self.m_Tabs[3]):setTooltip("Modeli uygula", "bottom"):setBackgroundColor(Color.Green)
 	btn.onLeftClick = function() self:onShopEditClick( "model" ) end
 
 
@@ -98,9 +98,9 @@ function VehicleTuningTemplateGUI:setupShop()
 	self.m_ShopGrid = GUIGridGridList:new(1, 3, 15, 7, self.m_Tabs[3])
 	self.m_ShopGrid:addColumn(_"Id", 0.1)
 	self.m_ShopGrid:addColumn(_"Model", 0.2)
-	self.m_ShopGrid:addColumn(_"Preis", 0.2)
+	self.m_ShopGrid:addColumn(_"Fiyat", 0.2)
 	self.m_ShopGrid:addColumn(_"Level", 0.1)
-	self.m_ShopGrid:addColumn(_"Vorlage", 0.4)
+	self.m_ShopGrid:addColumn(_"Şablon", 0.4)
 end
 
 function VehicleTuningTemplateGUI:fillGrid( data ) -- [ Table-structure: data [ model ] [ name ] = { Id, Handling} ]
@@ -123,9 +123,9 @@ function VehicleTuningTemplateGUI:fillGrid( data ) -- [ Table-structure: data [ 
 			end
 		end
 	end
-	local modelNoun = modelCount == 1 and "Modell" or "Modelle"
-	local verb = totalCount == 1 and "wurde" or "wurden"
-	self.m_InfoLabel:setText(("Es %s %i Performance-Tunings gefunden für %i %s!"):format(verb, totalCount, modelCount, modelNoun))
+	local modelNoun = modelCount == 1 and "Model" or "Modeller"
+	local verb = totalCount == 1 and "bulundu" or "bulundu"
+	self.m_InfoLabel:setText(("Sonuç %s: %i performans ayarı, %i %s!"):format(verb, totalCount, modelCount, modelNoun))
 end
 
 
@@ -151,9 +151,9 @@ function VehicleTuningTemplateGUI:fillShopGrid( data ) -- [ Table-structure: dat
 		self:addShopGrid(self.m_ShopChanger:getSelectedItem())
 	end
 	local modelNoun = shopCount == 1 and "Shop" or "Shops"
-	local verb = shopCount == 1 and "wurde" or "wurden"
-	local modelNoun2 = vehicleCount == 1 and "Fahrzeug" or "Fahrzeugen"
-	self.m_ShopInfoLabel:setText(("Es %s %i %s gefunden mit %i %s!"):format(verb, shopCount, modelNoun, vehicleCount, modelNoun2))
+	local verb = shopCount == 1 and "bulundu" or "bulundu"
+	local modelNoun2 = vehicleCount == 1 and "Araç" or "araç"
+	self.m_ShopInfoLabel:setText(("Sonuç %s: %i %s, %i %s!"):format(verb, shopCount, modelNoun, vehicleCount, modelNoun2))
 end
 
 function VehicleTuningTemplateGUI:addShopGrid( name )
@@ -184,8 +184,8 @@ function VehicleTuningTemplateGUI:onItemClick(name, model, content)
 	if self.m_TemplateShortMessage then
 		self.m_TemplateShortMessage:delete()
 	end
-	self.m_TemplateShortMessage = ShortMessage:new("", ("Performance-Vorlage: #%i"):format(content.m_Id), tocolor(140,40,0), -1, self.m_ClickBind, nil, nil, nil, true)
-	self.m_TemplateShortMessage:setText(("• Fahrzeug-Modell %s (%i) \n• Name %s\n• Erstellt von %s\n• Erstellt am: %s"):format(getVehicleNameFromModel(model) or "", model, name, content.m_CreatorName or "Invalid", getOpticalTimestamp(content.m_Time)))
+	self.m_TemplateShortMessage = ShortMessage:new("", ("Performans şablonu: #%i"):format(content.m_Id), tocolor(140,40,0), -1, self.m_ClickBind, nil, nil, nil, true)
+	self.m_TemplateShortMessage:setText(("• Araç modeli %s (%i) \n• Ad %s\n• Oluşturan %s\n• Oluşturulma: %s"):format(getVehicleNameFromModel(model) or "", model, name, content.m_CreatorName or "Invalid", getOpticalTimestamp(content.m_Time)))
 	self.m_TemplateInfoLabel:setText(("#%i %s"):format(content.m_Id, name))
 	self.m_SelectedName = name
 	self.m_SelectedModel = model
@@ -232,17 +232,17 @@ end
 function VehicleTuningTemplateGUI:saveClick()
 	local vehicle = localPlayer:getOccupiedVehicle() or localPlayer:getContactElement()
 	if vehicle and getElementType(vehicle) =="vehicle" then
-		QuestionBox:new(_("Möchtest du diese Vorlage %s überschreiben?", self.m_SelectedName),
+		QuestionBox:new(_("%s şablonunun üzerine yazmak istiyor musun?", self.m_SelectedName),
 		function()
 			triggerServerEvent("saveHandlingTemplate", localPlayer, self.m_SelectedName, self.m_SelectedModel, vehicle, true)
 		end)
 	else
-		ErrorBox:new(_"Es wurd kein Fahrzeug gefunden für die Vorlage!")
+		ErrorBox:new(_"Şablon için araç bulunamadı!")
 	end
 end
 
 function VehicleTuningTemplateGUI:deleteClick()
-	QuestionBox:new(_("Möchtest du diese Vorlage %s löschen?", self.m_SelectedName),
+	QuestionBox:new(_("%s şablonunu silmek istiyor musun?", self.m_SelectedName),
 		function()
 			triggerServerEvent("deleteHandlingTemplate", localPlayer, self.m_SelectedName, self.m_SelectedModel)
 		end)
@@ -251,26 +251,26 @@ end
 function VehicleTuningTemplateGUI:applyClick()
 	local vehicle = localPlayer:getOccupiedVehicle() or localPlayer:getContactElement()
 	if vehicle and getElementType(vehicle) =="vehicle" then
-		QuestionBox:new(_("Möchtest du diese Vorlage %s auf das Fahrzeug anwenden (Sitze drinnen oder stehe drauf)? ", self.m_SelectedName),
+		QuestionBox:new(_("%s şablonunu araca uygulamak istiyor musun (içinde otur veya üstünde dur)? ", self.m_SelectedName),
 		function()
 			triggerServerEvent("applyHandlingTemplate", localPlayer, self.m_SelectedName, self.m_SelectedModel)
 		end)
 
 	else
-		ErrorBox:new(_"Es wurd kein Fahrzeug gefunden zum Anwenden!")
+		ErrorBox:new(_"Uygulanacak araç bulunamadı!")
 	end
 end
 
 function VehicleTuningTemplateGUI:resetClick()
 	local vehicle = localPlayer:getOccupiedVehicle() or localPlayer:getContactElement()
 	if vehicle and getElementType(vehicle) =="vehicle" then
-		QuestionBox:new(_("Möchtest du das Handling dieses Fahrzeuges auf die Original-Werte zurücksetzen? "),
+		QuestionBox:new(_("Bu aracın sürüş ayarını orijinal değerlere döndürmek istiyor musun? "),
 		function()
 			triggerServerEvent("vehicleResetHandling", localPlayer)
 		end)
 
 	else
-		ErrorBox:new(_"Es wurd kein Fahrzeug gefunden zum Anwenden!")
+		ErrorBox:new(_"Uygulanacak araç bulunamadı!")
 	end
 end
 

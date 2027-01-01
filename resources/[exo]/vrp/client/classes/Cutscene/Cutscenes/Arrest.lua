@@ -77,13 +77,13 @@ CutscenePlayer:getSingleton():registerCutscene("Arrest", {
 			action = "Graphic.setLetterBoxText";
 			duration = 2000;
 			starttick = 0;
-			text = "Du wurdest verhaftet und wirst jetzt einem Richter vorgeführt,";
+			text = "Tutuklandın, şimdi hâkim karşısına çıkarılıyorsun,";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			duration = 2000;
 			starttick = 2000;
-			text = "der gleich dein Urteil spricht";
+			text = "birazdan kararını açıklayacak";
 		};
 		{
 			action = "General.fade";
@@ -140,7 +140,7 @@ CutscenePlayer:getSingleton():registerCutscene("Arrest", {
 			action = "Graphic.setLetterBoxText";
 			duration = 4000;
 			starttick = 0;
-			text = "Du wurdest zu einer Haftstrafe verurteilt!";
+			text = "Hapis cezasına çarptırıldın!";
 		};
 		{
 			action = "General.finish";

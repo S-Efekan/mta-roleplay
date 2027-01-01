@@ -22,9 +22,9 @@ function GasStationShopGUI:constructor(callback, name, ped)
 
 
 	--- Fuelstation
-	GUILabel:new(5, 5, 200, 30, "Tankstelle:", tabFuelStation)
-	GUILabel:new(5, 35, 200, 30, "Liter:", tabFuelStation)
-	GUILabel:new(5, 65, 200, 30, "Preis:", tabFuelStation)
+	GUILabel:new(5, 5, 200, 30, "Benzinlik:", tabFuelStation)
+	GUILabel:new(5, 35, 200, 30, "Litre:", tabFuelStation)
+	GUILabel:new(5, 65, 200, 30, "Fiyat:", tabFuelStation)
 
 	GUILabel:new(150, 5, 200, 30, name, tabFuelStation)
 	self.m_Fuel = GUILabel:new(150, 35, 200, 30, "-", tabFuelStation)
@@ -41,7 +41,7 @@ function GasStationShopGUI:constructor(callback, name, ped)
 		self.m_Price:setText(GasStation.PendingTransaction.price .. " $")
 
 		self.m_Confirm = GUIButton:new(5, 240, 230, 25, "Bezahlen", tabFuelStation):setBackgroundColor(Color.Green)
-		self.m_Cancel = GUIButton:new(240, 240, 230, 25, "Abbrechen", tabFuelStation):setBackgroundColor(Color.Red)
+		self.m_Cancel = GUIButton:new(240, 240, 230, 25, "İptal", tabFuelStation):setBackgroundColor(Color.Red)
 
 		self.m_Confirm.onLeftClick =
 			function()
@@ -61,15 +61,15 @@ function GasStationShopGUI:constructor(callback, name, ped)
 	--- Itemshop
 	self.m_Grid = GUIGridList:new(5, 5, 230, 260, tabItemShop)
 	self.m_Grid:addColumn(_"Name", 0.7)
-	self.m_Grid:addColumn(_"Preis", 0.3)
+	self.m_Grid:addColumn(_"Fiyat", 0.3)
 
 	self.m_Preview = GUIImage:new(300, 5, 120, 120, false, tabItemShop)
 	self.m_LabelDescription = GUILabel:new(240, 130, 240, 25, "", tabItemShop):setMultiline(true)
 
-	GUILabel:new(240, 230, 100, 25, "Anzahl:", tabItemShop)
+	GUILabel:new(240, 230, 100, 25, "Adet:", tabItemShop)
 	self.m_EditAmount = GUIEdit:new(300, 230, 50, 25, tabItemShop):setNumeric(true, true):setMaxLength(3):setText("1")
 
-	self.m_ButtonBuy = GUIButton:new(355, 230, 120, 25, _"Kaufen", tabItemShop):setBackgroundColor(Color.Green)
+	self.m_ButtonBuy = GUIButton:new(355, 230, 120, 25, _"Satın al", tabItemShop):setBackgroundColor(Color.Green)
 	self.m_ButtonBuy.onLeftClick = bind(self.ButtonBuy_Click, self)
 
 	addEventHandler("refreshGasStationShopGUI", root, bind(GasStationShopGUI.refreshItemShopGUI, self))
@@ -95,7 +95,7 @@ end
 
 function GasStationShopGUI:ButtonBuy_Click()
 	if not self.m_Grid:getSelectedItem() then
-		ErrorBox:new(_"Bitte wähle zuerst ein Item aus")
+		ErrorBox:new(_"Lütfen önce bir eşya seç")
 		return
 	end
 
@@ -106,7 +106,7 @@ function GasStationShopGUI:ButtonBuy_Click()
 	end
 	local amount = tonumber(self.m_EditAmount:getText())
 	if not amount then
-		ErrorBox:new(_"Bitte gebe einen gültige Anzahl ein!")
+		ErrorBox:new(_"Lütfen geçerli bir adet gir!")
 		return
 	end
 

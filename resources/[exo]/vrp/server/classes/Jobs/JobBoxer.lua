@@ -28,7 +28,7 @@ function JobBoxer:constructor()
             if player:getJob() == self then
                 triggerClientEvent(player, "boxerJobFightList", player)
             else
-                player:sendError("Du bist kein Boxer!")
+                player:sendError("Boksör değilsin!")
             end
         end
     )
@@ -71,7 +71,7 @@ end
 
 function JobBoxer:checkRequirements(player)
 	if not (player:getJobLevel() >= JOB_LEVEL_BOXER) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_BOXER))
+		player:sendError(_("Bu iş için en az %d. meslek seviyesi gerekli", player, JOB_LEVEL_BOXER))
 		return false
 	end
 	return true
@@ -80,7 +80,7 @@ end
 function JobBoxer:startJob(typ)
     local dimension = DimensionManager:getSingleton():getFreeDimension()
     client:setPublicSync("JobBoxer:activeLevel", typ)
-    client:sendInfo("Du bist nun im Ring,\ndrücke L um aufzugeben!")
+    client:sendInfo("Artık ringdesin,\npes etmek için L tuşuna bas!")
 
     client:createStorage()
     client:setArmor(0)
@@ -103,7 +103,7 @@ function JobBoxer:endJob()
 	if not level or not JobBoxerMoney[level] or not client.m_LastJobAction or getRealTime().timestamp - client.m_LastJobAction < 5 then return end
 	local income = self:pay(client, {base = JobBoxerMoney[level], reason = "Maç"}, "jobBoxer", 1)
 	client.m_LastJobAction = nil
-    client:sendSuccess(("Du hast den Kampf gewonnen!\nDu erhälst dafür %s $!"):format(income))
+    client:sendSuccess(("Dövüşü kazandın!\nKazancın: %s $!"):format(income))
 
     local level = self:getPlayerLevel(client)[3]
     self.m_PlayerLevelCache[client:getName()][3] = level + 1
@@ -121,7 +121,7 @@ function JobBoxer:endJob()
 end
 
 function JobBoxer:abortJob()
-    client:sendInfo("Du hast den Kampf aufgegeben!")
+    client:sendInfo("Dövüşte pes ettin!")
     client:restoreStorage()
     --client:setPosition(763.26, 5.48, 1000.71)
     --client:setRotation(0, 0, 270)
@@ -160,7 +160,7 @@ function JobBoxer:createTopList()
     local result = sql:queryFetch("SELECT Id, BoxerLevel FROM ??_stats ORDER BY BoxerLevel DESC LIMIT 10", sql:getPrefix())
     for _, row in ipairs(result) do
         int = int + 1
-        self.m_BoxerLevelTable[int] = {Account.getNameFromId(row["Id"]) or "- Unbekannt -", row["BoxerLevel"]}
+        self.m_BoxerLevelTable[int] = {Account.getNameFromId(row["Id"]) or "- Bilinmiyor -", row["BoxerLevel"]}
     end
 end
 

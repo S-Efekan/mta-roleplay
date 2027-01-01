@@ -24,12 +24,12 @@ function VehicleInteraction:constructor()
     self.m_InteractionTimeout = 600 -- make this longer than door open ratio time so it doesn't get affected by lagg
 
 	self.m_doorNames = {
-		[0] = _"der #00FF00Motorhaube",
-		[1] = _"des #00FF00Kofferraumes",
-		[2] = _"der #00FF00linken Vordertür",
-		[3] = _"der #00FF00rechten Vordertür",
-		[4] = _"der #00FF00linken hinteren Tür",
-		[5] = _"der #00FF00rechten hinteren Tür"
+		[0] = _" #00FF00Kaput",
+		[1] = _" #00FF00Bagaj",
+		[2] = _" #00FF00Sol ön kapı",
+		[3] = _" #00FF00Sağ ön kapı",
+		[4] = _" #00FF00Sol arka kapı",
+		[5] = _" #00FF00Sağ arka kapı"
 	}
     self.m_ValidDoors = {
         bonnet_dummy    = 0,
@@ -79,41 +79,41 @@ function VehicleInteraction:render()
                         local doorRatio = getVehicleDoorOpenRatio(self.m_lookAtVehicle, doorId)
 
                         if doorRatio <= 0 and not isDoorBroken then
-                                self:drawTextBox(_("#FFFFFFDrücke #00FF00 %s #FFFFFF zum Öffnen %s#FFFFFF!", self.m_interactButton, doorName), 0)
+                                self:drawTextBox(_("#FFFFFFAçmak için #00FF00 %s #FFFFFF tuşuna bas: %s#FFFFFF!", self.m_interactButton, doorName), 0)
                             if self:isOwner(self.m_lookAtVehicle) then
-                                self:drawTextBox(_("#FFFFFFDrücke #FF0000 %s #FFFFFF um das Fahrzeug abzuschließen!", self.m_lockButton), 1)
+                                self:drawTextBox(_("#FFFFFFAracı kilitlemek için #FF0000 %s #FFFFFF tuşuna bas!", self.m_lockButton), 1)
                             end
                         end
                         if doorRatio > 0 or isDoorBroken then
                             if not isDoorBroken then
-                                self:drawTextBox(_("#FFFFFFDrücke #00FF00 %s #FFFFFF zum Schließen %s#FFFFFF!", self.m_interactButton, doorName), 0)
+                                self:drawTextBox(_("#FFFFFFKapatmak için #00FF00 %s #FFFFFF tuşuna bas: %s#FFFFFF!", self.m_interactButton, doorName), 0)
                             end
                             if doorId == 1 then
                                 if getElementData(self.m_lookAtVehicle, "OwnerType") == "group" or getElementData(self.m_lookAtVehicle, "OwnerType") == "player" then
-                                    self:drawTextBox(_("#FFFFFFDrücke #FF0000 %s #FFFFFF um den Kofferraum zu durchsuchen!", self.m_actionButton), 1)
+                                    self:drawTextBox(_("#FFFFFFBagajı aramak için #FF0000 %s #FFFFFF tuşuna bas!", self.m_actionButton), 1)
 								end
 								if vehicleModel == 596 or vehicleModel == 598 or vehicleModel == 599 then
 									if localPlayer:getPublicSync("Faction:Duty") and localPlayer:getPublicSync("Rescue:Type") == "medic" then
-										self:drawTextBox(_("#FFFFFFDrücke #00FF00 %s #FFFFFF zum ein- oder ausladen des Defibrillators!", self.m_actionButton), 1)
+										self:drawTextBox(_("#FFFFFFDefibrilatörü almak ya da koymak için #00FF00 %s #FFFFFF tuşuna bas!", self.m_actionButton), 1)
 									end
 								end
                             elseif doorId == 0 then
-                                self:drawTextBox(_("#FFFFFFDrücke #FF0000 %s #FFFFFF um den Motor zu reparieren!", self.m_actionButton), 1)
+                                self:drawTextBox(_("#FFFFFFMotoru tamir etmek için #FF0000 %s #FFFFFF tuşuna bas!", self.m_actionButton), 1)
                                 if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") then
                                     if self.m_lookAtVehicle:getData("OwnerType") == "player" or self.m_lookAtVehicle:getData("OwnerType") == "group" then
-                                        self:drawTextBox(_("#FFFFFFDrücke #FF0000 %s #FFFFFF um nach einem Radarwarngerät zu schauen!", self.m_stateActionButton), 2)
+                                        self:drawTextBox(_("#FFFFFFRadar dedektörü aramak için #FF0000 %s #FFFFFF tuşuna bas!", self.m_stateActionButton), 2)
                                     end
                                 end
 							elseif ((vehicleModel == 416 or vehicleModel == 497) and (doorId == 4 or doorId == 5)) then
 								if localPlayer:getPublicSync("Faction:Duty") and localPlayer:getPublicSync("Rescue:Type") == "medic" then
-									self:drawTextBox(_("#FFFFFFDrücke #00FF00 %s #FFFFFF zum ein- oder ausladen der Trage!", self.m_actionButton), 1)
+									self:drawTextBox(_("#FFFFFFSedyeyi almak ya da koymak için #00FF00 %s #FFFFFF tuşuna bas!", self.m_actionButton), 1)
 								end
 							end
                         end
                     else
-                        self:drawTextBox(_("#FF0000 Fahrzeug ist verschlossen!", self.m_lockButton), 0)
+                        self:drawTextBox(_("#FF0000 Araç kilitli!", self.m_lockButton), 0)
                         if self:isOwner(self.m_lookAtVehicle) then
-                            self:drawTextBox(_("#FFFFFFDrücke #FF0000 %s #FFFFFF um das Fahrzeug aufzuschließen!", self.m_lockButton), 1)
+                            self:drawTextBox(_("#FFFFFFAracın kilidini açmak için #FF0000 %s #FFFFFF tuşuna bas!", self.m_lockButton), 1)
                         end
                     end
                 end

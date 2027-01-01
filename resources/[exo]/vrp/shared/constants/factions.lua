@@ -50,9 +50,9 @@ for i, v in pairs(FACTION_DIPLOMACY) do
 end
 
 FACTION_DIPLOMACY_REQUEST = {
-	[1] = "Bündnis-Anfrage",
-	[2] = "Waffenstillstands-Anfrage",
-	[3] = "Kriegserklärung",
+	[1] = "İttifak isteği",
+	[2] = "Ateşkes isteği",
+	[3] = "Savaş ilanı",
 }
 
 FACTION_WAR_KILL_BONUS = 250

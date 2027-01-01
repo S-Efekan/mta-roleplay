@@ -38,7 +38,7 @@ function GangwarClient:Event_shortMessageAttack( pArea )
 			delete(this)
 		end
 	end
-	ShortMessage:new("Dies ist ein Gangwar-Gebiet, klicke hier um anzugreifen!", "Gangwar", Color.DarkLightBlue, 5000, self.m_ShortCallback)
+	ShortMessage:new("Burası bir çete savaşı bölgesi, saldırmak için buraya tıkla!", "Gangwar", Color.DarkLightBlue, 5000, self.m_ShortCallback)
 end
 
 function GangwarClient:show_AttackRequest( pArea )

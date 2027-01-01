@@ -8,14 +8,14 @@
 AppSettings = inherit(PhoneApp)
 
 function AppSettings:constructor()
-	PhoneApp.constructor(self, "Einstellungen", "IconSettings.png")
+	PhoneApp.constructor(self, "Ayarlar", "IconSettings.png")
 end
 
 function AppSettings:onOpen(form)
-	self.m_Label = GUILabel:new(10, 10, 200, 50, _"Einstellungen", form)
+	self.m_Label = GUILabel:new(10, 10, 200, 50, _"Ayarlar", form)
 	self.m_Label:setColor(Color.Black)
 
-	GUILabel:new(10, 65, 200, 20, _"Handy", form):setColor(Color.Black)
+	GUILabel:new(10, 65, 200, 20, _"Telefon", form):setColor(Color.Black)
 	self.m_PhoneChanger = GUIChanger:new(10, 85, 200, 30, form)
 	self.m_PhoneChanger.onChange =
 		function(modelName)
@@ -33,7 +33,7 @@ function AppSettings:onOpen(form)
 	local currentModelId = Phone:getSingleton().m_Phone
 	self.m_PhoneChanger:setSelectedItem(PHONE_MODELS[currentModelId].Name)
 
-	GUILabel:new(10, 130, 200, 20, _"Hintergrund", form):setColor(Color.Black)
+	GUILabel:new(10, 130, 200, 20, _"Arka plan", form):setColor(Color.Black)
 	self.m_BackgroundChanger = GUIChanger:new(10, 150, 200, 30, form)
 	self.m_BackgroundChanger.onChange =
 		function(text)
@@ -50,7 +50,7 @@ function AppSettings:onOpen(form)
 		self.m_BackgroundChanger:setSelectedItem(core:get("Phone", "Background"))
 	end
 
-	GUILabel:new(10, 195, 200, 20, _"Klingelton", form):setColor(Color.Black)
+	GUILabel:new(10, 195, 200, 20, _"Zil sesi", form):setColor(Color.Black)
 	self.m_RingtoneChanger = GUIChanger:new(10, 215, 200, 30, form)
 	self.m_RingtoneChanger.onChange =
 		function(text)
@@ -69,12 +69,12 @@ function AppSettings:onOpen(form)
 	local items = {}
 	for i = 1, 14 do
 		local path = ("files/audio/Ringtones/Klingelton%s.mp3"):format(i)
-		items[path] = self.m_RingtoneChanger:addItem(_("Klingelton %d", i))
+		items[path] = self.m_RingtoneChanger:addItem(_("Zil sesi %d", i))
 	end
 
 	local customRingtonePath = "files/audio/Ringtones/custom.mp3"
 	if fileExists(customRingtonePath) then
-		self.m_RingtoneCustom = GUICheckbox:new(10, 260, 300, 20, "Eigenen Klingelton benutzen", form):setFont(VRPFont(25)):setFontSize(1)
+		self.m_RingtoneCustom = GUICheckbox:new(10, 260, 300, 20, "Kendi zil sesini kullan", form):setFont(VRPFont(25)):setFontSize(1)
 		self.m_RingtoneCustom.onChange =
 			function(state)
 				if state then
@@ -97,7 +97,7 @@ function AppSettings:onOpen(form)
 		self.m_RingtoneChanger:setIndex(items[selected], true)
 	end
 
-	self.m_ShowSkinCheckbox = GUICheckbox:new(10, 300, 300, 20, "Bild bei Anruf anzeigen", form):setFont(VRPFont(25)):setFontSize(1)
+	self.m_ShowSkinCheckbox = GUICheckbox:new(10, 300, 300, 20, "Aramada resim göster", form):setFont(VRPFont(25)):setFontSize(1)
 	self.m_ShowSkinCheckbox.onChange =
 		function(state)
 			core:getConfig():set("Phone", "ShowSkin", state)

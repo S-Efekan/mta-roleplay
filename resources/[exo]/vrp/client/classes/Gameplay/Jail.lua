@@ -26,7 +26,7 @@ addEventHandler("playerJailed", root,
 )
 
 function Jail.startCountdown(jailTime)
-	InfoBox:new(_("Du wurdest für %d Minuten ins Gefängnis gesperrt!", jailTime))
+	InfoBox:new(_("%d dakika hapse atıldın!", jailTime))
 	if Countdown.Map["Frei in:"] then
 		delete(Countdown.Map["Frei in:"])
 	end

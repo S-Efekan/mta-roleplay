@@ -15,7 +15,7 @@ function MapEditorObjectGUI:constructor(object)
 	self.m_Height = grid("y", 12)
 
 	GUIForm.constructor(self, 23, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Map Editor: Objekt bearbeiten", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Harita düzenleyici: Nesneyi düzenle", true, true, self)
 	self.m_Scrollable = GUIGridScrollableArea:new(1, 1, 10, 10, 10, 15, true, false, self.m_Window)
     self.m_Scrollable:updateGrid()
     
@@ -24,7 +24,7 @@ function MapEditorObjectGUI:constructor(object)
 	self.m_ModelLabel = GUIGridLabel:new(1, 1, 3, 1, "Model:", self.m_Scrollable)
     self.m_ModelEdit = GUIGridLabel:new(3, 1, 2, 1, "", self.m_Scrollable)
     
-    self.m_ModelButton = GUIGridButton:new(6, 1, 4, 1, "Ändern", self.m_Scrollable)
+    self.m_ModelButton = GUIGridButton:new(6, 1, 4, 1, "Değiştir", self.m_Scrollable)
     self.m_ModelButton.onLeftClick = function()
         self:close()
         MapEditorObjectCreateGUI:new(true)
@@ -63,17 +63,17 @@ function MapEditorObjectGUI:constructor(object)
 	self.m_ScaleZLabel = GUIGridLabel:new(6, 10, 3, 1, "Scale Z:", self.m_Scrollable)
     self.m_ScaleZEdit = GUIGridEdit:new(8, 10, 2, 1, self.m_Scrollable)
     
-    self.m_BreakableCheckbox = GUIGridCheckbox:new(1, 11, 10, 1, "Zerbrechbar", self.m_Scrollable)
+    self.m_BreakableCheckbox = GUIGridCheckbox:new(1, 11, 10, 1, "Kırılabilir", self.m_Scrollable)
 
-    self.m_CollisionCheckbox = GUIGridCheckbox:new(1, 12, 10, 1, "Kollisionen", self.m_Scrollable)
+    self.m_CollisionCheckbox = GUIGridCheckbox:new(1, 12, 10, 1, "Çarpışma", self.m_Scrollable)
 
-    self.m_DoubleSidedCheckbox = GUIGridCheckbox:new(1, 13, 5, 1, "Doppelseitige Textur", self.m_Scrollable)
+    self.m_DoubleSidedCheckbox = GUIGridCheckbox:new(1, 13, 5, 1, "Çift yüzlü kaplama", self.m_Scrollable)
     self.m_TexturesButton = GUIGridButton:new(6, 13, 4, 1, "Texturen", self.m_Scrollable)
 
-    self.m_LODCheckbox = GUIGridCheckbox:new(1, 14, 10, 1, "LOD-Objekt aktivieren (Gebäude rendern weiter)", self.m_Scrollable)
+    self.m_LODCheckbox = GUIGridCheckbox:new(1, 14, 10, 1, "LOD nesnesini aç (binalar uzaktan da görünür)", self.m_Scrollable)
 	
-	self.m_SaveButton = GUIGridButton:new(2, 12, 4, 1, "Speichern", self.m_Window):setBackgroundColor(Color.Green)
-    self.m_DiscardButton = GUIGridButton:new(6, 12, 4, 1, "Abbrechen", self.m_Window):setBackgroundColor(Color.Red)
+	self.m_SaveButton = GUIGridButton:new(2, 12, 4, 1, "Kaydet", self.m_Window):setBackgroundColor(Color.Green)
+    self.m_DiscardButton = GUIGridButton:new(6, 12, 4, 1, "İptal", self.m_Window):setBackgroundColor(Color.Red)
     
     self:insertObjectData(object)
 
@@ -163,14 +163,14 @@ function MapEditorObjectGUI:insertObjectData(object)
         if object:isBreakable() == false then
             self.m_BreakableCheckbox:setChecked(false)
             self.m_BreakableCheckbox:setEnabled(false)
-            self.m_BreakableCheckbox:setText("Zerbrechbar (Beeinflusst dieses Objekt nicht)")
+            self.m_BreakableCheckbox:setText("Kırılabilir (bu nesneyi etkilemez)")
         end
     elseif object:isBreakable() == true then
         object:setBreakable(false)
         if object:isBreakable() == true then
             self.m_BreakableCheckbox:setChecked(true)
             self.m_BreakableCheckbox:setEnabled(false)
-            self.m_BreakableCheckbox:setText("Zerbrechbar (Beeinflusst dieses Objekt nicht)")
+            self.m_BreakableCheckbox:setText("Kırılabilir (bu nesneyi etkilemez)")
         end
     end
     object:setBreakable(self.m_Breakable)

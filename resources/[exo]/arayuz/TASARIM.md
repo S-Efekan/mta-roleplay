@@ -61,7 +61,7 @@ vrp içinde `exports.arayuz` yerine `Arayuz.ac(ekran, veri, dinleyen)` kullanıl
 | `menu` | `AnaMenu.lua`; sayfa eklemek için `AnaMenu.sayfaEkle`, `gorunur` `false` dönerse sekme çıkmaz | F1 |
 | `cuzdan`, `belge` | `Cuzdan.lua` | F2 |
 | `envanter` | `Envanter.lua` | Tab |
-| `sehir` | `Sehir.lua` | F11 |
+| `sehir` | `Sehir.lua`, çizimi `istemci/sehirharita.lua` | M |
 | `telefon` | `Telefon.lua` | U |
 | `karakter` | `Karakter.lua` | ilk giriş |
 | `destek` | `Destek.lua` | F1, Yardım |

@@ -36,12 +36,12 @@ taxiSignOffsets = {
 
 -- ID 1 = Fahrschule:
 companyRankNames[1] = {
-[0] = "Praktikant",
-[1] = "Auszubildender",
-[2] = "Fahrlehrer",
-[3] = "Ausbilder",
-[4] = "Stellv. Geschäftsführer",
-[5] = "Geschäftsführer"
+[0] = "Stajyer",
+[1] = "Çırak",
+[2] = "Sürücü eğitmeni",
+[3] = "Baş eğitmen",
+[4] = "Genel Müdür Yardımcısı",
+[5] = "Genel Müdür"
 }
 companyColors[1] = {["r"] = 255,["g"] = 255,["b"] = 255}
 companySkins[1] = {[217]=true, [226]=true, [250]=true, [290]=true, [295]=true,[296]=true,[299]=true}
@@ -51,12 +51,12 @@ companySpawnpoint[1] = {Vector3(-2029.85, -116.75, 1035.17), 3, 0}
 
 -- ID 2 = Mech & Tow:
 companyRankNames[2] = {
-[0] = "Hilfsarbeiter",
-[1] = "Hobbyschrauber",
-[2] = "Mechaniker-Lehrling",
+[0] = "Yardımcı",
+[1] = "Acemi tamirci",
+[2] = "Tamirci çırağı",
 [3] = "Mechaniker",
-[4] = "Chef-Mechaniker",
-[5] = "Geschäftsführer"
+[4] = "Baş tamirci",
+[5] = "Genel Müdür"
 }
 companyColors[2] = {["r"] = 0,["g"] = 150,["b"] = 140}
 companySkins[2] = {[44]=true, [50]=true,[192]=true,[268]=true, [309]=true}
@@ -65,12 +65,12 @@ companySpawnpoint[2] = {Vector3(2453.93, -2107.24, 13.55), 0, 0}
 
 -- ID 3 = SAN News:
 companyRankNames[3] = {
-[0] = "Zeitungsjunge",
-[1] = "Klatschtante",
-[2] = "Zeitungsreporter",
+[0] = "Gazete dağıtıcısı",
+[1] = "Dedikoducu",
+[2] = "Gazete muhabiri",
 [3] = "Reporter",
 [4] = "Journalist",
-[5] = "Chefredakteur"
+[5] = "Genel yayın yönetmeni"
 }
 companyColors[3] = {["r"] = 255, ["g"] = 170, ["b"] = 0}
 companySkins[3] = {[59]=true,[141]=true,[186]=true,[187]=true,[188]=true,[189]=true}
@@ -79,12 +79,12 @@ companySpawnpoint[3] = {Vector3(735.97, -1338.20, 13.53), 0, 0}
 
 -- ID 4 = Public Transport:
 companyRankNames[4] = {
-[0] = "Polierer",
-[1] = "Taxifahrer",
-[2] = "Busfahrer",
-[3] = "Schichtleiter",
-[4] = "Fahrzeugverwalter",
-[5] = "Transportmanager"
+[0] = "Araç temizlikçisi",
+[1] = "Taksici",
+[2] = "Otobüs şoförü",
+[3] = "Vardiya sorumlusu",
+[4] = "Araç sorumlusu",
+[5] = "Ulaşım müdürü"
 }
 companyColors[4] = {["r"] = 255, ["g"] = 210, ["b"] = 0}
 companySkins[4] = {[53]=true, [61]=true, [76]=true, [219]=true, [240]=true, [253]=true, [255]=true}

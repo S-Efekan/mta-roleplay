@@ -99,17 +99,17 @@ function VehicleObjectLoadExtension:tryLoadObject(player, object)
                             self.m_LastInteraction = getTickCount()
                         end 
                     else
-                        player:sendError(_("Dieses Fahrzeug kann dein Objekt nicht transportieren!", player))
+                        player:sendError(_("Bu araç nesneni taşıyamaz!", player))
                     end
                 end
             else
-                player:sendError(_("Dieses Fahrzeug ist voll!", player))
+                player:sendError(_("Bu araç dolu!", player))
             end
         else
-            player:sendError(_("Du darfst in keinem Fahrzeug sitzen!", player))
+            player:sendError(_("Bir araçta oturmamalısın!", player))
         end
     else
-        player:sendError(_("Du bist zu weit vom Truck entfernt!", player))
+        player:sendError(_("Kamyondan çok uzaktasın!", player))
     end
 end
 
@@ -126,17 +126,17 @@ function VehicleObjectLoadExtension:tryUnloadObject(player)
                             self.m_LastInteraction = getTickCount()
                         end 
                     else
-                        player:sendError(_("Du hast bereits ein Objekt dabei!", player))
+                        player:sendError(_("Üstünde zaten bir nesne var!", player))
                     end
                 end
             else
-                player:sendError(_("Dieses Fahrzeug ist leer!", player))
+                player:sendError(_("Bu araç boş!", player))
             end
         else
-            player:sendError(_("Du darfst in keinem Fahrzeug sitzen!", player))
+            player:sendError(_("Bir araçta oturmamalısın!", player))
         end
     else
-        player:sendError(_("Du bist zu weit vom Truck entfernt!", player))
+        player:sendError(_("Kamyondan çok uzaktasın!", player))
     end
 end
 

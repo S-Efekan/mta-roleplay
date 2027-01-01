@@ -440,7 +440,7 @@ function GoJump:updateRenderTarget()
             end
         end
 
-        dxDrawText("Press 's' again to go back", 0, 550, 400, 600, self.white, 1, getVRPFont(self.font_JosefinSans20B), "center")
+        dxDrawText("Geri dönmek için yeniden 's' tuşuna bas", 0, 550, 400, 600, self.white, 1, getVRPFont(self.font_JosefinSans20B), "center")
     end
 
     if self.state == "Play" then

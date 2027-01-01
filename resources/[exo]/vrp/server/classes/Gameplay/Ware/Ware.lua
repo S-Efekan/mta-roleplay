@@ -155,10 +155,10 @@ function Ware:afterRound()
 						if not self.m_WarmUpState then
 							player:setData("Ware:pumpkinsEarned",  (player:getData("Ware:pumpkinsEarned") or 0) + 1)
 						else 
-							player:sendInfo(_("Da dies eine Aufwärmrunde ist, wird nichts gewertet!", player))
+							player:sendInfo(_("Bu bir ısınma turu, puan verilmez!", player))
 						end
 					else
-						player:sendError(_("Da zu wenig Spieler teilnehmen wird diese Runde nicht gewertet!", player))
+						player:sendError(_("Yeterli oyuncu katılmadığı için bu tur sayılmaz!", player))
 					end
 				end
 			end

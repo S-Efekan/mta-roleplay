@@ -112,11 +112,11 @@ end
 
 function WorldItem:onCollect(player, resendList, id, typ)
 	if self:getMovingPlayer() then 
-		player:sendError(_("Dieses Objekt wird von %s verwendet.", player, self:getMovingPlayer():getName())) 
+		player:sendError(_("Bu nesneyi %s kullanıyor.", player, self:getMovingPlayer():getName())) 
 		return false 
 	end
 	if not isElement(self:getObject()) then 
-		player:sendError(_("Dieses Objekt existiert nicht mehr.", player)) 
+		player:sendError(_("Bu nesne artık yok.", player)) 
 		return false 
 	end
 	if not self:hasPlayerPermissionTo(player, WorldItem.Action.Collect) then
@@ -128,10 +128,10 @@ function WorldItem:onCollect(player, resendList, id, typ)
 			self.m_Item:removeFromWorld(player, self, self.m_Object)
 		end
 		if type(self.m_Owner) ~= "number" then
-			if not self.m_Owner.m_Disconnecting then player:sendShortMessage(_("%s aufgehoben.", player, self.m_ItemName), nil, nil, 1000) end
+			if not self.m_Owner.m_Disconnecting then player:sendShortMessage(_("%s alındı.", player, self.m_ItemName), nil, nil, 1000) end
 		else 
 			local ownerObj = DatabasePlayer.getFromId(self.m_Owner) 
-			if not ownerObj.m_Disconnecting then player:sendShortMessage(_("%s aufgehoben.", player, self.m_ItemName), nil, nil, 1000) end
+			if not ownerObj.m_Disconnecting then player:sendShortMessage(_("%s alındı.", player, self.m_ItemName), nil, nil, 1000) end
 		end
 		delete(self)
 		self.m_Delete = true
@@ -176,13 +176,13 @@ end
 function WorldItem:onDelete(player, resendList, id, type)
 	if player then
 		if not isElement(self:getObject()) then 
-			player:sendError(_("Dieses Objekt existiert nicht mehr.", player)) 
+			player:sendError(_("Bu nesne artık yok.", player)) 
 			return false 
 		end
 		if not self:hasPlayerPermissionTo(player, WorldItem.Action.Delete) then
 			return false
 		end
-		player:sendShortMessage(_("%s gelöscht.", player, self.m_ItemName), nil, nil, 1000)
+		player:sendShortMessage(_("%s silindi.", player, self.m_ItemName), nil, nil, 1000)
 	end
 	if self.m_Item.removeFromWorld then
 		self.m_Item:removeFromWorld(nil, self, self.m_Object)
@@ -195,11 +195,11 @@ end
 
 function WorldItem:onMove(player)
 	if self:getMovingPlayer() then 
-		player:sendError(_("Dieses Objekt wird von %s verwendet.", player, self:getMovingPlayer():getName())) 
+		player:sendError(_("Bu nesneyi %s kullanıyor.", player, self:getMovingPlayer():getName())) 
 		return false 
 	end
 	if not isElement(self:getObject()) then 
-		player:sendError(_("Dieses Objekt existiert nicht mehr.", player)) 
+		player:sendError(_("Bu nesne artık yok.", player)) 
 		return false 
 	end
 	if not self:hasPlayerPermissionTo(player, WorldItem.Action.Move) then
@@ -210,7 +210,7 @@ function WorldItem:onMove(player)
 	self.m_Item:startObjectPlacing(player,
 		function(item, position, rotation)
 			if not isElement(self:getObject()) then 
-				player:sendError(_("Dieses Objekt existiert nicht mehr.", player)) 
+				player:sendError(_("Bu nesne artık yok.", player)) 
 				return false 
 			end
 			if position then -- item moved
@@ -453,7 +453,7 @@ addEventHandler("worldItemMassCollect", root,
 			end
 		end
 		if accessViolation then 
-			client:sendError(_("Einige Objekte konnten nicht aufgehoben werden, da sie zu weit von dir entfernt sind!", client)) 
+			client:sendError(_("Bazı nesneler senden çok uzakta olduğu için alınamadı!", client)) 
 		end
 	end
 )

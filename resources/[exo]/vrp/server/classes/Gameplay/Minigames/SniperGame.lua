@@ -70,7 +70,7 @@ function SniperGame:constructor()
 	self.m_PlayerSphere:setDimension(self.m_Dimension)
 	addEventHandler("onColShapeLeave", self.m_PlayerSphere, function(hitElement, dim)
 		if hitElement:getType() == "player" and dim then
-			hitElement:sendInfo(_("Du hast den Sniper-Bereich verlassen!", hitElement))
+			hitElement:sendInfo(_("Keskin nişancı alanından çıktın!", hitElement))
 			self:removePlayer(hitElement)
 		end
 	end)
@@ -109,7 +109,7 @@ function SniperGame:onColshapeHit(hitElement, dim)
 	if hitElement:getType() == "ped" and dim then
 		for player, score in pairs(self.m_PedKills) do
 			if score then
-				player:sendInfo(_("Ein Ped hat die Linie überschritten! Score: %d", player, self.m_PedKills[player]))
+				player:sendInfo(_("Bir karakter çizgiyi geçti! Skor: %d", player, self.m_PedKills[player]))
 			end
 		end
 		delete(self)

@@ -214,7 +214,7 @@ function PricePool:presentWinner(winnerTable)
     elseif winType == "money" then
         price = ("%d$"):format(winIndex)
     elseif winType == "points" then
-        price = ("%d Punkte"):format(winIndex)
+        price = ("%d puan"):format(winIndex)
     else
         price = ("%dx %s"):format(winIndex, winType)
     end

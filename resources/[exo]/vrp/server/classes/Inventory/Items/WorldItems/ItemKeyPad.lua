@@ -60,7 +60,7 @@ function ItemKeyPad:use(player)
 	function(item, position, rotation)
 		if item ~= self or not position then return end
 		player:getInventory():removeItem(self:getName(), 1)
-		player:sendInfo(_("%s hinzugefügt!", player, "Keypad"))
+		player:sendInfo(_("%s eklendi!", player, "Keypad"))
 		local int = player:getInterior() 
 		local dim = player:getDimension()
 		StatisticsLogger:getSingleton():itemPlaceLogs( player, "Keypad", position.x..","..position.y..","..position.z)
@@ -70,7 +70,7 @@ function ItemKeyPad:use(player)
 		local id = worldObject:forceSave() 
 		if id then 
 			if not self:addWorldObjectCallback(id, worldObject) then
-				player:sendInfo(_("Ein Fehler trat auf beim Platzieren!", player))
+				player:sendInfo(_("Yerleştirirken bir hata oluştu!", player))
 			end
 		end
 	end)
@@ -96,14 +96,14 @@ function ItemKeyPad:Event_onAskForAccess( pin )
 				local pinNotSet = cKeyPad.Pin:find("#")
 				if pinNotSet then 
 					cKeyPad.Pin = pin
-					client:sendShortMessage(_("Du hast den Pin des Keypads eingestellt: %s", client, pin))
+					client:sendShortMessage(_("Tuş takımının şifresini ayarladın: %s", client, pin))
 				else 
 					if cKeyPad.Pin == pin then 
-						client:sendInfo(_("Code akzeptiert!", client))
+						client:sendInfo(_("Şifre kabul edildi!", client))
 						triggerClientEvent(root, "playKeyPadSound", root, cKeyPad, "keypad_success")
 						self:sendSignal( cKeyPad )
 					else 
-						client:sendError(_("Falscher Code!", client))
+						client:sendError(_("Yanlış şifre!", client))
 						triggerClientEvent(root, "playKeyPadSound", root, cKeyPad, "keypad_error")
 					end
 				end
@@ -116,7 +116,7 @@ function ItemKeyPad:Event_onConfirmKeyPadDelete( id )
 	if source.m_KeypadQuestionDeleteId then 
 		if source:getRank() < ADMIN_RANK_PERMISSION["placeKeypadObjects"] then return end
 		self:removeObject( source.m_KeypadQuestionDeleteId )
-		source:sendInfo(_("Der Keypad mit der ID %s wurde gelöscht!", source, id))
+		source:sendInfo(_("%s ID'li tuş takımı silindi!", source, id))
 	end
 end
 
@@ -139,7 +139,7 @@ function ItemKeyPad:Event_onNearbyCommand( source, cmd)
 	if source:getRank() < ADMIN_RANK_PERMISSION["placeKeypadObjects"] then return end
 	local position = source:getPosition()
 	local objectPosition, dist
-	outputChatBox("** Keypads in deiner Nähe **", source, 244, 182, 66)
+	outputChatBox("** Yakınındaki tuş takımları **", source, 244, 182, 66)
 	local count = 0
 	for id, obj in pairs(self.m_Keypads) do 
 		if obj and obj.getObject and isElement(obj:getObject()) then
@@ -147,11 +147,11 @@ function ItemKeyPad:Event_onNearbyCommand( source, cmd)
 			objectPosition = obj:getObject():getPosition()
 			dist = getDistanceBetweenPoints2D(objectPosition.x, objectPosition.y, position.x, position.y)
 			if dist <= 10 then  
-				outputChatBox(" #ID "..obj:getObject().Id.." PIN: "..obj:getObject().Pin.." Distanz: "..dist , source, 244, 182, 66)
+				outputChatBox(" #ID "..obj:getObject().Id.." PIN: "..obj:getObject().Pin.." Uzaklık: "..dist , source, 244, 182, 66)
 			end
 		end
 	end
-	if count == 0 then outputChatBox(" Keine in der Nähe",  source, 244, 182, 66) end
+	if count == 0 then outputChatBox(" Yakında yok",  source, 244, 182, 66) end
 end
 
 function ItemKeyPad:Event_onDeleteCommand( source, cmd, id) 
@@ -166,7 +166,7 @@ function ItemKeyPad:Event_onDeleteCommand( source, cmd, id)
 			local sourcePos = source:getPosition() 
 			if getDistanceBetweenPoints2D(objPos.x, objPos.y, sourcePos.x, sourcePos.y) <= 10 then 
 				self:removeObject( tonumber(id) ) 
-				source:sendInfo(_("Der Keypad mit der ID %s wurde gelöscht!", source, id))
+				source:sendInfo(_("%s ID'li tuş takımı silindi!", source, id))
 			end
 		end
 	end

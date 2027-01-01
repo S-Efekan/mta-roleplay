@@ -207,7 +207,7 @@ function HTTPProvider:startCustom(fileName, targetPath, encrypt, raw)
 			self.ms_GUIInstance:setStatus("ignored", ("Empty file %s"):format(fileName))
 		end
 	else
-		self.ms_GUIInstance:setStatus("failed", "Kann den Download-Server nicht erreichen! (User-Access denied)")
+		self.ms_GUIInstance:setStatus("failed", "İndirme sunucusuna ulaşılamıyor! (erişim reddedildi)")
 		return false
 	end
 end
@@ -232,7 +232,7 @@ function HTTPProvider:fetchAsync(...)
 end
 
 function HTTPProvider:requestAccess(callback)
-	self.ms_GUIInstance:setStatus("waiting", "Lädt...")
+	self.ms_GUIInstance:setStatus("waiting", "Yükleniyor...")
 
 	if Browser.isDomainBlocked(self.ms_URL, true) then
 		-- hack fix, requestDomains callback isnt working (so we cant detect a deny)

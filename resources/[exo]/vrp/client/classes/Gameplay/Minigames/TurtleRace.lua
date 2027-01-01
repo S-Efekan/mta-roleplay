@@ -17,7 +17,7 @@ function TurtleRace.load()
 
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Krötenprofi Diana", "TURTLE RACE!")
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Kaplumbağa uzmanı Diana", "TURTLE RACE!")
 	setElementData(ped, "clickable", true)
 
 	ped:setData("onClickEvent",
@@ -127,12 +127,12 @@ addEventHandler("turtleRaceCountdown", root,
 	function()
 		if not TurtleRace:isInstantiated() then return end
 
-		local shortMessage = ShortMessage:new(_"Das Schildkrötenrennen startet in 3 Sekunden!", _"Schildkrötenrennen", {50, 170, 20}, 3000)
+		local shortMessage = ShortMessage:new(_"Kaplumbağa yarışı 3 saniye içinde başlıyor!", _"Kaplumbağa yarışı", {50, 170, 20}, 3000)
 		local countdown = 3
 		setTimer(
 			function()
 				countdown = countdown - 1
-				shortMessage:setText(_("Das Schildkrötenrennen startet in %s Sekunden!", countdown))
+				shortMessage:setText(_("Kaplumbağa yarışı %s saniye içinde başlıyor!", countdown))
 			end, 1000, 3
 		)
 	end

@@ -22,8 +22,8 @@ function IDCardGUI:constructor(player)
 
 	GUILabel:new(10, 205, 140, 25, _"Levels", self)
 	GUILabel:new(10, 230, 140, 20, _"Job:", self)
-	GUILabel:new(10, 250, 140, 20, _"Waffen:", self)
-	GUILabel:new(10, 270, 140, 20, _"Fahrzeug:", self)
+	GUILabel:new(10, 250, 140, 20, _"Silahlar:", self)
+	GUILabel:new(10, 270, 140, 20, _"Araç:", self)
 	GUILabel:new(10, 290, 140, 20, _"Skin:", self)
 
 	self.m_LevelLabels = {}
@@ -32,10 +32,10 @@ function IDCardGUI:constructor(player)
 	self.m_LevelLabels["vehicle"] = GUILabel:new(140, 270, 40, 20, "0", self)
 	self.m_LevelLabels["skin"] = GUILabel:new(140, 290, 40, 20, "0", self)
 
-	GUILabel:new(200, 43, 140, 25, _"Lizenzen", self)
-	GUILabel:new(200, 68, 140, 20, _"Auto:", self)
-	GUILabel:new(200, 88, 140, 20, _"Motorrad:", self)
-	GUILabel:new(200, 108, 140, 20, _"Lastkraftwagen:", self)
+	GUILabel:new(200, 43, 140, 25, _"Lisanslar", self)
+	GUILabel:new(200, 68, 140, 20, _"Otomobil:", self)
+	GUILabel:new(200, 88, 140, 20, _"Motosiklet:", self)
+	GUILabel:new(200, 108, 140, 20, _"Kamyon:", self)
 	GUILabel:new(200, 128, 140, 20, _"Pilot:", self)
 
 	self.m_LicenseLabels = {}
@@ -50,9 +50,9 @@ function IDCardGUI:constructor(player)
 	end
 
 	GUILabel:new(200, 153, 140, 25, _"STVO", self)
-	GUILabel:new(200, 178, 140, 20, _"Auto:", self)
-	GUILabel:new(200, 198, 140, 20, _"Motorrad:", self)
-	GUILabel:new(200, 218, 140, 20, _"Lastkraftwagen:", self)
+	GUILabel:new(200, 178, 140, 20, _"Otomobil:", self)
+	GUILabel:new(200, 198, 140, 20, _"Motosiklet:", self)
+	GUILabel:new(200, 218, 140, 20, _"Kamyon:", self)
 	GUILabel:new(200, 238, 140, 20, _"Pilot:", self)
 
 	self.m_STVODriving = GUILabel:new(320, 178, 60, 20, "0", self):setAlignX("right")
@@ -60,10 +60,10 @@ function IDCardGUI:constructor(player)
 	self.m_STVOTruck = GUILabel:new(320, 218, 60, 20, "0", self):setAlignX("right")
 	self.m_STVOPilot = GUILabel:new(320, 238, 60, 20, "0", self):setAlignX("right")
 
-	GUILabel:new(200, 263, 140, 25, _"Wanteds:", self)
+	GUILabel:new(200, 263, 140, 25, _"Aranma:", self)
 	self.m_Wanteds = GUILabel:new(320, 263, 60, 20, "0", self):setAlignX("right")
 
-	GUILabel:new(200, 288, 140, 25, _"GWD-Note:", self)
+	GUILabel:new(200, 288, 140, 25, _"Eğitim notu:", self)
 	self.m_PANote = GUILabel:new(320, 288, 60, 20, "0", self):setAlignX("right")
 
 	triggerServerEvent("Event_getIDCardData", localPlayer, player)

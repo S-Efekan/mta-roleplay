@@ -86,10 +86,10 @@ function Jail:onKeypadClick(button, state, player)
 			then
 				self:moveGate(self.m_Gates[source.Id])
 			else
-				player:sendError(_("Du bist nicht befugt!", player))
+				player:sendError(_("Bunun için yetkin yok!", player))
 			end
 		else
-			player:sendError("Internal Error! No Id!")
+			player:sendError("İç hata: kayıt yok!")
 		end
 	end
 end

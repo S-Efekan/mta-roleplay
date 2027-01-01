@@ -53,7 +53,7 @@ function HelicopterDrivebyManager:endDriveby()
                 end
             end
             if not newSeat then
-                client:sendError(_("Der Helikopter ist voll!", client))
+                client:sendError(_("Helikopter dolu!", client))
                 return
             end
         end

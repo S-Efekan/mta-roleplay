@@ -51,11 +51,11 @@ end
 
 function MapEditor:startEditing(player)
     if player:getRank() < ADMIN_RANK_PERMISSION["openMapEditor"] then
-        player:sendError(_("Du bist nicht berechtigt!", client))
+        player:sendError(_("Bunun için yetkin yok!", client))
         return
     end
     self:setPlayerInEditorMode(player, 1)
-    Admin:getSingleton():sendShortMessage(_("%s hat den Map Editor geöffnet!", player, player:getName()))
+    Admin:getSingleton():sendShortMessage(_("%s harita düzenleyiciyi açtı!", player, player:getName()))
 end
 
 function MapEditor:setPlayerInEditorMode(player, mapId, close)
@@ -76,7 +76,7 @@ end
 
 function MapEditor:placeObject(x, y, z, rx, ry, rz, sx, sy, sz, interior, dimension, model, breakable, collision, doublesided, textures, lodEnabled)
     if not MapLoader:getSingleton():getMapStatus(self:getPlayerEditingMap(client)) then
-        client:sendError(_("Die Map #%s ist deaktiviert!", client, self:getPlayerEditingMap(client)))
+        client:sendError(_("#%s haritası kapalı!", client, self:getPlayerEditingMap(client)))
         return
     end
 
@@ -111,13 +111,13 @@ function MapEditor:placeObject(x, y, z, rx, ry, rz, sx, sy, sz, interior, dimens
     
     if objectExisted then
         if MapLoader:getSingleton():updateObject(object) or not MapLoader:getSingleton():isMapSavingEnabled(object.m_MapId) then
-            client:sendSuccess(_("Objekt gespeichert!", client))
+            client:sendSuccess(_("Nesne kaydedildi!", client))
         else
-            client:sendError(_("Fehler beim Speichern des Objektes!", client))
+            client:sendError(_("Nesne kaydedilirken hata oldu!", client))
         end
     else
         if MapLoader:getSingleton():addObjectToMap(object, self:getPlayerEditingMap(client), client) then
-            client:sendSuccess(_("Objekt erstellt!", client))
+            client:sendSuccess(_("Nesne oluşturuldu!", client))
         end
     end
 end
@@ -129,13 +129,13 @@ function MapEditor:removeObject()
             if self:getPlayerEditingMap(client) == object.m_MapId then
                 if object.m_ControlledBy == client then
                     if MapLoader:getSingleton():removeObject(object) then
-                        client:sendSuccess("Objekt entfernt!")
+                        client:sendSuccess("Eşya kaldırıldı!")
                     end
                 else
-                    client:sendError(_("Das Objekt wird gerade von %s kontrolliert!", client, object.m_ControlledBy:getName()))
+                    client:sendError(_("Nesneyi şu anda %s kontrol ediyor!", client, object.m_ControlledBy:getName()))
                 end
             else
-                client:sendError(_("Das Objekt gehört zu Map #%s!", client, object.m_MapId))
+                client:sendError(_("Nesne #%s haritasına ait!", client, object.m_MapId))
             end
         end
     end
@@ -147,19 +147,19 @@ function MapEditor:removeWorldModel(worldModelId, wX, wY, wZ, wrX, wrY, wrZ, rad
     local creator = client:getId()
     local result = MapLoader:getSingleton():removeWorldModel(worldModelId, wX, wY, wZ, wrX, wrY, wrZ, radius, worldLODModelId, interior, mapId, creator)
     if result == 1 then
-        client:sendSuccess(_("Das World-Object wurde gelöscht!", client))
+        client:sendSuccess(_("Dünya nesnesi silindi!", client))
     elseif result == 2 then
-        client:sendSuccess(_("Das World-Object wurde mitsamt dem low LOD Object gelöscht!", client))
+        client:sendSuccess(_("Dünya nesnesi, uzak görünümüyle birlikte silindi!", client))
     else
-        client:sendError(_("Das World-Object konnte nicht gelöscht werden!", client))
+        client:sendError(_("Dünya nesnesi silinemedi!", client))
     end
 end
 
 function MapEditor:restoreWorldModel(mapId, index)
     if MapLoader:getSingleton():restoreWorldModel(mapId, index) then
-        client:sendSuccess(_("Das World-Object wurde wiederhergestellt!", client))
+        client:sendSuccess(_("Dünya nesnesi geri getirildi!", client))
     else
-        client:sendError(_("Das World-Object konnte nicht wiederhergestellt werden!", client))
+        client:sendError(_("Dünya nesnesi geri getirilemedi!", client))
     end
 end 
 
@@ -178,7 +178,7 @@ function MapEditor:requestControlForObject(callbackType, currentObject)
 
         if object.m_ControlledBy then
             if isElement(object.m_ControlledBy) and object.m_ControlledBy ~= client then
-                client:sendError(_("Das Objekt wird gerade von %s kontrolliert!", client, object.m_ControlledBy:getName()))
+                client:sendError(_("Nesneyi şu anda %s kontrol ediyor!", client, object.m_ControlledBy:getName()))
                 return
             end
         end
@@ -189,9 +189,9 @@ function MapEditor:requestControlForObject(callbackType, currentObject)
             return
         else
             if client:getRank() >= ADMIN_RANK_PERMISSION["openMapEditor"] then
-                client:sendShortMessage(_("Dieses Objekt gehört zu Map #%s!\nKlicke hier, um Map #%s zu bearbeiten!", client, object.m_MapId, object.m_MapId), "Map Editor: Hinweis", false, 7500, "MapEditor:startMapEditing", false, client, object.m_MapId)
+                client:sendShortMessage(_("Bu nesne #%s haritasına ait!\n#%s haritasını düzenlemek için buraya tıkla!", client, object.m_MapId, object.m_MapId), "Harita düzenleyici: Bilgi", false, 7500, "MapEditor:startMapEditing", false, client, object.m_MapId)
             else
-                client:sendShortMessage(_("Dieses Objekt gehört zu Map #%s", client, object.m_MapId, object.m_MapId), "Map Editor: Hinweis", false, 7500)
+                client:sendShortMessage(_("Bu nesne #%s haritasına ait", client, object.m_MapId, object.m_MapId), "Harita düzenleyici: Bilgi", false, 7500)
             end
         end
 
@@ -225,17 +225,17 @@ end
 
 function MapEditor:createNewMap(name)
     if client:getRank() < ADMIN_RANK_PERMISSION["createNewMap"] then
-        client:sendError(_("Du bist nicht berechtigt!", client))
+        client:sendError(_("Bunun için yetkin yok!", client))
         return
     end
     
     local result = MapLoader:getSingleton():createNewMap(name, client)
     if result == "invalid name" then 
-        client:sendError(_("Du darfst in dem Map Namen nur alphanumerische Zeichen verwenden!", client))
+        client:sendError(_("Harita adında yalnızca harf ve rakam kullanabilirsin!", client))
     elseif result == "already exists" then
-        client:sendError(_("Es existiert bereits eine Map mit dem Namen \"%s\"!", client, name))
+        client:sendError(_("\"%s\" adlı bir harita zaten var!", client, name))
     elseif result == true then
-        client:sendSuccess(_("Map mit dem Namen \"%s\" erstellt!", client, name))
+        client:sendSuccess(_("\"%s\" adlı harita oluşturuldu!", client, name))
         self:sendMapInfosToClient(client)
     end
 end
@@ -244,9 +244,9 @@ function MapEditor:startMapEditing(player, id)
     if client then
         if client:getRank() >= (client ~= player and ADMIN_RANK_PERMISSION["remoteOpenMapEditor"] or ADMIN_RANK_PERMISSION["openMapEditor"]) then
             self:setPlayerInEditorMode(player, id)
-            Admin:getSingleton():sendShortMessage(_("%s editiert nun die Map #%s", player, player:getName(), id))
+            Admin:getSingleton():sendShortMessage(_("%s şu haritayı düzenliyor: #%s", player, player:getName(), id))
             if client ~= player then
-                player:sendShortMessage(_("%s hat dich zum Mappen eingeladen!", player, client:getName()), "Map Editor: Einladung")
+                player:sendShortMessage(_("%s seni harita düzenlemeye davet etti!", player, client:getName()), "Harita düzenleyici: Davet")
             end
         end
     end
@@ -257,20 +257,20 @@ function MapEditor:setMapStatus(id, player)
         client = player
     end
     if client:getRank() < ADMIN_RANK_PERMISSION["setMapStatus"] then
-        client:sendError(_("Du bist nicht berechtigt!", client))
+        client:sendError(_("Bunun için yetkin yok!", client))
         return
     end
 
     if MapLoader:getSingleton():getMapStatus(id) then
         if MapLoader:getSingleton():deactivateMap(id) then
-            Admin:getSingleton():sendShortMessage(_("%s hat die Map #%s deaktiviert!", client, client:getName(), id))
+            Admin:getSingleton():sendShortMessage(_("%s haritayı kapattı: #%s!", client, client:getName(), id))
         else
-            client:sendError(_("Du kannst diese Map nicht deaktivieren!", client))
+            client:sendError(_("Bu haritayı kapatamazsın!", client))
         end
     else
         if MapLoader:getSingleton():loadFromDatabase(id) then
             local result = sql:queryExec("UPDATE ??_map_editor_maps SET Activated = 1 WHERE Id = ?", sql:getPrefix(), id)
-            Admin:getSingleton():sendShortMessage(_("%s hat die Map #%s aktiviert!", client, client:getName(), id))
+            Admin:getSingleton():sendShortMessage(_("%s haritayı açtı: #%s!", client, client:getName(), id))
         end
     end
     self:sendMapInfosToClient(client)
@@ -290,14 +290,14 @@ end
 function MapEditor:forceCloseEditor(name)
     if not name then
         self:setPlayerInEditorMode(client, false, true)
-        Admin:getSingleton():sendShortMessage(_("%s hat den Map Editor geschlossen!", client, client:getName()))
+        Admin:getSingleton():sendShortMessage(_("%s harita düzenleyiciyi kapattı!", client, client:getName()))
         return
     end
 
     local player = getPlayerFromName(name)
     if player then
         self:setPlayerInEditorMode(player, false, true)
-        Admin:getSingleton():sendShortMessage(_("%s hat den Map Editor von %s geschlossen!", client, client:getName(), name))
+        Admin:getSingleton():sendShortMessage(_("%s şu oyuncunun harita düzenleyicisini kapattı: %s!", client, client:getName(), name))
     end
 end
 
@@ -311,9 +311,9 @@ function MapEditor:changeSettings(settingsTable)
     if name ~= false then
         local result = MapLoader:getSingleton():setMapName(id, name)
         if result == "invalid name" then 
-            client:sendError(_("Du darfst in dem Map Namen nur alphanumerische Zeichen verwenden!", client))
+            client:sendError(_("Harita adında yalnızca harf ve rakam kullanabilirsin!", client))
         elseif result == "already exists" then
-            client:sendError(_("Es existiert bereits eine Map mit dem Namen \"%s\"!", client, name))
+            client:sendError(_("\"%s\" adlı bir harita zaten var!", client, name))
         end
     end
 
@@ -324,5 +324,5 @@ function MapEditor:changeSettings(settingsTable)
         self:setMapStatus(id, client)
     end
 
-    client:sendSuccess("Einstellungen gespeichert!")
+    client:sendSuccess("Ayarlar kaydedildi!")
 end

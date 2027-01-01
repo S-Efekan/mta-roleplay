@@ -113,7 +113,7 @@ function CasinoHeist:build()
     InteriorEnterExit:new(Vector3(2268.31, 1619.54, 94.92), Vector3(2265.02, 1619.56, 1090.45), 270, 270, 1) --right 
     InteriorEnterExit:new(Vector3(2268.41, 1675.68, 94.92), Vector3(2265.05, 1675.85, 1090.45), 270, 270, 1) --left
     local elevInside = Elevator:new()
-    elevInside:addStation("Dach", Vector3(2266.42, 1647.51, 1084.23), 270, 1, 0)
+    elevInside:addStation("Çatı", Vector3(2266.42, 1647.51, 1084.23), 270, 1, 0)
     elevInside:addStation("Casino", Vector3(2136.40, 1599.46, 1008.36), 270, 1, 0)
 end
 
@@ -178,9 +178,9 @@ function CasinoHeist:startRob(player)
 end
 
 function CasinoHeist:startAlarm()
-	PlayerManager:getSingleton():breakingNews("Eine derzeit unbekannte Fraktion überfällt Caligula's Casino!")
-	Discord:getSingleton():outputBreakingNews("Eine derzeit unbekannte Fraktion überfällt Caligula's Casino!")
-	FactionState:getSingleton():sendWarning("Caligula's Casino wird überfallen!", "Neuer Einsatz", true, {2193.39, 1677.15, 12.37})
+	PlayerManager:getSingleton():breakingNews("Kimliği henüz bilinmeyen bir birlik Caligula's Casino'yu soyuyor!")
+	Discord:getSingleton():outputBreakingNews("Kimliği henüz bilinmeyen bir birlik Caligula's Casino'yu soyuyor!")
+	FactionState:getSingleton():sendWarning("Caligula's Casino soyuluyor!", "Yeni görev", true, {2193.39, 1677.15, 12.37})
 	triggerClientEvent("bankAlarm", root, unpack(self.m_MarkedPosition)) --back
 end
 

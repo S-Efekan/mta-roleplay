@@ -27,9 +27,9 @@ function InjuryGUI:constructor(data, player, healerType)
 
 	self.m_FontScale = screenHeight / 1080
 	GUIForm.constructor(self, screenWidth-self.m_Width, screenHeight-self.m_Height*1.5, self.m_Width, self.m_Height, true, false, player)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, ("%s"):format((player == localPlayer and "Selbstbehandlung") or ("%s"):format(player:getName())), true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, ("%s"):format((player == localPlayer and "Kendi kendine tedavi") or ("%s"):format(player:getName())), true, true, self)
 	
-	GUIGridLabel:new(7, 1, 9, 1, "Behandelbare Wunden (Doppelklick)", self)
+	GUIGridLabel:new(7, 1, 9, 1, "Tedavi edilebilir yaralar (çift tıkla)", self)
 	GUIGridRectangle:new(1, 1, 6, 10, Color.changeAlpha(Color.Black, 150), self)
 
 
@@ -71,11 +71,11 @@ function InjuryGUI:constructor(data, player, healerType)
 
 
 	self.m_Grid = GUIGridGridList:new(7, 2, 9, 8, self)
-	self.m_Grid:addColumn("Wunde", 0.4)
-	self.m_Grid:addColumn("Körperteil", 0.3)
+	self.m_Grid:addColumn("Yara", 0.4)
+	self.m_Grid:addColumn("Vücut bölgesi", 0.3)
 	self.m_Grid:addColumn("×", 0.1)
 	self.m_Grid:addColumn("✘", 0.1)
-	self.m_TreatButton = GUIGridButton:new(7, 10, 9, 1, "Behandeln", self)
+	self.m_TreatButton = GUIGridButton:new(7, 10, 9, 1, "Tedavi et", self)
 	self.m_TreatButton.onLeftClick = bind(self.Event_OnClick, self)
 	
 	self.m_EstimatedTime = GUIGridLabel:new(2, 10, 4, 1, "", self):setFont(VRPFont(22*self.m_FontScale))
@@ -146,14 +146,14 @@ function InjuryGUI:onSelectItem(item)
 end
 
 function InjuryGUI:Event_OnClick()
-	if localPlayer:isInWater() then return ErrorBox:new(_"Du kannst dich im Wasser nicht behandeln.") end
-	if localPlayer:isInVehicle() then return ErrorBox:new(_"Du kannst dich im Fahrzeug nicht behandeln.") end
-	if localPlayer.m_IsPickingLock then return ErrorBox:new(_"Du kannst dich nicht behandeln, während du ein Schloss knackst.") end
+	if localPlayer:isInWater() then return ErrorBox:new(_"Suyun içinde kendini tedavi edemezsin.") end
+	if localPlayer:isInVehicle() then return ErrorBox:new(_"Araçtayken kendini tedavi edemezsin.") end
+	if localPlayer.m_IsPickingLock then return ErrorBox:new(_"Kilit kırarken kendini tedavi edemezsin.") end
 	local data = self:prepareData()
 	if table.size(data) > 0 then
 		triggerServerEvent("Damage:onTryTreat", localPlayer, self.m_Player, data)
 	else 
-		ErrorBox:new(_("Wähle eine oder mehrere Wunden per Doppelklick aus!", localPlayer))
+		ErrorBox:new(_("Çift tıklayarak bir veya daha fazla yara seç!", localPlayer))
 	end
 end
 
@@ -175,7 +175,7 @@ function InjuryGUI:calculateTreatment()
 	local experienceModifier = TIME_FOR_HEALERS[self.m_HealerType] or 1
 	local normalTimeCount = timeCount
 	timeCount = timeCount * experienceModifier
-	self.m_EstimatedTime:setText(("Behandlungszeit: %ss (+%ss)"):format(math.ceil(normalTimeCount), math.ceil(timeCount - normalTimeCount)))
+	self.m_EstimatedTime:setText(("Tedavi süresi: %s sn (+%s sn)"):format(math.ceil(normalTimeCount), math.ceil(timeCount - normalTimeCount)))
 end
 
 function InjuryGUI:getBodyPartCount(bodypart) 
@@ -217,7 +217,7 @@ addEventHandler("Damage:sendPlayerDamage", localPlayer, function(data, player, h
 	if not Damage:getSingleton():isInTreatment() then
 		InjuryGUI:new(data, player, healerType)
 	else 
-		ErrorBox:new(_("Du wirst zurzeit behandelt oder behandelst bereits einen Spieler!", localPlayer))
+		ErrorBox:new(_("Şu anda tedavi ediliyorsun veya zaten bir oyuncuyu tedavi ediyorsun!", localPlayer))
 	end
 end)
 

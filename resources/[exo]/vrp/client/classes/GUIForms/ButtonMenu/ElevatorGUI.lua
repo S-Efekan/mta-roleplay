@@ -14,7 +14,7 @@ ElevatorGUI.Objects = {
 addRemoteEvents{"showElevatorGUI"}
 
 function ElevatorGUI:constructor(elevatorId, stationName, stations, pos, int)
-	GUIButtonMenu.constructor(self, "Aufzug "..stationName)
+	GUIButtonMenu.constructor(self, "Asansör "..stationName)
 	self.m_ElevatorId = elevatorId
 
 	self.m_Pos = pos

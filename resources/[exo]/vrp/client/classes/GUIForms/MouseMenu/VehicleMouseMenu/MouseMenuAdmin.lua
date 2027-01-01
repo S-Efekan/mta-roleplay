@@ -11,10 +11,10 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1) -- height doesn't matter as it will be set automatically
 	local owner = getElementData(element, "OwnerName")
 	if owner then
-		self:addItem(_("Besitzer: %s (Admin)", owner)):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s (Admin)", owner)):setTextColor(Color.Red)
 	end
 
-	self:addItem(_"<<< Zurück",
+	self:addItem(_"<<< Geri",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -23,7 +23,7 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 		end
 	)
 	if getElementData(element, "OwnerType") ~= "faction" and getElementData(element, "OwnerType") ~= "company" then
-		self:addItem(_"Respawnen / Parken >>>",
+		self:addItem(_"Yenile / park et >>>",
 			function()
 				if self:getElement() then
 					delete(self)
@@ -33,7 +33,7 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 		)
 	else
 		if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["respawnVehicle"] then
-			self:addItem(_"Respawnen",
+			self:addItem(_"Yenile",
 				function()
 					if self:getElement() then
 						triggerServerEvent("vehicleRespawn", self:getElement())
@@ -42,7 +42,7 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 			)
 		end
 		if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["parkVehicle"] then
-			self:addItem(_"Parken",
+			self:addItem(_"Park et",
 				function()
 					if self:getElement() then
 						triggerServerEvent("vehiclePark", self:getElement())
@@ -66,7 +66,7 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	end]]
 
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["repairVehicle"] then
-		self:addItem(_"Reparieren",
+		self:addItem(_"Tamir et",
 			function()
 				if self:getElement() then
 					triggerServerEvent("vehicleRepair", self:getElement())
@@ -76,10 +76,10 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	end
 
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["despawnVehicle"] then
-		self:addItem(_"Despawnen",
+		self:addItem(_"Kaldır",
 			function()
 				if not self:getElement() then return end
-				InputBox:new(_"Fahrzeug despawnen", _"Aus welchem Grund möchtest du das Fahrzeug despawnen?",
+				InputBox:new(_"Aracı kaldır", _"Aracı hangi nedenle kaldırmak istiyorsun?",
 					function(reason)
 						if self:getElement() then
 							triggerServerEvent("adminVehicleDespawn", self:getElement(), reason)
@@ -91,7 +91,7 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	end
 
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["looseVehicleHandbrake"] then
-		self:addItem(_"Handbremse lösen",
+		self:addItem(_"El frenini indir",
 			function()
 				if self:getElement() then
 					triggerServerEvent("vehicleToggleHandbrake", self:getElement())
@@ -102,10 +102,10 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["endVehicleSale"] then
 		if getElementData(element, "forSale") then
-			self:addItem(_"Verkauf beenden",
+			self:addItem(_"Satışı bitir",
 				function()
 					if not self:getElement() then return end
-					InputBox:new(_"Verkauf beenden", _"Aus welchem Grund möchtest du den Verkauf beenden?",
+					InputBox:new(_"Satışı bitir", _"Satışı hangi nedenle bitirmek istiyorsun?",
 						function(reason)
 							if self:getElement() then
 								triggerServerEvent("adminStopVehicleForSale", self:getElement(), reason)
@@ -119,10 +119,10 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["endVehicleSale"] then
 		if getElementData(element, "forRent") then
-			self:addItem(_"Vermietung beenden",
+			self:addItem(_"Kiralamayı bitir",
 				function()
 					if not self:getElement() then return end
-					InputBox:new(_"Vermietung beenden", _"Aus welchem Grund möchtest du die Vermietung beenden?",
+					InputBox:new(_"Kiralamayı bitir", _"Kiralamayı hangi nedenle bitirmek istiyorsun?",
 						function(reason)
 							if self:getElement() then
 								triggerServerEvent("adminStopVehicleForRent", self:getElement(), reason)
@@ -135,7 +135,7 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	end
 
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["editVehicleGeneral"] then
-		self:addItem(_"Editieren",
+		self:addItem(_"Düzenle",
 			function()
 				if not self:getElement() then return end
 				AdminVehicleEditGUI:new(self:getElement())
@@ -144,10 +144,10 @@ function VehicleMouseMenuAdmin:constructor(posX, posY, element)
 	end
 
 	if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["deleteVehicle"] then
-		self:addItem(_"Löschen",
+		self:addItem(_"Sil",
 			function()
 				if not self:getElement() then return end
-				InputBox:new(_"Fahrzeug löschen", _"Aus welchem Grund möchtest du das Fahrzeug löschen?",
+				InputBox:new(_"Aracı sil", _"Aracı hangi nedenle silmek istiyorsun?",
 					function(reason)
 						if self:getElement() then
 							triggerServerEvent("vehicleDelete", self:getElement(), reason)

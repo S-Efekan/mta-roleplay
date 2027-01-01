@@ -10,10 +10,10 @@ BeggarPedMouseMenu = inherit(GUIMouseMenu)
 function BeggarPedMouseMenu:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1) -- height doesn't matter as it will be set automatically
 
-	self:addItem(("%s (Obdachloser)"):format(element:getData("BeggarName"))):setTextColor(Color.Orange)
+	self:addItem(("%s (evsiz)"):format(element:getData("BeggarName"))):setTextColor(Color.Orange)
 
 	if element:getData("BeggarType") == BeggarTypes.Money then
-		self:addItem("Geld geben",
+		self:addItem("Para ver",
 			function ()
 				SendMoneyGUI:new(
 					function (amount)
@@ -23,7 +23,7 @@ function BeggarPedMouseMenu:constructor(posX, posY, element)
 			end
 		)
 	elseif element:getData("BeggarType") == BeggarTypes.Food then
-		self:addItem("Burger geben",
+		self:addItem("Burger ver",
 			function ()
 				triggerServerEvent("giveBeggarItem", self:getElement(), "Burger")
 			end
@@ -31,10 +31,10 @@ function BeggarPedMouseMenu:constructor(posX, posY, element)
 	elseif element:getData("BeggarType") == BeggarTypes.Heroin then
 
 
-		self:addItem("5g Heroin kaufen",
+		self:addItem("5 g eroin al",
 			function ()
 				QuestionBox:new(
-					_("Möchtest du 5g Heroin für 150$ kaufen?"),
+					_("150$ karşılığında 5g eroin almak ister misin?"),
 					function ()
 						triggerServerEvent("buyBeggarItem", self:getElement(), "Heroin")
 					end,
@@ -45,27 +45,27 @@ function BeggarPedMouseMenu:constructor(posX, posY, element)
 		)
 	elseif element:getData("BeggarType") == BeggarTypes.Weed then
 
-		self:addItem("Weed verkaufen",
+		self:addItem("Ot sat",
 			function ()
-				InputBox:new("Weed verkaufen", "Wieviel Weed möchtest du verkaufen?",
+				InputBox:new("Ot sat", "Ne kadar ot satmak istiyorsun?",
 					function (amount)
 						if tonumber(amount) and tonumber(amount) > 0 and tonumber(amount) <= 200 then
 							triggerServerEvent("sellBeggarWeed", self:getElement(), tonumber(amount))
 						else
-							outputChatBox(_("#FE8A00%s: #FFFFFF%s", element:getData("BeggarName"), "Mehr als 200g Weed kann ich mir nicht leisten!"), 0,0,0, true)
+							outputChatBox(_("#FE8A00%s: #FFFFFF%s", element:getData("BeggarName"), "200 gramdan fazlasına param yetmez!"), 0,0,0, true)
 						end
 					end, true)
 			end
 		)
 	elseif element:getData("BeggarType") == BeggarTypes.Transport then
-		self:addItem("Obdachlosen transportieren",
+		self:addItem("Evsizi taşı",
 			function ()
 				triggerServerEvent("acceptTransport", self:getElement())
 			end
 		)
 	end
 
-	self:addItem("Ausrauben",
+	self:addItem("Soy",
 		function ()
 			triggerServerEvent("robBeggarPed", self:getElement())
 		end

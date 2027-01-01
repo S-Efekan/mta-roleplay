@@ -16,10 +16,10 @@ local olcek, disarida = 1, {0, 0}
 
 -- ---- Döşemeler: yalnız yakındakiler bellekte durur, her karede en çok biri yüklenir ----
 local function dosemeAdi(i, j) return ("harita/%d_%d.png"):format(i, j) end
-local function dosemeler(px, py, r)
+function haritaDosemeleri(sol, sag, alt, ust)
 	local yuklendi = false
-	for i = math.max(0, math.floor((3000 - py - r) / KARE)), math.min(11, math.floor((3000 - py + r) / KARE)) do
-		for j = math.max(0, math.floor((px + 3000 - r) / KARE)), math.min(11, math.floor((px + 3000 + r) / KARE)) do
+	for i = math.max(0, math.floor((3000 - ust) / KARE)), math.min(11, math.floor((3000 - alt) / KARE)) do
+		for j = math.max(0, math.floor((sol + 3000) / KARE)), math.min(11, math.floor((sag + 3000) / KARE)) do
 			local k = i * 12 + j
 			local d = doseme[k]
 			if not d and not yuklendi then
@@ -30,17 +30,22 @@ local function dosemeler(px, py, r)
 			if d then d.son = getTickCount() end
 		end
 	end
+	return doseme
 end
 setTimer(function()
+	local n = 0
+	for _, d in pairs(doseme) do if d.doku then n = n + 1 end end
+	-- Son bakılan yerler bellekte kalır: haritayı yeniden açınca ya da geri dönünce tekrar yüklenmez
+	local sure = n > 24 and 3000 or 120000
 	for k, d in pairs(doseme) do
-		if getTickCount() - d.son > 20000 then
+		if getTickCount() - d.son > sure then
 			if d.doku then destroyElement(d.doku) end
 			doseme[k] = nil
 		end
 	end
 end, 5000, 0)
 
-local function resim(ad, yol)
+function haritaResim(ad, yol)
 	yol = yol or "harita/simge/" .. ad .. ".png"
 	if simge[ad] == nil then simge[ad] = fileExists(yol) and dxCreateTexture(yol, "argb", true, "clamp") or false end
 	return simge[ad]
@@ -138,9 +143,31 @@ local function rotaBul(x0, y0, x1, y1)
 	return yol, enIyi
 end
 
+-- Oyuncu yolun üzerindeyse geçtiği kısım silinir; yolun tamamı yalnız yoldan çıkınca yeniden aranır
+local function rotayiKisalt(x, y)
+	if not rota or #rota < 2 then return false end
+	local en, n, qx, qy = 30 * 30, nil, nil, nil
+	for i = 2, math.min(#rota, 60) do
+		local ax, ay, bx, by = rota[i - 1][1], rota[i - 1][2], rota[i][1], rota[i][2]
+		local dx, dy = bx - ax, by - ay
+		local t = math.max(0, math.min(1, ((x - ax) * dx + (y - ay) * dy) / math.max(0.01, dx * dx + dy * dy)))
+		local u = (ax + dx * t - x) ^ 2 + (ay + dy * t - y) ^ 2
+		if u < en then en, n, qx, qy = u, i, ax + dx * t, ay + dy * t end
+	end
+	if not n then return false end
+	local yeni, boy = {{qx, qy}}, 0
+	for i = n, #rota do
+		local s = yeni[#yeni]
+		boy = boy + getDistanceBetweenPoints2D(s[1], s[2], rota[i][1], rota[i][2])
+		yeni[#yeni + 1] = rota[i]
+	end
+	rota, hedef.boy = yeni, boy
+	return true
+end
 local function rotaTazele()
 	if not hedef or getElementInterior(kisi()) ~= 0 then return end
 	local x, y = getElementPosition(kisi())
+	if rotayiKisalt(x, y) then return end
 	local yol, boy = rotaBul(x, y, hedef[1], hedef[2])
 	if yol then rota, hedef.boy = yol, boy end
 end
@@ -204,7 +231,7 @@ addEventHandler("onClientRender", root, function()
 	end
 	local derece = -math.deg(aci)
 	local r = math.sqrt(w * w / 4 + (h * 0.6) ^ 2) / m
-	dosemeler(px, py, r)
+	haritaDosemeleri(px - r, px + r, py - r, py + r)
 
 	dxSetRenderTarget(yuzey, true)
 	dxDrawRectangle(0, 0, w, h, DENIZ)
@@ -248,7 +275,7 @@ addEventHandler("onClientRender", root, function()
 		return ox + dx / k, oy + dy / k
 	end
 	for _, i in ipairs(isaretler) do
-		local d, ix, iy, iz = resim(i.resim or i.tur, i.resim), i.x, i.y, i.z
+		local d, ix, iy, iz = haritaResim(i.resim or i.tur, i.resim), i.x, i.y, i.z
 		if isElement(i.eleman) then ix, iy = getElementPosition(i.eleman) end
 		if d and ix then
 			local x, y = yer(ix, iy)
@@ -264,15 +291,15 @@ addEventHandler("onClientRender", root, function()
 			end
 		end
 	end
-	if hedef and resim("hedef") then
+	if hedef and haritaResim("hedef") then
 		local x, y = kenarda(yer(hedef[1], hedef[2]))
 		dxDrawImage(x - b * 0.45, y - b * 0.45, b * 0.9, b * 0.9, simge.hedef)
 	end
-	if resim("kuzey") then
+	if haritaResim("kuzey") then
 		local x, y = kenarda(ox - s * 9999, oy - c * 9999)
 		dxDrawImage(x - b * 0.4, y - b * 0.4, b * 0.8, b * 0.8, simge.kuzey, derece)
 	end
-	if resim("ben") then
+	if haritaResim("ben") then
 		local _, _, yon = getElementRotation(arac or ben)
 		dxDrawImage(ox - b * 0.55, oy - b * 0.55, b * 1.1, b * 1.1, simge.ben, derece - yon)
 	end

@@ -39,7 +39,7 @@ function Job:registerJobVehicle(player, vehicle, countdown, stopJobOnDestroy)
 
 	addEventHandler("onVehicleStartEnter",vehicle, function(vehPlayer, seat)
 		if seat==0 and vehPlayer ~= player then
-			vehPlayer:sendError(_("Du kannst nicht in dieses Job-Fahrzeug!", vehPlayer))
+			vehPlayer:sendError(_("Bu iş aracına binemezsin!", vehPlayer))
 			cancelEvent()
 		end
 	end)
@@ -89,7 +89,7 @@ end
 function Job:sendMessage(message, ...)
 	for k, player in pairs(getElementsByType("player")) do
 		if player:getJob() == self then
-			player:sendMessage(_("[JOB] ", player).._(message, player, ...), 0, 0, 255)
+			player:sendMessage(_("[MESLEK] ", player).._(message, player, ...), 0, 0, 255)
 		end
 	end
 end

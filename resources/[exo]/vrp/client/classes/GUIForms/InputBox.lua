@@ -26,7 +26,7 @@ function InputBox:constructor(title, text, callback, integerOnly, offsetY)
 	self.m_EditBox = GUIGridEdit:new(1, 2 + offsetY, 12, 1, self.m_Window)
 	if integerOnly then	self.m_EditBox:setNumeric(true, true) end
 
-	self.m_SubmitButton = GUIGridButton:new(1, 3 + offsetY, 7, 1, _"Bestätigen", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_SubmitButton = GUIGridButton:new(1, 3 + offsetY, 7, 1, _"Onayla", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 
 	if callback then
 		self.m_SubmitButton.onLeftClick = function() if callback then callback(self.m_EditBox:getText()) end delete(self) end
@@ -85,7 +85,7 @@ function InputBoxWithCheckbox:constructor(title, text, textCheckbox ,callback, i
 	if integerOnly then	self.m_EditBox:setNumeric(true, true) end
 
 	self.m_Checkbox = GUIGridCheckbox:new(8, 3 + offsetY, 1, 1, _(textCheckbox), self.m_Window)
-	self.m_SubmitButton = GUIGridButton:new(1, 3 + offsetY, 6, 1, _"Bestätigen", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_SubmitButton = GUIGridButton:new(1, 3 + offsetY, 6, 1, _"Onayla", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 
 	if callback then
 		self.m_SubmitButton.onLeftClick = function() if callback then callback(self.m_EditBox:getText(), self.m_Checkbox:isChecked()) end delete(self) end

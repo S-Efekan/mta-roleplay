@@ -77,12 +77,12 @@ function QuestPackageFind:onPackageClick(button, state, player)
 			self.m_Objects[source.Id] = nil
 			source:destroy()
 			player.packagesFound = player.packagesFound + 1
-			player:sendInfo(_("Du hast %d/%d Päckchen gefunden!", player, player.packagesFound, QuestPackageFind.Target))
+			player:sendInfo(_("%d/%d paket buldun!", player, player.packagesFound, QuestPackageFind.Target))
 			if player.packagesFound >= QuestPackageFind.Target then
 				self:success(player)
 			end
 		else
-			player:sendError("Dafür musst du erst die Quest annehmen!")
+			player:sendError("Bunun için önce görevi kabul etmelisin!")
 		end
 	end
 end

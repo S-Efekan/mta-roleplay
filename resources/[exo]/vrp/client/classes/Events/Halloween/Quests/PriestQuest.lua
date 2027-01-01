@@ -36,13 +36,13 @@ end
 
 function PriestQuest:startQuest()
     self:createDialog(bind(self.onStart, self),
-        "Geh und zerstör das Totem!"
+        "Git ve totemi yok et!"
     )
 end
 
 function PriestQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Zerstöre das Totem!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Totemi yok et!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
 end
 
 function PriestQuest:onClientColShapeHit(hitElement, matchingDimension)
@@ -51,10 +51,10 @@ function PriestQuest:onClientColShapeHit(hitElement, matchingDimension)
             self.m_ColShape:destroy()
             toggleAllControls(false)
             self:createDialog(bind(self.createGhost, self),
-                "Dachtest Du wirklich, Du könntest meine Pläne durchkreuzen?",
-                "Du bist viel zu spät um die Welt zu retten, Du Witzfigur von Mensch!",
-                "Ich werde nun zu einem Wesen, welches viel mächtiger als jeglicher Mensch ist!",
-                "Ich werde nun zu einem Geistigen!"
+                "Planlarımı gerçekten bozabileceğini mi sandın?",
+                "Dünyayı kurtarmak için çok geç kaldın, zavallı insan!",
+                "Şimdi her insandan çok daha güçlü bir varlığa dönüşüyorum!",
+                "Şimdi bir hayalete dönüşüyorum!"
             )
         end
     end
@@ -119,7 +119,7 @@ function PriestQuest:render()
                 self.m_PriestAttack = true
                 self.m_Priest:setAttackMode(true)
                 self.m_Priest:setHealth(30)
-                self.m_QuestMessage:setText("Töte den Priester!")
+                self.m_QuestMessage:setText("Rahibi öldür!")
                 toggleAllControls(true)
             end
         end
@@ -142,24 +142,24 @@ end
 function PriestQuest:onGhostKill()
     self.m_InvisibleStartTime = getTickCount()
     self.m_InvisibleEndTime = self.m_InvisibleStartTime + 3000
-    self.m_QuestMessage:setText("Zerstöre das letzte Totem!")
+    self.m_QuestMessage:setText("Son totemi yok et!")
     setElementData(self.m_Totem, "clickable", true)
     self.m_Totem:setData("onClickEvent", 
         function()
             self.m_Totem:destroy()
-            SuccessBox:new("Totem abgebaut!")
+            SuccessBox:new("Totem söküldü!")
             self:setSucceeded()
-            self.m_QuestMessage:setText("Kehre nun zum Friedhof zurück!")
+            self.m_QuestMessage:setText("Şimdi mezarlığa geri dön!")
         end
     )
 end
 
 function PriestQuest:endQuest()
     self:createDialog(false, 
-        "Du bist einem Priester begegnet, der sich in einen riesigen Geist verwandelt hat?",
-        "Und Du hast ihn getötet?!",
-        "Du bist ein echter Held!",
-        "Du hast die Welt vor dem sicheren Untergang bewahrt!",
-        "Hier, eine Belohung für deine wundervolle Arbeit!"
+        "Dev bir hayalete dönüşen bir rahiple mi karşılaştın?",
+        "Bir de onu öldürdün mü?!",
+        "Sen gerçek bir kahramansın!",
+        "Dünyayı kesin bir yok oluştan kurtardın!",
+        "Al, harika işin için bir ödül!"
     )
 end

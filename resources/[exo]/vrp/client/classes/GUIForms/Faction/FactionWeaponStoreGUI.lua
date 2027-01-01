@@ -15,13 +15,13 @@ function FactionWeaponStoreGUI:constructor()
 	self.m_Height = grid("y", 11) 
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, localPlayer.position)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Waffen einlagern", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Silahları depoya bırak", true, true, self)
 
     self.m_Marked = {}
 	
-	self.m_StoreWeaponButton = GUIGridButton:new(1, 10, 6, 1, "Einlagern", self.m_Window)
+	self.m_StoreWeaponButton = GUIGridButton:new(1, 10, 6, 1, "Depoya koy", self.m_Window)
     self.m_StoreWeaponButton.onLeftClick = bind(self.onWeaponStore, self)
-	self.m_StoreAllWeaponButton = GUIGridButton:new(7, 10, 6, 1, "Alle Einlagern", self.m_Window)
+	self.m_StoreAllWeaponButton = GUIGridButton:new(7, 10, 6, 1, "Hepsini depoya koy", self.m_Window)
     self.m_StoreAllWeaponButton.onLeftClick = bind(self.onAllWeaponStore, self)
 
     triggerServerEvent("requestPlayerWeapons", localPlayer)

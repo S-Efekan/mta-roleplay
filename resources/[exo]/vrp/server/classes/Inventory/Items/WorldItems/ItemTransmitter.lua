@@ -66,7 +66,7 @@ function ItemTransmitter:use(player)
 	function(item, position, rotation)
 		if item ~= self or not position then return end
 		player:getInventory():removeItem(self:getName(), 1)
-		player:sendInfo(_("%s hinzugefügt!", player, "Transmitter"))
+		player:sendInfo(_("%s eklendi!", player, "Transmitter"))
 		local int = getElementInterior(player) 
 		local dim = getElementDimension(player)
 		--FactionState:getSingleton():sendShortMessage(_("%s hat ein Keypad bei %s/%s aufgestellt!", player, player:getName(), getZoneName(pos), getZoneName(pos, true)))
@@ -103,7 +103,7 @@ function ItemTransmitter:Event_onTransmitterDataChange( freqName, freqCode)
 						transmitter.m_FrequencyName = freqName
 						transmitter.m_UpdateFrequency = true
 					end
-					client:sendSuccess(_("Der Transmitter wurde aktualisiert!", client))
+					client:sendSuccess(_("Verici güncellendi!", client))
 				end
 			end
 		end
@@ -114,7 +114,7 @@ function ItemTransmitter:Event_onConfirmTransmitterDelete( id )
 	if source.m_TransmitterQuestionDeleteId then 
 		--if source:getRank() < ADMIN_RANK_PERMISSION["placeKeypadObjects"] then return end -- Terror fraktio n
 		self:removeObject( source.m_TransmitterQuestionDeleteId )
-		source:sendInfo(_("Der Transmitter mit der ID %s wurde gelöscht!", source, id))
+		source:sendInfo(_("%s ID'li verici silindi!", source, id))
 	end
 end
 
@@ -130,17 +130,17 @@ function ItemTransmitter:Event_onNearbyCommand( source, cmd)
 	if source:getRank() < ADMIN_RANK_PERMISSION["placeKeypadObjects"] then return end
 	local position = source:getPosition()
 	local objectPosition, dist
-	outputChatBox("** Transmitters in deiner Nähe **", source, 244, 182, 66)
+	outputChatBox("** Yakınındaki vericiler **", source, 244, 182, 66)
 	local count = 0
 	for id , obj in pairs(self.m_Transmitters) do 
 		count = count + 1
 		objectPosition = obj:getPosition()
 		dist = getDistanceBetweenPoints2D(objectPosition.x, objectPosition.y, position.x, position.y)
 		if dist <= 10 then  
-			outputChatBox(" #ID "..obj.Id.." PIN: "..obj.m_FrequencyName.." Distanz: "..dist , source, 244, 182, 66)
+			outputChatBox(" #ID "..obj.Id.." PIN: "..obj.m_FrequencyName.." Uzaklık: "..dist , source, 244, 182, 66)
 		end
 	end
-	if count == 0 then outputChatBox(" Keine in der Nähe",  source, 244, 182, 66) end
+	if count == 0 then outputChatBox(" Yakında yok",  source, 244, 182, 66) end
 end
 
 function ItemTransmitter:Event_onDeleteCommand( source, cmd, id) 
@@ -154,7 +154,7 @@ function ItemTransmitter:Event_onDeleteCommand( source, cmd, id)
 			local sourcePos = source:getPosition() 
 			if getDistanceBetweenPoints2D(objPos.x, objPos.y, sourcePos.x, sourcePos.y) <= 10 then 
 				self:removeObject( tonumber(id) ) 
-				source:sendInfo(_("Der Transmitter mit der ID %s wurde gelöscht!", source, id))
+				source:sendInfo(_("%s ID'li verici silindi!", source, id))
 			end
 		end
 	end

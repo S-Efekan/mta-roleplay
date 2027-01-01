@@ -298,7 +298,7 @@ end
 
 function GroupVehicle:buy(player)
 	if self.m_IsRented then
-		player:sendInfo(_("Es ist ein Fehler aufgetreten!", player))
+		player:sendInfo(_("Bir hata oluştu!", player))
 		return
 	end
 
@@ -307,32 +307,32 @@ function GroupVehicle:buy(player)
 			if #player:getVehicles() < math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel()) then
 				local group = self:getGroup()
 				local price = self.m_SalePrice
-				if player:transferBankMoney(group, price, "Firmen-Fahrzeug Kauf", "Group", "VehicleSell") then
+				if player:transferBankMoney(group, price, "Firma aracı alımı", "Group", "VehicleSell") then
 					triggerClientEvent("groupSaleVehiclesDestroyBubble", root, self)
 					local status, newVeh = PermanentVehicle.convertVehicle(self, player, group)
 					StatisticsLogger:getSingleton():addVehicleTradeLog(newVeh, player, 0, price, "group")
-					group:sendShortMessage(_("%s hat ein Fahrzeug für %d$ gekauft! (%s)", player, player:getName(), price, newVeh:getName()))
-					player:sendInfo(_("Das Fahrzeug ist nun in deinem Besitz!", player))
-					group:addLog(player, "Fahrzeugverkauf", newVeh.getNameFromModel(newVeh:getModel()).." aracını "..price.."$ karşılığında satın aldı!")
+					group:sendShortMessage(_("%s bir aracı %d$ karşılığında satın aldı! (%s)", player, player:getName(), price, newVeh:getName()))
+					player:sendInfo(_("Araç artık senin!", player))
+					group:addLog(player, "Araç satışı", newVeh.getNameFromModel(newVeh:getModel()).." aracını "..price.."$ karşılığında satın aldı!")
 					removeElementData(newVeh, "forSale")
 					removeElementData(newVeh, "forSalePrice")
 				else
-					player:sendError(_("Es ist ein Fehler aufgetreten!", player))
+					player:sendError(_("Bir hata oluştu!", player))
 				end
 			else
-				player:sendError(_("Du hast keinen freien Fahrzeug-Slot! Erhöhe dein Fahrzeuglevel! (%d/%d)", player, #player:getVehicles(), math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel())))
+				player:sendError(_("Boş araç yerin yok! Araç seviyeni yükselt! (%d/%d)", player, #player:getVehicles(), math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel())))
 			end
 		else
-			player:sendError(_("Du hast nicht genug Geld dabei! (%d$)", player, self.m_SalePrice))
+			player:sendError(_("Üstünde yeterli para yok! (%d$)", player, self.m_SalePrice))
 		end
 	else
-		player:sendError(_("Dieses Fahrzeug steht nicht zum verkauf!", player))
+		player:sendError(_("Bu araç satılık değil!", player))
 	end
 end
 
 function GroupVehicle:rent(player, duration)
 	if self.m_IsRented then
-		player:sendInfo(_("Es ist ein Fehler aufgetreten!", player))
+		player:sendInfo(_("Bir hata oluştu!", player))
 		return
 	end
 
@@ -347,7 +347,7 @@ function GroupVehicle:rent(player, duration)
 	end
 
 	if duration == 0 or duration > 24 then
-		player:sendInfo(_("Ungültige Dauer!", player))
+		player:sendInfo(_("Geçersiz süre!", player))
 		return
 	end
 
@@ -356,8 +356,8 @@ function GroupVehicle:rent(player, duration)
 		if player:getBankMoney() >= rental + 2000 then
 			local group = self:getGroup()
 
-			if player:transferBankMoney(group, rental, "Firmen-Fahrzeug Vermietung", "Group", "VehicleRent") then
-				player:transferBankMoney(BankServer.get("group.deposit"), 2000, "Firmen-Fahrzeug Vermietung: Kaution", "Group", "VehicleDeposit")
+			if player:transferBankMoney(group, rental, "Firma aracı kiralama", "Group", "VehicleRent") then
+				player:transferBankMoney(BankServer.get("group.deposit"), 2000, "Firma aracı kiralama: Depozito", "Group", "VehicleDeposit")
 				self.m_LastRentRate = self.m_RentRate
 				self:setForRent(false)
 
@@ -374,19 +374,19 @@ function GroupVehicle:rent(player, duration)
 				setElementData(self, "rentedSince", self.m_RentedSince, true)
 				setElementData(self, "rentedUntil", self.m_RentedUntil, true)
 
-				group:sendShortMessage(_("%s hat ein Fahrzeug für %d$ gemietet! (%s)", player, player:getName(), rental, self:getName()))
-				group:addLog(player, "Fahrzeugverleih", self.getNameFromModel(self:getModel()).." aracını "..rental.."$ karşılığında kiraladı!")
-				player:sendInfo(_("Das Fahrzeug erfolgreich gemietet!", player))
+				group:sendShortMessage(_("%s bir aracı %d$ karşılığında kiraladı! (%s)", player, player:getName(), rental, self:getName()))
+				group:addLog(player, "Araç kiralama", self.getNameFromModel(self:getModel()).." aracını "..rental.."$ karşılığında kiraladı!")
+				player:sendInfo(_("Aracı kiraladın!", player))
 				GroupManager:getSingleton():addRentedVehicle(self)
 				StatisticsLogger:getSingleton():addVehicleRentLog(group:getId(), player:getId(), self:getId(), rental, duration)
 			else
-				player:sendError(_("Es ist ein Fehler aufgetreten!", player))
+				player:sendError(_("Bir hata oluştu!", player))
 			end
 		else
-			player:sendError(_("Du hast nicht genug Geld! (%d$)", player, rental))
+			player:sendError(_("Yeterli paran yok! (%d$)", player, rental))
 		end
 	else
-		player:sendError(_("Dieses Fahrzeug kann nicht gemietet werden!", player))
+		player:sendError(_("Bu araç kiralanamaz!", player))
 	end
 end
 
@@ -394,14 +394,14 @@ function GroupVehicle:rentEnd()
 	if self.m_IsRented then
 		local player = DatabasePlayer.Map[self.m_RentedBy]
 		if player and isElement(player) then
-			outputChatBox(_("Die Mietzeit deines gemieteten Fahrzeuges ist nun vorbei.", player), player, 244, 182, 66)
+			outputChatBox(_("Kiraladığın aracın süresi doldu.", player), player, 244, 182, 66)
 		end
 
 		local deposit = 2000
 
 		if self:getPositionType() == VehiclePositionType.Mechanic then
 			deposit = deposit - 1000
-			BankServer.get("group.deposit"):transferMoney(CompanyManager.Map[2], 1000, "Fahrzeug freigekauft", "Company", "VehicleFreeBought")
+			BankServer.get("group.deposit"):transferMoney(CompanyManager.Map[2], 1000, "Araç geri alındı", "Company", "VehicleFreeBought")
 			self:getPositionType(VehiclePositionType.World)
 		end
 
@@ -425,7 +425,7 @@ function GroupVehicle:rentEnd()
 		end
 
 		if deposit > 0 then
-			BankServer.get("group.deposit"):transferMoney({"player", self.m_RentedBy}, deposit, "Firmen-Fahrzeug Vermietung: Kaution", "Group", "VehicleDeposit")
+			BankServer.get("group.deposit"):transferMoney({"player", self.m_RentedBy}, deposit, "Firma aracı kiralama: Depozito", "Group", "VehicleDeposit")
 		end
 
 		removeElementData(self, "isRented")

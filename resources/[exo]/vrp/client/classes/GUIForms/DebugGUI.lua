@@ -131,7 +131,7 @@ function DebugGUI:addLine(id, type, level, message, file, x)
 		self.m_CopyButton.onLeftClick = function ()
 			local string = self.m_DebugLabels["Type"]:getText().."\r\n"..self.m_DebugLabels["File"]:getText().."\r\n"..self.m_DebugLabels["Msge"]:getText()
 			setClipboard(string)
-			InfoBox:new(_"Die Debug Nachricht ist nun in deiner Zwischenablage!")
+			InfoBox:new(_"Hata ayıklama mesajı panoya kopyalandı!")
 		end
 	end
 end

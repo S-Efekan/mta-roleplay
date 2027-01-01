@@ -31,14 +31,14 @@ function TollStation:checkRequirements(player)
 			local faction = player:getFaction()
 			if faction:isStateFaction() or faction:isRescueFaction() then
 				if player:isFactionDuty() then
-					player:sendShortMessage(_("Willkommen bei der Maut-Station %s! Da du Staats-Dienstlich unterwegs bist, darfst du kostenlos passieren! Gute Fahrt.", player, self.m_Name), _("Maut-Station: %s", player, self.m_Name), {125, 0, 0})
+					player:sendShortMessage(_("%s geçiş gişesine hoş geldin! Devlet görevinde olduğun için ücretsiz geçebilirsin! İyi yolculuklar.", player, self.m_Name), _("Geçiş gişesi: %s", player, self.m_Name), {125, 0, 0})
 					return true
 				end
 			end
 		end
 
 		if player:getInventory():getItemAmount("Mautpass") > 0 then
-			player:sendShortMessage(_("Willkommen bei der Maut-Station %s! Da du einen Mautpass besitzt, darfst du kostenlos passieren! Gute Fahrt.", player, self.m_Name), _("Maut-Station: %s", player, self.m_Name), {125, 0, 0})
+			player:sendShortMessage(_("%s geçiş gişesine hoş geldin! Geçiş kartın olduğu için ücretsiz geçebilirsin! İyi yolculuklar.", player, self.m_Name), _("Geçiş gişesi: %s", player, self.m_Name), {125, 0, 0})
 			return true
 		end
 
@@ -57,7 +57,7 @@ function TollStation:onBarrierHit(player)
 			for seat, occupant in pairs(veh:getOccupants()) do
 				if occupant:getWanteds() > 0 then
 					for i, faction in pairs(FactionState:getSingleton():getFactions()) do
-						faction:sendShortMessage(("Ein Beamter der Maut-Station %s meldet die Sichtung des Flüchtigen %s!"):format(self.m_Name, occupant:getName()), 10000)
+						faction:sendShortMessage(("%s gişesindeki memur bir kaçağı gördüğünü bildiriyor: %s!"):format(self.m_Name, occupant:getName()), 10000)
 					end
 				end
 			end
@@ -88,7 +88,7 @@ function TollStation:onBarrierHit(player)
 				)
 			then
 				for i, faction in pairs(FactionState:getSingleton():getFactions()) do
-					faction:sendShortMessage(("Ein Beamter der Maut-Station %s meldet die Sichtung eines auffälligen Transport!"):format(self.m_Name), 10000)
+					faction:sendShortMessage(("%s gişesindeki memur şüpheli bir taşıma gördüğünü bildiriyor!"):format(self.m_Name), 10000)
 				end
 			end
 
@@ -101,7 +101,7 @@ function TollStation:onBarrierHit(player)
 						player.m_BuyTollFunc = nil
 					end
 
-					player:sendShortMessage(_("Willkommen bei der Maut-Station %s! Drücke auf '%s' um ein Ticket zu kaufen!\nDu kannst dir aber auch an einem 24/7 einen Mautpass kaufen, dann fährst du unkompliziert und schnell durch die Maut-Stationen!", player, self.m_Name, TOLL_PAY_KEY:upper()), _("Maut-Station: %s", player, self.m_Name), {125, 0, 0})
+					player:sendShortMessage(_("%s geçiş gişesine hoş geldin! Bilet almak için '%s' tuşuna bas!\n24/7 marketlerden geçiş kartı alırsan gişelerden kolayca ve hızlıca geçersin!", player, self.m_Name, TOLL_PAY_KEY:upper()), _("Geçiş gişesi: %s", player, self.m_Name), {125, 0, 0})
 
 					player.m_BuyTollFunc = bind(self.buyToll, self, player)
 					bindKey(player, TOLL_PAY_KEY, "down", player.m_BuyTollFunc)
@@ -109,7 +109,7 @@ function TollStation:onBarrierHit(player)
 			end
 		end
 	else
-		player:sendError(_("Diese Maut-Stationen ist derzeit geschlossen!", player))
+		player:sendError(_("Bu gişe şu anda kapalı!", player))
 	end
 
 	return false
@@ -119,11 +119,11 @@ function TollStation:buyToll(player)
 	if isElement(player) then
 		if (player:getPosition() - self.m_Barrier.m_Barrier:getPosition()).length <= 10 then
 			if player:getBankMoney() >= TOLL_KEY_COSTS then
-				player:transferBankMoney({FactionManager:getSingleton():getFromId(1), nil, true}, TOLL_KEY_COSTS, "Mautstation", "Gameplay", "Toll")
+				player:transferBankMoney({FactionManager:getSingleton():getFromId(1), nil, true}, TOLL_KEY_COSTS, "Gişe", "Gameplay", "Geçiş ücreti")
 				self.m_Barrier:toggleBarrier(player, true)
-				player:sendShortMessage(_("Vielen Dank. Wir wünschen dir eine gute Fahrt!", player), _("Maut-Station: %s", player, self.m_Name), {125, 0, 0})
+				player:sendShortMessage(_("Teşekkürler. İyi yolculuklar dileriz!", player), _("Geçiş gişesi: %s", player, self.m_Name), {125, 0, 0})
 			else
-				player:sendError(_("Du hast zu wenig Geld auf deinem Bankkonto! (%s$)", player, TOLL_KEY_COSTS))
+				player:sendError(_("Banka hesabında yeterli para yok! (%s$)", player, TOLL_KEY_COSTS))
 			end
 		end
 
@@ -141,7 +141,7 @@ function TollStation:onPedWasted(_, killer)
 
 		if killer:getType() == "player" then
 			-- Send the News to the San News Company
-			CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS):sendShortMessage(("Ein Beamter an der Maut-Station %s wurde erschossen! Die Station bleibt bis auf weiteres geschlossen."):format(self.m_Name), 10000)
+			CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS):sendShortMessage(("%s gişesindeki bir memur vurularak öldürüldü! Gişe ikinci bir duyuruya kadar kapalı."):format(self.m_Name), 10000)
 
 			killer:reportCrime(Crime.Kill)
 			outputDebug(("%s killed a Ped at %s"):format(killer:getName(), self.m_Name))

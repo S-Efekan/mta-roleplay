@@ -15,7 +15,7 @@ function PlayerWorldItem:hasPlayerPermissionTo(player, action)
         elseif self:getOwner() == player:getId() then
             return true
         else
-            if self:getOwner() then player:sendError(_("Dieses Objekt gehört nicht dir!", player)) end
+            if self:getOwner() then player:sendError(_("Bu nesne sana ait değil!", player)) end
             return false
         end
     elseif action == WorldItem.Action.Collect then
@@ -30,7 +30,7 @@ function PlayerWorldItem:hasPlayerPermissionTo(player, action)
 			StatisticsLogger:getSingleton():worldItemLog( "Collect", "Player", player:getId(), self:getOwner(), self:getDataBaseId() or 0, zone1, zone2)
             return true
         else
-            if self:getOwner() then player:sendError(_("Dieses Objekt gehört nicht dir!", player)) end
+            if self:getOwner() then player:sendError(_("Bu nesne sana ait değil!", player)) end
             return false
         end
     elseif action == WorldItem.Action.Delete then
@@ -43,7 +43,7 @@ function PlayerWorldItem:hasPlayerPermissionTo(player, action)
 				if type(placer) == "number" then 
 					placer = DatabasePlayer.getFromId(placer)
 					if placer and isElement(placer) then 
-						placer:sendWarning(_("%s %s hat dein Objekt %s in %s, %s gelöscht!", placer,
+						placer:sendWarning(_("%s %s nesneni sildi: %s, konum: %s, %s!", placer,
 						RANK[player:getRank()], player:getName(), self.m_ItemName, zone1, zone2), 10000)
 					end
 				end
@@ -55,7 +55,7 @@ function PlayerWorldItem:hasPlayerPermissionTo(player, action)
 			StatisticsLogger:getSingleton():worldItemLog( "Collect", "Player", player:getId(), self:getOwner(), self:getDataBaseId() or 0, zone1, zone2)
             return true
         else
-            if isElement(self:getOwner()) then player:sendError(_("Dieses Objekt gehört nicht dir!", player)) end
+            if isElement(self:getOwner()) then player:sendError(_("Bu nesne sana ait değil!", player)) end
             return false
         end
     end

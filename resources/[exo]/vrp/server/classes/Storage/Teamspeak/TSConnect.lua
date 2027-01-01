@@ -72,7 +72,7 @@ function TSConnect:acceptMoveRequest()
 		self:callAPI(client, "tsMoveClient", self.m_MoveRequests[client])
 		self.m_MoveRequests[client] = nil
 	else
-		client:sendError("Du konntest nicht gemoved werden! Request abgelaufen!")
+		client:sendError("Taşınamadın! İsteğin süresi doldu!")
 	end
 end
 
@@ -86,6 +86,6 @@ function TSConnect:asyncCallAPI(...)
 end
 
 TSConnect.Channel = {
-	STATE = "Staat • Sammelstelle",
+	STATE = "Devlet • Toplanma yeri",
 
 }

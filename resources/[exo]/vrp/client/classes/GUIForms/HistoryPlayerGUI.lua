@@ -10,20 +10,20 @@ HistoryPlayerGUI = inherit(GUIForm)
 function HistoryPlayerGUI:constructor(gui)
 	GUIForm.constructor(self, screenWidth/2-670/2, screenHeight/2-410/2, 670, 410)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Spielerakte", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Oyuncu dosyası", true, true, self)
 
 	if gui then
 		self.m_Window:addBackButton(function () delete(self) gui:getSingleton():show() end)
 	end
 
-	GUILabel:new(10, 35, 200, 20, "Suche:", self.m_Window)
+	GUILabel:new(10, 35, 200, 20, "Ara:", self.m_Window)
 	self.m_SeachText = GUIEdit:new(10, 55, 170, 30, self.m_Window)
 	self.m_SeachButton = GUIButton:new(180, 55, 30, 30, FontAwesomeSymbols.Search, self.m_Window):setFont(FontAwesome(15))
 	self.m_SeachButton.onLeftClick = function ()
 		if #self.m_SeachText:getText() >= 3 then
 			triggerServerEvent("historySearchPlayer", localPlayer, self.m_SeachText:getText())
 		else
-			ErrorBox:new(_"Bitte gib mindestens 3 Zeichen ein!")
+			ErrorBox:new(_"Lütfen en az 3 karakter gir!")
 		end
 	end
 
@@ -32,8 +32,8 @@ function HistoryPlayerGUI:constructor(gui)
 
 	self.m_PlayerHistory = GUIGridList:new(220, 55, 440, 340, self.m_Window)
 	self.m_PlayerHistory:addColumn(_"Name", 0.3)
-	self.m_PlayerHistory:addColumn(_"Beitritt", 0.35)
-	self.m_PlayerHistory:addColumn(_"Austritt", 0.35)
+	self.m_PlayerHistory:addColumn(_"Katılma", 0.35)
+	self.m_PlayerHistory:addColumn(_"Ayrılma", 0.35)
 
 	addRemoteEvents{"historyReceiveSearchedPlayers", "historyPlayerReceived"}
 	addEventHandler("historyReceiveSearchedPlayers", root, bind(self.Event_ReceiveSearchedPlayers, self))
@@ -60,10 +60,10 @@ function HistoryPlayerGUI:Event_OnPlayerHistoryReceived(infos)
 		local item = self.m_PlayerHistory:addItem(info.ElementName, info.JoinDate, info.LeaveDate)
 		item.onLeftClick = function ()
 			local text = (info.ElementType == "faction" and "Fraktion" or  "Unternehmen") ..": " .. info.ElementName .. "\n"
-			text = text .. "Beitritt: " .. info.JoinDate .. "\n"
+			text = text .. "Katılma: " .. info.JoinDate .. "\n"
 			text = text .. "Davet eden: " .. info.Inviter .. "\n"
 			text = text .. "ulaştığı en yüksek rütbe: " .. info.HighestRank .. "\n"
-			text = text .. "Austritt: " .. info.LeaveDate .. "\n"
+			text = text .. "Ayrılma: " .. info.LeaveDate .. "\n"
 			text = text .. "Çıkaran: " .. info.Uninviter .. "\n"
 			text = text .. "Çıkarıldığındaki rütbe: " .. info.UninviteRank .. "\n"
 			text = text .. "Açık sebep: " .. info.ExternalReason
@@ -72,7 +72,7 @@ function HistoryPlayerGUI:Event_OnPlayerHistoryReceived(infos)
 				text = text .. "\n" .. "İç sebep: " .. info.InternalReason
 			end
 
-			ShortMessage:new(text, "Spielerakte")
+			ShortMessage:new(text, "Oyuncu dosyası")
 		end
 	end
 end

@@ -9,21 +9,21 @@ function ItemBeggar:giveItem(player, item)
 		if self.m_Robber == player:getId() then return self:sendMessage(player, BeggarPhraseTypes.NoTrust) end
 		if player:getInventory():getItemAmount(item) >= 1 then
 			player:getInventory():removeItem(item, 1)
-			player:giveCombinedReward("Bettler-Handel", {
+			player:giveCombinedReward("Evsizle alışveriş", {
 				points = 5,
 			})
 			self:sendMessage(player, BeggarPhraseTypes.Thanks)
-			player:meChat(true, ("übergibt %s eine Tüte"):format(self.m_Name))
+			player:meChat(true, ("%s adlı kişiye bir torba veriyor"):format(self.m_Name))
 			setTimer(
 				function ()
 					self:despawn()
 				end, 50, 1
 			)
 		else
-			player:sendError(_("Du hast kein/en %s dabei!", player, item))
+			player:sendError(_("Üstünde %s yok!", player, item))
 		end
 	else
-		client:sendError(_("Steige zuerst aus deinem Fahrzeug aus!", client))
+		client:sendError(_("Önce aracından in!", client))
 	end
 end
 
@@ -36,7 +36,7 @@ function ItemBeggar:buyItem(player, item)
 		if player:getInventory():getFreePlacesForItem(item) >= BeggarItemBuy[item]["amount"] then
 			local price = BeggarItemBuy[item]["amount"] * BeggarItemBuy[item]["pricePerAmount"]
 			if player:getMoney() >= price then
-				player:giveCombinedReward("Bettler-Handel", {
+				player:giveCombinedReward("Evsizle alışveriş", {
 					money = {
 						mode = "take",
 						bank = false,
@@ -49,20 +49,20 @@ function ItemBeggar:buyItem(player, item)
 				})
 				player:getInventory():giveItem(item, BeggarItemBuy[item]["amount"])
 				self:sendMessage(player, BeggarPhraseTypes.Thanks)
-				player:meChat(true, ("erhält von %s eine Tüte!"):format(self.m_Name))
+				player:meChat(true, ("%s adlı kişiden bir torba alıyor!"):format(self.m_Name))
 				setTimer(
 					function ()
 						self:despawn()
 					end, 50, 1
 				)
 			else
-				player:sendError(_("Du hast nicht genug Geld dabei! (%d$)", player, price, item))
+				player:sendError(_("Üstünde yeterli para yok! (%d$)", player, price, item))
 			end
 		else
-			player:sendError(_("In deinem Inventar ist nicht genug Platz für %d %s!", player, BeggarItemBuy[item]["amount"], item))
+			player:sendError(_("Envanterinde %d %s için yeterli yer yok!", player, BeggarItemBuy[item]["amount"], item))
 		end
 	else
-		client:sendError(_("Steige zuerst aus deinem Fahrzeug aus!", client))
+		client:sendError(_("Önce aracından in!", client))
 	end
 end
 
@@ -74,5 +74,5 @@ function ItemBeggar:giveLoot(player)
 	local item = BeggarItemBuyTypes[self.m_Type][math.random(1, #BeggarItemBuyTypes[self.m_Type])]
 	local amount = math.floor(BeggarItemBuy[item]["amount"]/2)
 	player:getInventory():giveItem(item, math.floor(BeggarItemBuy[item]["amount"]/2))
-	player:sendInfo(_("Du hast %s %s von %s erhalten.", player, amount, item, self.m_Name))
+	player:sendInfo(_("%s %s aldın, veren: %s.", player, amount, item, self.m_Name))
 end

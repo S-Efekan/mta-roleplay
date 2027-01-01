@@ -33,16 +33,16 @@ function CasinoWheelBet:constructor()
     self.m_WinLabel = GUILabel:new(374, 25, 52, 38, "", self):setFont(VRPFont(32, Fonts.Digital)):setAlign("center", "center"):setColor(Color.Yellow)
     self.m_BetLabel = GUILabel:new(49, 270, 370, 30, "", self):setFont(VRPFont(24))
 
-    self.m_BetButton = GUIButton:new(458, 280, 98, 30, "Setzen", self):setAlternativeColor(tocolor(11,54,42)):setBackgroundColor(Color.White)
+    self.m_BetButton = GUIButton:new(458, 280, 98, 30, "Ayarla", self):setAlternativeColor(tocolor(11,54,42)):setBackgroundColor(Color.White)
     self.m_BetButton.m_AnimatedBar:setColor(tocolor(0, 153, 0))
     self.m_BetButton.onLeftClick = bind(self.submit, self)
 
-    self.m_RedrawButton = GUIButton:new(458, 280, 98, 30, "Zurück", self):setAlternativeColor(tocolor(11,54,42)):setBackgroundColor(Color.White):setVisible(false):setEnabled(false)
+    self.m_RedrawButton = GUIButton:new(458, 280, 98, 30, "Geri", self):setAlternativeColor(tocolor(11,54,42)):setBackgroundColor(Color.White):setVisible(false):setEnabled(false)
     self.m_RedrawButton.m_AnimatedBar:setColor(tocolor(0, 153, 0))
     self.m_RedrawButton.onLeftClick = bind(self.redraw, self)
 
 
-    self.m_EndButton = GUIButton:new(560, 280, 94, 30, "Ende", self):setAlternativeColor(tocolor(11,54,42)):setBackgroundColor(Color.White)
+    self.m_EndButton = GUIButton:new(560, 280, 94, 30, "Bitir", self):setAlternativeColor(tocolor(11,54,42)):setBackgroundColor(Color.White)
     self.m_EndButton.m_AnimatedBar:setColor(Color.Black)
     self.m_EndButton.onLeftClick = function() 
         delete(self)
@@ -72,7 +72,7 @@ function CasinoWheelBet:reset(win, turntime)
         if self.m_CountDown then 
             self.m_CountDown:delete()
         end
-        self.m_CountDownTimer = setTimer(function() self.m_CountDown = Countdown:new( (turntime/1000)-4, "Nächster Dreh") end, 4000, 1)
+        self.m_CountDownTimer = setTimer(function() self.m_CountDown = Countdown:new( (turntime/1000)-4, "Sonraki çevirme") end, 4000, 1)
         if tonumber(win) == 0 then
             self.m_WinLabel:setText("40")
         else 
@@ -127,19 +127,19 @@ end
 function CasinoWheelBet:createFields() 
     self.m_Fields = {}
     self.m_Fields["20"] = GUIRectangle:new(56, 100, 85, 56, Color.Clear, self)
-    self.m_Fields["20"].value = "Zahl 20"
+    self.m_Fields["20"].value = "Sayı 20"
 
     self.m_Fields["5"] = GUIRectangle:new(196, 100, 85, 56, Color.Clear, self)
-    self.m_Fields["5"].value = "Zahl 5"
+    self.m_Fields["5"].value = "Sayı 5"
 
     self.m_Fields["1"] = GUIRectangle:new(337, 100, 85, 56, Color.Clear, self)
-    self.m_Fields["1"].value = "Zahl 1"
+    self.m_Fields["1"].value = "Sayı 1"
 
     self.m_Fields["10"] = GUIRectangle:new(56, 198, 85, 56, Color.Clear, self)
-    self.m_Fields["10"].value = "Zahl 10"
+    self.m_Fields["10"].value = "Sayı 10"
 
     self.m_Fields["2"] = GUIRectangle:new(196, 198, 85, 56, Color.Clear, self)
-    self.m_Fields["2"].value = "Zahl 2"
+    self.m_Fields["2"].value = "Sayı 2"
 
     self.m_Fields["40"] = GUIRectangle:new(337, 198, 85, 56, Color.Clear, self)
     self.m_Fields["40"].value = "Stern"
@@ -147,7 +147,7 @@ function CasinoWheelBet:createFields()
     for field, label in pairs(self.m_Fields) do 
         label.onHover = function()
             nextframe(function()
-                self.m_InfoLabel:setText(("%s - Du hast auf das Feld %s gesetzt!"):format(label.value, toMoneyString(self:calcBetOnField(field))))
+                self.m_InfoLabel:setText(("%s - %s alanına bahis koydun!"):format(label.value, toMoneyString(self:calcBetOnField(field))))
             end)
         end
 
@@ -174,19 +174,19 @@ end
 
 function CasinoWheelBet:placeToken(field)
     if self.m_TableLocked then
-        ErrorBox:new(_"Der Tisch ist gesperrt!")
+        ErrorBox:new(_"Masa kapalı!")
         return
     end
 
     local color = self.m_AttachedToken
 
     if self:calcBet() + ROULETTE_TOKENS[color] > 250000  then
-        ErrorBox:new(_("Der maximal Einsatz beträgt %s!", convertNumber(250000)))
+        ErrorBox:new(_("En yüksek bahis %s!", convertNumber(250000)))
         return
     end
 
 	if localPlayer:getMoney() < self:calcBet() + ROULETTE_TOKENS[color] then
-		ErrorBox:new(_"Du hast nicht genug Geld dabei!")
+		ErrorBox:new(_"Üstünde yeterince para yok!")
         return
 	end
 
@@ -200,7 +200,7 @@ function CasinoWheelBet:placeToken(field)
     end
     self.m_PlacedToken[field][color] =  self.m_PlacedToken[field][color] + 1
     self:updateBetGui()
-    self.m_InfoLabel:setText(("%s - Du hast auf das Feld %s gesetzt!"):format(field, toMoneyString(self:calcBetOnField(field))))
+    self.m_InfoLabel:setText(("%s - %s alanına bahis koydun!"):format(field, toMoneyString(self:calcBetOnField(field))))
     --ShortMessage:new(_("Du hast deinen %d. %sen Token auf das %s gesetzt!", self.m_PlacedToken[field][color], CasinoWheelBet.ColorNames[color], field), "Glücksrad")
     setTimer(function()
         self:attachTokenToMouse(color)
@@ -209,7 +209,7 @@ end
 
 function CasinoWheelBet:clearTokens(output)
     if self.m_TableLocked then
-		ErrorBox:new(_"Der Tisch ist gesperrt!")
+		ErrorBox:new(_"Masa kapalı!")
         return
     end
     for field, fieldElement in pairs(self.m_Fields) do
@@ -219,13 +219,13 @@ function CasinoWheelBet:clearTokens(output)
     self.m_PlacedTokenImages = {}
     self:updateBetGui()
 	if output then
-		ShortMessage:new(_"Du hast alle Jetons vom Tisch entfernt!")
+		ShortMessage:new(_"Masadaki tüm fişlerini kaldırdın!")
 	end
 end
 
 function CasinoWheelBet:removeTokensFromField(field, output)
     if self.m_TableLocked then
-        ErrorBox:new(_"Der Tisch ist gesperrt!")
+        ErrorBox:new(_"Masa kapalı!")
         return
     end
     if self.m_PlacedTokenImages[field] then
@@ -237,12 +237,12 @@ function CasinoWheelBet:removeTokensFromField(field, output)
         self.m_PlacedToken[field] = {}
         self.m_PlacedTokenImages[field] = {}
         self:updateBetGui()
-        if output then ShortMessage:new(_("Du hast alle Jetons vom Feld %s entfernt!", field)) end
+        if output then ShortMessage:new(_("%s alanındaki tüm fişlerini kaldırdın!", field)) end
     end
 end
 
 function CasinoWheelBet:updateBetGui()
-    self.m_BetLabel:setText(("Gesamter Einsatz: %s"):format(toMoneyString(self:calcBet())))
+    self.m_BetLabel:setText(("Toplam bahis: %s"):format(toMoneyString(self:calcBet())))
 end
 
 function CasinoWheelBet:calcBet()
@@ -307,7 +307,7 @@ function CasinoWheelBet:createTokens()
         self.m_Token[color] = GUIImage:new(570, 50+i*30, 28, 28, ("files/images/Roulette/token_%s.png"):format(color), self)
 		self.m_Token[color].label = GUILabel:new(570-100, 50+i*30, 100, 28, ("$%s"):format(convertNumber(amount)), self):setAlign("center", "center"):setFont(VRPFont(28))
         self.m_Token[color].amount = amount
-        self.m_Token[color].onHover = function() self.m_InfoLabel:setText(("%ser Jetton - Wert pro Stück: %s"):format(CasinoWheelBet.ColorNames[color], toMoneyString(amount))) end
+        self.m_Token[color].onHover = function() self.m_InfoLabel:setText(("%s'lik fiş - tanesi: %s"):format(CasinoWheelBet.ColorNames[color], toMoneyString(amount))) end
         self.m_Token[color].onUnhover = function() self.m_InfoLabel:setText("") end
         self.m_Token[color].onLeftClick = function() self:attachTokenToMouse(color) end
 		 self.m_Token[color].label.onLeftClick = function() self:attachTokenToMouse(color) end

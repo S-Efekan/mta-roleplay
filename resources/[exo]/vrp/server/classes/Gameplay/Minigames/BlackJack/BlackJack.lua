@@ -51,7 +51,7 @@ function BlackJack:start(bet)
 	else 
 		self.m_Bet = self.m_Bets[1]
 	end
-	if self.m_Player:transferMoney(self.m_BankAccountServer, self.m_Bet, "BlackJack-Einsatz", "Gameplay", "BlackJack", {silent = true}) then
+	if self.m_Player:transferMoney(self.m_BankAccountServer, self.m_Bet, "BlackJack bahsi", "Gameplay", "BlackJack", {silent = true}) then
 		PlayHouse:getSingleton():onPlayerMoney(self.m_Player, -self.m_Bet)
 		self.m_Player:setFrozen(true)
 		for player, k in pairs(self.m_Spectators) do 
@@ -105,7 +105,7 @@ function BlackJack:start(bet)
 			self.m_Object.m_Info = nil
 		end 
 	else 
-		self.m_Player:sendError(_("Du hast nicht genügend Geld für den Einsatz!", self.m_Player))
+		self.m_Player:sendError(_("Bu bahis için yeterli paran yok!", self.m_Player))
 		self.m_Player:triggerEvent("BlackJack:start", self.m_Bets, false, self.m_Object)
 		self.m_Player:setFrozen(true)
 	end
@@ -250,14 +250,14 @@ end
 function BlackJack:insurance() 
 	if isValidElement(self.m_Player, "player") then
 		if not self.m_PostFirstRound then 
-			if self.m_Player:transferMoney(self.m_BankAccountServer, self.m_Bet*0.5, "BlackJack-Einsatz (Insurance)", "Gameplay", "BlackJack", {silent = false}) then
+			if self.m_Player:transferMoney(self.m_BankAccountServer, self.m_Bet*0.5, "BlackJack bahsi (sigorta)", "Gameplay", "BlackJack", {silent = false}) then
 				PlayHouse:getSingleton():onPlayerMoney(self.m_Player, -1*(self.m_Bet*0.5))
 				if (tonumber(self.m_DealerHand[1].Value) == 1 or tonumber(self.m_DealerHand[1].Value) >= 10) and (tonumber(self.m_DealerHand[2].Value) >= 10 or tonumber(self.m_DealerHand[2].Value) == 1) then 
 					self.m_InsuranceWon = true
 				end
 				self.m_Player:triggerEvent("BlackJack:insurance")
 			else 
-				self.m_Player:sendError(_("Du hast nicht genügend Geld für die Insurance!", self.m_Player))
+				self.m_Player:sendError(_("Sigorta için yeterli paran yok!", self.m_Player))
 			end
 		end
 	end
@@ -266,11 +266,11 @@ end
 function BlackJack:playerBust() 
 	self.m_Pause = true
 	if isValidElement(self.m_Player, "player") then 
-		self.m_Player:triggerEvent("BlackJack:notify", "Du bist über 21! Bust!", false, true)
+		self.m_Player:triggerEvent("BlackJack:notify", "21'i geçtin! Kaybettin!", false, true)
 	end
 	for player, k in pairs(self.m_Spectators) do 
 		if isValidElement(player, "player") then
-			player:triggerEvent("BlackJack:notify", "Spieler ist über 21! Bust!", false, true)
+			player:triggerEvent("BlackJack:notify", "Oyuncu 21'i geçti! Kaybetti!", false, true)
 		else 
 			self.m_Spectators[player] = nil
 		end
@@ -280,13 +280,13 @@ end
 function BlackJack:playerBlackJack() 
 	self.m_Pause = true
 	if isValidElement(self.m_Player, "player") then 
-		self.m_Player:triggerEvent("BlackJack:notify", "Du hast genau 21! Blackjack!", true)
-		self.m_BankAccountServer:transferMoney(self.m_Player, self.m_Bet*2.5, "BlackJack-Gewinn (BlackJack 2:3)", "Gameplay", "BlackJack", {silent = false})
+		self.m_Player:triggerEvent("BlackJack:notify", "Tam 21! Blackjack!", true)
+		self.m_BankAccountServer:transferMoney(self.m_Player, self.m_Bet*2.5, "Blackjack kazancı (blackjack 2:3)", "Gameplay", "BlackJack", {silent = false})
 		PlayHouse:getSingleton():onPlayerMoney(self.m_Player, self.m_Bet*2.5)
 	end
 	for player, k in pairs(self.m_Spectators) do 
 		if isValidElement(player, "player") then
-			player:triggerEvent("BlackJack:notify", "Spieler hat genau 21! Blackjack!", true)
+			player:triggerEvent("BlackJack:notify", "Oyuncu tam 21! Blackjack!", true)
 		else 
 			self.m_Spectators[player] = nil
 		end
@@ -296,13 +296,13 @@ end
 function BlackJack:playerWin(dealerBust) 
 	self.m_Pause = true
 	if isValidElement(self.m_Player, "player") then 
-		self.m_Player:triggerEvent("BlackJack:notify", dealerBust and "Der Dealer ist über 21! Sieg!" or "Du hast mehr als der Dealer! Sieg!", true)
-		self.m_BankAccountServer:transferMoney(self.m_Player, self.m_Bet*2, "BlackJack-Gewinn (Regulär 1:2)", "Gameplay", "BlackJack", {silent = false})
+		self.m_Player:triggerEvent("BlackJack:notify", dealerBust and "Krupiye 21'i geçti! Kazandın!" or "Krupiyeden yükseksin! Kazandın!", true)
+		self.m_BankAccountServer:transferMoney(self.m_Player, self.m_Bet*2, "Blackjack kazancı (normal 1:2)", "Gameplay", "BlackJack", {silent = false})
 		PlayHouse:getSingleton():onPlayerMoney(self.m_Player, self.m_Bet*2)
 	end
 	for player, k in pairs(self.m_Spectators) do 
 		if isValidElement(player, "player") then
-			player:triggerEvent("BlackJack:notify", dealerBust and "Der Dealer ist über 21! Sieg!" or "Spieler hat mehr als der Dealer! Sieg!", true)
+			player:triggerEvent("BlackJack:notify", dealerBust and "Krupiye 21'i geçti! Kazandın!" or "Oyuncu krupiyeden yüksek! Kazandı!", true)
 		else 
 			self.m_Spectators[player] = nil
 		end
@@ -313,19 +313,19 @@ function BlackJack:playerLose()
 	self.m_Pause = true
 	if isValidElement(self.m_Player, "player") then 
 		if not self.m_InsuranceWon then
-			self.m_Player:triggerEvent("BlackJack:notify", "Du hast weniger als der Dealer! Verloren!")
+			self.m_Player:triggerEvent("BlackJack:notify", "Krupiyeden düşüksün! Kaybettin!")
 			for player, k in pairs(self.m_Spectators) do 
 				if isValidElement(player, "player") then
-					player:triggerEvent("BlackJack:notify", "Dealer hat mehr als Spieler! Verloren!")
+					player:triggerEvent("BlackJack:notify", "Krupiye oyuncudan yüksek! Kaybetti!")
 				else 
 					self.m_Spectators[player] = nil
 				end
 			end
 		else 
-			self.m_Player:triggerEvent("BlackJack:notify", "Du hast die Insurance-Wette gewonnen!")
+			self.m_Player:triggerEvent("BlackJack:notify", "Sigorta bahsini kazandın!")
 			for player, k in pairs(self.m_Spectators) do 
 				if isValidElement(player, "player") then
-					player:triggerEvent("BlackJack:notify", "Insurance-Wette gewonnen!")
+					player:triggerEvent("BlackJack:notify", "Sigorta bahsini kazandın!")
 				else 
 					self.m_Spectators[player] = nil
 				end
@@ -339,15 +339,15 @@ end
 function BlackJack:tie() 
 	self.m_Pause = true
 	if isValidElement(self.m_Player, "player") then 
-		self.m_Player:triggerEvent("BlackJack:notify", "Du hast genau so viel wie der Dealer! Unentschieden!")
+		self.m_Player:triggerEvent("BlackJack:notify", "Krupiyeyle eşitsin! Berabere!")
 		for player, k in pairs(self.m_Spectators) do 
 			if isValidElement(player, "player") then
-				player:triggerEvent("BlackJack:notify", "Unentschieden!")
+				player:triggerEvent("BlackJack:notify", "Berabere!")
 			else 
 				self.m_Spectators[player] = nil
 			end
 		end
-		self.m_BankAccountServer:transferMoney(self.m_Player, self.m_Bet, "BlackJack-Rückzahlung (Unentschieden)", "Gameplay", "BlackJack", {silent = false})
+		self.m_BankAccountServer:transferMoney(self.m_Player, self.m_Bet, "Blackjack iadesi (berabere)", "Gameplay", "BlackJack", {silent = false})
 		PlayHouse:getSingleton():onPlayerMoney(self.m_Player, self.m_Bet)
 	end
 end

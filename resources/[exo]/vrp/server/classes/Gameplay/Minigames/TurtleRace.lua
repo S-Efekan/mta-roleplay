@@ -30,7 +30,7 @@ function TurtleRace:constructor()
 	self.m_ColShapeHit = bind(TurtleRace.onColShapeHit, self)
 
 	self.m_Blip = Blip:new("Turtle.png", 318, -1820)
-	self.m_Blip:setDisplayText("Schildkröten Rennen", BLIP_CATEGORY.Leisure)
+	self.m_Blip:setDisplayText("Kaplumbağa yarışı", BLIP_CATEGORY.Leisure)
 	self.m_Blip:setOptionalColor({50, 170, 20})
 	self.m_BankAccountServer = BankServer.get("gameplay.turtle_race")
 	
@@ -49,11 +49,11 @@ function TurtleRace:destructor()
 end
 
 function TurtleRace.infoMessage()
-	PlayerManager:getSingleton():sendShortMessage("Um 21:00 Uhr findet das tägliche Schildkrötenrennen statt! Du kannst am Strand auf eine Schildkröte Geld setzen und das rennen vor Ort anschauen. Viel Glück!", "Schildkrötenrennen", {50, 170, 20}, 10000)
+	PlayerManager:getSingleton():sendShortMessage("Günlük kaplumbağa yarışı saat 21:00'de! Sahilde bir kaplumbağaya bahis yapıp yarışı yerinde izleyebilirsin. Bol şans!", "Kaplumbağa yarışı", {50, 170, 20}, 10000)
 end
 
 function TurtleRace.infoMessage2()
-	PlayerManager:getSingleton():sendShortMessage("Pferderennen vorbei? Nichts gewonnen? Versuch dein Glück um 21:00 Uhr beim Schildkrötenrennen am Strand!", "Schildkrötenrennen", {50, 170, 20}, 10000)
+	PlayerManager:getSingleton():sendShortMessage("At yarışı bitti mi? Kazanamadın mı? Saat 21:00'de sahildeki kaplumbağa yarışında şansını dene!", "Kaplumbağa yarışı", {50, 170, 20}, 10000)
 end
 
 function TurtleRace:createGame()
@@ -216,16 +216,16 @@ function TurtleRace:checkWinner()
 				if isOffline then player:load() end
 
 				local win = tonumber(row["Bet"]) * 6
-				self.m_BankAccountServer:transferMoney({player, true}, win, "Schildkrötenrennen", "Gameplay", "TurtleRace")
+				self.m_BankAccountServer:transferMoney({player, true}, win, "Kaplumbağa yarışı", "Gameplay", "TurtleRace")
 				self.m_Stats["Outgoing"] = self.m_Stats["Outgoing"] + win
 
 				if not isOffline then
-					player:sendShortMessage(_("Du hast auf die richtige Schildkröte (%s) gesetzt und %s$ gewonnen!", player, self.m_FinishedTurtle, win), _("Schildkrötenrennen", player), {50, 170, 20})
+					player:sendShortMessage(_("Doğru kaplumbağaya (%s) oynadın ve %s$ kazandın!", player, self.m_FinishedTurtle, win), _("Kaplumbağa yarışı", player), {50, 170, 20})
 				end
 			end
 		else
 			if not isOffline then
-				player:sendShortMessage(_("Du hast auf die falsche Schildkröte (%s) gesetzt und nichts gewonnen!", player, row["TurtleId"]), _("Schildkrötenrennen", player), {50, 170, 20})
+				player:sendShortMessage(_("Yanlış kaplumbağaya (%s) oynadın, bir şey kazanamadın!", player, row["TurtleId"]), _("Kaplumbağa yarışı", player), {50, 170, 20})
 			end
 		end
 
@@ -239,14 +239,14 @@ end
 
 function TurtleRace:addBet(turtleId, money)
 	if not turtleId or not money then return end
-	if self.m_State ~= "None" and self.m_State ~= "Preparing" then client:sendWarning("Du kannst zum aktuellen Zeitpunkt keine Wette setzen!") return end
-	if client:getMoney() < money then client:sendError(_("Du hast nicht genug Geld dabei!", client)) return end
+	if self.m_State ~= "None" and self.m_State ~= "Preparing" then client:sendWarning("Şu anda bahis yapamazsın!") return end
+	if client:getMoney() < money then client:sendError(_("Üstünde yeterince para yok!", client)) return end
 
 	local row = sql:queryFetchSingle("SELECT * FROM ??_turtle_bets WHERE UserId = ?;", sql:getPrefix(), client:getId())
-	if row then client:sendError(_("Du hast bereits eine Wette am laufen!", client)) return end
+	if row then client:sendError(_("Zaten bir bahsin var!", client)) return end
 
-	client:transferMoney(self.m_BankAccountServer, money, "Schildkrötenrennen", "Gameplay", "TurtleRace")
-	client:sendShortMessage(_("Du hast %s auf Schildkröte %s gesetzt!", client, money, turtleId), _("Schildkrötenrennen", client), {50, 170, 20})
+	client:transferMoney(self.m_BankAccountServer, money, "Kaplumbağa yarışı", "Gameplay", "TurtleRace")
+	client:sendShortMessage(_("%s yatırdın, kaplumbağa: %s!", client, money, turtleId), _("Kaplumbağa yarışı", client), {50, 170, 20})
 	sql:queryExec("INSERT INTO ??_turtle_bets (UserId, Bet, TurtleId) VALUES (?, ?, ?)", sql:getPrefix(), client:getId(), money, turtleId)
 
 	self.m_Stats["Incoming"] = self.m_Stats["Incoming"] + money

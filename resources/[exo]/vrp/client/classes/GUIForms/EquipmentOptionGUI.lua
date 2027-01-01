@@ -16,9 +16,9 @@ function EquipmentOptionGUI:constructor()
 	self.m_Height = grid("y", 8) 	-- height of the window
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Equipment-Rechte", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Ekipman izinleri", true, true, self)
 
-	GUIGridLabel:new(1, 1, 14, 1, "Stelle und sehe hier die Rechte für die Ausrüstungskiste ein.", self.m_Window)
+	GUIGridLabel:new(1, 1, 14, 1, "Ekipman sandığının izinlerini buradan görüp ayarlayabilirsin.", self.m_Window)
 	self.m_Scroll = GUIGridScrollableArea:new(1, 2, 12, 4, 12, 12, true, false, self.m_Window, 2)
 	self.m_Items = {}
 	self.m_LastUpdate = getTickCount()
@@ -41,9 +41,9 @@ function EquipmentOptionGUI:fill()
 		if item ~= "metadata" then
 			self.m_Labels[item] = GUIGridLabel:new(1, count, 7, 1, item, self.m_Scroll):setBackgroundColor(Color.Black):setColor(Color.White):setAlignX("center")
 			self.m_Items[item] = GUIGridChanger:new(8, count, 4, 1, self.m_Scroll)
-			self.m_Items[item]:addItem("Jeder")
+			self.m_Items[item]:addItem("Herkes")
 			for rank = 1, 6 do
-				self.m_Items[item]:addItem(("Rang %s"):format(rank))
+				self.m_Items[item]:addItem(("Rütbe %s"):format(rank))
 			end
 			if rank > 0 then
 				self.m_Items[item]:setIndex(rank+1)
@@ -54,7 +54,7 @@ function EquipmentOptionGUI:fill()
 		end
 	end
 	self.m_Scroll:resize(12, count)
-	self.m_DateLabel = GUIGridLabel:new(1, 7, 11, 1, ("Zuletzt: von %s am %s"):format(self.m_Permission["metadata"][1], self.m_Permission["metadata"][2]), self.m_Window)
+	self.m_DateLabel = GUIGridLabel:new(1, 7, 11, 1, ("Son değişiklik: %s, %s"):format(self.m_Permission["metadata"][1], self.m_Permission["metadata"][2]), self.m_Window)
 end
 
 function EquipmentOptionGUI:Event_onChangeItemRank(rank, index, item)

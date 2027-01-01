@@ -10,11 +10,11 @@ function QuestGUI:constructor(Id, Name, Description, Packages)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Noel görevleri", true, true, self)
 	self.m_Window:deleteOnClose(true)
 
-	self.m_NameLabel = GUIGridLabel:new(1, 7, 24, 1, _("Heutige Quest: %d. Dezember - %s", Id, Name), self.m_Window)
-	self.m_Description = GUIGridLabel:new(1, 8, 24, 1, _("Beschreibung: %s", Description), self.m_Window)
-	self.m_Packages = GUIGridLabel:new(1, 9, 24, 1, _("Belohnung: %s Päckchen", Packages), self.m_Window)
+	self.m_NameLabel = GUIGridLabel:new(1, 7, 24, 1, _("Bugünün görevi: %d Aralık - %s", Id, Name), self.m_Window)
+	self.m_Description = GUIGridLabel:new(1, 8, 24, 1, _("Açıklama: %s", Description), self.m_Window)
+	self.m_Packages = GUIGridLabel:new(1, 9, 24, 1, _("Ödül: %s paket", Packages), self.m_Window)
 
-	self.m_StartQuest = GUIGridButton:new(21, 8, 4, 1, "Quest starten", self.m_Window)
+	self.m_StartQuest = GUIGridButton:new(21, 8, 4, 1, "Göreve başla", self.m_Window)
 	self.m_StartQuest.onLeftClick = function()
 		triggerServerEvent("questStartClick", localPlayer)
 		delete(self)
@@ -44,15 +44,15 @@ function QuestGUI:addDay(i)
 	if self.m_Current == i then
 		img = "files/images/Events/Christmas/Quest.png"
 		statusColor = Color.Green
-		statusText = "aktiv"
+		statusText = "açık"
 	elseif self.m_Current > i then
 		img = "files/images/Events/Christmas/QuestGray.png"
 		statusColor = Color.Red
-		statusText = "abgelaufen"
+		statusText = "süresi doldu"
 	elseif self.m_Current < i then
 		img = "files/images/Events/Christmas/QuestGray.png"
 		statusColor = Color.Accent
-		statusText = "demnächst"
+		statusText = "yakında"
 	end
 	self.m_Day[i] = GUIGridImage:new(x+(i*2), y, 2, 3, img, self.m_Window)
 	GUIGridLabel:new(0.77, 0, 2, 2, tostring(i), self.m_Day[i]):setFont(VRPFont(40)):setAlignX("center"):setColor(Color.Black)

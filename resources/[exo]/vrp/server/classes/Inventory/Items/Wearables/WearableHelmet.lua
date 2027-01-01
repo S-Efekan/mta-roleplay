@@ -9,9 +9,9 @@ WearableHelmet = inherit( Item )
 
 WearableHelmet.objectTable =
 {
-	["Helm"] = {2052, 0.05, 0.05, 1, 5, 180, "Integral-Helm",true},
-	["Motorcross-Helm"] = {1924, 0.09, 0.02, 0.9, 10, 180,"Motocross-Helm",true},
-	["Pot-Helm"] = {3911,0.1, 0, 1, 0, 180, "Biker-Helm",false},
+	["Helm"] = {2052, 0.05, 0.05, 1, 5, 180, "Tam yüz kask",true},
+	["Motorcross-Helm"] = {1924, 0.09, 0.02, 0.9, 10, 180,"Motokros kaskı",true},
+	["Pot-Helm"] = {3911,0.1, 0, 1, 0, 180, "Motorcu kaskı",false},
 	["Einsatzhelm"] = {3911,0.1, 0.05, 0.95, 10, 180, "Einsatzhelm",false},
 	["Gasmaske"] = {3890,0, 0.15, 0.8, 0, 90, "Gasmaske",true},
 	["Hasenohren"] = {1934, 0, 0, 1, 0, 180, "Hasenohren", true},
@@ -32,14 +32,14 @@ end
 function WearableHelmet:use(player, itemId, bag, place, itemName)
 	local inventory = player:getInventory()
 	local value = inventory:getItemValueByBag( bag, place)
-	if player.m_PrisonTime > 0 then player:sendError(_("Im Prison nicht erlaubt!", player)) return end
-	if player.m_JailTime > 0 then player:sendError(_("Im Gefängnis nicht erlaubt!", player)) return end
+	if player.m_PrisonTime > 0 then player:sendError(_("Admin hapsinde yasak!", player)) return end
+	if player.m_JailTime > 0 then player:sendError(_("Hapishanede yasak!", player)) return end
 	if value then --// for texture usage later
 
 	end
 	if not player.m_IsWearingHelmet and not player.m_Helmet then --// if the player clicks onto the helmet without currently wearing one
 		if itemName == "Einsatzhelm" and not (player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty()) then
-			player:sendError(_("Du bist nicht im Dienst! Das Item wurde abgenommen.", player))
+			player:sendError(_("Görevde değilsin! Eşya senden alındı.", player))
 			player:getInventory():removeAllItem(self:getName())
 			return
 		end
@@ -84,7 +84,7 @@ function WearableHelmet:use(player, itemId, bag, place, itemName)
 		player:setPublicSync("HelmetItem", false)
 	else --// else the player must have clicked on another helmet otherwise this instance of the class would have not been called
 		if itemName == "Einsatzhelm" and (not player:getFaction() or not player:getFaction():isStateFaction() or not player:isFactionDuty()) then
-			player:sendError(_("Du bist nicht im Dienst! Das Item wurde abgenommen.", player))
+			player:sendError(_("Görevde değilsin! Eşya senden alındı.", player))
 			player:getInventory():removeAllItem(self:getName())
 			return
 		end

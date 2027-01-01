@@ -19,7 +19,7 @@ end
 
 function AdminEvent:setTeleportPoint(eventManager)
 	self.m_TeleportPoint = {eventManager:getPosition(), eventManager:getInterior(), eventManager:getDimension()}
-	eventManager:sendInfo(_("Du hast den Event-Teleport Punkt an deine Position gesetzt!", eventManager))
+	eventManager:sendInfo(_("Etkinlik ışınlanma noktasını bulunduğun yere ayarladın!", eventManager))
 end
 
 function AdminEvent:sendGUIData(player)
@@ -27,9 +27,9 @@ function AdminEvent:sendGUIData(player)
 end
 
 function AdminEvent:joinEvent(player)
-    if self:isPlayerInEvent(player) then player:sendError(_("Du nimmst bereits am Admin-Event teil! Bitte warte auf weitere Anweisungen!", player)) return end
+    if self:isPlayerInEvent(player) then player:sendError(_("Admin etkinliğine zaten katılıyorsun! Lütfen yönergeleri bekle!", player)) return end
 	table.insert(self.m_Players, player)
-    player:sendInfo(_("Du nimmst am Admin-Event teil! Bitte warte auf weitere Anweisungen!", player))
+    player:sendInfo(_("Admin etkinliğine katıldın! Lütfen yönergeleri bekle!", player))
     player:triggerEvent("adminEventPrepareClient")
     if self.m_CurrentAuction then
         triggerClientEvent(player, "adminEventSendAuctionData", resourceRoot, self.m_CurrentAuction)
@@ -39,7 +39,7 @@ end
 function AdminEvent:leaveEvent(player, dontModifyTable)
     if not dontModifyTable then table.removevalue(self.m_Players, player) end -- hack-fix if we remove every player in the table
     if isElement(player) then
-        player:sendInfo(_("Du nimmst nicht mehr am Admin-Event teil!", player))
+        player:sendInfo(_("Artık admin etkinliğinde değilsin!", player))
         player:triggerEvent("adminEventRemoveClient")
     end
 end
@@ -50,7 +50,7 @@ end
 
 function AdminEvent:teleportPlayers(eventManager)
 	if not self.m_TeleportPoint then
-		eventManager:sendError(_("Du hast keinen Event-Teleport Punkt gesetzt!", eventManager))
+		eventManager:sendError(_("Etkinlik ışınlanma noktası ayarlamadın!", eventManager))
 	end
 
 	local pos, int, dim = unpack(self.m_TeleportPoint)
@@ -63,24 +63,24 @@ function AdminEvent:teleportPlayers(eventManager)
         player:setPosition(pos.x + math.random(1,3), pos.y + math.random(1,3), pos.z)
         count = count + 1
 	end
-	eventManager:sendInfo(_("Es wurden %d Spieler teleportiert!", eventManager, count))
+	eventManager:sendInfo(_("%d oyuncu ışınlandı!", eventManager, count))
 end
 
 function AdminEvent:createVehiclesInRow(player, amount, direction)
     local allowedDirections = {"V", "H", "L", "R"}
 
     if not table.find(allowedDirections, direction) then
-        player:sendError(_("Ungültige Richtung! Erlaubt sind %s", player, table.concat(allowedDirections, ", ")))
+        player:sendError(_("Geçersiz yön! İzin verilenler: %s", player, table.concat(allowedDirections, ", ")))
         return
     end
 
     if not amount or not tonumber(amount) or tonumber(amount) > 20 then
-        player:sendError(_("Du kannst maximal 20 Fahrzeuge estellen!", player))
+        player:sendError(_("En fazla 20 araç oluşturabilirsin!", player))
         return
     end
 
     if not player.vehicle then
-        player:sendError(_("Du musst in einem Fahrzeug sitzen!", player))
+        player:sendError(_("Bir araçta oturmalısın!", player))
         return
     end
 
@@ -116,7 +116,7 @@ function AdminEvent:freezeEventVehicles(player)
             self.m_Vehicles[index] = nil
         end
     end
-    player:sendInfo(_("Du hast %d Event-Fahrzege gefreezt!", player, count))
+    player:sendInfo(_("%d etkinlik aracını dondurdun!", player, count))
 end
 
 function AdminEvent:unfreezeEventVehicles(player)
@@ -129,7 +129,7 @@ function AdminEvent:unfreezeEventVehicles(player)
             self.m_Vehicles[index] = nil
         end
     end
-    player:sendInfo(_("Du hast %d Event-Fahrzege entfreezt!", player, count))
+    player:sendInfo(_("%d etkinlik aracını çözdün!", player, count))
 end
 
 function AdminEvent:deleteEventVehicles(player)
@@ -142,7 +142,7 @@ function AdminEvent:deleteEventVehicles(player)
     end
 	self.m_Vehicles = {}
 	self.m_VehiclesAmount = 0
-    if player and isElement(player) then player:sendInfo(_("Du hast %d Event-Fahrzege gelöscht!", player, count)) end
+    if player and isElement(player) then player:sendInfo(_("%d etkinlik aracını sildin!", player, count)) end
 end
 
 function AdminEvent:startAuction(player, name)
@@ -152,17 +152,17 @@ function AdminEvent:startAuction(player, name)
             bids = {},
         }
         triggerClientEvent(self.m_Players, "adminEventSendAuctionData", resourceRoot, self.m_CurrentAuction)
-        triggerClientEvent(self.m_Players, "infoBox", resourceRoot, "Eine neue Auktions-Runde wurde gestartet.")
-        Admin:getSingleton():sendShortMessage(_("%s hat eine Auktions-Runde für %s gestartet!", player, player:getName(), name))
+        triggerClientEvent(self.m_Players, "infoBox", resourceRoot, "Yeni bir açık artırma turu başladı.")
+        Admin:getSingleton():sendShortMessage(_("%s açık artırma başlattı, ürün: %s!", player, player:getName(), name))
     else
-        player:sendError(_("Es läuft bereits eine Auktion!", player))
+        player:sendError(_("Zaten bir açık artırma sürüyor!", player))
     end
 end
 
 function AdminEvent:registerBid(player, bid)
     if self.m_CurrentAuction then
         if not self.m_CurrentAuction.bids[1] or bid > self.m_CurrentAuction.bids[1][2] then
-            QuestionBox:new(player, ("Achtung bindend! Willst du wirklich %s auf %s bieten? (Es folgen administrative Strafen, wenn du nach der Auktion nicht bezahlen kannst)"):format(toMoneyString(bid), self.m_CurrentAuction.name), function(player, bid)
+            QuestionBox:new(player, ("Dikkat, bağlayıcıdır! Gerçekten %s teklif etmek istiyor musun, ürün: %s? (Açık artırmadan sonra ödeyemezsen yönetim ceza verir)"):format(toMoneyString(bid), self.m_CurrentAuction.name), function(player, bid)
                 if self.m_CurrentAuction then
                     if not self.m_CurrentAuction.bids[1] or bid > self.m_CurrentAuction.bids[1][2] then
                         local updated = false
@@ -181,20 +181,20 @@ function AdminEvent:registerBid(player, bid)
                             return a[2] > b[2]
                         end)
                         
-                        player:sendSuccess(_("Du hast %s auf %s geboten und bist somit Höchstbietender!", player, toMoneyString(bid), self.m_CurrentAuction.name))
+                        player:sendSuccess(_("%s teklif ettin, ürün: %s. En yüksek teklif senin!", player, toMoneyString(bid), self.m_CurrentAuction.name))
                         triggerClientEvent(self.m_Players, "adminEventSendAuctionData", resourceRoot, self.m_CurrentAuction)
                     else
-                        player:sendError(_("Dein Gebot ist zu tief, das Höchstgebot für %s liegt bei %s!", player, self.m_CurrentAuction.name, toMoneyString(bid)))
+                        player:sendError(_("Teklifin çok düşük, %s için en yüksek teklif %s!", player, self.m_CurrentAuction.name, toMoneyString(bid)))
                     end
                 else
-                    player:sendError(_("Es läuft keine Auktion!", player))
+                    player:sendError(_("Şu anda açık artırma yok!", player))
                 end
             end, false, false, false, player, bid)
         else
-            player:sendError(_("Dein Gebot ist zu tief, das Höchstgebot für %s liegt bei %s!", player, self.m_CurrentAuction.name, toMoneyString(bid)))
+            player:sendError(_("Teklifin çok düşük, %s için en yüksek teklif %s!", player, self.m_CurrentAuction.name, toMoneyString(bid)))
         end
     else
-        player:sendError(_("Es läuft keine Auktion!", player))
+        player:sendError(_("Şu anda açık artırma yok!", player))
     end
 end
 
@@ -203,34 +203,34 @@ function AdminEvent:removeHighestBid(admin)
         if self.m_CurrentAuction.bids[1] then
             table.remove(self.m_CurrentAuction.bids, 1)
             triggerClientEvent(self.m_Players, "adminEventSendAuctionData", resourceRoot, self.m_CurrentAuction)
-            Admin:getSingleton():sendShortMessage(_("%s hat das höchste Gebot entfernt!", admin, admin:getName()))
+            Admin:getSingleton():sendShortMessage(_("%s en yüksek teklifi kaldırdı!", admin, admin:getName()))
         else
-            admin:sendError(_("Es gibt noch keine Gebote!", admin))
+            admin:sendError(_("Henüz teklif yok!", admin))
         end
     else
-        admin:sendError(_("Es läuft keine Auktion!", admin))
+        admin:sendError(_("Şu anda açık artırma yok!", admin))
     end
 end
 
 function AdminEvent:stopAuction(admin)
     if self.m_CurrentAuction then
         local msg = ""
-        local name, bid = "niemand", 0
+        local name, bid = "hiç kimse", 0
         if self.m_CurrentAuction.bids[1] then
             name, bid = self.m_CurrentAuction.bids[1][1], self.m_CurrentAuction.bids[1][2]
-            msg = ("Der Aufruf für %s ist beendet, Höchstbietender ist %s mit %s!"):format(self.m_CurrentAuction.name, name, toMoneyString(bid))
+            msg = ("%s için açık artırma bitti, en yüksek teklif veren %s, tutar: %s!"):format(self.m_CurrentAuction.name, name, toMoneyString(bid))
         else
-            msg = ("Der Aufruf für %s ist beendet, das Gut wurde nicht versteigert!"):format(self.m_CurrentAuction.name)
+            msg = ("%s için açık artırma bitti, ürün satılmadı!"):format(self.m_CurrentAuction.name)
         end
         for index, player in pairs(self.m_Players) do
 			player:sendInfo(msg)
 		end
-        Admin:getSingleton():sendShortMessage(_("%s hat den Aufruf für %s beendet!", admin, admin:getName(), self.m_CurrentAuction.name))
+        Admin:getSingleton():sendShortMessage(_("%s açık artırmayı bitirdi, ürün: %s!", admin, admin:getName(), self.m_CurrentAuction.name))
         table.insert(self.m_AuctionsPerEvent, {self.m_CurrentAuction.name, name, bid})
         self.m_CurrentAuction = nil
         triggerClientEvent(self.m_Players, "adminEventSendAuctionData", resourceRoot, self.m_CurrentAuction)
     else
-        admin:sendError(_("Es läuft keine Auktion!", admin))
+        admin:sendError(_("Şu anda açık artırma yok!", admin))
     end
 end
 

@@ -11,7 +11,7 @@ WearablePortables = inherit( Item )
 --3,0,-0.1325,0.145,0,0,0,1
 WearablePortables.objectTable =
 {
-	["Swatschild"] = {1631, -0.05, -0.15, 0.8, 180, -40,90, false,"Swat-Schild",0.4},
+	["Swatschild"] = {1631, -0.05, -0.15, 0.8, 180, -40,90, false,"Kalkan",0.4},
 }
 
 function WearablePortables:constructor()
@@ -25,8 +25,8 @@ end
 function WearablePortables:use(player, itemId, bag, place, itemName)
 	local inventory = player:getInventory()
 	local value = inventory:getItemValueByBag( bag, place)
-	if player.m_PrisonTime > 0 then player:sendError(_("Im Prison nicht erlaubt!", player)) return end
-	if player.m_JailTime > 0 then player:sendError(_("Im Gefängnis nicht erlaubt!", player)) return end
+	if player.m_PrisonTime > 0 then player:sendError(_("Admin hapsinde yasak!", player)) return end
+	if player.m_JailTime > 0 then player:sendError(_("Hapishanede yasak!", player)) return end
 	if value then --// for texture usage later
 
 	end

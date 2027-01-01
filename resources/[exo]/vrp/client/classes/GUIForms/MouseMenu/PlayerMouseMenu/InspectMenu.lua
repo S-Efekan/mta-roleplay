@@ -12,7 +12,7 @@ function InspectMenu:constructor(posX, posY, element)
 
 	self.m_AnimationTick = getTickCount() 
 	local fontScale = (screenHeight/1080)
-	self.m_TreatButton = GUIButton:new(-screenWidth, 0, screenWidth*0.05, screenHeight*0.025, "Behandeln", nil, Color.White):setBackgroundColor(Color.Clear):setAlternativeColor(Color.Clear):setFont(VRPFont(22*fontScale, Fonts.EkMukta_Bold)):setColor(Color.White):setAlign("center", "center")
+	self.m_TreatButton = GUIButton:new(-screenWidth, 0, screenWidth*0.05, screenHeight*0.025, "Tedavi et", nil, Color.White):setBackgroundColor(Color.Clear):setAlternativeColor(Color.Clear):setFont(VRPFont(22*fontScale, Fonts.EkMukta_Bold)):setColor(Color.White):setAlign("center", "center")
 	self.m_TreatButton:setBarEnabled(false)
 	self.m_TreatLineColor = false
 	self.m_TreatAlpha = 0

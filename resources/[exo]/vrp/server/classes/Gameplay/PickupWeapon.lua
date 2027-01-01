@@ -31,17 +31,17 @@ function PickupWeapon:pickup(player)
 		if ((player:getPlayTime() / 60) >=  3) or self.m_IgnoreHoursPlayed then
 			if not ( player:isFactionDuty() and player:getFaction():isStateFaction()) then
 				giveWeapon(player, self.m_WeaponID, self.m_Ammo, true)
-				client:sendSuccess(_("Du hast die Waffe erhalten!", client))
+				client:sendSuccess(_("Silahı aldın!", client))
 			else
 				StateEvidence:getSingleton():addWeaponWithMunitionToEvidence(player, self.m_WeaponID, self.m_Ammo)
 			end
-			player:meChat(true, "kniet sich nieder und hebt eine Waffe auf!")
+			player:meChat(true, "eğilip bir silah alıyor!")
 			setPedAnimation( player, PICKUP_ANIMATION_BLOCK, PICKUP_ANIMATION_NAME, 500, false, false, false)
 			setTimer(setPedAnimation, 1000, 1, player, "carry", "crry_prtial", 200, false )
 			setTimer(setPedAnimation, 1200, 1, player, false)
 			delete(self)
 		else
-			player:sendError(_("Du hast zu wenig Spielstunden!", player))
+			player:sendError(_("Oyun saatin çok az!", player))
 		end
 	end
 end

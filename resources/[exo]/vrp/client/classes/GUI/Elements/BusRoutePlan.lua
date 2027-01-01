@@ -43,7 +43,7 @@ function BusRoutePlan:updateList(color)
     end
 
     if not self.m_BGDisabled then GUIRectangle:new(0, 0, self.m_Width, self.m_DocumentHeight, tocolor(0, 0, 0, 150), self) end --bg
-    local header = self.m_Compact and EPTBusData.lineData.lineDisplayData[self.m_Line].displayName or "Linie "..self.m_Line.." ("..(EPTBusData.lineData.lineDisplayData[self.m_Line].displayName)..")"
+    local header = self.m_Compact and EPTBusData.lineData.lineDisplayData[self.m_Line].displayName or "Hat "..self.m_Line.." ("..(EPTBusData.lineData.lineDisplayData[self.m_Line].displayName)..")"
     GUILabel:new(5, 0, self.m_Width-10, 30, _(header), self)
     GUIRectangle:new(0, 28, self.m_Width, 2, color, self) --underline
 

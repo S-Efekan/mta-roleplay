@@ -11,17 +11,17 @@ inherit(Singleton, ShortMessageLogGUI)
 ShortMessageLogGUI.m_Log = {}
 function ShortMessageLogGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-300, screenHeight/2-230, 600, 460, false)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"ShortMessage-Log", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Bildirim kaydı", true, true, self)
 	self.m_Window:addHelpButton(LexiconPages.ShortMessage)
 	self.m_Window:addBackButton(function () SelfGUI:getSingleton():show() end)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.96, self.m_Height*0.07, _"Log von letzten Shortmessages (Doppelklick zum kopieren)", self.m_Window)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.96, self.m_Height*0.07, _"Son bildirimlerin kaydı (kopyalamak için çift tıkla)", self.m_Window)
 	self.m_LogGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.18, self.m_Width*0.96, self.m_Height*0.5, self.m_Window)
-	self.m_LogGrid:addColumn(_"Nachricht", 1)
+	self.m_LogGrid:addColumn(_"Mesaj", 1)
 	self.m_LogGrid:setFont(VRPFont(20))
 	self.m_LogGrid:setItemHeight(24)
 	self.m_Title = GUILabel:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.96, self.m_Height*0.07, "", self.m_Window)
 	self.m_Text = GUILabel:new(self.m_Width*0.02, self.m_Height*0.77, self.m_Width*0.96, self.m_Height*0.05, "", self.m_Window)
-	self.m_Clear = GUIButton:new(self.m_Width*0.68, self.m_Height*0.91, self.m_Width*0.3, self.m_Height*0.07, _"Leeren", self.m_Window):setBackgroundColor(Color.Orange)
+	self.m_Clear = GUIButton:new(self.m_Width*0.68, self.m_Height*0.91, self.m_Width*0.3, self.m_Height*0.07, _"Temizle", self.m_Window):setBackgroundColor(Color.Orange)
 	self.m_Clear.onLeftClick = bind(self.clear, self)
 
 	self:setVisible(false)
@@ -51,7 +51,7 @@ function ShortMessageLogGUI:onShow()
 
 			item.onLeftDoubleClick = function ()
 				setClipboard(("%s \r\n %s \r\n %s"):format(getOpticalTimestamp(data.timestamp, true), data.title, data.text));
-				outputChatBox(_"[ShortMessage] Log-Zeile wurde in Zwischenablage kopiert!", 200,200,0);
+				outputChatBox(_"[Bildirim] Kayıt satırı panoya kopyalandı!", 200,200,0);
 			end
 		end
 	end

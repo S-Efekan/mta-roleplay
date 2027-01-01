@@ -156,7 +156,7 @@ end
 
 function Vehicle:onPlayerEnter(player, seat)
 	if player:getType() ~= "player" then return end
-	if self:hasInfrared() then player:sendInfo(_("Dieses Fahrzeug verfügt über eine Wärmesichtkamera!", player)) end
+	if self:hasInfrared() then player:sendInfo(_("Bu araçta termal kamera var!", player)) end
 	if self.onEnter and self:onEnter(player, seat) then
 		if seat == 0 then
 			self:setDriver(player)
@@ -165,7 +165,7 @@ function Vehicle:onPlayerEnter(player, seat)
 
 	if seat == 0 then
 		if not player:hasCorrectLicense(source) then
-			player:sendShortMessage(_("Achtung: Du hast keinen Führerschein für dieses Fahrzeug!", player))
+			player:sendShortMessage(_("Dikkat: Bu araç için ehliyetin yok!", player))
 		end
 
 		if VEHICLE_SPECIAL_SMOKE[self:getModel()] then
@@ -173,7 +173,7 @@ function Vehicle:onPlayerEnter(player, seat)
 		end
 
 		if self.m_CustomHorn and self.m_CustomHorn > 0 then
-			player:sendShortMessage(_("Du kannst die Spezialhupe mit 'J' benutzen!", player))
+			player:sendShortMessage(_("Özel kornayı 'J' ile kullanabilirsin!", player))
 			bindKey(player, "j", "down", self.ms_CustomHornPlayBind)
 		end
 
@@ -355,7 +355,7 @@ end
 function Vehicle:toggleEngine(player)
 	if self.m_DisableToggleEngine then
 		if self.m_ForSale then
-			player:sendError(_("Das Fahrzeug steht zum Verkauf und kann daher nicht gestartet werden!", player))
+			player:sendError(_("Araç satışta olduğu için çalıştırılamaz!", player))
 		end
 		return
 	end
@@ -369,7 +369,7 @@ function Vehicle:toggleEngine(player)
 		end
 
 		if VEHICLE_BIKES[self:getModel()] then
-			player:meChat(true, "verschließt sein Fahrradschloss!")
+			player:meChat(true, "bisiklet kilidini kilitliyor!")
 		end
 
 		local occs = self:getOccupants()
@@ -386,18 +386,18 @@ function Vehicle:toggleEngine(player)
 		if state == true then
 			if not VEHICLE_BIKES[self:getModel()] then
 				if self.m_Fuel <= 0 then
-					player:sendError(_("Dein Tank ist leer!", player))
+					player:sendError(_("Depon boş!", player))
 					return false
 				end
 				if self:isBroken() then
-					player:sendError(_("Das Fahrzeug ist kaputt und muss erst repariert werden!", player))
+					player:sendError(_("Araç bozuk, önce onarılmalı!", player))
 					return false
 				end
 			end
 
 			if player and not getVehicleEngineState(self) then
 				if VEHICLE_BIKES[self:getModel()] then -- Bikes
-					player:meChat(true, "öffnet sein Fahrradschloss!")
+					player:meChat(true, "bisiklet kilidini açıyor!")
 					self:setEngineState(state)
 					return true
 				else
@@ -415,7 +415,7 @@ function Vehicle:toggleEngine(player)
 							function()
 								if not isElement(self) then return end
 								if self:isBroken() then
-									player:sendError(_("Das Fahrzeug ist kaputt und muss erst repariert werden!", player))
+									player:sendError(_("Araç bozuk, önce onarılmalı!", player))
 									return
 								end
 								self:setEngineState(true)
@@ -438,9 +438,9 @@ function Vehicle:toggleEngine(player)
 	end
 
 	if VEHICLE_BIKES[self:getModel()] then -- Bikes
-		player:sendError(_("Du hast kein Schlüssel für das Fahrradschloss!", player))
+		player:sendError(_("Bisiklet kilidinin anahtarı sende yok!", player))
 	else
-		player:sendError(_("Du hast kein Schlüssel für das Fahrzeug!", player))
+		player:sendError(_("Aracın anahtarı sende yok!", player))
 	end
 
 	return false
@@ -489,7 +489,7 @@ function Vehicle:toggleHandBrake(player, preferredState)
 		owner = self.m_Owner
 	end
 
-	StatisticsLogger:getSingleton():addVehicleLog(player, owner, ownerType, self.m_Id, self:getModel(), self.m_HandBrake and "Handbremse gezogen" or "Handbremse gelöst")
+	StatisticsLogger:getSingleton():addVehicleLog(player, owner, ownerType, self.m_Id, self:getModel(), self.m_HandBrake and "Handbremse gezogen" or "El freni indirildi")
 end
 
 function Vehicle:getHandbrakeHook()
@@ -613,10 +613,10 @@ function Vehicle:countdownDestroyStart(player)
 		killTimer(self.m_CountdownDestroyTimer)
 	end
 	self.m_CountdownDestroyPlayer = player
-	player:sendWarning(_("Vorsicht: Steig innerhalb von %d Sekunden wieder ein, oder das Fahrzeug wird gelöscht!", player, self.m_CountdownDestroy))
-	player:triggerEvent("Countdown", self.m_CountdownDestroy, _("Fahrzeug", player))
+	player:sendWarning(_("Dikkat: %d saniye içinde geri bin, yoksa araç silinecek!", player, self.m_CountdownDestroy))
+	player:triggerEvent("Countdown", self.m_CountdownDestroy, _("Araç", player))
 	self.m_CountdownDestroyTimer = setTimer(function()
-		player:sendInfo(_("Zeit abgelaufen! Das Fahrzeug wurde gelöscht!", player))
+		player:sendInfo(_("Süre doldu! Araç silindi!", player))
 		if self and isElement(self) then
 			local occs = getVehicleOccupants(self)
 			if occs then
@@ -626,14 +626,14 @@ function Vehicle:countdownDestroyStart(player)
 			end
 			self:destroy()
 		end
-		player:triggerEvent("CountdownStop", "Fahrzeug")
+		player:triggerEvent("CountdownStop", "Araç")
 	end, self.m_CountdownDestroy*1000, 1)
 end
 
 function Vehicle:countdownDestroyAbort(player)
 	if not player then player = self.m_CountdownDestroyPlayer end
 	if self.m_CountdownDestroyTimer and isTimer(self.m_CountdownDestroyTimer) then
-		if isElement(player) then player:triggerEvent("CountdownStop", "Fahrzeug") end
+		if isElement(player) then player:triggerEvent("CountdownStop", "Araç") end
 		killTimer(self.m_CountdownDestroyTimer)
 	end
 	self.m_CountdownDestroyPlayer = nil
@@ -799,7 +799,7 @@ function Vehicle:respawnOnSpawnPosition()
 
 		local owner = Player.getFromId(self.m_Owner)
 		if owner and isElement(owner) then
-			owner:sendInfo(_("Dein Fahrzeug wurde in %s/%s respawnt!", owner, getZoneName(self.m_SpawnPos), getZoneName(self.m_SpawnPos, true)))
+			owner:sendInfo(_("Aracın yerine döndürüldü: %s/%s!", owner, getZoneName(self.m_SpawnPos), getZoneName(self.m_SpawnPos, true)))
 		end
 	end
 end
@@ -854,11 +854,11 @@ function Vehicle:magnetVehicleCheck(groundPosition)
 				client:getCompany():checkLeviathanTowing(client, self.m_GrabbedVehicle)
 			end
 		else
-			client:sendError(_("Das Fahrzeug kann nur auf dem Boden abgestellt werden!", client))
+			client:sendError(_("Araç yalnızca yere bırakılabilir!", client))
 		end
 	else
 		if not self.m_Magnet and not isElement(self.m_Magnet) then
-			client:sendError("INTERNAL ERROR: Funktioniert immer noch nicht...")
+			client:sendError("İÇ HATA: Hâlâ çalışmıyor...")
 			return
 		end
 		local colShape = createColSphere(self.m_Magnet.matrix:transformPosition(Vector3(0, 0, -0.5)), 2)
@@ -869,7 +869,7 @@ function Vehicle:magnetVehicleCheck(groundPosition)
 			if vehicle ~= self then
 				if vehicle:isRespawnAllowed() and (vehicle:getVehicleType() == VehicleType.Automobile or vehicle:getVehicleType() == VehicleType.Bike or vehicle:getVehicleType() == VehicleType.Helicopter or magnetPlanes[vehicle:getModel()]) then
 					if vehicle.m_HandBrake and (client:getCompany() and (client:getCompany():getId() ~= CompanyStaticId.MECHANIC or not client:isCompanyDuty())) then
-						client:sendWarning(_("Bitte löse erst die Handbremse von diesem Fahrzeug!", client))
+						client:sendWarning(_("Lütfen önce bu aracın el frenini indir!", client))
 					else
 						if table.size(getVehicleOccupants(vehicle)) == 0 then
 							self.m_MagnetActivated = true
@@ -878,7 +878,7 @@ function Vehicle:magnetVehicleCheck(groundPosition)
 							setElementData(self, "MagnetGrabbedVehicle", vehicle)
 							break
 						else
-							client:sendWarning(_("Das Fahrzeug ist nicht leer!", client))
+							client:sendWarning(_("Araç boş değil!", client))
 						end
 					end
 				end

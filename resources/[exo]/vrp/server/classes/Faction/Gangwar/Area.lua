@@ -91,7 +91,7 @@ end
 --player is near a gang zone, but did not enter it by now
 function Area:onSurroundingEnter(hitElement, dim)
 	if hitElement and getElementType(hitElement) == "player" and dim and not hitElement:isInGangwar() then
-		hitElement:sendWarning("Du näherst dich einem aktiven Gangwar-Gebiet! Bitte verlasse dieses Areal und nutze eine andere Route oder warte, bis der Kampf vorbei ist.")
+		hitElement:sendWarning("Etkin bir çete savaşı bölgesine yaklaşıyorsun! Lütfen buradan ayrılıp başka yol kullan ya da savaş bitene kadar bekle.")
 	end
 end
 
@@ -128,7 +128,7 @@ function Area:attack( faction1, faction2, attackingPlayer)
 		setPickupType(self.m_Pickup,3,GANGWAR_ATTACK_PICKUPMODEL)
 		self.m_GangwarManager:addAreaToAttacks( self )
 		self:createSurroundingCol()
-		faction1:addLog(attackingPlayer, "Gangwar", ("hat das Gebiet %s attackiert!"):format(self.m_Name))
+		faction1:addLog(attackingPlayer, "Gangwar", ("%s bölgesine saldırdı!"):format(self.m_Name))
 	end
 end
 

@@ -17,7 +17,7 @@ function ItemDonutBox:use(player, itemId, bag, place, itemName)
 	local inventory = player:getInventory()
 	local donutsLeft = tonumber(player:getInventory():getItemValueByBag(bag, place)) or 9
 	if donutsLeft and (donutsLeft-1) >= 0 then
-		player:sendMessage(("#4F4F65%d/9 Donuts übrig!"):format(donutsLeft-1))
+		player:sendMessage(("#4F4F65%d/9 donut kaldı!"):format(donutsLeft-1))
 
 		-- set count -1
 		inventory:setItemValueByBag(bag, place, donutsLeft-1)

@@ -21,20 +21,20 @@ function PlayerPermissionsGUI:constructor(permissionsType, rank, type, playerId)
 	self.m_PlayerId = playerId
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Berechtigung verwalten", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Yetkileri yönet", true, true, self)
 
 	self.m_PermissionsList = GUIGridGridList:new(1, 1, 11, 10, self.m_Window)
 
 	if permissionsType == "permission" then
-		self.m_PermissionsList:addColumn(_"Berechtigung", 0.7)
+		self.m_PermissionsList:addColumn(_"İzin", 0.7)
 	elseif permissionsType == "action" then
-		self.m_PermissionsList:addColumn(_"Aktion", 0.7)
+		self.m_PermissionsList:addColumn(_"İşlem", 0.7)
 	elseif permissionsType == "weapon" then
 		self.m_PermissionsList:addColumn(_"Waffe", 0.7)
 	end
 	self.m_PermissionsList:addColumn(_"Status", 0.3)
 
-	self.m_SaveButton = GUIGridButton:new(1, 14, 11, 1, _"Speichern", self.m_Window):setBackgroundColor(Color.Accent)
+	self.m_SaveButton = GUIGridButton:new(1, 14, 11, 1, _"Kaydet", self.m_Window):setBackgroundColor(Color.Accent)
 	self.m_SaveButton.onLeftClick = bind(self.saveButton_Click, self)
 	addEventHandler("showPlayerPermissionsList", localPlayer, bind(self.updateList, self))
 
@@ -50,11 +50,11 @@ function PlayerPermissionsGUI:updateList(data, permissionsType)
 	for name, info in pairs(data) do
 		local item
 		if permissionsType == "permission" then
-			item = self.m_PermissionsList:addItem(PERMISSION_NAMES[name], (info == "default" and _"Rangstandard") or (info and _"Erlaubt" or _"Verboten"))
+			item = self.m_PermissionsList:addItem(PERMISSION_NAMES[name], (info == "default" and _"Rütbe varsayılanı") or (info and _"İzinli" or _"Yasak"))
 		elseif permissionsType == "action" then
-			item = self.m_PermissionsList:addItem(ACTION_PERMISSION_NAMES[name], (info == "default" and _"Rangstandard") or (info and _"Erlaubt" or _"Verboten"))
+			item = self.m_PermissionsList:addItem(ACTION_PERMISSION_NAMES[name], (info == "default" and _"Rütbe varsayılanı") or (info and _"İzinli" or _"Yasak"))
 		elseif permissionsType == "weapon" then
-			item = self.m_PermissionsList:addItem(WEAPON_NAMES[name], (info == "default" and _"Rangstandard") or (info and _"Erlaubt" or _"Verboten"))
+			item = self.m_PermissionsList:addItem(WEAPON_NAMES[name], (info == "default" and _"Rütbe varsayılanı") or (info and _"İzinli" or _"Yasak"))
 		end
 		item:setColor((info == "default" and Color.Orange) or (info and Color.Green or Color.Red))
 		item.name = name
@@ -68,17 +68,17 @@ function PlayerPermissionsGUI:onItemDoubleClick()
 	
 	if self.m_PlayerId then
 		if item.info == true then
-			item:setColumnText(2, _"Verboten")
+			item:setColumnText(2, _"Yasak")
 			item:setColor(Color.Red)
 			item.info = false
 			self.m_Changes[item.name] = false
 		elseif item.info == false then
-			item:setColumnText(2, _"Rangstandard")
+			item:setColumnText(2, _"Rütbe varsayılanı")
 			item:setColor(Color.Orange)
 			item.info = "default"
 			self.m_Changes[item.name] = "default"
 		elseif item.info == "default" then
-			item:setColumnText(2, _"Erlaubt")
+			item:setColumnText(2, _"İzinli")
 			item:setColor(Color.Green)
 			item.info = true
 			self.m_Changes[item.name] = true

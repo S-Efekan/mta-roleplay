@@ -68,7 +68,7 @@ end
 
 function BoxManager:onMarkerHit(hitElement, dim)
 	if hitElement:getType() == "player" and dim then
-		if hitElement:isFactionDuty() or hitElement:isCompanyDuty() then hitElement:sendError(_("Du kannst diese Aktion im Dienst nicht ausüben!", hitElement)) return end
+		if hitElement:isFactionDuty() or hitElement:isCompanyDuty() then hitElement:sendError(_("Görevdeyken bunu yapamazsın!", hitElement)) return end
 		hitElement:triggerEvent("openBoxingGUI", self.m_BoxHallCol)
 	end
 end
@@ -79,21 +79,21 @@ function BoxManager:requestFight(target, moneyId)
 			local money = BOXING_MONEY[moneyId]
 			if client:getMoney() >= money then
 				if target:getMoney() >= money then
-					if target:isFactionDuty() or target:isCompanyDuty() then client:sendError(_("Der Spieler ist im Dienst und kann diese Aktion nicht ausüben!", client)) return end
+					if target:isFactionDuty() or target:isCompanyDuty() then client:sendError(_("Oyuncu görevde, bunu yapamaz!", client)) return end
 
-					QuestionBox:new(target, _("Möchtest du gegen %s eine Runde Boxen? Einsatz: %d$", target, client:getName(), money), "boxingAcceptFight", "boxingDeclineFight", false, false, client, target, money)
-					client:sendShortMessage(_("Du hast eine Boxkampf-Herausforderung an %s gesendet! Einsatz: %d$", client, target:getName(), money))
+					QuestionBox:new(target, _("%s ile bir tur boks yapmak ister misin? Bahis: %d$", target, client:getName(), money), "boxingAcceptFight", "boxingDeclineFight", false, false, client, target, money)
+					client:sendShortMessage(_("%s adlı oyuncuya boks teklifi gönderdin! Bahis: %d$", client, target:getName(), money))
 				else
-					client:sendError(_("%s hat nicht genug Geld dabei!", client, target:getName()))
+					client:sendError(_("%s adlı oyuncunun üstünde yeterli para yok!", client, target:getName()))
 				end
 			else
-				client:sendError(_("Du hast nicht genug Geld dabei!", client))
+				client:sendError(_("Üstünde yeterince para yok!", client))
 			end
 		else
-			client:sendError(_("Der Boxring ist derzeit belegt!", client))
+			client:sendError(_("Ring şu anda dolu!", client))
 		end
 	else
-		client:sendError(_("Der Spieler ist bereits am Boxen!", client))
+		client:sendError(_("Oyuncu zaten boks yapıyor!", client))
 	end
 end
 
@@ -103,34 +103,34 @@ function BoxManager:acceptFight(player, target, money)
 			if player:getMoney() >= money then
 				if target:getMoney() >= money then
 					if not self.m_BoxFight["active"] then
-						player:sendShortMessage(_("%s hat die Boxkampf-Anfrage akzeptiert!", player, target:getName()))
-						target:sendShortMessage(_("Du hast die Boxkampfs-Anfrage von %s akzeptiert!", target, target:getName()))
+						player:sendShortMessage(_("%s boks teklifini kabul etti!", player, target:getName()))
+						target:sendShortMessage(_("%s adlı oyuncunun boks teklifini kabul ettin!", target, target:getName()))
 						self:startFight(player, target, money)
 					else
-						client:sendError(_("Der Boxring ist derzeit belegt!", client))
-						target:sendError(_("Der Boxring ist derzeit belegt!", target))
+						client:sendError(_("Ring şu anda dolu!", client))
+						target:sendError(_("Ring şu anda dolu!", target))
 					end
 				else
-					client:sendError(_("%s hat nicht genug Geld dabei!", client, target:getName()))
-					target:sendError(_("Du hast nicht genug Geld dabei!", target))
+					client:sendError(_("%s adlı oyuncunun üstünde yeterli para yok!", client, target:getName()))
+					target:sendError(_("Üstünde yeterince para yok!", target))
 				end
 			else
-				target:sendError(_("%s hat nicht genug Geld dabei!", target, client:getName()))
-				client:sendError(_("Du hast nicht genug Geld dabei!", client))
+				target:sendError(_("%s adlı oyuncunun üstünde yeterli para yok!", target, client:getName()))
+				client:sendError(_("Üstünde yeterince para yok!", client))
 			end
 		else
-			player:sendWarning(_("Du oder dein Partner ist nicht mehr in der Halle!", player))
-			target:sendWarning(_("Du oder dein Partner ist nicht mehr in der Halle!", target))
+			player:sendWarning(_("Sen veya rakibin artık salonda değil!", player))
+			target:sendWarning(_("Sen veya rakibin artık salonda değil!", target))
 		end
 	else
-		player:sendWarning(_("Dein Boxkampf-Gegner ist offline gegangen!", player))
-		target:sendWarning(_("Dein Boxkampf-Gegner ist offline gegangen!", target))
+		player:sendWarning(_("Boks rakibin çevrimdışı oldu!", player))
+		target:sendWarning(_("Boks rakibin çevrimdışı oldu!", target))
 	end
 end
 
 function BoxManager:declineFight(player, target, game)
-	player:sendShortMessage(_("%s hat die Boxkampf-Anfrage abgelehnt!", player, target:getName()))
-	target:sendShortMessage(_("Du hast die Boxkampf-Anfrage von %s abgelehnt!", target, target:getName()))
+	player:sendShortMessage(_("%s boks teklifini reddetti!", player, target:getName()))
+	target:sendShortMessage(_("%s adlı oyuncunun boks teklifini reddettin!", target, target:getName()))
 end
 
 function BoxManager:sendShortMessage(msg)
@@ -156,10 +156,10 @@ function BoxManager:startFight(player1, player2, money)
 		playeritem:setHealth(100)
 		playeritem:setModel(data["Skin"])
 		setPedFightingStyle(playeritem, 5)
-		playeritem:transferMoney(self.m_BankAccountServer, money, "Boxkampf-Einsatz", "Gameplay", "BoxingEntry")
+		playeritem:transferMoney(self.m_BankAccountServer, money, "Boks bahsi", "Gameplay", "BoxingEntry")
 		playeritem.boxing = true
 	end
-	self:sendShortMessage(_("%s und %s haben einen Boxkampf gestartet!", player1, player1:getName(), player2:getName()))
+	self:sendShortMessage(_("%s ile %s boks maçına başladı!", player1, player1:getName(), player2:getName()))
 
 end
 
@@ -191,10 +191,10 @@ end
 
 function BoxManager:onWasted(looser)
 	local winner = self:getOpponent(looser)
-	winner:sendMessage(_("Du hast den Boxkampf gegen %s gewonnen!", winner, looser:getName()), 0, 255, 0)
-	looser:sendMessage(_("Du hast den Boxkampf gegen %s verloren!", looser, winner:getName()), 0, 255, 0)
-	self.m_BankAccountServer:transferMoney(winner, self.m_BoxFight["money"]*2, "Boxkampf-Gewinn", "Gampleay", "BoxingWin")
-	self:sendShortMessage(_("%s hat den Boxkampf gegen %s gewonnen!", winner, winner:getName(), looser:getName()))
+	winner:sendMessage(_("%s adlı oyuncuya karşı boks maçını kazandın!", winner, looser:getName()), 0, 255, 0)
+	looser:sendMessage(_("%s adlı oyuncuya karşı boks maçını kaybettin!", looser, winner:getName()), 0, 255, 0)
+	self.m_BankAccountServer:transferMoney(winner, self.m_BoxFight["money"]*2, "Boks kazancı", "Gampleay", "BoxingWin")
+	self:sendShortMessage(_("%s boks maçını kazandı, rakip: %s!", winner, winner:getName(), looser:getName()))
 
 	self:resetFight()
 	return

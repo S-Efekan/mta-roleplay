@@ -7,11 +7,11 @@ function GangwarPickGUI:constructor( area, canModify, enablePick )
     self.m_Height = grid("y", 12)
     
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _("Spielereinteilung - %s", area) , true, true, self)
+    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _("Oyuncu seçimi - %s", area) , true, true, self)
     if enablePick then
-        self.m_InfoLabel = GUIGridLabel:new(1, 1, 12, 1, _"Hier können die Teilnehmer des Gangwars eingeteilt werden!", self)
+        self.m_InfoLabel = GUIGridLabel:new(1, 1, 12, 1, _"Çete savaşına katılacakları burada seçebilirsin!", self)
     else 
-        self.m_InfoLabel = GUIGridLabel:new(1, 1, 12, 1, _"Die Gegner teilen ihre Spieler ein!", self)
+        self.m_InfoLabel = GUIGridLabel:new(1, 1, 12, 1, _"Rakipler oyuncularını seçiyor!", self)
     end
     self.m_ButtonRefresh = GUIGridButton:new(12, 1, 2, 1, FontAwesomeSymbols.Refresh, self):setFont(FontAwesome(15)):setFontSize(1):setBarEnabled(false)
     self.m_ButtonRefresh.onLeftClick = bind(self.Event_OnRefreshClick, self)
@@ -20,7 +20,7 @@ function GangwarPickGUI:constructor( area, canModify, enablePick )
     self.m_ButtonAccept.onLeftClick = bind(self.Event_OnAcceptClick, self)
 
 	self.m_OnlineList = GUIGridGridList:new(1, 2, 7, 10, self)
-	self.m_OnlineList:addColumn(_"Online", 1)
+	self.m_OnlineList:addColumn(_"Çevrimiçi", 1)
 	
 	self.m_ButtonPick = GUIGridButton:new(8, 2, 1, 5, FontAwesomeSymbols.Right, self):setFont(FontAwesome(15)):setFontSize(1):setBarEnabled(false)
     self.m_ButtonPick:setBackgroundColor(tocolor(2, 45, 16, 255))
@@ -31,7 +31,7 @@ function GangwarPickGUI:constructor( area, canModify, enablePick )
     self.m_ButtonRemove.onLeftClick = bind(self.Event_OnRemove, self)
     
 	self.m_ParticipantList = GUIGridGridList:new(9, 2, 7, 10, self)
-	self.m_ParticipantList:addColumn(_"Teilnehmer", 1)
+	self.m_ParticipantList:addColumn(_"Katılımcılar", 1)
 
     self.m_Window:deleteOnClose( false )
     self.m_ParticipantList:clear()
@@ -119,11 +119,11 @@ function GangwarPickGUI:createMessage( enablePick )
     if not self.m_PickMessage then 
         if enablePick then
             self.m_ClickBind = bind(self.onMessageClick, self)
-            self.m_PickMessage = ShortMessage:new("", "Teilnehmer [Bearbeiten]", tocolor(140,40,0), -1, self.m_ClickBind, nil, nil, nil, true)
-            self.m_PickMessage:setText("• Klicken um die Spieler einzuteilen (Sollte eine leere Liste eingereicht werden, machen alle mit)")
+            self.m_PickMessage = ShortMessage:new("", "Katılımcılar [Düzenle]", tocolor(140,40,0), -1, self.m_ClickBind, nil, nil, nil, true)
+            self.m_PickMessage:setText("• Oyuncu seçmek için tıkla (boş liste gönderirsen herkes katılır)")
         else 
-            self.m_PickMessage = ShortMessage:new("", "Teilnehmer der Gegner", tocolor(140,40,0), -1, self.m_ClickBind, nil, nil, nil, true)
-            self.m_PickMessage:setText("• Die Gegner teilen zurzeit ihre Spieler ein!")
+            self.m_PickMessage = ShortMessage:new("", "Rakip katılımcılar", tocolor(140,40,0), -1, self.m_ClickBind, nil, nil, nil, true)
+            self.m_PickMessage:setText("• Rakipler şu anda oyuncularını seçiyor!")
         end
     end
 end
@@ -143,8 +143,8 @@ end
 function GangwarPickGUI:writeMessage()
     if self.m_Pick and self.m_Creator and self.m_Update then
         local updateTime = (getTickCount() - self.m_Update) / 1000
-        local status = not self:compare() and "[ENTWURF]" or ""
-        local text = ("Eingeteilt von %s vor %s Sek. %s"):format(self.m_Creator, math.floor(updateTime), status)
+        local status = not self:compare() and "[TASLAK]" or ""
+        local text = ("%s seçti, %s sn. önce %s"):format(self.m_Creator, math.floor(updateTime), status)
         if self.m_PickMessage then 
             if #self.m_Pick > 0 then
                 for key, player in ipairs(self.m_Pick) do 

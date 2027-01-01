@@ -124,5 +124,5 @@ function Easter:onHidingRabbitFound(rabbit)
         sql:queryExec("UPDATE ??_easter_rabbit_data SET RabbitsFound = ? WHERE UserId = ?", sql:getPrefix(), rabbit, client:getId())
     end
     client:getInventory():giveItem("Osterei", 10)
-    client:sendSuccess("Du hast ein Helferchen des Osterhasen gefunden! Du hast 10 Ostereier erhalten!")
+    client:sendSuccess("Paskalya tavşanının bir yardımcısını buldun! 10 Paskalya yumurtası aldın!")
 end

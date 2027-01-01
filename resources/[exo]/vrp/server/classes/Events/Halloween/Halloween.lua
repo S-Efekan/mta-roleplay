@@ -2,20 +2,20 @@ Halloween = inherit(Singleton)
 Halloween.ms_HouseTTCooldown = 1000 * 60 * 60 -- 1 hour cooldown for each individual house in ms
 Halloween.ms_Phrases = {
 	single = {
-		"Hier bitteschön, lass es dir schmecken!",
-		"Das ist für dich!",
-		"Hier, für dich!",
-		"Das hab ich noch im Schrank gefunden.",
-		"Na wer hat sich denn hier verkleidet?",
-		"Lass es dir schmecken!",
+		"Buyur, afiyet olsun!",
+		"Bu senin için!",
+		"Al, sana!",
+		"Bunu dolapta buldum.",
+		"Bak sen, kim kılık değiştirmiş?",
+		"Afiyet olsun!",
 	},
 	multi = {
-		"Ihr seid mir aber eine Gruselbande!",
-		"Na mal sehen ob das für euch reicht...",
-		"Oh! Hab ich mich erschreckt! Hier bitte!",
-		"Wenn das nicht die Nachbargeister sind - Bitteschön!",
-		"Da brauche ich aber eine große Tüte.",
-		"Hier, die feinsten Naschereien!",
+		"Siz de tam bir korku çetesisiniz!",
+		"Bakalım bu size yeter mi...",
+		"Ah! Ne korktum! Buyur!",
+		"Bunlar komşu hayaletler değil mi? Buyurun!",
+		"Bunun için büyük bir torba lazım.",
+		"Al, en güzel şekerlemeler!",
 	},
 }
 
@@ -193,8 +193,8 @@ function Halloween:registerTrickOrTreat(pId, houseId, time)
 				d.trickStarted = getTickCount()
 				d.playersNearby = {}
 				table.insert(d.playersNearby, player:getId())
-				player:triggerEvent("Countdown", time/1000, "Süßes oder Saures")
-				player:sendInfo(_("Schreie 'Süßes oder Saures!', um die Bewohner auf dich aufmerksam zu machen.", player))
+				player:triggerEvent("Countdown", time/1000, "Şeker mi şaka mı")
+				player:sendInfo(_("Ev sakinlerinin dikkatini çekmek için 'Şeker mi şaka mı!' diye bağır.", player))
 
 				for i, v in pairs(getElementsByType("player")) do
 					self:initTTPlayer(v:getId())
@@ -204,15 +204,15 @@ function Halloween:registerTrickOrTreat(pId, houseId, time)
 							self.m_TrickOrTreatPIDs[v:getId()].trickStarted = getTickCount()
 							self.m_TrickOrTreatPIDs[v:getId()].currentHouseId = houseId
 
-							v:triggerEvent("Countdown", time/1000, "Süßes oder Saures")
-							v:sendInfo(_("Schreie 'Süßes oder Saures!', um die Bewohner auf dich aufmerksam zu machen.", player))
+							v:triggerEvent("Countdown", time/1000, "Şeker mi şaka mı")
+							v:sendInfo(_("Ev sakinlerinin dikkatini çekmek için 'Şeker mi şaka mı!' diye bağır.", player))
 						else
-							v:sendError(_("Hier warst du schon! Komm später wieder.", v))
+							v:sendError(_("Buraya zaten uğradın! Daha sonra tekrar gel.", v))
 						end
 					end
 				end
 			else
-				player:sendError(_("Hier warst du schon! Komm später wieder.", player))
+				player:sendError(_("Buraya zaten uğradın! Daha sonra tekrar gel.", player))
 			end
 		end
 	end
@@ -253,16 +253,16 @@ function Halloween:finishTrickOrTreat(pId, houseId)
 									rnd = rnd + (chance(15) and 1 or 0)
 								end
 								pl:getInventory():giveItem("Suessigkeiten", rnd)
-								pl:sendSuccess(_("Du hast %d %s bekommen!", pl, rnd, rnd > 1 and "Süßigkeiten" or "Süßigkeit"))
-								pl:sendMessage(("Bewohner sagt: %s"):format(rndPhrase), 200, 200, 200)
+								pl:sendSuccess(_("%d %s aldın!", pl, rnd, rnd > 1 and "Şeker" or "Şeker"))
+								pl:sendMessage(("Ev sahibi: %s"):format(rndPhrase), 200, 200, 200)
 							else
-								pl:sendShortMessage(_("Es scheint niemand zu Hause zu sein...", pl))
+								pl:sendShortMessage(_("Evde kimse yok gibi...", pl))
 							end
 							d.visitedHouses[houseId] = getTickCount()
 							d.lastVisited = getTickCount()
 						end
 					else
-						pl:sendWarning(_("Du musst in der Nähe der Tür bleiben um Süßigkeiten zu bekommen!", pl))
+						pl:sendWarning(_("Şeker almak için kapının yakınında kalmalısın!", pl))
 					end
 				end
 				pl.m_HouseDoorBellCooldown = false
@@ -284,12 +284,12 @@ function Halloween:Event_buyBonus(bonusId)
 	if not bonus then return end
 
 	if playerSweets < bonus["Sweets"] then
-		client:sendError(_("Du hast nicht genug Süßigkeiten! (%d)", client, bonus["Sweets"]))
+		client:sendError(_("Yeterli şekerin yok! (%d)", client, bonus["Sweets"]))
 		return
 	end
 
 	if playerPumpinks < bonus["Pumpkin"] then
-		client:sendError(_("Du hast nicht genug Kürbisse! (%d)", client, bonus["Pumpkin"]))
+		client:sendError(_("Yeterli balkabağın yok! (%d)", client, bonus["Pumpkin"]))
 		return
 	end
 
@@ -299,7 +299,7 @@ function Halloween:Event_buyBonus(bonusId)
 		if client:getInventory():getFreePlacesForItem(bonus["ItemName"]) >= bonus["ItemAmount"] then
 			client:getInventory():giveItem(bonus["ItemName"], bonus["ItemAmount"])
 		else
-			client:sendError(_("Du hast nicht genug Platz in deinem Inventar!", client))
+			client:sendError(_("Envanterinde yeterli yer yok!", client))
 			return
 		end
 	elseif bonus["Type"] == "Vehicle" then
@@ -310,7 +310,7 @@ function Halloween:Event_buyBonus(bonusId)
 				player:triggerEvent("vehicleBought")
 			end, 100, 1, client, vehicle)
 		else
-			client:sendMessage(_("Fehler beim Erstellen des Fahrzeugs. Bitte benachrichtige einen Admin!", client), 255, 0, 0)
+			client:sendMessage(_("Araç oluşturulurken hata oldu. Lütfen bir admine haber ver!", client), 255, 0, 0)
 		end
 
 	elseif bonus["Type"] == "Money" then
@@ -322,15 +322,15 @@ function Halloween:Event_buyBonus(bonusId)
 			if not client.m_HalloweenPaydayBonus then
 				client.m_HalloweenPaydayBonus = 2000
 			else
-				client:sendError(_("Du hast den Payday Bonus bereits aktiviert!", client))
+				client:sendError(_("Maaş günü bonusunu zaten etkinleştirdin!", client))
 				return
 			end
 		elseif bonus["Text"] == "Nick Change" then
-			outputChatBox(_("Bitte schreib ein Ticket um den Nick-Change von einem Admin durchführen zu lassen.", client), client, 0, 255, 0)
-			outputChatBox(_("Schreib unbedingt dazu, dass du diesen durchs Halloween Event kostenlos erhälst!", client), client, 0, 255, 0)
+			outputChatBox(_("İsim değişikliğini bir adminin yapması için lütfen destek talebi aç.", client), client, 0, 255, 0)
+			outputChatBox(_("Bunu Cadılar Bayramı etkinliğinden ücretsiz kazandığını mutlaka yaz!", client), client, 0, 255, 0)
 		elseif bonus["Text"] == "Zombie Skin" then
 			client:getInventory():giveItem("Kleidung", 1, 310)
-			client:sendShortMessage("Der Zombie-Skin wurde in dein Inventar gelegt!")
+			client:sendShortMessage("Zombi görünümü envanterine kondu!")
 		elseif bonus["Text"] == "30 Tage VIP" then
 			client.m_Premium:giveEventMonth()
 		end
@@ -338,7 +338,7 @@ function Halloween:Event_buyBonus(bonusId)
 
 	client:getInventory():removeItem("Suessigkeiten", bonus["Sweets"])
 	client:getInventory():removeItem("Kürbis", bonus["Pumpkin"])
-	client:sendSuccess(_("Du hast erfolgreich den Bonus %s für %d Kürbisse und %d Süßigkeiten gekauft!", client, bonus["Text"], bonus["Pumpkin"], bonus["Sweets"]))
+	client:sendSuccess(_("%s ödülünü %d balkabağı ve %d şeker karşılığında aldın!", client, bonus["Text"], bonus["Pumpkin"], bonus["Sweets"]))
 	StatisticsLogger:getSingleton():addEventShopLog(client, bonus["Text"], bonus["Pumpkin"], bonus["Sweets"])
 
 end
@@ -368,14 +368,14 @@ end
 
 function Halloween:halloweenDmMessage()
 	for index, playeritem in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
-		playeritem:sendShortMessage(_("Um %d:13 startet ein Halloween Special an der DM-Arena!", playeritem, getRealTime().hour), _("Halloween-DM", playeritem), {255, 130, 0})
+		playeritem:sendShortMessage(_("Saat %d:13'te ölüm maçı arenasında Cadılar Bayramı özel etkinliği başlıyor!", playeritem, getRealTime().hour), _("Cadılar Bayramı ölüm maçı", playeritem), {255, 130, 0})
 	end
 end
 
 function Halloween:halloweenDmStart()
 	DeathmatchManager:getSingleton():createLobby("Halloween Event", "Server", "halloween", {}, "halloween", 10)
 	for index, playeritem in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
-		playeritem:sendShortMessage(_("Die Halloween-Deathmatch Lobby wurde geöffnet!", playeritem), _("Halloween-DM", playeritem), {255, 130, 0})
+		playeritem:sendShortMessage(_("Cadılar Bayramı ölüm maçı odası açıldı!", playeritem), _("Cadılar Bayramı ölüm maçı", playeritem), {255, 130, 0})
 	end
 end
 

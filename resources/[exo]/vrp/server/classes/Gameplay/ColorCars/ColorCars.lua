@@ -16,16 +16,16 @@ ColorCars.SpawnPosition = {
 }
 ColorCars.PowerUpNames = {"Superboost", "Superjump", "Vehiclechange", "Ghostmode"}
 ColorCars.PowerUps =    {["Superboost"] = {["DisplayName"] = "Super Boost", ["Stackable"] = true, ["InstantActive"] = false, 
-                        ["Description"] = "Du hast ein Superboost erhalten.\nDu kannst es mit ALT aktivieren!", ["Client"] = true},
+                        ["Description"] = "Süper hız kazandın.\nALT ile kullanabilirsin!", ["Client"] = true},
                         
-                        ["Superjump"] = {["DisplayName"] = "Super Sprung", ["Stackable"] = true, ["InstantActive"] = false, 
-                        ["Description"] = "Du hast ein Superjump erhalten.\nDu kannst es mit SHIFT aktivieren!", ["Client"] = true},
+                        ["Superjump"] = {["DisplayName"] = "Süper zıplama", ["Stackable"] = true, ["InstantActive"] = false, 
+                        ["Description"] = "Süper zıplama kazandın.\nSHIFT ile kullanabilirsin!", ["Client"] = true},
                         
-                        ["Vehiclechange"] = {["DisplayName"] = "Fahrzeug änderung", ["Stackable"] = false, ["InstantActive"] = true, 
-                        ["Description"] = "Du hast ein neues Fahrzeug erhalten\nDies hält für 30 Sekunden!", ["Client"] = false},
+                        ["Vehiclechange"] = {["DisplayName"] = "Araç değişimi", ["Stackable"] = false, ["InstantActive"] = true, 
+                        ["Description"] = "Yeni bir araç aldın\nBu 30 saniye sürer!", ["Client"] = false},
                         
-                        ["Ghostmode"] = {["DisplayName"] = "Geist", ["Stackable"] = false, ["InstantActive"] = true, 
-                        ["Description"] = "Du bist nun ein Geist und kannst nicht berührt werden\nDies hält für 15 Sekunden!", ["Client"] = true}
+                        ["Ghostmode"] = {["DisplayName"] = "Hayalet", ["Stackable"] = false, ["InstantActive"] = true, 
+                        ["Description"] = "Artık bir hayaletsin, kimse sana dokunamaz\nBu 15 saniye sürer!", ["Client"] = true}
 }
 ColorCars.PowerUpVehicleChange = {411, 415, 560, 503, 530, 574, 559,}
 
@@ -85,15 +85,15 @@ function ColorCars:addPlayer(player)
 
     player:triggerEvent("ColorCars:openMatchGUI")
     ColorCarsManager:getSingleton():syncMatchGUI(self.m_LobbyOwner)
-    player:sendInfo(_("Sollte das Match Fenster stören,\n kannst du es jederzeit verschieben.", player), 10000)
+    player:sendInfo(_("Maç penceresi rahatsız ederse\n istediğin zaman taşıyabilirsin.", player), 10000)
 
     self.m_SuportboostPowerUp = bind(self.powerUpSuperBoost, self, player)
     self.m_SuperjumpPowerUp = bind(self.powerUpSuperJump, self, player)
     bindKey(player, "lalt", "down", self.m_SuportboostPowerUp)
     bindKey(player, "lshift", "down", self.m_SuperjumpPowerUp)
 
-    self:sendShortMessage(("%s hat die Lobby betreten."):format(player:getName()))
-    player:sendShortMessage("Du bist der Lobby beigetreten.")
+    self:sendShortMessage(("%s odaya girdi."):format(player:getName()))
+    player:sendShortMessage("Odaya katıldın.")
 end
 
 function ColorCars:removePlayer(player)
@@ -115,8 +115,8 @@ function ColorCars:removePlayer(player)
     player:setInterior(0)
     player:setCameraTarget() -- without the players camera flies over the whole map
     
-    self:sendShortMessage(("%s hat die Lobby verlassen."):format(player:getName()))
-    player:sendShortMessage("Du hast die Lobby verlassen.")
+    self:sendShortMessage(("%s odadan çıktı."):format(player:getName()))
+    player:sendShortMessage("Odadan çıktın.")
 
     if #self.m_Players == 0 and self.m_LobbyType == ColorCars.Types[2] then
         return delete(self) 

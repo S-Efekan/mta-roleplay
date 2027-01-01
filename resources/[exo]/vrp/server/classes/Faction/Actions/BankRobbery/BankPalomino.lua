@@ -105,9 +105,9 @@ function BankPalomino:startRob(player)
 	self:createTruck(2337.54, 16.67, 26.61, 0) --this first ad startRobGeneral unfreezes the truck
 	self:startRobGeneral(player)
 
-	PlayerManager:getSingleton():breakingNews("Eine derzeit unbekannte Fraktion überfällt die Palomino-Creek Bank!")
-	Discord:getSingleton():outputBreakingNews("Eine derzeit unbekannte Fraktion überfällt die Palomino-Creek Bank!")
-	FactionState:getSingleton():sendWarning("Die Bank von Palomino Creek wird überfallen!", "Neuer Einsatz", true, {2318.43, 11.37, 26.48})
+	PlayerManager:getSingleton():breakingNews("Kimliği henüz bilinmeyen bir birlik Palomino Creek Bankası'nı soyuyor!")
+	Discord:getSingleton():outputBreakingNews("Kimliği henüz bilinmeyen bir birlik Palomino Creek Bankası'nı soyuyor!")
+	FactionState:getSingleton():sendWarning("Palomino Creek Bankası soyuluyor!", "Yeni görev", true, {2318.43, 11.37, 26.48})
 
 	local pos = self.m_BankDoor:getPosition()
 	self.m_BankDoor:move(3000, pos.x+1.1, pos.y, pos.z)
@@ -243,26 +243,26 @@ end
 
 function BankPalomino:BombArea_Place(bombArea, player)
 	if not player:getFaction() then
-		player:sendError(_("Banken kannst du nur ausrauben wenn du Mitglied einer bösen Fraktion bist", player))
+		player:sendError(_("Bankaları yalnızca yasa dışı bir birliğin üyesiysen soyabilirsin", player))
 		return false
 	end
 
 	if not ActionsCheck:getSingleton():isActionAllowed(player) then	return false end
 
 	if not PermissionsManager:getSingleton():isPlayerAllowedToStart(player, "faction", "BankRobbery") then
-		player:sendError(_("Du bist nicht berechtigt einen Banküberfall zu starten!", player))
+		player:sendError(_("Banka soygunu başlatma yetkin yok!", player))
 		return false
 	end
 	
 	if not DEBUG and FactionState:getSingleton():countPlayers() < 3 then
-		player:sendError(_("Um den Überfall starten zu können müssen mindestens 3 Staats-Fraktionisten online sein!", player))
+		player:sendError(_("Soygunu başlatmak için en az 3 devlet birliği üyesi çevrimiçi olmalı!", player))
 		return false
 	end
 
-	ActionsCheck:getSingleton():setAction("Banküberfall")
+	ActionsCheck:getSingleton():setAction("Banka soygunu")
 
 	for k, player in pairs(getElementsWithinColShape(self.m_BombColShape, "player")) do
-		player:triggerEvent("Countdown", BOMB_TIME/1000, "Bombe zündet")
+		player:triggerEvent("Countdown", BOMB_TIME/1000, "Bomba patlıyor")
 
 		local faction = player:getFaction()
 		if faction and faction:isEvilFaction() then

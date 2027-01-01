@@ -148,8 +148,8 @@ end
 function Guns:drawNetworkInterupt()
 	if getTickCount() % 1000 <= 750 then
 		dxDrawImage(w*0.3-w*0.035, h*0.01, w*0.035, w*0.035, "files/images/warning.png")
-		dxDrawText("Netzwerkprobleme!", w*0.31, h*0.01+1, w, (h*0.01+w*0.035)+1, tocolor(0, 0, 0, 255), 2, "clear", "left", "center")
-		dxDrawText("Netzwerkprobleme!", w*0.31, h*0.01, w, h*0.01+w*0.035, tocolor(200, 0, 0, 255), 2, "clear", "left", "center")
+		dxDrawText("Bağlantı sorunu!", w*0.31, h*0.01+1, w, (h*0.01+w*0.035)+1, tocolor(0, 0, 0, 255), 2, "clear", "left", "center")
+		dxDrawText("Bağlantı sorunu!", w*0.31, h*0.01, w, h*0.01+w*0.035, tocolor(200, 0, 0, 255), 2, "clear", "left", "center")
 	end
 end
 

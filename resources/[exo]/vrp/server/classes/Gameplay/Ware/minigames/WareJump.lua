@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareJump = inherit(Object)
-WareJump.modeDesc = "Springe!"
+WareJump.modeDesc = "Zıpla!"
 WareJump.timeScale = 0.2
 
 addRemoteEvents{"Ware:clientJumped"}

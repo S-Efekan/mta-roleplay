@@ -46,7 +46,7 @@ function VehicleHarbor:VehicleTakeMarker_Hit(hitElement, matchingDimension)
 			-- Open "vehicle take GUI"
 			hitElement:triggerEvent("vehicleTakeMarkerGUI", vehicles, "harborTakeVehicle")
 		else
-			hitElement:sendWarning(_("Keine abholbaren Boote vorhanden!", hitElement))
+			hitElement:sendWarning(_("Alınabilecek tekne yok!", hitElement))
 		end
 	end
 end
@@ -64,7 +64,7 @@ function VehicleHarbor:Event_harborTakeVehicle()
 		source:setRotation(0, 0, rotation)
 		client:warpIntoVehicle(source)
 	else
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 	end
 end
 

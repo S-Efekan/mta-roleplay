@@ -43,7 +43,7 @@ function RockPaperScissors:checkReady(player)
 	if count == 2 then
 		self:checkResult()
 	else
-		player:sendInfo(_("Bitte warte einen kurzen Moment bis der Gegner seine Auswahl getroffen hat!", player))
+		player:sendInfo(_("Lütfen rakip seçimini yapana kadar biraz bekle!", player))
 	end
 end
 
@@ -95,10 +95,10 @@ function RockPaperScissors:showResult(winner)
 end
 
 addEventHandler("rockPaperScissorsQuestion", root, function(target)
-	if client.rpsSendRequest then client:sendError(_("Du hast dem Spieler bereits eine Anfrage gesendet", client)) return end
+	if client.rpsSendRequest then client:sendError(_("Oyuncuya zaten istek gönderdin", client)) return end
 
 	client.rpsSendRequest = true
-	target:triggerEvent("onAppDashboardGameInvitation", client, "Schere Stein Papier", "rockPaperScissorsStart", "rockPaperScissorsDecline", client)
+	target:triggerEvent("onAppDashboardGameInvitation", client, "Taş Kağıt Makas", "rockPaperScissorsStart", "rockPaperScissorsDecline", client)
 end)
 
 addEventHandler("rockPaperScissorsStart", root, function(target)
@@ -111,7 +111,7 @@ end)
 
 addEventHandler("rockPaperScissorsDecline", root, function(target)
 	if target.rpsSendRequest then
-		target:sendError(_("Der Spieler %s hat das Schere Stein Papier abgelehnt!", target, client.name))
+		target:sendError(_("%s adlı oyuncu taş kağıt makası reddetti!", target, client.name))
 		target.rpsSendRequest = false
 	end
 end)

@@ -39,14 +39,14 @@ end
 
 function TotemQuest:startQuest()
     self:createDialog(bind(self.onStart, self), 
-        "Totems sagst Du also...",
-        "Du solltest Dich mal umschauen, ob Du eines dieser Totems finden kannst!"
+        "Totem diyorsun demek...",
+        "Etrafa bir bak, belki bu totemlerden birini bulursun!"
     )
 end
 
 function TotemQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Finde ein Totem!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Bir totem bul!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
 end
 
 function TotemQuest:onKillZoneHit(hitElement, matchingDimension)
@@ -85,9 +85,9 @@ function TotemQuest:onMessageColShapeHit(hitElement, matchingDimension)
     if matchingDimension then
         if hitElement == localPlayer then
             self:createDialog(bind(self.startTotemHunt, self), 
-                "Ein riesiges Totem spuckt Geister aus...",
-                "Du spürst eine merkwürdige Präsenz...",
-                "Du solltest dich dem Totem nicht weiter nähern..."
+                "Dev bir totem hayalet saçıyor...",
+                "Tuhaf bir varlık hissediyorsun...",
+                "Toteme daha fazla yaklaşmamalısın..."
             )
             self.m_MessageColShape:destroy()
         end
@@ -148,16 +148,16 @@ function TotemQuest:onTotemBreak()
     self.m_TotemsBroken = self.m_TotemsBroken + 1
     if self.m_TotemsBroken == #self.m_Totems then
         delete(self.m_QuestMessage)
-        self.m_QuestMessage = ShortMessage:new("Kehre nun zum Friedhof zurück!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+        self.m_QuestMessage = ShortMessage:new("Şimdi mezarlığa geri dön!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
         self:setSucceeded()
     end
 end
 
 function TotemQuest:endQuest()
     self:createDialog(false, 
-        "Ein riesiges Totem aus dem Geister erscheinen?",
-        "Und viele weitere kleine Totems drum herum?",
-        "Und das große Totem hat eine merkwürdige Präsenz umgeben?",
-        "Das wird ja immer gruseliger..."
+        "İçinden hayaletler çıkan dev bir totem mi?",
+        "Çevresinde de bir sürü küçük totem mi var?",
+        "Büyük totemin çevresinde de tuhaf bir varlık mı var?",
+        "Bu iş giderek ürkütücü oluyor..."
     )
 end

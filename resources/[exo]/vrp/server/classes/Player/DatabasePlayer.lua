@@ -582,7 +582,7 @@ function DatabasePlayer:transferBankMoney(toObject, amount, reason, category, su
 			local options = options and options or {}
 			outputDebug(reason, options)
 			if money ~= 0 and not options.silent then
-				self:sendShortMessage(("%s%s"):format("-"..toMoneyString(amount), reason ~= nil and " - "..reason or ""), "SA National Bank (Konto)", {0, 94, 255}, 3000)
+				self:sendShortMessage(("%s%s"):format("-"..toMoneyString(amount), reason ~= nil and " - "..reason or ""), "SA National Bank (hesap)", {0, 94, 255}, 3000)
 			end
 			self:triggerEvent("playerCashChange", options.silent)
 		end
@@ -704,14 +704,14 @@ function DatabasePlayer:setAlcoholLevel(level, oldLevel)
 		end
 
 		if level >= MAX_ALCOHOL_LEVEL then
-			self:sendShortMessage(_("Du wurdest wegen einer Alkoholvergiftung ins Krankenhaus befördert!", self))
+			self:sendShortMessage(_("Alkol zehirlenmesi nedeniyle hastaneye kaldırıldın!", self))
 			self:setAlcoholLevel(0)
 			self:kill()
 			return
 		end
 		if oldLevel then
 			local diff = self.m_AlcoholLevel - oldLevel
-			self:sendShortMessage(_("Aktueller Alkoholgehalt: %s ‰ (%s)", self, tostring(self.m_AlcoholLevel), tostring(diff > 0 and "+"..diff or diff)), "Alkoholgehalt")
+			self:sendShortMessage(_("Şu anki alkol oranı: ‰%s (%s)", self, tostring(self.m_AlcoholLevel), tostring(diff > 0 and "+"..diff or diff)), "Alkol oranı")
 		end
 
 		self:setPrivateSync("AlcoholLevel", self.m_AlcoholLevel)
@@ -980,12 +980,12 @@ end
 
 function DatabasePlayer:setNewNick(admin, newNick)
 	if not self:getId() or self:getId() <= 0 then
-		admin:sendError(_("Id nicht gefunden!", admin))
+		admin:sendError(_("ID bulunamadı!", admin))
 		return false
 	end
 
 	if not newNick:match("^[a-zA-Z0-9_.%[%]]*$") or #newNick < 3 or #newNick > 22 then
-		admin:sendError(_("Ungültiger Nickname!", admin))
+		admin:sendError(_("Geçersiz isim!", admin))
 		return false
 	end
 
@@ -998,12 +998,12 @@ function DatabasePlayer:setNewNick(admin, newNick)
 
 	if data and data.status and data.status == 200 then
 		sql:queryExec("UPDATE ??_account SET Name = ? WHERE Id = ?", sql:getPrefix(), newNick, self.m_Id)
-		StatisticsLogger:getSingleton():addPunishLog(admin, self.m_Id, "nickchange", "von "..oldNick.." zu "..newNick, 0)
+		StatisticsLogger:getSingleton():addPunishLog(admin, self.m_Id, "nickchange", "yapan: "..oldNick.." zu "..newNick, 0)
 	else
 		if data and data.status then
-			admin:sendError(_("Nickname bereits vergeben!", admin))
+			admin:sendError(_("Bu isim alınmış!", admin))
 		else
-			admin:sendError(_("Fehler: Es gab ein Problem mit der Schnittstelle", admin))
+			admin:sendError(_("Hata: Bağlantı arayüzünde sorun oluştu", admin))
 		end
 		return false
 	end
@@ -1011,7 +1011,7 @@ function DatabasePlayer:setNewNick(admin, newNick)
 	if self:isActive() then
 		self:getAccount().m_Username = newNick
 		self:setName(self:getAccount():getName())
-		self:sendMessage(_("%s hat dein Nickname von %s in %s geändert!", self, admin:getName(), oldNick, newNick), 255, 0, 0)
+		self:sendMessage(_("%s ismini değiştirdi: %s, yeni: %s!", self, admin:getName(), oldNick, newNick), 255, 0, 0)
 	end
 
 	return true
@@ -1053,9 +1053,9 @@ function DatabasePlayer:setSTVO(category, stvo)
 		if stvo >= 20 then
 			self.m_STVO[category] = 0
 			if self:isActive() then
-				self:sendMessage(_("Du hast 20 STVO Punkte! Dein Führerschein wurde abgenommen!", self), 255, 0, 0)
+				self:sendMessage(_("20 trafik ceza puanın var! Ehliyetine el konuldu!", self), 255, 0, 0)
 			else
-				self:addOfflineMessage(_"Du hattest 20 STVO Punkte dein Führerschein wurde abgenommen!", 1)
+				self:addOfflineMessage(_"20 trafik ceza puanın olduğu için ehliyetine el konuldu!", 1)
 			end
 
 			if category == "Driving" then

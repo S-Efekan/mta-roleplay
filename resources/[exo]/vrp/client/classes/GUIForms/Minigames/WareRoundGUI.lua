@@ -13,7 +13,7 @@ WareRoundGUI.Current = false
 function WareRoundGUI:constructor(winner, loser, modeDesc)
 	GUIForm.constructor(self, screenWidth-410, screenHeight-460, 400, 450, false)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _(modeDesc or "Rundenende"), true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _(modeDesc or "Tur bitti"), true, false, self)
 
 	self.m_WinnerGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.46, self.m_Height*0.8, self.m_Window)
 	self.m_WinnerGrid:setFont(VRPFont(20))
@@ -23,9 +23,9 @@ function WareRoundGUI:constructor(winner, loser, modeDesc)
 	self.m_LoserGrid = GUIGridList:new(self.m_Width*0.52, self.m_Height*0.1, self.m_Width*0.46, self.m_Height*0.8, self.m_Window)
 	self.m_LoserGrid:setFont(VRPFont(20))
 	self.m_LoserGrid:setItemHeight(20)
-	self.m_LoserGrid:addColumn(_"Verlierer", 1)
+	self.m_LoserGrid:addColumn(_"Kaybedenler", 1)
 
-	self.m_LeaveButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Lobby verlassen", self.m_Window)
+	self.m_LeaveButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Odadan çık", self.m_Window)
 	self.m_LeaveButton.onLeftClick = bind(self.leaveLobby, self)
 
 	self:refresh(winner, loser)

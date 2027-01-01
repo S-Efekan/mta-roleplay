@@ -24,9 +24,9 @@ function PricePoolRaffleGUI:constructor(players, winner, price)
     self.m_RenderBind = bind(self.renderRoll, self)
 
     GUIForm.constructor(self, (screenWidth/2-self.m_OffsetWidth/2) + (self.m_Width*2) + 35, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Auflösung", false, true, self)
+    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Sonuç", false, true, self)
     
-    self.m_TopLabel = GUIGridLabel:new(2, 0, 5, 1, _("Verlosung: %s", self.m_Price), self.m_Window):setAlignX("center"):setHeader("sub")
+    self.m_TopLabel = GUIGridLabel:new(2, 0, 5, 1, _("Çekiliş: %s", self.m_Price), self.m_Window):setAlignX("center"):setHeader("sub")
 	
 	self.m_LeftLabel = GUIGridLabel:new(1, 6, 1, 1, ">", self.m_Window):setAlignX("center"):setHeader()
 	self.m_RightLabel = GUIGridLabel:new(7, 6, 1, 1, "<", self.m_Window):setAlignX("center"):setHeader()

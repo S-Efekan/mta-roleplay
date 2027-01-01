@@ -69,9 +69,9 @@ function GangwarStatistics:collectDamage(mAreaID, facPlayers)
 			moneyDamage = damage * GANGWAR_PAY_PER_DAMAGE
 			moneyKill = kill * GANGWAR_PAY_PER_KILL
 			if moneyDamage + moneyKill > 0 then
-				outputChatBox(_("[Gangwar-Boni] #FFFFFFDu erhälst %s$ für deinen Damage!", player , moneyDamage),player,200,200,0,true)
-				outputChatBox(_("[Gangwar-Boni] #FFFFFFDu erhälst %s$ für deine Kills!", player , moneyKill),player,200,200,0,true)
-				self.m_BankAccountServer:transferMoney(player, moneyDamage + moneyKill, "Gangwar-Boni", "Faction", "GangwarBoni")
+				outputChatBox(_("[Çete savaşı ödülü] #FFFFFFVerdiğin hasar için %s$ aldın!", player , moneyDamage),player,200,200,0,true)
+				outputChatBox(_("[Çete savaşı ödülü] #FFFFFFÖldürmelerin için %s$ aldın!", player , moneyKill),player,200,200,0,true)
+				self.m_BankAccountServer:transferMoney(player, moneyDamage + moneyKill, "Çete savaşı ikramiyesi", "Faction", "GangwarBoni")
 			end
 			self.m_CollectorMap[mAreaID][#self.m_CollectorMap[mAreaID]+1] = { player, damage}
 			self.m_SQLStats[#self.m_SQLStats+1] = {player:getId(), "Damage", damage, player:getName()}

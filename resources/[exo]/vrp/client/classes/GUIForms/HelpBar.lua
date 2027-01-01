@@ -64,7 +64,7 @@ function HelpBar:setLexiconPage(url)
 end
 
 function HelpBar:HelpIcon_Click()
-	if not self.m_LexiconUrl then ErrorBox:new(_"Der Hilfetext ist nicht verfügbar.") return end
+	if not self.m_LexiconUrl then ErrorBox:new(_"Yardım metni yok.") return end
 	HelpGUI:getSingleton():openLexiconPage(self.m_LexiconUrl)
 end
 

@@ -14,12 +14,12 @@ function Fishing.load()
 
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Angler Lutz", "Verkaufe mir deinen Fang!")
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Balıkçı Kemal", "Olta ve soğutucu satarım, balığını alırım!")
 	setElementData(ped, "clickable", true)
 
 	ped:setData("onClickEvent",
 		function()
-			FishingPedGUI:new("Angler Lutz")
+			FishingPedGUI:new("Balıkçı Kemal")
 		end
 	)
 
@@ -28,12 +28,12 @@ function Fishing.load()
 
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Angler Heinz", "Verkaufe mir deinen Fang!", 0, 1.3)
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Balıkçı Temel", "Olta ve soğutucu satarım, balığını alırım!", 0, 1.3)
 	setElementData(ped, "clickable", true)
 
 	ped:setData("onClickEvent",
 		function()
-			FishingPedGUI:new("Angler Heinz")
+			FishingPedGUI:new("Balıkçı Temel")
 		end
 	)
 	--Tierra Robada
@@ -41,12 +41,12 @@ function Fishing.load()
 
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Angler Bernd", "Verkaufe mir deinen Fang!", 0, 1.3)
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Balıkçı Rıza", "Olta ve soğutucu satarım, balığını alırım!", 0, 1.3)
 	setElementData(ped, "clickable", true)
 
 	ped:setData("onClickEvent",
 		function()
-			FishingPedGUI:new("Angler Bernd")
+			FishingPedGUI:new("Balıkçı Rıza")
 		end
 	)
 	--Angler Insel
@@ -54,12 +54,12 @@ function Fishing.load()
 
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Angler Dennis", "Verkaufe mir deinen Fang!", 0, 1.3)
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Balıkçı Cemal", "Olta ve soğutucu satarım, balığını alırım!", 0, 1.3)
 	setElementData(ped, "clickable", true)
 
 	ped:setData("onClickEvent",
 		function()
-			FishingPedGUI:new("Angler Dennis")
+			FishingPedGUI:new("Balıkçı Cemal")
 		end
 	)
 end

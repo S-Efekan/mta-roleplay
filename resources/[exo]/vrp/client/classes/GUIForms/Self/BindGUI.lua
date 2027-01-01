@@ -1,31 +1,31 @@
 BindGUI = inherit(GUIForm)
 
 BindGUI.Modifiers = {
-	[0] = "Ohne";
-	["lalt"] = "Alt links",
-	["ralt"] = "Alt rechts",
-	["lctrl"] = "Strg links",
-	["rctrl"] = "Strg rechts",
-	["lshift"] = "Shift links",
-	["rshift"] = "Shift rechts"
+	[0] = "Yok";
+	["lalt"] = "Sol Alt",
+	["ralt"] = "Sağ Alt",
+	["lctrl"] = "Sol Ctrl",
+	["rctrl"] = "Sağ Ctrl",
+	["lshift"] = "Sol Shift",
+	["rshift"] = "Sağ Shift"
 }
 
 BindGUI.Headers = {
 	["faction"] = "Fraktion",
 	["company"] = "Unternehmen",
-	["group"] = "Firma/Gang"
+	["group"] = "Firma/çete"
 }
 
 BindGUI.Functions = {
 	["say"] = "Chat (/say)",
-	["s"] = "schreien (/s)",
-	["l"] = "flüstern (/l)",
-	["t"] = "Fraktion (/t)",
+	["s"] = "bağır (/s)",
+	["l"] = "fısılda (/l)",
+	["t"] = "Birlik (/t)",
 	["me"] = "me (/me)",
 	["u"] = "Unternehmen",
 	["f"] = "Firma/Gang (/f)",
-	["b"] = "Bündnis (/b)",
-	["g"] = "Beamten (/g)",
+	["b"] = "İttifak (/b)",
+	["g"] = "Memurlar (/g)",
 }
 
 MAX_PARAMETER_LENGTH = 37
@@ -38,13 +38,13 @@ function BindGUI:constructor()
 	self.m_Window:deleteOnClose(true)
 
 	self.m_Grid = GUIGridList:new(self.m_Width*0.02, 40+self.m_Height*0.08, self.m_Width*0.96, self.m_Height*0.50, self)
-	self.m_Grid:addColumn("Funktion", 0.15)
+	self.m_Grid:addColumn("İşlev", 0.15)
 	self.m_Grid:addColumn("Text", 0.52)
-	self.m_Grid:addColumn("Tasten", 0.28)
+	self.m_Grid:addColumn("Tuşlar", 0.28)
 
 	self.m_Footer = {}
 
-	self.m_AddBindButton = GUIButton:new(self.m_Width*0.63, 40, self.m_Width*0.35, self.m_Height*0.07, "neuen Bind hinzufügen", self.m_Window):setBackgroundColor(Color.Green)
+	self.m_AddBindButton = GUIButton:new(self.m_Width*0.63, 40, self.m_Width*0.35, self.m_Height*0.07, "yeni kısayol ekle", self.m_Window):setBackgroundColor(Color.Green)
   	self.m_AddBindButton.onLeftClick = function()
 		self:changeFooter("new")
 		self.m_NewText:setText("")
@@ -70,31 +70,31 @@ function BindGUI:constructor()
 	GUILabel:new(self.m_Width*0.27, self.m_Height*0.07, self.m_Width*0.07, self.m_Height*0.07, " + ", self.m_Footer["local"])
 	self.m_SelectedButton = GUIButton:new(self.m_Width*0.3, self.m_Height*0.07, self.m_Width*0.18, self.m_Height*0.07, " ", self.m_Footer["local"]):setBackgroundColor(Color.Accent):setFontSize(1.2)
   	self.m_SelectedButton.onLeftClick = function () self:waitForKey() end
-	self.m_SaveBindButton = GUIButton:new(self.m_Width*0.5, self.m_Height*0.07, self.m_Width*0.2, self.m_Height*0.07, "Speichern", self.m_Footer["local"]):setBackgroundColor(Color.Green)
+	self.m_SaveBindButton = GUIButton:new(self.m_Width*0.5, self.m_Height*0.07, self.m_Width*0.2, self.m_Height*0.07, "Kaydet", self.m_Footer["local"]):setBackgroundColor(Color.Green)
   	self.m_SaveBindButton.onLeftClick = function () self:saveBind() end
-	self.m_DeleteBindButton = GUIButton:new(self.m_Width*0.73, self.m_Height*0.07, self.m_Width*0.25, self.m_Height*0.07, "Bind Löschen", self.m_Footer["local"]):setBackgroundColor(Color.Red)
+	self.m_DeleteBindButton = GUIButton:new(self.m_Width*0.73, self.m_Height*0.07, self.m_Width*0.25, self.m_Height*0.07, "Kısayolu sil", self.m_Footer["local"]):setBackgroundColor(Color.Red)
   	self.m_DeleteBindButton.onLeftClick = function () self:deleteBind() end
-	self.m_ChangeBindButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Bind ändern", self.m_Footer["local"]):setBackgroundColor(Color.Orange)
+	self.m_ChangeBindButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Kısayolu değiştir", self.m_Footer["local"]):setBackgroundColor(Color.Orange)
   	self.m_ChangeBindButton.onLeftClick = function () self:editBind() end
 
 	--Remote Bind
 	self.m_Footer["remote"] = GUIElement:new(0, 40+self.m_Height*0.66, self.m_Width, self.m_Height*0.4-40, self.m_Window)
-	self.m_CopyButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.07, self.m_Width*0.35, self.m_Height*0.07, "Diesen Bind verwenden", self.m_Footer["remote"]):setBackgroundColor(Color.Green)
+	self.m_CopyButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.07, self.m_Width*0.35, self.m_Height*0.07, "Bu kısayolu kullan", self.m_Footer["remote"]):setBackgroundColor(Color.Green)
   	self.m_CopyButton.onLeftClick = function () self:copyBind() end
 
 
 	--New Bind
 	self.m_Footer["new"] = GUIElement:new(0, 40+self.m_Height*0.66, self.m_Width, self.m_Height*0.4-40, self.m_Window)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Funktion:", self.m_Footer["new"])
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "İşlev:", self.m_Footer["new"])
 	self.m_FunctionChanger = GUIChanger:new(self.m_Width*0.18, self.m_Height*0.16, self.m_Width*0.3, self.m_Height*0.07, self.m_Footer["new"]):setBackgroundColor(Color.Accent)
 	for index, name in pairs(BindGUI.Functions) do
 		self.m_FunctionChanger:addItem(name)
 	end
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.01, self.m_Width*0.25, self.m_Height*0.07, "Nachricht:", self.m_Footer["new"])
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.01, self.m_Width*0.25, self.m_Height*0.07, "Mesaj:", self.m_Footer["new"])
 	self.m_NewText = GUIEdit:new(self.m_Width*0.02, self.m_Height*0.07, self.m_Width*0.96, self.m_Height*0.07, self.m_Footer["new"])
-	self.m_AddNewBindButton = GUIButton:new(self.m_Width*0.74, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Hinzufügen", self.m_Footer["new"]):setBackgroundColor(Color.Green):setVisible(false)
+	self.m_AddNewBindButton = GUIButton:new(self.m_Width*0.74, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Ekle", self.m_Footer["new"]):setBackgroundColor(Color.Green):setVisible(false)
   	self.m_AddNewBindButton.onLeftClick = function () self:editAddBind() end
-	self.m_EditBindButton = GUIButton:new(self.m_Width*0.74, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Ändern", self.m_Footer["new"]):setBackgroundColor(Color.Orange):setVisible(false)
+	self.m_EditBindButton = GUIButton:new(self.m_Width*0.74, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Değiştir", self.m_Footer["new"]):setBackgroundColor(Color.Orange):setVisible(false)
   	self.m_EditBindButton.onLeftClick = function () self:editAddBind(self.m_SelectedBind) end
 
 	for index, footer in pairs(self.m_Footer) do
@@ -116,7 +116,7 @@ end
 function BindGUI:loadBinds()
 	self.m_Grid:clear()
 
-	self.m_Grid:addItemNoClick("Deine Binds", "", "")
+	self.m_Grid:addItemNoClick("Kısayolların", "", "")
 	self:loadLocalBinds()
 
 	triggerServerEvent("bindRequestPerOwner", localPlayer, "faction")
@@ -162,7 +162,7 @@ function BindGUI:copyBind()
 		BindManager:getSingleton():addBind(item.action, item.parameter)
 		self:loadBinds()
 	else
-		ErrorBox:new(_"Keine Bind ausgewählt!")
+		ErrorBox:new(_"Kısayol seçilmedi!")
 	end
 end
 
@@ -190,7 +190,7 @@ end
 
 function BindGUI:onBindSelect(item, index)
     self.m_SelectedBind = item
-	self.m_SelectedBindLabel:setText(("Text: %s"):format(item.parameter))
+	self.m_SelectedBindLabel:setText(("Yazı: %s"):format(item.parameter))
 	if item.type == "local" then
 		self:changeFooter("local")
 		if BindManager:getSingleton().m_Binds[index] and BindManager:getSingleton().m_Binds[index].keys then
@@ -219,7 +219,7 @@ function BindGUI:onKeyPressed(key, press)
 			if self.m_SelectedBind and self.m_SelectedBind.index then
 				self.m_SelectedButton:setText(key:upper())
 			else
-				ErrorBox:new(_"Keine Belegung in der Liste ausgewählt!")
+				ErrorBox:new(_"Listeden tuş seçilmedi!")
 			end
 			removeEventHandler("onClientKey", root, self.m_onKeyBind)
 		end
@@ -241,12 +241,12 @@ function BindGUI:saveBind()
 
 		if result then
 			self:loadBinds()
-			SuccessBox:new(_"Bind erfolgreich geändert!")
+			SuccessBox:new(_"Kısayol değiştirildi!")
 		else
-			ErrorBox:new(_"Bind konnte nicht gespeichert werden!")
+			ErrorBox:new(_"Kısayol kaydedilemedi!")
 		end
 	else
-		ErrorBox:new(_"Keine Belegung in der Liste ausgewählt!")
+		ErrorBox:new(_"Listeden tuş seçilmedi!")
 	end
 end
 
@@ -257,7 +257,7 @@ function BindGUI:editBind()
 	local item = self.m_SelectedBind
 	self.m_FunctionChanger:setSelectedItem(BindGUI.Functions[item.action])
 	self.m_NewText:setText(item.parameter)
-	self.m_AddNewBindButton:setText("Ändern")
+	self.m_AddNewBindButton:setText("Değiştir")
 end
 
 function BindGUI:deleteBind()
@@ -265,12 +265,12 @@ function BindGUI:deleteBind()
 		local index = self.m_SelectedBind.index
 		if BindManager:getSingleton():removeBind(index) then
 			self:loadBinds()
-			SuccessBox:new(_"Bind gelöscht!")
+			SuccessBox:new(_"Kısayol silindi!")
 		else
-			ErrorBox:new(_"Bind konnte nicht gelöscht werden!")
+			ErrorBox:new(_"Kısayol silinemedi!")
 		end
 	else
-		ErrorBox:new(_"Keine Belegung in der Liste ausgewählt!")
+		ErrorBox:new(_"Listeden tuş seçilmedi!")
 	end
 end
 
@@ -280,13 +280,13 @@ function BindGUI:editAddBind(item)
 	if parameters:len() >= 1 and name then
 		if item then
 			if BindManager:getSingleton():editBind(item.index, name, parameters) then
-				SuccessBox:new(_"Bind geändert!")
+				SuccessBox:new(_"Kısayol değiştirildi!")
 			else
-				ErrorBox:new(_"Bind konnte nicht geändert werden!")
+				ErrorBox:new(_"Kısayol değiştirilemedi!")
 			end
 		else
 			BindManager:getSingleton():addBind(name, parameters)
-			SuccessBox:new(_"Bind hinzugefügt! Du kannst nun die Tasten belegen!")
+			SuccessBox:new(_"Kısayol eklendi! Artık tuş atayabilirsin!")
 		end
 		self:loadBinds()
 
@@ -301,13 +301,13 @@ function BindManageGUI:constructor(ownerType)
 
 	self.m_OwnerType = ownerType
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Binds verwalten", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kısayolları yönet", true, true, self)
 	self.m_Window:deleteOnClose(true)
 	self.m_Grid = GUIGridList:new(self.m_Width*0.02, 40+self.m_Height*0.08, self.m_Width*0.96, self.m_Height*0.595, self)
-	self.m_Grid:addColumn("Funktion", 0.2)
+	self.m_Grid:addColumn("İşlev", 0.2)
 	self.m_Grid:addColumn("Text", 0.8)
 
-	self.m_AddBindButton = GUIButton:new(self.m_Width*0.63, 40, self.m_Width*0.35, self.m_Height*0.07, "neuen Bind hinzufügen", self.m_Window):setBackgroundColor(Color.Green)
+	self.m_AddBindButton = GUIButton:new(self.m_Width*0.63, 40, self.m_Width*0.35, self.m_Height*0.07, "yeni kısayol ekle", self.m_Window):setBackgroundColor(Color.Green)
   	self.m_AddBindButton.onLeftClick = function()
 		self:changeFooter("new")
 		self.m_NewText:setText("")
@@ -323,18 +323,18 @@ function BindManageGUI:constructor(ownerType)
 
 	--New/Edit Bind
 	self.m_Footer["new"] = GUIElement:new(0, 40+self.m_Height*0.66, self.m_Width, self.m_Height*0.4-40, self.m_Window)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.01, self.m_Width*0.25, self.m_Height*0.07, "Nachricht:", self.m_Footer["new"])
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.01, self.m_Width*0.25, self.m_Height*0.07, "Mesaj:", self.m_Footer["new"])
 	self.m_NewText = GUIEdit:new(self.m_Width*0.02, self.m_Height*0.07, self.m_Width*0.96, self.m_Height*0.07, self.m_Footer["new"])
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "Funktion:", self.m_Footer["new"])
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.25, self.m_Height*0.07, "İşlev:", self.m_Footer["new"])
 	self.m_FunctionChanger = GUIChanger:new(self.m_Width*0.18, self.m_Height*0.16, self.m_Width*0.3, self.m_Height*0.07, self.m_Footer["new"]):setBackgroundColor(Color.Accent)
 	for index, name in pairs(BindGUI.Functions) do
 		self.m_FunctionChanger:addItem(name)
 	end
-	self.m_AddNewBindButton = GUIButton:new(self.m_Width*0.50, self.m_Height*0.16, self.m_Width*0.23, self.m_Height*0.07, "Speichern", self.m_Footer["new"]):setBackgroundColor(Color.Green):setVisible(false)
+	self.m_AddNewBindButton = GUIButton:new(self.m_Width*0.50, self.m_Height*0.16, self.m_Width*0.23, self.m_Height*0.07, "Kaydet", self.m_Footer["new"]):setBackgroundColor(Color.Green):setVisible(false)
   	self.m_AddNewBindButton.onLeftClick = function () self:editAddBind() end
-	self.m_EditBindButton = GUIButton:new(self.m_Width*0.50, self.m_Height*0.16, self.m_Width*0.23, self.m_Height*0.07, "Ändern", self.m_Footer["new"]):setBackgroundColor(Color.Orange):setVisible(false)
+	self.m_EditBindButton = GUIButton:new(self.m_Width*0.50, self.m_Height*0.16, self.m_Width*0.23, self.m_Height*0.07, "Değiştir", self.m_Footer["new"]):setBackgroundColor(Color.Orange):setVisible(false)
   	self.m_EditBindButton.onLeftClick = function () self:editAddBind(self.m_SelectedBind) end
-	self.m_DeleteBindButton = GUIButton:new(self.m_Width*0.75, self.m_Height*0.16, self.m_Width*0.23, self.m_Height*0.07, "Löschen", self.m_Footer["new"]):setBackgroundColor(Color.Red):setVisible(false)
+	self.m_DeleteBindButton = GUIButton:new(self.m_Width*0.75, self.m_Height*0.16, self.m_Width*0.23, self.m_Height*0.07, "Sil", self.m_Footer["new"]):setBackgroundColor(Color.Red):setVisible(false)
   	self.m_DeleteBindButton.onLeftClick = function () self:deleteBind() end
 
 	for index, footer in pairs(self.m_Footer) do

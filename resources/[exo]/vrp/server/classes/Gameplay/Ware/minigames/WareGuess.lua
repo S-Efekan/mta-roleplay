@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareGuess = inherit(Object)
-WareGuess.modeDesc = "Rate die Anzahl der Fahrzeuge!"
+WareGuess.modeDesc = "Araç sayısını tahmin et!"
 WareGuess.timeScale = 0.7
 WareGuess.vehicleIds = {
    602, 496, 401, 518, 527, 589, 419, 462, 509, 522, 598, 583, 482
@@ -57,14 +57,14 @@ function WareGuess:checkWinner()
             nearestNumber = number
         end
         if diff == 0 then
-            outputChatBox(_("Du hast genau richtig geraten!", player), player, 0, 255, 0)
+            outputChatBox(_("Tam olarak doğru tahmin ettin!", player), player, 0, 255, 0)
         else
-            outputChatBox(_("Du liegst um %s daneben!", player, diff), player, 255, 0, 0)
+            outputChatBox(_("%s farkla yanıldın!", player, diff), player, 255, 0, 0)
         end
     end
 
     for player, number in pairs(self.m_Numbers) do
-        outputChatBox(_("Die beste Schätzung war %s!", player, nearestNumber), player, 50, 200, 255)
+        outputChatBox(_("En iyi tahmin %s oldu!", player, nearestNumber), player, 50, 200, 255)
 
         if number == nearestNumber then
             self.m_Winners[player] = true
@@ -77,12 +77,12 @@ end
 
 function WareGuess:onChat(player, text, type)
 	if not tonumber(text) then
-		player:sendError(_("Du hast eine ungültige Zahl eingegeben!", player))
+		player:sendError(_("Geçersiz bir sayı girdin!", player))
 		return
 	end
 
 	if self.m_Numbers[player] then
-		player:sendError(_("Du hast bereits eine Zahl angegeben!", player))
+		player:sendError(_("Zaten bir sayı girdin!", player))
 		return
 	end
 	self.m_Numbers[player] = tonumber(text)

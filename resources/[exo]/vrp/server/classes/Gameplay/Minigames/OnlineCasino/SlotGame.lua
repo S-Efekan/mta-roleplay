@@ -72,11 +72,11 @@ function SlotGame:constructor(object)
                 player.m_OnlineSlotMachine = self
                 if SlotGame.Bonus ~= 1 then
                     self.m_TotalPaid = 0
-                    outputChatBox(_("[BONUS]#FFFFFF Aktuell ist der Bonus beim Spielen bei Faktor %s", player, SlotGame.Bonus), player, 200, 200, 0, true)
-                    player:sendInfo(_("Aktuell ist der Bonus beim Spielen bei Faktor: %s!", player, SlotGame.Bonus))
+                    outputChatBox(_("[BONUS]#FFFFFF Şu anki oyun bonusu %s kat", player, SlotGame.Bonus), player, 200, 200, 0, true)
+                    player:sendInfo(_("Şu anki oyun bonusu: %s kat!", player, SlotGame.Bonus))
                 end
 			else
-				player:sendError(_("Der Automat ist schon in Benutzung!", player))
+				player:sendError(_("Makine zaten kullanılıyor!", player))
 			end
 		end
 	end)
@@ -85,7 +85,7 @@ end
 function SlotGame:use(data, bet)
     if bet <= 2000 or SlotGame.HighStake then
         if (getTickCount() - self.m_LastSpin) > 1000 then
-            if client:transferMoney(self.m_BankAccountServer, bet, "Spielothek-Einsatz", "Gameplay", "Spielothek-Automat", {silent = true}) then
+            if client:transferMoney(self.m_BankAccountServer, bet, "Oyun salonu bahsi", "Gameplay", "Oyun makinesi", {silent = true}) then
                 local spin
                 self.m_Spinning = true
                 self.m_LastSpin = getTickCount()
@@ -121,37 +121,37 @@ function SlotGame:use(data, bet)
 
                 client:triggerEvent("onGetOnlineCasinoResults", self.m_Spins, self.m_WinFields, self.m_TotalPaid, self.m_Pay - self.m_LastPay)
             else 
-                client:sendError(_("Du hast nicht genug Geld!", client))
+                client:sendError(_("Yeterli paran yok!", client))
             end
         end
     else 
-        client:sendError(_("High-Stake Wetten sind zurzeit nicht erlaubt!", client))
+        client:sendError(_("Yüksek bahislere şu anda izin verilmiyor!", client))
     end
 end
 
 function SlotGame:requestPay(player)
     if not self.m_Spinning then
         if self.m_Player == client then 
-            self.m_BankAccountServer:transferMoney(client, self.m_Pay, "Spielothek-Gewinn", "Gameplay", "Spielothek-Automat", {allowNegative = true, silent = true})
+            self.m_BankAccountServer:transferMoney(client, self.m_Pay, "Oyun salonu kazancı", "Gameplay", "Oyun makinesi", {allowNegative = true, silent = true})
             if SlotGame.Bonus ~= 1 then 
-                client:sendShortMessage(_("Dir wurden $%s ausgezahlt! (Bonus-Faktor: %s)",client ,self.m_Pay, SlotGame.Bonus), _("Spielothek", client))
+                client:sendShortMessage(_("Sana $%s ödendi! (Bonus: %s kat)",client ,self.m_Pay, SlotGame.Bonus), _("Oyun salonu", client))
             else
-                client:sendShortMessage(_("Dir wurden $%s ausgezahlt!", client, self.m_Pay), _("Spielothek", client))
+                client:sendShortMessage(_("Sana $%s ödendi!", client, self.m_Pay), _("Oyun salonu", client))
             end
             self.m_Pay = 0
         end
     else 
-        client:sendError(_("Warte bis es zu Ende gedreht ist!", client))
+        client:sendError(_("Dönmesi bitene kadar bekle!", client))
     end
 end
 
 function SlotGame:forcePay(player, amount)
     if self.m_Player == player then 
-        self.m_BankAccountServer:transferMoney(player, amount, "Spielothek-Gewinn", "Gameplay", "Spielothek-Automat", {allowNegative = true, silent = true})
+        self.m_BankAccountServer:transferMoney(player, amount, "Oyun salonu kazancı", "Gameplay", "Oyun makinesi", {allowNegative = true, silent = true})
         if SlotGame.Bonus ~= 1 then 
-            player:sendShortMessage(_("Dir wurden $%s ausgezahlt! (Bonus-Faktor: %s)",player ,self.m_Pay, SlotGame.Bonus), _("Spielothek", player))
+            player:sendShortMessage(_("Sana $%s ödendi! (Bonus: %s kat)",player ,self.m_Pay, SlotGame.Bonus), _("Oyun salonu", player))
         else
-            player:sendShortMessage(_("Dir wurden $%s ausgezahlt!", player, self.m_Pay), _("Spielothek", player))
+            player:sendShortMessage(_("Sana $%s ödendi!", player, self.m_Pay), _("Oyun salonu", player))
         end
         self.m_Pay = 0
     end

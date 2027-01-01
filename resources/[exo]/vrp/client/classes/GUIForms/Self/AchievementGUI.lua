@@ -18,7 +18,7 @@ function AchievementGUI:constructor(money)
 	
 	self.m_GridList = GUIGridList:new(self.m_Width*0.01, self.m_Height*0.07, self.m_Width*0.39, self.m_Height*0.8, self)
 	self.m_GridList:addColumn(_"Name", 0.6)
-	self.m_GridList:addColumn(_"Erhalten", 0.4)
+	self.m_GridList:addColumn(_"Kazanıldı", 0.4)
 
 
 	GUILabel:new(self.m_Width*0.45, self.m_Height*0.07, self.m_Width*0.55, self.m_Height*0.08, _"Achievements", self.m_Window)
@@ -41,23 +41,23 @@ end
 
 function AchievementGUI:loadGridList()
 	self.m_GridList:clear()
-	self.m_GridList:addItemNoClick(_"Sichtbare  Ach.", "")
+	self.m_GridList:addItemNoClick(_"Görünen başarım", "")
 	local get, item
 	for id, data in pairs(Achievement:getSingleton():getAchievements()) do
 		if data["hidden"] == 0 then
-			get = self.m_PlayerAchievements[id] and "Ja" or "Nein"
+			get = self.m_PlayerAchievements[id] and "Evet" or "Hayır"
 			item = self.m_GridList:addItem(string.short(utf8.escape(data["name"]), 15), get)
 			item.onLeftClick = function() self:onAchievementClick(id) end
 		end
 	end
-	self.m_GridList:addItemNoClick(_"Versteckte Ach.", "")
+	self.m_GridList:addItemNoClick(_"Gizli başarım", "")
 	for id, data in pairs(Achievement:getSingleton():getAchievements()) do
 		if data["hidden"] == 1 then
 			if self.m_PlayerAchievements[id] then
-				item = self.m_GridList:addItem(string.short(utf8.escape(data["name"]), 15), "Ja")
+				item = self.m_GridList:addItem(string.short(utf8.escape(data["name"]), 15), "Evet")
 				item.onLeftClick = function() self:onAchievementClick(id) end
 			else
-				item = self.m_GridList:addItem("???", "Nein")
+				item = self.m_GridList:addItem("???", "Hayır")
 				item.onLeftClick = function() self:onAchievementClick(id) end
 			end
 		end
@@ -70,13 +70,13 @@ function AchievementGUI:onAchievementClick(id)
 		self.m_SelectedTitle:setText(utf8.escape(data["name"]))
 		self.m_SelectedDescription:setText(utf8.escape(data["desc"]))
 		if self.m_PlayerAchievements[id] then
-			self.m_SelectedGoten:setText(_"Erhalten: Ja"):setColor(Color.Green)
+			self.m_SelectedGoten:setText(_"Kazanıldı: Evet"):setColor(Color.Green)
 		else
-			self.m_SelectedGoten:setText(_"Erhalten: Nein"):setColor(Color.Red)
+			self.m_SelectedGoten:setText(_"Kazanıldı: Hayır"):setColor(Color.Red)
 		end
 	else
-		self.m_SelectedTitle:setText(_"Verstecktes Achievement")
-		self.m_SelectedDescription:setText(_"Dieses Achievement wird dir erst angezeigt wenn du es findest bzw. erfüllst!")
-		self.m_SelectedGoten:setText(_"Erhalten: Nein"):setColor(Color.Red)
+		self.m_SelectedTitle:setText(_"Gizli başarım")
+		self.m_SelectedDescription:setText(_"Bu başarım ancak bulduğunda veya tamamladığında görünür!")
+		self.m_SelectedGoten:setText(_"Kazanıldı: Hayır"):setColor(Color.Red)
 	end
 end

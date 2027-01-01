@@ -61,17 +61,17 @@ function DrugsShroom:onMushroomClick(button, state, player)
             if player:getInventory():getFreePlacesForItem("Shrooms") >= 1 then
                 source:destroy()
                 player:getInventory():giveItem("Shrooms", 1)
-                player:sendInfo(_("Du hast einen seltenen Magic-Mushroom gesammelt!", player))
+                player:sendInfo(_("Nadir bir sihirli mantar topladın!", player))
             else
-                player:sendError(_("Du kannst nicht soviele Shrooms tragen! Maximal %d Stk.!", player, player:getInventory():getMaxItemAmount("Shrooms")))
+                player:sendError(_("Bu kadar sihirli mantar taşıyamazsın! En fazla %d adet!", player, player:getInventory():getMaxItemAmount("Shrooms")))
             end
         elseif source:getModel() == self.m_NormalModel then
             if player:getInventory():getFreePlacesForItem("Pilz") >= 1 then
                 source:destroy()
                 player:getInventory():giveItem("Pilz", 1)
-                player:sendInfo(_("Du hast einen Pilz gesammelt!", player))
+                player:sendInfo(_("Bir mantar topladın!", player))
             else
-                player:sendError(_("Du kannst nicht soviele Pilze tragen! Maximal %d Stk.!", player, player:getInventory():getMaxItemAmount("Pilz")))
+                player:sendError(_("Bu kadar mantar taşıyamazsın! En fazla %d adet!", player, player:getInventory():getMaxItemAmount("Pilz")))
             end
         end
     end

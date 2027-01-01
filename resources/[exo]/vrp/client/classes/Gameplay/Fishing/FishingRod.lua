@@ -154,7 +154,7 @@ end
 
 function FishingRod:cast()
 	if localPlayer:isInWater() then
-		ErrorBox:new(_("Du kannst im Wasser nicht angeln!"))
+		ErrorBox:new(_("Suyun içinde balık tutamazsın!"))
 		return
 	end
 
@@ -177,7 +177,7 @@ function FishingRod:cast()
 		self.m_isCasting = true
 		self.Sound:play("dwop")
 		self.m_PowerProgress = 0
-		WarningBox:new(_("Hier ist kein Wasser!"))
+		WarningBox:new(_("Burada su yok!"))
 	end
 end
 

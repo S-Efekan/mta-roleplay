@@ -23,17 +23,17 @@ function ItemSellContract:Event_OnSellRequest( player, price, veh )
 		local car = getPedOccupiedVehicle(client)
 		if car == veh then
 			if car.m_Premium then
-				client:sendError(_("Dieses Fahrzeug ist ein Premium Fahrzeug und darf nicht verkauft werden!", client))
+				client:sendError(_("Bu bir Premium araç, satılamaz!", client))
 				return
 			end
 
 			if car:getOwner() ~= client:getId() then
-				client:sendError(_("Das Fahrzeug gehört nicht dir.", client))
+				client:sendError(_("Araç sana ait değil.", client))
 				return
 			end 
 
 			if #player:getVehicles() >= math.floor(MAX_VEHICLES_PER_LEVEL*player:getVehicleLevel()) then
-				client:sendError(_("Der Spieler hat die maximalen Fahrzeug-Slots erreicht!", client))
+				client:sendError(_("Oyuncunun araç yerleri dolu!", client))
 				return
 			end
 
@@ -41,11 +41,11 @@ function ItemSellContract:Event_OnSellRequest( player, price, veh )
 				client.lastContract = player
 				client:triggerEvent("closeVehicleContract")
 				player:triggerEvent("vehicleConfirmSell", player, price, car, client)
-				client:sendInfo(_("Ein Anfrage zum Kauf wurde abgeschickt!", client))
+				client:sendInfo(_("Satın alma isteği gönderildi!", client))
 			else
-				client:sendError(_("Ungültiger Betrag!", client))
+				client:sendError(_("Geçersiz tutar!", client))
 			end
-		else client:sendError(_("Du sitzt nicht im Fahrzeug!", client))
+		else client:sendError(_("Araçta oturmuyorsun!", client))
 		end
 	end
 end
@@ -58,17 +58,17 @@ function ItemSellContract:Event_OnTradeSuceed( player, price, car )
 			if player ~= client then
 				if player.lastContract == client then
 					if car.m_Premium then
-						client:sendError(_("Dieses Fahrzeug ist ein Premium Fahrzeug und darf nicht verkauft werden!", client))
+						client:sendError(_("Bu bir Premium araç, satılamaz!", client))
 						return
 					end
 					if car:getOwner() ~= player:getId() then
-						player:sendError(_("Das Fahrzeug gehört nicht dir.", player))
+						player:sendError(_("Araç sana ait değil.", player))
 						return
 					end 
-					if client:transferBankMoney({"player", player:getId(), true}, price, "Fahrzeug-Handel", "Gameplay", "VehicleTrade") then
+					if client:transferBankMoney({"player", player:getId(), true}, price, "Araç ticareti", "Gameplay", "VehicleTrade") then
 						client:triggerEvent("closeVehicleAccept")
-						client:sendInfo(_("Der Handel wurde abgeschlossen!", client))
-						player:sendInfo(_("Der Handel wurde abgeschlossen!", player))
+						client:sendInfo(_("Ticaret tamamlandı!", client))
+						player:sendInfo(_("Ticaret tamamlandı!", player))
 						VehicleManager:getSingleton():removeRef( car, false)
 						car:setOwner( client )
 						car:setData("OwnerName", client.name, true)
@@ -80,14 +80,14 @@ function ItemSellContract:Event_OnTradeSuceed( player, price, car )
 						player:getInventory():removeItem("Handelsvertrag", 1)
 						StatisticsLogger:getSingleton():addVehicleTradeLog(car, player, client, price, "player")
 					else
-						client:sendError(_("Du hast nicht genügend Geld!", client))
-						player:sendInfo(_("Der Käufer hat zu wenig Geld!", player))
+						client:sendError(_("Yeterince paran yok!", client))
+						player:sendInfo(_("Alıcının parası yetmiyor!", player))
 					end
-				else client:sendError(_("Vertrag abgelaufen!", client))
+				else client:sendError(_("Sözleşmenin süresi doldu!", client))
 				end
-			else player:sendError(_("Sie können nicht selbst ihr Fahrzeug kaufen!", player))
+			else player:sendError(_("Kendi aracını satın alamazsın!", player))
 			end
-		else player:sendError(_("Ungültiger Betrag!", player))
+		else player:sendError(_("Geçersiz tutar!", player))
 		end
 	end
 end
@@ -100,11 +100,11 @@ function ItemSellContract:use(player)
 				local time = getRealTime()
 				local dataTable = { time.monthday, time.month, time.year}
 				triggerClientEvent("vehicleStartSell", player,dataTable )
-			else player:sendError(_("Ungültiges Fahrzeug!", player))
+			else player:sendError(_("Geçersiz araç!", player))
 			end
-		else player:sendError(_("Dies ist nicht dein Fahrzeug!", player))
+		else player:sendError(_("Bu senin aracın değil!", player))
 		end
-	else player:sendError(_("Du musst in einem Fahrzeug drinnen sitzen!", player))
+	else player:sendError(_("Bir araçta oturmalısın!", player))
 	end
 end
 

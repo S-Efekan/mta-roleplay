@@ -1,4 +1,4 @@
-ANIMATION_GROUPS = {"Standard", "Tänze", "Sonstiges", "Vulgär", "Verletzung"}
+ANIMATION_GROUPS = {"Standard", "Danslar", "Sonstiges", "Kaba", "Yaralı"}
 
 ANIMATIONS = {
 	["Hände hoch"] = 			{["group"] = "Standard", ["block"] = "shop", ["animation"] = "SHP_HandsUp_Scr", ["loop"] = false, ["interruptable"] = false, ["freezeLastFrame"] = true},
@@ -16,15 +16,15 @@ ANIMATIONS = {
 	["Waffe beidhändig"] =		{["group"] = "Standard", ["block"] = "ped", ["animation"] = "arrestgun", ["loop"] = false, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Waffe Gangster"] =		{["group"] = "Standard", ["block"] = "ped", ["animation"] = "gang_gunstand", ["loop"] = false, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Bombe platzieren"] =		{["group"] = "Standard", ["block"] = "bomber", ["animation"] = "bom_plant", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Wave"] = 			{["group"] = "Tänze", ["block"] = "DANCING", ["animation"] = "dnce_M_a", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Chill"] = 			{["group"] = "Tänze", ["block"] = "DANCING", ["animation"] = "dnce_M_b", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Ruhig"] = 			{["group"] = "Tänze", ["block"] = "DANCING", ["animation"] = "dnce_M_d", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Wild"] = 			{["group"] = "Tänze", ["block"] = "DANCING", ["animation"] = "dnce_M_e", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Hip-Hop"] = 			{["group"] = "Tänze", ["block"] = "DANCING", ["animation"] = "dance_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Strip"] = 			{["group"] = "Tänze", ["block"] = "STRIP", ["animation"] = "STR_Loop_A", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Nuttig"] = 			{["group"] = "Tänze", ["block"] = "STRIP", ["animation"] = "STR_Loop_B", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanz Sexy"] = 			{["group"] = "Tänze", ["block"] = "STRIP", ["animation"] = "STR_Loop_C", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Taichi"] = 				{["group"] = "Tänze", ["block"] = "park", ["animation"] = "Tai_Chi_Loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Wave"] = 			{["group"] = "Danslar", ["block"] = "DANCING", ["animation"] = "dnce_M_a", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Chill"] = 			{["group"] = "Danslar", ["block"] = "DANCING", ["animation"] = "dnce_M_b", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Ruhig"] = 			{["group"] = "Danslar", ["block"] = "DANCING", ["animation"] = "dnce_M_d", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Wild"] = 			{["group"] = "Danslar", ["block"] = "DANCING", ["animation"] = "dnce_M_e", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Hip-Hop"] = 			{["group"] = "Danslar", ["block"] = "DANCING", ["animation"] = "dance_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Strip"] = 			{["group"] = "Danslar", ["block"] = "STRIP", ["animation"] = "STR_Loop_A", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Nuttig"] = 			{["group"] = "Danslar", ["block"] = "STRIP", ["animation"] = "STR_Loop_B", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanz Sexy"] = 			{["group"] = "Danslar", ["block"] = "STRIP", ["animation"] = "STR_Loop_C", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Taichi"] = 				{["group"] = "Danslar", ["block"] = "park", ["animation"] = "Tai_Chi_Loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Fuck you"] = 				{["group"] = "Sonstiges", ["block"] = "ped", ["animation"] = "fucku", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Po klatschen"] =			{["group"] = "Sonstiges", ["block"] = "sweet", ["animation"] = "sweet_ass_slap", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Bitch Slap"] =			{["group"] = "Sonstiges", ["block"] = "misc", ["animation"] = "bitchslap", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
@@ -33,13 +33,13 @@ ANIMATIONS = {
 	["Geld abheben"] =			{["group"] = "Sonstiges", ["block"] = "ped", ["animation"] = "atm", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Kaugummi"] =				{["group"] = "Sonstiges", ["block"] = "ped", ["animation"] = "gum_eat", ["loop"] = false, ["interruptable"] = false, ["freezeLastFrame"] = true},
 	["Rauchen"] =				{["group"] = "Sonstiges", ["block"] = "smoking", ["animation"] = "M_smkstnd_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Pinkeln"] =				{["group"] = "Vulgär", ["block"] = "PAULNMAC", ["animation"] = "Piss_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true, ["object"] = 1904},
-	["Wichsen"] =				{["group"] = "Vulgär", ["block"] = "PAULNMAC", ["animation"] = "wank_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Sex oben"] =				{["group"] = "Vulgär", ["block"] = "sex", ["animation"] = "sex_1_cum_p", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Sex unten"] =				{["group"] = "Vulgär", ["block"] = "sex", ["animation"] = "sex_1_cum_w", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Kotzen"] =				{["group"] = "Vulgär", ["block"] = "food", ["animation"] = "EAT_Vomit_P", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Seitenlage"] =			{["group"] = "Verletzung", ["block"] = "CRACK", ["animation"] = "crckidle2", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Schmerzen"] =				{["group"] = "Verletzung", ["block"] = "SWEET", ["animation"] = "Sweet_injuredloop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Pinkeln"] =				{["group"] = "Kaba", ["block"] = "PAULNMAC", ["animation"] = "Piss_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true, ["object"] = 1904},
+	["Wichsen"] =				{["group"] = "Kaba", ["block"] = "PAULNMAC", ["animation"] = "wank_loop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Sex oben"] =				{["group"] = "Kaba", ["block"] = "sex", ["animation"] = "sex_1_cum_p", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Sex unten"] =				{["group"] = "Kaba", ["block"] = "sex", ["animation"] = "sex_1_cum_w", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Kotzen"] =				{["group"] = "Kaba", ["block"] = "food", ["animation"] = "EAT_Vomit_P", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Seitenlage"] =			{["group"] = "Yaralı", ["block"] = "CRACK", ["animation"] = "crckidle2", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Schmerzen"] =				{["group"] = "Yaralı", ["block"] = "SWEET", ["animation"] = "Sweet_injuredloop", ["loop"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
 }
 
 WALKINGSTYLE_GROUPS = {"Standard", "Mann", "Frau", "Sonstiges"}
@@ -70,7 +70,7 @@ CUSTOM_ANIMATION_IFP = {
 	["files/animations/other.ifp"] = "VRP.OTHER",
 }
 
-CUSTOM_ANIMATION_GROUPS = {"Parkour", "Tänze", "Sonstiges"}
+CUSTOM_ANIMATION_GROUPS = {"Parkour", "Danslar", "Sonstiges"}
 
 CUSTOM_ANIMATIONS = {
 	["Flick-Flack mit Salto"] = {["group"] = "Parkour", ["block"] = "VRP.PARKOUR", ["animation"] = "BckHndSpingBTuck", ["loop"] = false, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = false},
@@ -79,16 +79,16 @@ CUSTOM_ANIMATIONS = {
 	["Überschlag"] = 			{["group"] = "Parkour", ["block"] = "VRP.PARKOUR", ["animation"] = "FrntHndSpring", ["loop"] = false, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = false},
 	["Handplant"] = 			{["group"] = "Parkour", ["block"] = "VRP.PARKOUR", ["animation"] = "HandPlant", ["loop"] = false, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = false},
 
-	["Huhn"] = 					{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCECHICKEN", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Liebe"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCELOVE", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Macarena"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCEMACARENA", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Tanzbein"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCELEG", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Wiggler"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCEWIGGLE", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Chill"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCECHILL", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Sexy"] = 					{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCESEXY", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Hardcore"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCEHARD", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Pump It"] = 				{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCEPUMPIT", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
-	["Betrunken"] = 			{["group"] = "Tänze", ["block"] = "VRP.DANCE", ["animation"] = "DANCEDRUNK", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Huhn"] = 					{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCECHICKEN", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Liebe"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCELOVE", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Macarena"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCEMACARENA", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Tanzbein"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCELEG", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Wiggler"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCEWIGGLE", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Chill"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCECHILL", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Sexy"] = 					{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCESEXY", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Hardcore"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCEHARD", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Pump It"] = 				{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCEPUMPIT", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
+	["Betrunken"] = 			{["group"] = "Danslar", ["block"] = "VRP.DANCE", ["animation"] = "DANCEDRUNK", ["loop"] = true, ["updatePosition"] = true, ["interruptable"] = false, ["freezeLastFrame"] = true},
 
 	["Hände hinter Kopf"] = 	{["group"] = "Sonstiges", ["block"] = "VRP.OTHER", ["animation"] = "cowerHandsBehindHead", ["loop"] = true, ["updatePosition"] = false, ["interruptable"] = false, ["freezeLastFrame"] = true},
 }

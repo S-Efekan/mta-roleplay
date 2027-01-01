@@ -11,15 +11,15 @@ addRemoteEvents{"onClientAnimationStop"}
 
 function AnimationGUI:constructor()
 	GUIForm.constructor(self, screenWidth-270, screenHeight/2-500/2, 250, 500, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Animationen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Hareketler", true, true, self)
 	self.m_Window:addHelpButton(LexiconPages.Animation)
 
 	self.m_AnimationList = GUIGridList:new(5, 35, self.m_Width-10, self.m_Height-60, self.m_Window)
 	self.m_AnimationList:addColumn(_"Name", 1)
-	GUILabel:new(6, self.m_Height-self.m_Height/16.5, self.m_Width-12, self.m_Height/15.5, _"Doppelklick zum Ausführen", self.m_Window):setFont(VRPFont(self.m_Height*0.04)):setAlignY("center"):setColor(Color.Red)
+	GUILabel:new(6, self.m_Height-self.m_Height/16.5, self.m_Width-12, self.m_Height/15.5, _"Oynatmak için çift tıkla", self.m_Window):setFont(VRPFont(self.m_Height*0.04)):setAlignY("center"):setColor(Color.Red)
 
-	self.m_AnimationList:addItem("Laufstilfenster öffnen").onLeftDoubleClick = function () self.m_Window:close() WalkingstyleGUI:new() end
-	self.m_AnimationList:addItem("Custom Animationen").onLeftDoubleClick = function () self.m_Window:close() CustomAnimationGUI:new() end
+	self.m_AnimationList:addItem("Yürüyüş stili penceresini aç").onLeftDoubleClick = function () self.m_Window:close() WalkingstyleGUI:new() end
+	self.m_AnimationList:addItem("Özel hareketler").onLeftDoubleClick = function () self.m_Window:close() CustomAnimationGUI:new() end
 
 	local item
 	for groupIndex, group in pairs(ANIMATION_GROUPS) do
@@ -50,7 +50,7 @@ function AnimationGUI:startAnimation()
 
 	if ANIMATIONS[self.m_AnimationList:getSelectedItem().Name] then
 		if not self.m_InfoMessage then
-			self.m_InfoMessage = ShortMessage:new(_"Benutze 'Leertaste' zum Beenden der Animation!", -1)
+			self.m_InfoMessage = ShortMessage:new(_"Animasyonu bitirmek için boşluk tuşunu kullan!", -1)
 		end
 		local animation = self.m_AnimationList:getSelectedItem().Name
 		triggerServerEvent("startAnimation", localPlayer, animation)

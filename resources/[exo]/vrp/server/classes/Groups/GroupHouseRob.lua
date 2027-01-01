@@ -8,25 +8,25 @@
 local findItems =
 {
 	"TV-Receiver",
-	"Handy",
-	"Armbanduhr",
-	"Kreditkarte",
+	"Telefon",
+	"Kol saati",
+	"Kredi kartı",
 	"Radio",
-	"Schmuckkette",
-	"Goldring",
+	"Kolye",
+	"Altın yüzük",
 	"Tablet",
 	"Laptop",
 	"MP3-Player",
-	"Digitalkamera",
-	"Elektrokabel",
+	"Fotoğraf makinesi",
+	"Elektrik kablosu",
 }
 
 local sellerPeds =
 {
-   {{2344.76, -1233.29, 22.50, 74}, "Piotr Scherbakov", {2348.10, -1233.54, 22.62,240},44, "Du siehst mir aus wie jemand der etwas loswerden will!"},
-   {{2759.16, -1177.98, 69.40, 74}, "Jorvan Krajewski", {2762.65, -1178.32, 69.52,262}, 73, "Komme hierhin, zeig Sache ich mach Preis!"},
-   {{2046.80, -1987.59, 13.80}, "Machiavelli Johnson", {2046.59, -1991.5, 13.5}, 143, "Komm mal ran, du willst doch sicherlich n' bisschen Geld oder?"},
-   {{1730.60, -2148.86, 13.55,109}, "Carlos Peralta", {1734.09, -2147.95, 13.68,280}, 114, "Ese, zeig deine Sachen oder verschwinde."},
+   {{2344.76, -1233.29, 22.50, 74}, "Piotr Scherbakov", {2348.10, -1233.54, 22.62,240},44, "Elinden bir şey çıkarmak isteyen birine benziyorsun!"},
+   {{2759.16, -1177.98, 69.40, 74}, "Jorvan Krajewski", {2762.65, -1178.32, 69.52,262}, 73, "Gel buraya, göster malı, yapayım fiyatı!"},
+   {{2046.80, -1987.59, 13.80}, "Machiavelli Johnson", {2046.59, -1991.5, 13.5}, 143, "Gelsene bi, sen de biraz para istersin değil mi?"},
+   {{1730.60, -2148.86, 13.55,109}, "Carlos Peralta", {1734.09, -2147.95, 13.68,280}, 114, "Ese, ya malını göster ya da kaybol."},
 }
 
 GroupHouseRob = inherit( Singleton )
@@ -76,7 +76,7 @@ function GroupHouseRob:Event_OnSellAccept()
 	if client then
 		if client.m_ClickPed then
 			if getDistanceBetweenPoints3D(client.m_ClickPed:getPosition(), client:getPosition()) > 10 then
-				client:sendError(_("Du bist zu weit entfernt!", client))
+				client:sendError(_("Çok uzaktasın!", client))
 				return
 			end
 			local inv = client:getInventory()
@@ -85,9 +85,9 @@ function GroupHouseRob:Event_OnSellAccept()
 				local randomPrice = math.random( 500,1000)
 				local pay = amount * randomPrice
 				inv:removeAllItem("Diebesgut")
-				self.m_BankServerAccount:transferMoney(client, pay, "Verkauf von Diebesware", "Group", "HouseRob")
-				client:meChat(true, "streckt seine Hand aus und nimmt einen Umschlag mit Scheinen entgegen!")
-				client:sendPedChatMessage(client.m_ClickPed:getData("Ped:Name"), "Gutes Geschäft. Komm wieder wenn du mehr hast!")
+				self.m_BankServerAccount:transferMoney(client, pay, "Çalıntı mal satışı", "Group", "HouseRob")
+				client:meChat(true, "elini uzatıp içi para dolu bir zarf alıyor!")
+				client:sendPedChatMessage(client.m_ClickPed:getData("Ped:Name"), "İyi iş. Elinde daha fazlası olunca yine gel!")
 			end
 		end
 	end
@@ -115,13 +115,13 @@ function GroupHouseRob:Event_onClickPed(  m, s, player)
 			if inv then
 				local thiefItems = inv:getItemAmount("Diebesgut")
 				if thiefItems > 0 then
-					player:meChat(true, "nickt mit dem Kopf.")
+					player:meChat(true, "başını sallıyor.")
 					player.m_ClickPed = source
-					player:sendPedChatMessage( source:getData("Ped:Name"), "Lass mich mal sehen!")
+					player:sendPedChatMessage( source:getData("Ped:Name"), "Göster bakalım!")
 					player:triggerEvent("showHouseRobSellGUI", source)
 				else
-					player:meChat(true, "schüttelt den Kopf.")
-					player:sendPedChatMessage( source:getData("Ped:Name"), "Hmm... Komm wieder wenn du etwas hast!")
+					player:meChat(true, "başını iki yana sallar.")
+					player:sendPedChatMessage( source:getData("Ped:Name"), "Hmm... Elinde bir şey olunca yine gel!")
 				end
 			end
 		end
@@ -134,11 +134,11 @@ function GroupHouseRob:startNewRob( house, player )
 		if group then
 			if group:getType() == "Gang" then
 				if FactionState:getSingleton():countPlayers(true, false) < HOUSEROB_MIN_MEMBERS then
-					player:sendError(_("Es müssen mindestens %d aktive Staatsfraktionisten online sein!", player, HOUSEROB_MIN_MEMBERS))
+					player:sendError(_("En az %d etkin devlet birliği üyesi çevrimiçi olmalı!", player, HOUSEROB_MIN_MEMBERS))
 					return false
 				end
 				if player:getFaction() and player:getFaction():isStateFaction() then
-					player:sendError(_("Als Staatsfraktionist kannst du keine Häuser ausrauben!", player))
+					player:sendError(_("Devlet birliği üyesi olarak ev soyamazsın!", player))
 					return false
 				end
 
@@ -151,10 +151,10 @@ function GroupHouseRob:startNewRob( house, player )
 						self.m_HousesRobbed[house] = true
 						return true
 					else
-						player:sendError(_("Ihr könnt noch nicht wieder ein Haus ausrauben!", player))
+						player:sendError(_("Henüz tekrar bir ev soyamazsınız!", player))
 					end
 				else
-					player:sendError(_("Dieses Haus wurde bereits ausgeraubt!", player))
+					player:sendError(_("Bu ev zaten soyuldu!", player))
 				end
 			end
 		end

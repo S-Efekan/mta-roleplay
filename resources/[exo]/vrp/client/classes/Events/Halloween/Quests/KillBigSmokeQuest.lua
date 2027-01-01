@@ -51,14 +51,14 @@ end
 
 function KillBigSmokeQuest:startQuest()
     self:createDialog(bind(self.onStart, self), 
-        "Du musst diesen Geist finden!",
-        "Hier, der Geistvertreiber!"
+        "Bu hayaleti bulmalısın!",
+        "İşte hayalet kovucu!"
     )
 end
 
 function KillBigSmokeQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Finde das Versteck des Geistes!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Hayaletin saklandığı yeri bul!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
 end
 
 function KillBigSmokeQuest:onGhostKill()
@@ -67,14 +67,14 @@ function KillBigSmokeQuest:onGhostKill()
     sound:setVolume(2)
     sound:setDimension(localPlayer:getDimension())
 
-    self.m_QuestMessage:setText("Kehre nun zum Friedhof zurück!")
+    self.m_QuestMessage:setText("Şimdi mezarlığa geri dön!")
     self:setSucceeded()
 end
 
 function KillBigSmokeQuest:endQuest()
     self:createDialog(false, 
-        "Du hast den Geist vertrieben?",
-        "Gut gemacht!",
-        "Hier, eine Belohnung für deine Arbeit!"
+        "Hayaleti kovdun mu?",
+        "İyi iş!",
+        "Al, emeğin için bir ödül!"
     )
 end

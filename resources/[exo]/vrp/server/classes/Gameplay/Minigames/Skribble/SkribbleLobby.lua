@@ -46,7 +46,7 @@ function SkribbleLobby:setState(state)
 		if isTimer(self.m_NextPlayerTimer) then killTimer(self.m_NextPlayerTimer) end
 		if isTimer(self.m_HintTimer) then killTimer(self.m_HintTimer) end
 		if isTimer(self.m_RestartGameTimer) then killTimer(self.m_RestartGameTimer) end
-		self:showInfoText("Warten auf weitere Spieler ...")
+		self:showInfoText("Başka oyuncular bekleniyor ...")
 
 		self.m_SyncData = nil
 		self.m_CurrentDrawing = nil
@@ -82,7 +82,7 @@ function SkribbleLobby:setState(state)
 			if player == self.m_CurrentDrawing then
 				player:triggerEvent("skribbleChoosingWord", self.m_GuessingWords)
 			else
-				player:triggerEvent("skribbleShowInfoText", ("%s wählt ein Wort aus ..."):format(self.m_CurrentDrawing:getName()))
+				player:triggerEvent("skribbleShowInfoText", ("%s bir kelime seçiyor ..."):format(self.m_CurrentDrawing:getName()))
 			end
 		end
 
@@ -233,7 +233,7 @@ function SkribbleLobby:addPlayer(player)
 	local playerCount = #self:getPlayers()
 
 	if playerCount == 1 then
-		player:triggerEvent("skribbleShowInfoText", "Warten auf weitere Spieler ...")
+		player:triggerEvent("skribbleShowInfoText", "Başka oyuncular bekleniyor ...")
 		return
 	end
 
@@ -416,7 +416,7 @@ function SkribbleLobby:onPlayerChat(client, text, type)
 			end
 
 			for player in pairs(self.m_Players) do
-				player:outputChat(("[Skribble] %s hat das Wort erraten!"):format(client:getName()), 90, 190, 80)
+				player:outputChat(("[Çizim Oyunu] %s kelimeyi bildi!"):format(client:getName()), 90, 190, 80)
 			end
 
 			self:syncLobbyInfos()
@@ -429,9 +429,9 @@ function SkribbleLobby:onPlayerChat(client, text, type)
 
 	for player, data in pairs(self.m_Players) do
 		if not clientGuessed then
-			player:outputChat(("[Skribble] %s#E8E8E8: %s"):format(client:getName(), text), unpack(color))
+			player:outputChat(("[Çizim] %s#E8E8E8: %s"):format(client:getName(), text), unpack(color))
 		elseif clientGuessed and data.guessedWord then
-			player:outputChat(("[Skribble] %s#E8E8E8: %s"):format(client:getName(), text), unpack(color))
+			player:outputChat(("[Çizim] %s#E8E8E8: %s"):format(client:getName(), text), unpack(color))
 		end
 	end
 

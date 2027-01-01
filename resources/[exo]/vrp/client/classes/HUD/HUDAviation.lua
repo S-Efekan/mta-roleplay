@@ -80,7 +80,7 @@ function HUDAviation:show(type)
 	addEventHandler("onClientClick", root, self.m_DragAndDropBind)
 	addEventHandler("onClientKey", root, self.m_DragAndDropBind)
 	self.m_RadarPulse = setTimer(bind(self.radarPulse, self), 200, 0)
-	ShortMessage:new("Halte [Shift] und die [linke Maustaste] gedrückt um die Fluginstrumente zu bewegen!", "Fluginstrument-Anzeige")
+	ShortMessage:new("Uçuş göstergelerini taşımak için [Shift] ve [sol fare tuşunu] basılı tut!", "Uçuş göstergeleri")
 	if self.m_Texture then 
 		self.m_Texture:delete()
 		self.m_Texture = nil
@@ -657,7 +657,7 @@ function HUDAviation:drawOverlay(posX, posY, width, height)
 end
 
 function HUDAviation:drawStartInfo( posX, posY, width, height ) 
-	dxDrawBoxText("START ENGINE!", posX+width*0.05, posY, width, height, tocolor(10, 97, 34, 255), 1, "sans", "left", "top")
+	dxDrawBoxText("MOTORU ÇALIŞTIR!", posX+width*0.05, posY, width, height, tocolor(10, 97, 34, 255), 1, "sans", "left", "top")
 end
 
 function HUDAviation:drawEngineInfo(posX, posY, width, height, id, subid) 

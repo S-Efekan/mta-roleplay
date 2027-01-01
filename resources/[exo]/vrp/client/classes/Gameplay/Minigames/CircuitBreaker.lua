@@ -481,7 +481,7 @@ function CircuitBreaker:onClientRender()
 	dxDrawImage((screenWidth/2 - self.WIDTH/4), (screenHeight*0.6 - self.HEIGHT/2), self.WIDTH, self.HEIGHT, self.m_RT_lineBG)
 	dxDrawImage((screenWidth/2 - self.WIDTH/4), (screenHeight*0.6 - self.HEIGHT/2), self.WIDTH, self.HEIGHT, self.m_RT_line, 0, 0, 0, self.m_LineColor)
 	dxDrawRectangle((screenWidth/2 - self.WIDTH/4), (screenHeight*0.6 - self.HEIGHT/2)+self.HEIGHT, self.WIDTH, self.m_HelpFontHeight, self.m_DefaultLineColor)
-	dxDrawText("ENTER = START       SPACE = ZURÜCK",(screenWidth/2 - self.WIDTH/4), (screenHeight*0.6 - self.HEIGHT/2)+self.HEIGHT, (screenWidth/2 - self.WIDTH/4)+self.WIDTH, screenHeight, tocolor(255,255,255,255),2,"default-bold","center","top")
+	dxDrawText("ENTER = BAŞLA       SPACE = GERİ",(screenWidth/2 - self.WIDTH/4), (screenHeight*0.6 - self.HEIGHT/2)+self.HEIGHT, (screenWidth/2 - self.WIDTH/4)+self.WIDTH, screenHeight, tocolor(255,255,255,255),2,"default-bold","center","top")
 
 	self.WIDTH = origWidth
 	self.HEIGHT = origHeight

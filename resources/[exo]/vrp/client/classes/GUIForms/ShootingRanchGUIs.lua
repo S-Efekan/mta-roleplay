@@ -8,8 +8,8 @@ function ShootingRanch:constructor()
 
 	self.m_Background = GUIRectangle:new(0, 0, self.m_Width, self.m_Height, tocolor(0,0,0,150), self)
 
-	GUILabel:new(0, 0, self.m_Width, 30, _"Schießstand", self):setAlignX("center"):setAlignY("center"):setColor(Color.Accent)
-	self.m_Hits = GUILabel:new(5, 30, self.m_Width-10, 25, _"Bitte schieße auf die Ziele!", self)
+	GUILabel:new(0, 0, self.m_Width, 30, _"Atış poligonu", self):setAlignX("center"):setAlignY("center"):setColor(Color.Accent)
+	self.m_Hits = GUILabel:new(5, 30, self.m_Width-10, 25, _"Lütfen hedeflere ateş et!", self)
 	self.m_TimeLabel = GUILabel:new(5, 60, self.m_Width-10, 25, "", self)
 	self.m_Accuracy = GUILabel:new(5, 90, self.m_Width-10, 25, "", self)
 	self.m_Time = 0
@@ -37,9 +37,9 @@ function ShootingRanch:updateLabels()
 		local data = getElementData(localPlayer, "ShootingRanch:Data")
 		local acc =  data["Hits"]*100/(data["StartMuni"] - localPlayer:getTotalAmmo())
 
-		self.m_Hits:setText(_("Treffer: %d/%d", data["Hits"], data["TargetHits"]))
-		self.m_TimeLabel:setText(_("Zeit: %d/%d", self.m_Time, data["Time"]))
-		self.m_Accuracy:setText(_("Genauigkeit: %d/%d", acc, data["TargetAccuracy"]))
+		self.m_Hits:setText(_("İsabet: %d/%d", data["Hits"], data["TargetHits"]))
+		self.m_TimeLabel:setText(_("Süre: %d/%d", self.m_Time, data["Time"]))
+		self.m_Accuracy:setText(_("Doğruluk: %d/%d", acc, data["TargetAccuracy"]))
 		if self.m_Time > data["Time"] then
 			triggerServerEvent("ShootingRanch:onTimeUp", localPlayer)
 		end
@@ -77,7 +77,7 @@ inherit(Singleton, ShootingRanchResult)
 function ShootingRanchResult:constructor(data, success, totalAmmo)
 	GUIForm.constructor(self, screenWidth/2-400/2, screenHeight/2/2-220/2, 400, 220, false)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Schießstand Ergebnis", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Atış poligonu sonucu", true, true, self)
 
 	self.m_Hits = GUILabel:new(10, 40, self.m_Width-20, 25, "", self)
 	self.m_Time = GUILabel:new(10, 70, self.m_Width-20, 25, "", self)
@@ -87,13 +87,13 @@ function ShootingRanchResult:constructor(data, success, totalAmmo)
 	local time = getRealTime().timestamp - startTime
 	local acc =  data["Hits"]*100/(data["StartMuni"] - totalAmmo)
 
-	self.m_Hits:setText(_("Treffer: %d von benötigten %d", data["Hits"], data["TargetHits"]))
-	self.m_Time:setText(_("Benötigte Zeit: %d/%d", time > 60 and 60 or time, data["Time"]))
-	self.m_Accuracy:setText(_("Genauigkeit: %d Prozent von benötigten %d Prozent", acc, data["TargetAccuracy"]))
+	self.m_Hits:setText(_("İsabet: %d, gereken %d", data["Hits"], data["TargetHits"]))
+	self.m_Time:setText(_("Geçen süre: %d/%d", time > 60 and 60 or time, data["Time"]))
+	self.m_Accuracy:setText(_("Doğruluk: yüzde %d, gereken yüzde %d", acc, data["TargetAccuracy"]))
 	if success == true then
-		GUILabel:new(10, 150, self.m_Width-20, 35, _"Gratuliere! Du hast bestanden!", self):setColor(Color.Green)
+		GUILabel:new(10, 150, self.m_Width-20, 35, _"Tebrikler! Geçtin!", self):setColor(Color.Green)
 	else
-		GUILabel:new(10, 150, self.m_Width-20, 35, _"Du hast nicht bestanden!", self):setColor(Color.Red)
+		GUILabel:new(10, 150, self.m_Width-20, 35, _"Geçemedin!", self):setColor(Color.Red)
 	end
 end
 

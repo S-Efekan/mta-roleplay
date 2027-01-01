@@ -51,17 +51,17 @@ function RobableShop:Ped_Targetted(ped, attacker)
 			if not (attacker:getFaction() and attacker:getFaction():isStateFaction()) then
 				if not attacker:isFactionDuty() then
 					if not timestampCoolDown(ROBSHOP_LAST_ROB, ROBSHOP_PAUSE) then
-						attacker:sendError(_("Der nächste Shop-Überfall ist am/um möglich: %s!", attacker, getOpticalTimestamp(ROBSHOP_LAST_ROB+ROBSHOP_PAUSE)))
+						attacker:sendError(_("Sonraki dükkân soygunu şu zamanda mümkün: %s!", attacker, getOpticalTimestamp(ROBSHOP_LAST_ROB+ROBSHOP_PAUSE)))
 						return false
 					end
 
 					if not timestampCoolDown(self.m_LastRob, ROBSHOP_PAUSE_SAME_SHOP) then
-						attacker:sendError(_("Dieser Shop kann erst am/um überfallen werden: %s!", attacker, getOpticalTimestamp(ROBSHOP_LAST_ROB+ROBSHOP_PAUSE_SAME_SHOP)))
+						attacker:sendError(_("Bu dükkân ancak şu zamanda soyulabilir: %s!", attacker, getOpticalTimestamp(ROBSHOP_LAST_ROB+ROBSHOP_PAUSE_SAME_SHOP)))
 						return false
 					end
 
 					if FactionState:getSingleton():countPlayers(true, false) < SHOPROB_MIN_MEMBERS then
-						attacker:sendError(_("Es müssen mindestens %d aktive Staatsfraktionisten online sein!",attacker, SHOPROB_MIN_MEMBERS))
+						attacker:sendError(_("En az %d etkin devlet birliği üyesi çevrimiçi olmalı!",attacker, SHOPROB_MIN_MEMBERS))
 						return false
 					end
 					local shop = ped.Shop
@@ -71,19 +71,19 @@ function RobableShop:Ped_Targetted(ped, attacker)
 						ROBSHOP_LAST_ROB = getRealTime().timestamp
 						self:startRob(shop, attacker, ped)
 					else
-						attacker:sendError(_("Es ist nicht genug Geld zum ausrauben in der Shopkasse!", attacker))
+						attacker:sendError(_("Dükkânın kasasında soymaya yetecek para yok!", attacker))
 					end
 				else
-					attacker:sendError(_("Du bist im Dienst, du darfst keinen Überfall machen!", attacker))
+					attacker:sendError(_("Görevdesin, soygun yapamazsın!", attacker))
 				end
 			else
-				attacker:sendError(_("Du bist Polizist, du darfst keinen Überfall machen!", attacker))
+				attacker:sendError(_("Polissin, soygun yapamazsın!", attacker))
 			end
 		else
-			attacker:sendError(_("Du bist Mitglied einer privaten Firma! Nur Gangs können überfallen!", attacker))
+			attacker:sendError(_("Özel bir firmanın üyesisin! Yalnızca çeteler soygun yapabilir!", attacker))
 		end
 	else
-		attacker:sendError(_("Du bist kein Mitglied einer privaten Gang!", attacker))
+		attacker:sendError(_("Özel bir çetenin üyesi değilsin!", attacker))
 	end
 end
 
@@ -95,10 +95,10 @@ function RobableShop:startRob(shop, attacker, ped)
 
 	self.m_RobActive = true
 
-	PlayerManager:getSingleton():breakingNews("%s meldet einen Überfall durch eine Straßengang!", shop:getName())
-	Discord:getSingleton():outputBreakingNews(string.format("%s meldet einen Überfall durch eine Straßengang!", shop:getName()))
+	PlayerManager:getSingleton():breakingNews("%s bir sokak çetesinin soygununu bildiriyor!", shop:getName())
+	Discord:getSingleton():outputBreakingNews(string.format("%s bir sokak çetesinin soygununu bildiriyor!", shop:getName()))
 
-	FactionState:getSingleton():sendWarning("Die Alarmanlage von %s meldet einen Überfall!", "Neuer Einsatz", false, serialiseVector(shop.m_Position), shop:getName())
+	FactionState:getSingleton():sendWarning("%s alarmı soygun bildiriyor!", "Yeni görev", false, serialiseVector(shop.m_Position), shop:getName())
 	shop.m_LastRob = getRealTime().timestamp
 
 	-- Play an alarm
@@ -108,7 +108,7 @@ function RobableShop:startRob(shop, attacker, ped)
 
 	-- Report the crime
 	--attacker:reportCrime(Crime.ShopRob)
-	attacker:sendInfo(_("Ziele mit deinen Komplizen weiter auf den Verkäufer, um immer mehr Geld zu bekommen!", attacker))
+	attacker:sendInfo(_("Daha çok para almak için ortaklarınla birlikte satıcıya nişan almaya devam et!", attacker))
 
 	self.m_Attacker = attacker
 	self.m_AttackerGroup = attacker:getGroup()
@@ -127,10 +127,10 @@ function RobableShop:startRob(shop, attacker, ped)
 	self.m_Gang = attacker:getGroup()
 	self.m_Gang:attachPlayerMarkers()
 	self.m_EvilBlip = Blip:new("Marker.png", evilPos.x, evilPos.y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Red)
-	self.m_EvilBlip:setDisplayText("Beute-Abgabepunkt")
+	self.m_EvilBlip:setDisplayText("Ganimet teslim noktası")
 	self.m_EvilBlip:setZ(evilPos.z)
 	self.m_StateBlip = Blip:new("PoliceRob.png", statePos.x, statePos.y, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, BLIP_COLOR_CONSTANTS.Yellow)
-	self.m_StateBlip:setDisplayText("Beute-Abgabe (Staat)")
+	self.m_StateBlip:setDisplayText("Ganimet teslim noktası (devlet)")
 	self.m_StateBlip:setZ(statePos.z)
 	self.m_EvilMarker = createMarker(evilPos, "cylinder", 2.5, 255, 0, 0, 100)
 	self.m_StateMarker = createMarker(statePos, "cylinder", 2.5, 0, 255, 0, 100)
@@ -169,20 +169,20 @@ function RobableShop:startRob(shop, attacker, ped)
 				if not self.m_Bag.Money then self.m_Bag.Money = 0 end
 				self.m_Bag.Money = rob
 				self.m_Bag:setData("Money", self.m_Bag.Money, true)
-				shop.m_BankAccount:transferMoney(self.m_BankAccountServer, rnd, "Raub", "Gameplay", "ShopRob")
-				hasAnyoneBag:sendShortMessage(_("+%d$ - Tascheninhalt: %d$", hasAnyoneBag, rnd, self.m_Bag.Money))
+				shop.m_BankAccount:transferMoney(self.m_BankAccountServer, rnd, "Soygun", "Gameplay", "ShopRob")
+				hasAnyoneBag:sendShortMessage(_("+%d$ - Çantadaki: %d$", hasAnyoneBag, rnd, self.m_Bag.Money))
 			else
-				hasAnyoneBag:sendInfo(_("Die Kasse ist nun leer! Du hast die maximale Beute!", hasAnyoneBag))
+				hasAnyoneBag:sendInfo(_("Kasa boşaldı! Alabileceğin en fazla ganimeti aldın!", hasAnyoneBag))
 			end
 		else
-			startingPlayer:sendWarning(_("Mindestens ein Gang-Mitglied muss den Verkäufer bedrohen und dabei den Geldsack dabei haben!", startingPlayer))
+			startingPlayer:sendWarning(_("En az bir çete üyesi, para çuvalı yanındayken satıcıyı tehdit etmeli!", startingPlayer))
 		end
 	end
 
 	self.m_Func = bind(RobableShop.m_onExpire, self)
 	self.m_ExpireTimer = setTimer(self.m_Func, ROBSHOP_TIME,1)
 
-	attacker:triggerEvent("Countdown", ROBSHOP_TIME/1000, "Shop Überfall")
+	attacker:triggerEvent("Countdown", ROBSHOP_TIME/1000, "Dükkân soygunu")
 
 end
 
@@ -220,11 +220,11 @@ function RobableShop:m_onExpire()
 
 	self.m_Gang:removePlayerMarkers()
 	removeEventHandler("robableShopGiveBagFromCrash", root, self.m_onCrash)
-	self.m_Gang:sendMessage("[Shop-Rob] Die Zeit für den Rob ist abgelaufen!",200,0,0,true)
-	FactionManager:getSingleton():getFromId(1):sendMessage("[Shop-Rob] #EEEEEEDie Zeit für den Rob ist abgelaufen!",200,200,0,true)
+	self.m_Gang:sendMessage("[Dükkân soygunu] Soygun süresi doldu!",200,0,0,true)
+	FactionManager:getSingleton():getFromId(1):sendMessage("[Dükkân soygunu] #EEEEEESoygun süresi doldu!",200,200,0,true)
 
 	if self.m_Attacker and isElement(self.m_Attacker) then
-		self.m_Attacker:triggerEvent("CountdownStop", "Shop Überfall")
+		self.m_Attacker:triggerEvent("CountdownStop", "Dükkân soygunu")
 	end
 	self.m_Attacker = nil
 	self.m_AttackerGroup = nil
@@ -272,7 +272,7 @@ function RobableShop:stopRob(player)
 	removeEventHandler("robableShopGiveBagFromCrash", root, self.m_onCrash)
 
 	if self.m_Attacker and isElement(self.m_Attacker) then
-		self.m_Attacker:triggerEvent("CountdownStop", "Shop Überfall")
+		self.m_Attacker:triggerEvent("CountdownStop", "Dükkân soygunu")
 	end
 	self.m_Attacker = nil
 	self.m_AttackerGroup = nil
@@ -285,7 +285,7 @@ function RobableShop:giveBag(player)
 	player:attachPlayerObject(self.m_Bag)
 	if self.m_BagBlip then delete(self.m_BagBlip) end
 	self.m_BagBlip = Blip:new("MoneyBag.png", 0, 0, {factionType = "State", duty = true, group = self.m_Gang:getId()}, 2000, {85, 58, 38})
-	self.m_BagBlip:setDisplayText("Shopraub-Beute")
+	self.m_BagBlip:setDisplayText("Soygun ganimeti")
 	self.m_BagBlip:attach(self.m_Bag)
 
 	self.m_onDamageFunc = bind(self.onDamage, self)
@@ -300,7 +300,7 @@ function RobableShop:giveBag(player)
 	addEventHandler("onPlayerVehicleExit", player, self.m_onVehicleExitFunc)
 	--addEventHandler("onPlayerQuit", player, self.m_onPlayerQuitFunc)
 
-	player:sendShortMessage(_("Du hast die Beute erhalten!", player))
+	player:sendShortMessage(_("Ganimeti aldın!", player))
 
 	if player:getOccupiedVehicle() then
 		triggerClientEvent(player, "robableShopEnableVehicleCollision", player, player:getOccupiedVehicle())
@@ -314,10 +314,10 @@ function RobableShop:onBagClick(button, state, player)
 			if self:checkBagAllowed(player) then
 			self:giveBag(player)
 			else
-			player:sendError(_("Du darfst die Beute nicht besitzen!", player))
+			player:sendError(_("Ganimeti taşıyamazsın!", player))
 			end
 		else
-			player:sendError(_("Du bist zu weit von dem Geldsack entfernt!", player))
+			player:sendError(_("Para çuvalından çok uzaktasın!", player))
 		end
 	end
 end
@@ -332,7 +332,7 @@ function RobableShop:removeBag(player, logout)
 	removeEventHandler("onPlayerVehicleExit", player, self.m_onVehicleExitFunc)
 	--removeEventHandler("onPlayerQuit", player, self.m_onPlayerQuitFunc)
 
-	player:sendShortMessage(_("Du hast die Beute verloren!", player))
+	player:sendShortMessage(_("Ganimeti kaybettin!", player))
 end
 
 function RobableShop:checkBagAllowed(player)
@@ -368,7 +368,7 @@ function RobableShop:onDamage(attacker, weapon)
 					self:removeBag(source)
 					self:giveBag(attacker)
 				else
-					attacker:sendError(_("Du darfst die Beute nicht besitzen!", attacker))
+					attacker:sendError(_("Ganimeti taşıyamazsın!", attacker))
 				end
 			end
 		end
@@ -403,7 +403,7 @@ function RobableShop:onCrash(player)
 				self:removeBag(client)
 				self:giveBag(player)
 			else
-				player:sendError(_("Du darfst die Beute nicht besitzen!", player))
+				player:sendError(_("Ganimeti taşıyamazsın!", player))
 			end
 		end
 	end
@@ -415,25 +415,25 @@ function RobableShop:onDeliveryMarkerHit(hitElement, dim)
 		if hitElement:getPlayerAttachedObject() and hitElement:getPlayerAttachedObject() == self.m_Bag and self:checkBagAllowed(hitElement) then
 			local money = self.m_Bag.Money
 			if source == self.m_EvilMarker and hitElement:getGroup() == self.m_Gang then
-				self.m_BankAccountServer:transferMoney(hitElement, money, "Shop-Raub", "Gameplay", "ShopRob")
-				PlayerManager:getSingleton():breakingNews("%s Überfall: Die Täter sind mit der Beute entkommen!", self.m_Shop:getName())
+				self.m_BankAccountServer:transferMoney(hitElement, money, "Dükkân soygunu", "Gameplay", "ShopRob")
+				PlayerManager:getSingleton():breakingNews("%s soygunu: Soyguncular ganimetle kaçtı!", self.m_Shop:getName())
 			elseif source == self.m_StateMarker and hitElement:getFaction() and hitElement:getFaction():isStateFaction() and hitElement:isFactionDuty() then
 				local stateMoney = math.floor(money/3)
 				self.m_BankAccountServer:transferMoney(hitElement, stateMoney, "Shop Raub Sicherstellung 1/3", "Gameplay", "ShopRob")
 				self.m_BankAccountServer:transferMoney({FactionManager:getSingleton():getFromId(1), nil, true}, stateMoney, "Shop Raub Sicherstellung 1/3", "Gameplay", "ShopRob")
 				self.m_BankAccountServer:transferMoney(self.m_Shop.m_BankAccount, stateMoney, "Shop Raub Sicherstellung 1/3", "Gameplay", "ShopRob")
-				hitElement:sendInfo(_("Beute sichergestellt! Der Shop, du und die Staatskasse haben je %d$ erhalten!", hitElement, stateMoney))
-				Discord:getSingleton():outputBreakingNews(string.format("Die Beute des %s Überfall wurde sichergestellt!", self.m_Shop:getName()))
-				PlayerManager:getSingleton():breakingNews("Die Beute des %s Überfall wurde sichergestellt!", self.m_Shop:getName())
+				hitElement:sendInfo(_("Ganimete el konuldu! Dükkân, sen ve devlet kasası %d$ aldınız!", hitElement, stateMoney))
+				Discord:getSingleton():outputBreakingNews(string.format("%s soygununun ganimetine el konuldu!", self.m_Shop:getName()))
+				PlayerManager:getSingleton():breakingNews("%s soygununun ganimetine el konuldu!", self.m_Shop:getName())
 			else
-				hitElement:sendError(_("Du darfst die Beute hier nicht abgeben!", hitElement))
+				hitElement:sendError(_("Ganimeti burada teslim edemezsin!", hitElement))
 				return
 			end
 
 			self.m_Bag.Money = 0
 			self:stopRob(hitElement)
 		else
-			hitElement:sendError(_("Du darfst die Beute nicht besitzen!", hitElement))
+			hitElement:sendError(_("Ganimeti taşıyamazsın!", hitElement))
 		end
 	end
 end

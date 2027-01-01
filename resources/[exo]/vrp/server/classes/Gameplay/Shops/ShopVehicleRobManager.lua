@@ -55,7 +55,7 @@ function ShopVehicleRobManager:createInsiderPed()
 	self.m_InsiderPed:setFrozen(true)
 	addEventHandler("onElementClicked", self.m_InsiderPed, function(button, state, player)
         if button == "left" and state == "down" then
-            player:sendPedChatMessage(self.m_InsiderPed:getData("Ped:Name"), _("Jo, was geht? Habe gehört, dass das Fahrzeug %s sehr gefragt ist und gute Preise gezahlt werden.", player, getVehicleNameFromModel(self.m_DemandedVehicle)))
+            player:sendPedChatMessage(self.m_InsiderPed:getData("Ped:Name"), _("Selam, ne haber? Duydum ki %s çok aranıyormuş, iyi para veriyorlarmış.", player, getVehicleNameFromModel(self.m_DemandedVehicle)))
         end
     end)
 end
@@ -66,34 +66,34 @@ function ShopVehicleRobManager:Event_onVehicleSteal()
 			if not (client:getFaction() and client:getFaction():isStateFaction()) then
 				if not client:isFactionDuty() then
 					if not timestampCoolDown(SHOP_VEHICLE_ROB_LAST_ROB, SHOP_VEHICLE_ROB_PAUSE) then
-						client:sendError(_("Der nächste Autohaus-Überfall ist am/um möglich: %s!", client, getOpticalTimestamp(SHOP_VEHICLE_ROB_LAST_ROB+SHOP_VEHICLE_ROB_PAUSE)))
+						client:sendError(_("Sonraki galeri soygunu şu zamanda mümkün: %s!", client, getOpticalTimestamp(SHOP_VEHICLE_ROB_LAST_ROB+SHOP_VEHICLE_ROB_PAUSE)))
 						return false
 					end
 					if not timestampCoolDown(ShopManager.VehicleShopsMap[source:getData("ShopId")].m_LastRob, SHOP_VEHICLE_ROB_PAUSE_SAME_SHOP) then
-						client:sendError(_("Dieser Shop kann erst am/um überfallen werden: %s!", client, getOpticalTimestamp(ShopManager.VehicleShopsMap[source:getData("ShopId")].m_LastRob+SHOP_VEHICLE_ROB_PAUSE_SAME_SHOP)))
+						client:sendError(_("Bu dükkân ancak şu zamanda soyulabilir: %s!", client, getOpticalTimestamp(ShopManager.VehicleShopsMap[source:getData("ShopId")].m_LastRob+SHOP_VEHICLE_ROB_PAUSE_SAME_SHOP)))
 						return false
 					end
 					if  not SHOP_VEHICLE_ROB_IS_STARTABLE then
-						client:sendError(_("Es läuft bereits ein Autohaus-Überfall!", client))
+						client:sendError(_("Zaten bir galeri soygunu sürüyor!", client))
 						return false
 					end
 					if FactionState:getSingleton():countPlayers(true, false) < SHOP_VEHICLE_ROB_MIN_MEMBERS then
-						client:sendError(_("Es müssen mindestens %d aktive Staatsfraktionisten online sein!",client, SHOP_VEHICLE_ROB_MIN_MEMBERS))
+						client:sendError(_("En az %d etkin devlet birliği üyesi çevrimiçi olmalı!",client, SHOP_VEHICLE_ROB_MIN_MEMBERS))
 						return false
 					end
 					self.m_CurrentRob = ShopVehicleRob:new(client, source)
 					SHOP_VEHICLE_ROB_IS_STARTABLE = false
 				else
-					client:sendError(_("Du bist im Dienst, du darfst keinen Überfall machen!", client))
+					client:sendError(_("Görevdesin, soygun yapamazsın!", client))
 				end
 			else
-				client:sendError(_("Du bist Polizist, du darfst keinen Überfall machen!", client))
+				client:sendError(_("Polissin, soygun yapamazsın!", client))
 			end
 		else
-			client:sendError(_("Du bist Mitglied einer privaten Firma! Nur Gangs können überfallen!", client))
+			client:sendError(_("Özel bir firmanın üyesisin! Yalnızca çeteler soygun yapabilir!", client))
 		end
 	else
-		client:sendError(_("Du bist kein Mitglied einer privaten Gang!", client))
+		client:sendError(_("Özel bir çetenin üyesi değilsin!", client))
 	end
 end
 
@@ -105,13 +105,13 @@ function ShopVehicleRobManager:Event_continuePickingLock()
 	if self.m_CurrentRob.m_Gang == client:getGroup() then
 		self.m_CurrentRob:startPickingLock(client)
 	else
-		client:sendError(_("Du bist nicht in der am Überfall beteiligten Gang.", client))
+		client:sendError(_("Soyguna katılan çetede değilsin.", client))
 	end
 end
 
 function ShopVehicleRobManager:Event_onPoliceUnlockVehicle()
 	self.m_CurrentRob:finishPickingLock(client)
-	client:sendSuccess(_("Fahrzeug aufgesperrt", client))
-	FactionState:getSingleton():sendShortMessage(("%s hat das Schloss vom Fahrzeug geöffnet."):format(client:getName()), 20000)
-	FactionState:getSingleton():addLog(client, "Fraktion", ("hat ein gestohlenes Shopfahrzeug (%s) aufgeschlossen."):format(self.m_CurrentRob.m_Vehicle:getName()))
+	client:sendSuccess(_("Aracın kilidi açıldı", client))
+	FactionState:getSingleton():sendShortMessage(("%s aracın kilidini açtı."):format(client:getName()), 20000)
+	FactionState:getSingleton():addLog(client, "Fraktion", ("çalıntı bir galeri aracının (%s) kilidini açtı."):format(self.m_CurrentRob.m_Vehicle:getName()))
 end

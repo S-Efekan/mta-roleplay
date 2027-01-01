@@ -33,7 +33,7 @@ function Teleporter:constructor(entryPosition, interiorPosition, enterRotation, 
 			if getElementType(hitElement) == "player" and source:getDimension()==hitElement:getDimension() then
 				hitElement.m_Teleporter = {self, source, "enter"}
 				if not hitElement.LastPort or (getRealTime().timestamp - hitElement.LastPort)  > 2 then
-					hitElement:sendInfo("Drücke F zum Betreten!", 2000)
+					hitElement:sendInfo("Girmek için F tuşuna bas!", 2000)
 					hitElement:setPublicSync("TeleporterPickup", source)
 				end
       end
@@ -45,7 +45,7 @@ function Teleporter:constructor(entryPosition, interiorPosition, enterRotation, 
 			if getElementType(hitElement) == "player" and source:getDimension()==hitElement:getDimension() then
 				hitElement.m_Teleporter = {self, source, "exit"}
 				if not hitElement.LastPort or (getRealTime().timestamp - hitElement.LastPort)  > 2 then
-					hitElement:sendInfo("Drücke F zum Betreten!", 2000)
+					hitElement:sendInfo("Girmek için F tuşuna bas!", 2000)
 					hitElement:setPublicSync("TeleporterPickup", source)
 				end
       end

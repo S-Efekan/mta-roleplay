@@ -21,22 +21,22 @@ function HighStakeRoulette:spin(bets)
 	local bet = self:calcBet()
 
 	if (bet > HIGHSTAKE_MAX_BET)  then
-        self.m_Player:sendError(_("Maximal-Einsatz überschritten! (%s)", self.m_Player, toMoneyString(HIGHSTAKE_MAX_BET)))
+        self.m_Player:sendError(_("En yüksek bahis aşıldı! (%s)", self.m_Player, toMoneyString(HIGHSTAKE_MAX_BET)))
         self.m_Bets = nil
         return
     elseif bet == 0 then
-		self.m_Player:sendError(_("Du hast nichts gesetzt!", self.m_Player))
+		self.m_Player:sendError(_("Bahis koymadın!", self.m_Player))
         self.m_Bets = nil
         return
 	end
 
 	if self.m_Player:getMoney() < bet then
-		self.m_Player:sendError(_("Du hast nicht genug Geld für deinen Einsatz dabei!", self.m_Player))
+		self.m_Player:sendError(_("Üstünde bu bahis için yeterli para yok!", self.m_Player))
 		self.m_Bets = nil
 		return false
     end
 
-    self.m_Player:transferMoney(self.m_BankAccountServer, bet, "High-Stake Roulette-Einsatz", "Gameplay", "Roulett")
+    self.m_Player:transferMoney(self.m_BankAccountServer, bet, "Yüksek bahisli rulet bahsi", "Gameplay", "Roulett")
     PlayHouse:getSingleton():onPlayerMoney(self.m_Player, -bet)
 	HighStakeRouletteManager:getSingleton():setStats(-bet, true)
 	self.m_Random = math.random(0, 36)
@@ -67,7 +67,7 @@ function HighStakeRoulette:spinDone(clientNumber)
     end
 
     if not self.m_Bets then
-		self.m_Player:sendError(_("Du hast nichts gesetzt!", self.m_Player))
+		self.m_Player:sendError(_("Bahis koymadın!", self.m_Player))
         return false
     end
 
@@ -81,12 +81,12 @@ function HighStakeRoulette:spinDone(clientNumber)
     end
 
 	if win > 0 then
-		self.m_Player:sendShortMessage(_("Du hast %s gewonnen!", self.m_Player, toMoneyString(win)), "Roulette")
-        self.m_BankAccountServer:transferMoney(self.m_Player, win, "Roulette-Gewinn", "Gameplay", "Roulett")
+		self.m_Player:sendShortMessage(_("%s kazandın!", self.m_Player, toMoneyString(win)), "Roulette")
+        self.m_BankAccountServer:transferMoney(self.m_Player, win, "Rulet kazancı", "Gameplay", "Roulett")
         PlayHouse:getSingleton():onPlayerMoney(self.m_Player, win)
 		HighStakeRouletteManager:getSingleton():setStats(win, false)
 	else
-		self.m_Player:sendShortMessage(_("Du hast nichts gewonnen!", self.m_Player), "Roulette")
+		self.m_Player:sendShortMessage(_("Bir şey kazanamadın!", self.m_Player), "Roulette")
 	end
 
 	--[[

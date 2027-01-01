@@ -12,13 +12,13 @@ function BankPcMouseMenu:constructor(posX, posY, element)
 
 	self:addItem(_("Bank Computer")):setTextColor(Color.Orange)
 
-	self:addItem("Tresortür öffnen",
+	self:addItem("Kasa kapısını aç",
 		function ()
 			triggerServerEvent("bankRobberyPcHack", localPlayer)
 		end
 	)
 
-	self:addItem("Alarm deaktivieren",
+	self:addItem("Alarmı kapat",
 		function ()
 			triggerServerEvent("bankRobberyPcDisarm", localPlayer)
 		end

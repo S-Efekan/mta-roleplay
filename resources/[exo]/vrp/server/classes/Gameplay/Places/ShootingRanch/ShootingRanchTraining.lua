@@ -22,7 +22,7 @@ function ShootingRanchTraining:constructor(player, level)
 		giveWeapon(player, data["Weapon"], data["Ammo"], true)
 		player:setTakeWeaponsOnLogin(true)
 		player:triggerEvent("disableDamage", true)
-		player:transferMoney(self.m_BankAccount, WEAPON_LEVEL[level]["costs"], "Schießstand", "Gameplay", "ShootingRanch")
+		player:transferMoney(self.m_BankAccount, WEAPON_LEVEL[level]["costs"], "Atış poligonu", "Gameplay", "ShootingRanch")
 
 		self.m_Player = player
 		self.m_TargetLevel = level
@@ -39,8 +39,8 @@ function ShootingRanchTraining:constructor(player, level)
 		toggleControl(player,"aim_weapon",true)
 		player:triggerEvent("startClientShootingRanch")
 
-		player:sendInfo(_("Treffe %dx eines der Bewegenden Ziele!", player, self.m_TargetHits))
-		player:sendShortMessage(_("Schaffe die Prüfung in unter %d Sekunden mit einer Trefferquote von mind. %d Prozent!", player, self.m_Time, self.m_TargetAccuracy), _("Schießstand", player))
+		player:sendInfo(_("Hareketli hedeflerden %d tanesini vur!", player, self.m_TargetHits))
+		player:sendShortMessage(_("Sınavı %d saniyenin altında ve en az yüzde %d isabetle tamamla!", player, self.m_Time, self.m_TargetAccuracy), _("Atış poligonu", player))
 	else
 		player:sendError("Invalid Training Data")
 	end
@@ -100,16 +100,16 @@ function ShootingRanchTraining:finish(successHits)
 		local time = getRealTime().timestamp - self.m_StartTime
 		local acc = self.m_Hits*100/(self.m_StartMuni - self.m_Player:getTotalAmmo())
 		if acc >= self.m_TargetAccuracy then
-			self.m_Player:sendInfo(_("Sehr gut! Du hast bestanden! Dein Waffenlevel wurde erhöht!", self.m_Player))
+			self.m_Player:sendInfo(_("Çok iyi! Geçtin! Silah seviyen yükseldi!", self.m_Player))
 			self.m_Player:setWeaponLevel(self.m_TargetLevel)
 			self.m_Success = true
 			delete(self)
 		else
-			self.m_Player:sendError(_("Ohje! Du hast nicht genug getroffen! Versuche besser zu zielen!", self.m_Player))
+			self.m_Player:sendError(_("Olmadı! Yeterince isabet ettiremedin! Daha iyi nişan almaya çalış!", self.m_Player))
 			delete(self)
 		end
 	else
-		self.m_Player:sendError(_("Die Zeit ist abgelaufen! Du hast nicht bestanden!", self.m_Player))
+		self.m_Player:sendError(_("Süre doldu! Geçemedin!", self.m_Player))
 		delete(self)
 	end
 end

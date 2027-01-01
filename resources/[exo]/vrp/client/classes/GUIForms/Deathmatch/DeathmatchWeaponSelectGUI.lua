@@ -16,15 +16,15 @@ function DeathmatchWeaponSelectGUI:constructor(weapons, lastWeapons, rangeElemen
 	
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, rangeElement)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Waffenauswahl", true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Silah seçimi", true, false, self)
 	
-	self.m_InfoLabel= GUIGridLabel:new(1, 1, 10 , 1, _"INFO: Solltest du nichts auswählen, werden dir zufällige Waffen gegeben", self.m_Window):setColor(Color.Red)
+	self.m_InfoLabel= GUIGridLabel:new(1, 1, 10 , 1, _"BİLGİ: Seçim yapmazsan sana rastgele silah verilir", self.m_Window):setColor(Color.Red)
 
 	self.m_Grid = GUIGridGridList:new(1, 2, 10, 9, self.m_Window)
 	self.m_Grid:addColumn(_"Waffe", 0.6)
-	self.m_Grid:addColumn(_"Ausgewählt", 0.4)
+	self.m_Grid:addColumn(_"Seçildi", 0.4)
 	
-	self.m_SubmitButton = GUIGridButton:new(1, 11, 10, 1, _"Auswahl bestätigen", self.m_Window)
+	self.m_SubmitButton = GUIGridButton:new(1, 11, 10, 1, _"Seçimi onayla", self.m_Window)
 	self.m_SubmitButton.onLeftClick = function()
 		triggerServerEvent("deathmatchSendPlayerSelectedWeapons", localPlayer, self.m_SelectedWeapons)
 		delete(self) 

@@ -44,7 +44,7 @@ function PlayHouse:constructor()
 			end
 		end
 	end)
-	ElementInfo:new(self.m_ShopMarker, "Theke", 1, "Dice", true)
+	ElementInfo:new(self.m_ShopMarker, "Tezgâh", 1, "Dice", true)
 	ElementInfoManager:getSingleton():addEventToElement(self.m_ShopMarker)
 
 	self.m_RenderBind = bind(self.renderProfit, self)
@@ -282,7 +282,7 @@ function PlayHouse:onUpdate()
 		if self.m_ClubCol and isValidElement(self.m_ClubCol, "colshape") and isElementWithinColShape(localPlayer, self.m_ClubCol) then 
 			localPlayer:setPosition(Vector3(506.19, 514.97, 1058.19))
 			localPlayer:setRotation(Vector3(0, 0, 90))
-			ShortMessage:new("Du wurdest aus dem Raum geworfen...", "Back-Lounge")
+			ShortMessage:new("Odadan atıldın...", "Back-Lounge")
 		end
 	end
 	toggleControl("fire", false)

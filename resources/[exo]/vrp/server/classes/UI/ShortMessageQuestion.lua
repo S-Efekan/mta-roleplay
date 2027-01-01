@@ -38,7 +38,7 @@ end
 
 function ShortMessageQuestion.Accept(id)
 	if not ShortMessageQuestion.Map[id] then
-		client:sendError(_("Die Anfrage ist abgelaufen und kann daher nicht mehr akzeptiert werden!", client))
+		client:sendError(_("İsteğin süresi doldu, artık kabul edilemez!", client))
 		return
 	end
 
@@ -56,7 +56,7 @@ end
 
 function ShortMessageQuestion.Discard(id)
 	if not ShortMessageQuestion.Map[id] then
-		client:sendError(_("Die Anfrage ist abgelaufen und kann daher nicht mehr abgelehnt werden!", client))
+		client:sendError(_("İsteğin süresi doldu, artık reddedilemez!", client))
 		return
 	end
 

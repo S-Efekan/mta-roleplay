@@ -31,7 +31,7 @@ function JobLumberjack:start()
 		object.Blip = Blip:new("Marker.png", x, y)
 		object.Blip:setColor(BLIP_COLOR_CONSTANTS.Yellow)
 		object.Blip:setSize(Blip.getDefaultSize()/2)
-		object.Blip:setDisplayText("Baum")
+		object.Blip:setDisplayText("Ağaç")
 		table.insert(self.m_Trees, object)
 		addEventHandler("onClientObjectDamage", object, func)
 	end
@@ -43,8 +43,8 @@ function JobLumberjack:start()
 	end
 
 	self.m_SawMillBlip = Blip:new("Marker.png", -1969.8, -2432.6, 9999, BLIP_COLOR_CONSTANTS.Red)
-	self.m_SawMillBlip:setDisplayText("Sägewerk")
-	ShortMessage:new(_"Säge die auf der Karte markierten Bäume mit der Motorsäge um.")
+	self.m_SawMillBlip:setDisplayText("Kereste fabrikası")
+	ShortMessage:new(_"Haritada işaretli ağaçları motorlu testereyle kes.")
 	-- Show text in help menu
 	HelpBar:getSingleton():setLexiconPage(LexiconPages.JobLumberjack)
 end
@@ -101,7 +101,7 @@ function JobLumberjack:processTreeDamage(loss, attacker)
 						-- Add tree to stack
 						if not self:addStackedTree() and (getTickCount() - self.m_LastStackInfoSent > 30000) then
 							self.m_LastStackInfoSent = getTickCount()
-							InfoBox:new(_"Der Holzstapel ist voll. Bitte transportiere die Bäume zum Sägewerk!")
+							InfoBox:new(_"Kereste yığını doldu. Lütfen ağaçları kereste fabrikasına götür!")
 						end
 
 						-- "Respawn" the tree after a while
@@ -118,7 +118,7 @@ function JobLumberjack:processTreeDamage(loss, attacker)
 				)
 			end
 		else
-			ErrorBox:new(_"Bitte verwende die Motorsäge!")
+			ErrorBox:new(_"Lütfen motorlu testereyi kullan!")
 			cancelEvent()
 		end
 	end

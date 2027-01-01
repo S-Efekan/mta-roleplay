@@ -9,7 +9,7 @@ function MoneyBeggar:giveBeggarMoney(player, money)
 		if self.m_Robber == player:getId() then return self:sendMessage(player, BeggarPhraseTypes.NoTrust) end
 		if player:getMoney() >= money then
 			-- give wage
-			player:giveCombinedReward("Bettler-Geschenk", {
+			player:giveCombinedReward("Evsize yardım", {
 				money = {
 					mode = "take",
 					bank = false,
@@ -20,7 +20,7 @@ function MoneyBeggar:giveBeggarMoney(player, money)
 				},
 				points = 1,
 			})
-			player:meChat(true, ("übergibt %s %s"):format(self.m_Name, money == 1 and "einen Schein" or "ein paar Scheine"))
+			player:meChat(true, ("%s adlı kişiye %s veriyor"):format(self.m_Name, money == 1 and "bir banknot" or "birkaç banknot"))
 			self:sendMessage(player, BeggarPhraseTypes.Thanks)
 
 			-- give Achievement
@@ -38,7 +38,7 @@ function MoneyBeggar:giveBeggarMoney(player, money)
 				end, 50, 1
 			)
 		else
-			player:sendError(_("Du hast nicht soviel Geld dabei!", player))
+			player:sendError(_("Üstünde o kadar para yok!", player))
 		end
 	else
 		self:sendMessage(player, BeggarPhraseTypes.InVehicle)

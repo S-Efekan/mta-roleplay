@@ -27,7 +27,7 @@ function GasStation:constructor()
 	self.m_FilledDone =
 		function(vehicle, fuel, station, price, opticalFuel)
 			GasStation.PendingTransaction = {station = station, vehicle = vehicle, fuel = fuel, price = price, opticalFuel = opticalFuel}
-			InfoBox:new("Gehe in die Tankstelle um zu bezahlen!")
+			InfoBox:new("Ödemek için benzinliğe gir!")
 			--triggerServerEvent("gasStationStartTransaction", localPlayer, vehicle, fuel, station)
 		end
 
@@ -79,7 +79,7 @@ function GasStation:nonInteriorRequest()
 	local price = GasStation.PendingTransaction.price
 	local station = GasStation.PendingTransaction.station
 
-	QuestionBox:new(("Möchtest du %s Liter für %s$ auftanken?"):format(opticalFuel, price),
+	QuestionBox:new(("%s litre yakıtı %s$ karşılığında almak istiyor musun?"):format(opticalFuel, price),
 		function()
 			triggerServerEvent("gasStationConfirmTransaction", localPlayer, vehicle, fuel, station, opticalFuel, price)
 		end,
@@ -153,7 +153,7 @@ function GasStation:renderDisplay()
 	local px, py, width, height = 55, 85, 200, 50
 
 
-	dxDrawText("Liter" , px + width, py, px + width*2, py + height, Color.White, 3, "default-bold", "center", "center")
+	dxDrawText("Litre" , px + width, py, px + width*2, py + height, Color.White, 3, "default-bold", "center", "center")
 	dxDrawText(self.m_Amount , px, py, px + width, py + height, Color.White, self.m_Size, self.m_Font, "center", "center")
 
 	local px, py, width, height = 55, 185, 200, 50

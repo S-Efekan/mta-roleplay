@@ -31,7 +31,7 @@ function WareButtonsForm:constructor(amount)
 	showCursor(true)
 	self.m_Buttons = {}
 	for i=1, amount do
-		self.m_Buttons[i] = GUIButton:new(math.random(0, self.m_Width-300), math.random(0, self.m_Height-30), 300, 30, _("Button %d", i), self)
+		self.m_Buttons[i] = GUIButton:new(math.random(0, self.m_Width-300), math.random(0, self.m_Height-30), 300, 30, _("Düğme %d", i), self)
 		self.m_Buttons[i].onLeftClick = function()
 			delete(self.m_Buttons[i])
 			triggerServerEvent("Ware:clientButtonPress", localPlayer, i)

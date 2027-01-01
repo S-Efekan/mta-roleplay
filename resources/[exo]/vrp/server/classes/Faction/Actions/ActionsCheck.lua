@@ -19,10 +19,10 @@ function ActionsCheck:isActionAllowed(player)
 		if now.timestamp > next then
 			return true
 		else
-			player:sendError(_("Es wurde vor kurzem eine Aktion gestartet! Die Nächste Aktion ist erst um %s Uhr möglich!",player,getRealTime(next).hour..":"..getRealTime(next).minute))
+			player:sendError(_("Kısa süre önce bir eylem başlatıldı! Sonraki eylem ancak saat %s'de mümkün!",player,getRealTime(next).hour..":"..getRealTime(next).minute))
 		end
 	else
-		player:sendError(_("Es läuft derzeit ein %s! Es kann solange keine weitere Aktion gestartet werden!",player,self.m_CurrentAction))
+		player:sendError(_("Şu anda sürüyor: %s! O bitene kadar başka eylem başlatılamaz!",player,self.m_CurrentAction))
 	end
 	return false
 end

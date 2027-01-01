@@ -78,13 +78,13 @@ function BeggarPed:rob(player)
 	if self.m_Despawning then return end
 	if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return end
 	if not self:isMoneyRobbable() then
-		player:sendMessage(_("#FE8A00%s: #FFFFFFIch wurde gerade erst ausgeraubt. Bei mir gibts nichts zu holen.", player, self.m_Name))
+		player:sendMessage(_("#FE8A00%s: #FFFFFFDaha yeni soyuldum. Bende alınacak bir şey yok.", player, self.m_Name))
 		return
 	end
 	if not player.vehicle then
 		-- Give wage
 		local money = math.random(1, 5)
-		player:giveCombinedReward("Bettler-Raub", {
+		player:giveCombinedReward("Evsiz soyma", {
 			money = {
 				mode = "give",
 				bank = false,
@@ -95,7 +95,7 @@ function BeggarPed:rob(player)
 			},
 		})
 		self:sendMessage(player, BeggarPhraseTypes.Rob)
-		player:meChat(true, ("packt %s und entreißt ihm %s"):format(self.m_Name, money == 1 and "einen Schein" or "ein paar Scheine"))
+		player:meChat(true, ("%s adlı kişiyi tutup elinden %s kapıyor"):format(self.m_Name, money == 1 and "bir banknot" or "birkaç banknot"))
 		-- give Achievement
 		player:giveAchievement(50)
 
@@ -140,9 +140,9 @@ function BeggarPed:Event_onPedWasted(totalAmmo, killer, killerWeapon, bodypart, 
 		if (getZoneName(self.position, true) == "Los Santos" and chance(50) or chance(25)) then
 			setTimer(function()
 				if killer and isElement(killer) then
-				killer:sendWarning("Dein Mord wurde von einem Augenzeuge an das LSPD gemeldet!")
+				killer:sendWarning("Cinayetini bir görgü tanığı LSPD'ye bildirdi!")
 				killer:giveWanteds(4)
-				killer:sendMessage("Verbrechen begangen: Mord, 4 Wanteds", 255, 255, 0)
+				killer:sendMessage("İşlenen suç: Cinayet, 4 aranma", 255, 255, 0)
 				end
 			end, math.random(2000, 10000), 1)
 		end
@@ -160,7 +160,7 @@ function BeggarPed:createLootPickup()
 		if hitPlayer:getType() == "player" and not hitPlayer.vehicle then
 			if self.m_LootPickup and isElement(self.m_LootPickup) then destroyElement(self.m_LootPickup) end
 			if source and isElement(source) then destroyElement(source) end
-			hitPlayer:giveCombinedReward("Bettler-Raub", {
+			hitPlayer:giveCombinedReward("Evsiz soyma", {
 				money = {
 					mode = "give",
 					bank = false,
@@ -176,7 +176,7 @@ function BeggarPed:createLootPickup()
 				else
 					local amount = math.random(1,2)
 					hitPlayer:getInventory():giveItem("Diebesgut", amount)
-					hitPlayer:sendInfo(_("Du hast %s Diebesgut von %s erhalten.", hitPlayer, amount, self.m_Name))
+					hitPlayer:sendInfo(_("%s çalıntı eşya aldın, veren: %s.", hitPlayer, amount, self.m_Name))
 				end
 
 			end

@@ -58,7 +58,7 @@ function FactionEvil:createInterior(Id, faction)
 	self.m_WeaponPed[Id]:setData("clickable",true,true) -- Makes Ped clickable
 	self.m_WeaponPed[Id].Faction = faction
 	addEventHandler("onElementClicked", self.m_WeaponPed[Id], bind(self.onWeaponPedClicked, self))
-	ElementInfo:new(self.m_WeaponPed[Id], "Waffenlager")
+	ElementInfo:new(self.m_WeaponPed[Id], "Silah deposu")
 
 	self.m_ItemDepot[Id] = createObject(2972, 2816.8, -1173.5, 1024.4, 0, 0, 0)
 	self.m_ItemDepot[Id]:setDimension(Id)
@@ -66,14 +66,14 @@ function FactionEvil:createInterior(Id, faction)
 	self.m_ItemDepot[Id].Faction = faction
 	self.m_ItemDepot[Id]:setData("clickable",true,true) -- Makes Ped clickable
 	addEventHandler("onElementClicked", self.m_ItemDepot[Id], bind(self.onDepotClicked, self))
-	ElementInfo:new(self.m_ItemDepot[Id], "Itemlager")
+	ElementInfo:new(self.m_ItemDepot[Id], "Eşya deposu")
 
 	self.m_EquipmentDepot[Id] = createObject(964, 2819.84, -1173.51, 1024.57, 0, 0, 0)
 	self.m_EquipmentDepot[Id]:setDimension(Id)
 	self.m_EquipmentDepot[Id]:setInterior(8)
 	self.m_EquipmentDepot[Id].Faction = faction
 	self.m_EquipmentDepot[Id]:setData("clickable",true,true) -- Makes Ped clickable
-	ElementInfo:new(self.m_EquipmentDepot[Id], "Ausrüstungslager")
+	ElementInfo:new(self.m_EquipmentDepot[Id], "Ekipman deposu")
 
 	addEventHandler("onElementClicked", self.m_EquipmentDepot[Id], bind(self.onEquipmentDepotClicked, self))
 
@@ -162,7 +162,7 @@ function FactionEvil:onWeaponPedClicked(button, state, player)
 			player.m_CurrentDutyPickup = source
 			player:getFaction():updateDutyGUI(player)
 		else
-			player:sendError(_("Dieser Waffenverkäufer liefert nicht an deine Fraktion!", player))
+			player:sendError(_("Bu silah satıcısı birliğine satış yapmıyor!", player))
 		end
 	end
 end
@@ -172,7 +172,7 @@ function FactionEvil:onDepotClicked(button, state, player)
 		if player:getFaction() and player:getFaction() == source.Faction then
 			player:getFaction():getDepot():showItemDepot(player, source)
 		else
-			player:sendError(_("Dieses Depot gehört nicht deiner Fraktion!", player))
+			player:sendError(_("Bu depo birliğine ait değil!", player))
 		end
 	end
 end
@@ -191,7 +191,7 @@ function FactionEvil:onEquipmentDepotClicked(button, state, player)
 				end
 			end
 		else
-			player:sendError(_("Dieses Depot gehört nicht deiner Fraktion!", player))
+			player:sendError(_("Bu depo birliğine ait değil!", player))
 		end
 	end
 end
@@ -216,9 +216,9 @@ function FactionEvil:putOrderInDepot(player, box)
 					insertWeapomAmount = (depotInfo[id]["Waffe"] - depot.m_Weapons[id]["Waffe"] >= 0 and depotInfo[id]["Waffe"] - depot.m_Weapons[id]["Waffe"] or 0)
 				end
 				depot:addWeaponD(id, insertWeapomAmount)
-				player:getFaction():sendShortMessage(("%s hat %s Waffe/n [ %s ] ins Lager gelegt!"):format(player:getName(), insertWeapomAmount, product))
-				player:getFaction():sendShortMessage(("%s hat %s Munition [ %s ] ins Lager gelegt!"):format(player:getName(), insertAmmoAmount, product))
-				player:getFaction():addLog(player, "Lager", ("%s hat %s Waffe/n [ %s ] ins Lager gelegt!"):format(player:getName(), insertWeapomAmount, product))
+				player:getFaction():sendShortMessage(("%s depoya %s silah [ %s ] koydu!"):format(player:getName(), insertWeapomAmount, product))
+				player:getFaction():sendShortMessage(("%s depoya %s mermi [ %s ] koydu!"):format(player:getName(), insertAmmoAmount, product))
+				player:getFaction():addLog(player, "Depo", ("%s depoya %s silah [ %s ] koydu!"):format(player:getName(), insertWeapomAmount, product))
 			end
 		else
 			if id then
@@ -234,9 +234,9 @@ function FactionEvil:putOrderInDepot(player, box)
 				end
 				depot:addWeaponD(id,insertWeapomAmount)
 				depot:addMagazineD(id,insertAmmoAmount)
-				player:getFaction():sendShortMessage(("%s hat %s Spezial-Waffe/n [ %s ] ins Lager gelegt!"):format(player:getName(), insertWeapomAmount, product))
-				player:getFaction():sendShortMessage(("%s hat %s Spezial-Munition [ %s ] ins Lager gelegt!"):format(player:getName(), insertAmmoAmount, product))
-				player:getFaction():addLog(player, "Lager", ("%s hat %s Spezial-Waffe/n [ %s ] ins Lager gelegt!"):format(player:getName(), insertAmmoAmount, product))
+				player:getFaction():sendShortMessage(("%s depoya %s özel silah [ %s ] koydu!"):format(player:getName(), insertWeapomAmount, product))
+				player:getFaction():sendShortMessage(("%s depoya %s özel mermi [ %s ] koydu!"):format(player:getName(), insertAmmoAmount, product))
+				player:getFaction():addLog(player, "Depo", ("%s depoya %s özel silah [ %s ] koydu!"):format(player:getName(), insertAmmoAmount, product))
 			end
 		end
 	elseif type == "Munition" then
@@ -247,13 +247,13 @@ function FactionEvil:putOrderInDepot(player, box)
 				insertAmmoAmount = (depotInfo[id]["Magazine"] - depot.m_Weapons[id]["Munition"] >= 0 and depotInfo[id]["Magazine"] - depot.m_Weapons[id]["Munition"] or 0)
 			end
 			depot:addMagazineD(id,insertAmmoAmount)
-			player:getFaction():sendShortMessage(("%s hat %s Munition [ %s ] ins Lager gelegt!"):format(player:getName(), insertAmmoAmount, product))
-			player:getFaction():addLog(player, "Lager", ("%s hat %s Munition [ %s ] ins Lager gelegt!"):format(player:getName(), insertAmmoAmount, product)) 
+			player:getFaction():sendShortMessage(("%s depoya %s mermi [ %s ] koydu!"):format(player:getName(), insertAmmoAmount, product))
+			player:getFaction():addLog(player, "Depo", ("%s depoya %s mermi [ %s ] koydu!"):format(player:getName(), insertAmmoAmount, product)) 
 		end
 	else
 		depot:addEquipment(player, product, amount, true)
-		player:getFaction():sendShortMessage(("%s hat %s Stück %s ins Lager gelegt!"):format(player:getName(), amount, product))
-		player:getFaction():addLog(player, "Lager", ("%s hat %s Stück %s ins Lager gelegt!"):format(player:getName(), amount, product))
+		player:getFaction():sendShortMessage(("%s depoya %s adet %s koydu!"):format(player:getName(), amount, product))
+		player:getFaction():addLog(player, "Depo", ("%s depoya %s adet %s koydu!"):format(player:getName(), amount, product))
 	end
 	box.m_Package:delete()
 end
@@ -267,9 +267,9 @@ function FactionEvil:loadYakGates(factionId)
 	end
 	setObjectScale(lcnGates[1].m_Gates[1], 1.1)
 	local elevator = Elevator:new()
-	elevator:addStation("Dach", Vector3(1418.78, -1329.92, 23.99))
-	elevator:addStation("Hinterhof", Vector3(1423.35, -1356.26, 13.57))
-	elevator:addStation("UG Garage", Vector3(1413.57, -1355.19, 8.93))
+	elevator:addStation("Çatı", Vector3(1418.78, -1329.92, 23.99))
+	elevator:addStation("Arka bahçe", Vector3(1423.35, -1356.26, 13.57))
+	elevator:addStation("Yer altı garajı", Vector3(1413.57, -1355.19, 8.93))
 	local pillar = createObject(2774, Vector3(1397.404, -1450.227, -0.422))
 	local pillar2 = createObject(2774, Vector3(1407.404, -1450.227,	 -0.422 ))
 
@@ -292,7 +292,7 @@ function FactionEvil:loadTriadGates(factionId)
 	local elevator = Elevator:new()
 	elevator:addStation("Garage", Vector3(1904.38, 1016.85, 11), 351-180)
 	elevator:addStation("Casino", Vector3(1963.30, 973.03, 994.27), 204-180, 10, 0)
-	elevator:addStation("Dach - Heliports", Vector3(1941.15, 988.72, 52.74), 0)
+	elevator:addStation("Çatı - Helikopter pisti", Vector3(1941.15, 988.72, 52.74), 0)
 end
 
 
@@ -356,47 +356,47 @@ function FactionEvil:Event_StartRaid(target)
 		if target and isElement(target) and target:isLoggedIn() then
 			if not target:isFactionDuty() and not target:isCompanyDuty() then
 				if client.vehicle then
-					client:sendError(_("Du kannst nicht aus einem Fahrzeug überfallen!", client))
+					client:sendError(_("Araçtan soygun yapamazsın!", client))
 					return
 				end
 
 				if target:getHealth() == 0 then return end
 
 				if target:getPublicSync("supportMode") then
-					client:sendError(_("Du kannst keine aktiven Supporter überfallen!", client))
+					client:sendError(_("Etkin destek görevlilerini soyamazsın!", client))
 					return
 				end
 
 				if target:getInterior() > 0 then
-					client:sendError(_("Du kannst Leute nur im Freien überfallen!", client))
+					client:sendError(_("İnsanları yalnızca açık havada soyabilirsin!", client))
 					return
 				end
 
 				if math.floor(target:getPlayTime()/60) < 10 then
-					client:sendError(_("Spieler unter 10 Spielstunden dürfen nicht überfallen werden!", client))
+					client:sendError(_("10 saatten az oynamış oyuncular soyulamaz!", client))
 					return
 				end
 
 				if target:getMoney() > 0 then
 					local targetName = target:getName()
 					if self.m_Raids[targetName] and not timestampCoolDown(self.m_Raids[targetName], 2*60*60) then
-						client:sendError(_("Dieser Spieler wurde innerhalb der letzten 2 Stunden bereits überfallen!", client))
+						client:sendError(_("Bu oyuncu son 2 saat içinde zaten soyuldu!", client))
 						return
 					end
-					target:sendMessage(_("Du wirst von %s (%s) überfallen!", target, client:getName(), client:getFaction():getShortName()), 255, 0, 0)
-					target:sendMessage(_("Lauf weg oder bleibe bis der Überfall beendet ist!", target), 255, 0, 0)
-					client:meChat(true, _("überfällt %s!", client, targetName))
+					target:sendMessage(_("%s (%s) seni soyuyor!", target, client:getName(), client:getFaction():getShortName()), 255, 0, 0)
+					target:sendMessage(_("Kaç ya da soygun bitene kadar bekle!", target), 255, 0, 0)
+					client:meChat(true, _("%s adlı kişiyi soyuyor!", client, targetName))
 
-					target:triggerEvent("CountdownStop",  15, "Überfallen in")
-					target:triggerEvent("Countdown", 15, "Überfallen in")
-					client:triggerEvent("Countdown", 15, "Überfallen in")
+					target:triggerEvent("CountdownStop",  15, "Soyguna kalan")
+					target:triggerEvent("Countdown", 15, "Soyguna kalan")
+					client:triggerEvent("Countdown", 15, "Soyguna kalan")
 					client:triggerEvent("factionEvilStartRaid", target)
 					self.m_Raids[targetName] = getRealTime().timestamp
 				else
-					client:sendError(_("Der Spieler hat kein Geld dabei!", client))
+					client:sendError(_("Oyuncunun üstünde para yok!", client))
 				end
 			else
-				client:sendError(_("Du kannst keine Spieler im Dienst überfallen!", client))
+				client:sendError(_("Görevdeki oyuncuları soyamazsın!", client))
 			end
 		end
 	end
@@ -407,20 +407,20 @@ function FactionEvil:Event_SuccessRaid(target)
 	if money > 750 then money = 750 end
 	if money > 0 then
 		client:meChat(true,target:getName().." adlı kişiyi soyuyor!")
-		target:meChat(true, _("wurde erfolgreich von %s überfallen!", target, client:getName()))
-		target:transferMoney(client, money, "Überfall", "Faction", "Robbery")
-		client:triggerEvent("CountdownStop", "Überfallen in", 15)
-		target:triggerEvent("CountdownStop", "Überfallen in", 15)
+		target:meChat(true, _("%s tarafından soyuldu!", target, client:getName()))
+		target:transferMoney(client, money, "Soygun", "Faction", "Robbery")
+		client:triggerEvent("CountdownStop", "Soyguna kalan", 15)
+		target:triggerEvent("CountdownStop", "Soyguna kalan", 15)
 		StatisticsLogger:getSingleton():addRaidLog(client, target, 1, money)
 	else
-		client:sendError(_("Der Spieler hat kein Geld dabei!", client))
+		client:sendError(_("Oyuncunun üstünde para yok!", client))
 	end
 end
 
 function FactionEvil:Event_FailedRaid(target)
-	target:sendSuccess(_("Du bist dem Überfall entkommen!", target))
-	client:sendWarning(_("Der Spieler ist dem Überfall entkommen!", client))
-	target:meChat(true, _("ist aus dem Überfall von %s entkommen!", target, client:getName()))
+	target:sendSuccess(_("Soygundan kurtuldun!", target))
+	client:sendWarning(_("Oyuncu soygundan kurtuldu!", client))
+	target:meChat(true, _("%s adlı kişinin soygunundan kurtuldu!", target, client:getName()))
 	StatisticsLogger:getSingleton():addRaidLog(client, target, 0, 0)
 end
 
@@ -440,7 +440,7 @@ function FactionEvil:setPlayerDuty(player, state, wastedOrNotOnMarker, preferred
 			player:setCorrectSkin(true)
 		end
 		player:setFactionDuty(false)
-		player:sendInfo(_("Du bist nun in zivil unterwegs!", player))
+		player:sendInfo(_("Artık sivilsin!", player))
 		if not wastedOrNotOnMarker then faction:updateDutyGUI(player) end
 	elseif state and not player:isFactionDuty() then
 		if player:getPublicSync("Company:Duty") and player:getCompany() then
@@ -456,7 +456,7 @@ function FactionEvil:setPlayerDuty(player, state, wastedOrNotOnMarker, preferred
 		StatisticsLogger:getSingleton():addHealLog(player, 100, "Faction Duty Heal")
 		DamageManager:getSingleton():clearPlayer(player)
 		player:checkLastDamaged() 
-		player:sendInfo(_("Du bist nun als Gangmitglied gekennzeichnet!", player))
+		player:sendInfo(_("Artık çete üyesi olarak görünüyorsun!", player))
 		if not wastedOrNotOnMarker then faction:updateDutyGUI(player) end
 	end
 end
@@ -474,23 +474,23 @@ function FactionEvil:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, pla
 	end
 
 	if getPedOccupiedVehicle(client) then
-		return client:sendError("Steige erst aus dem Fahrzeug aus!")
+		return client:sendError("Önce araçtan in!")
 	end
 	local faction = client:getFaction()
 	if faction:isEvilFaction() then
 		if wasted or (client.m_CurrentDutyPickup and getDistanceBetweenPoints3D(client.position, client.m_CurrentDutyPickup.position) <= 10) then
 			self:setPlayerDuty(client, not client:isFactionDuty(), wasted, preferredSkin, dontChangeSkin)
 		else
-			client:sendError(_("Du bist zu weit entfernt!", client))
+			client:sendError(_("Çok uzaktasın!", client))
 		end
 	else
-		client:sendError(_("Du bist in keiner Gang / Mafia!", client))
+		client:sendError(_("Bir çetede / mafyada değilsin!", client))
 		return false
 	end
 end
 
 function FactionEvil:Event_FactionRearm()
-	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Çok uzaktasın!", client)) end
 	if client:isFactionDuty() then
 		client.m_WeaponStoragePosition = client.position
 		client:triggerEvent("showFactionWeaponShopGUI", client.m_CurrentDutyPickup)
@@ -515,7 +515,7 @@ function FactionEvil:Event_storageWeapons(player)
 	if player and isElement(player) then
 		client = player
 	end
-	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Çok uzaktasın!", client)) end
 	local faction = client:getFaction()
 	if faction and faction:isEvilFaction() then
 		if client:isFactionDuty() then

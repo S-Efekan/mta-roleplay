@@ -18,21 +18,21 @@ RockPaperScissorsSettings.Images = {
  }
 
  RockPaperScissorsSettings.Names = {
- 	["Scissors"] = "Schere",
- 	["Rock"] = "Stein",
- 	["Paper"] = "Papier",
+ 	["Scissors"] = "Makas",
+ 	["Rock"] = "Taş",
+ 	["Paper"] = "Kâğıt",
   }
 
 RockPaperScissorsSettings.WinText = {
-	["win"] = "Gewonnen",
-	["loose"] = "Verloren",
-	["draw"] = "Unentschieden",
+	["win"] = "Kazandın",
+	["loose"] = "Kaybettin",
+	["draw"] = "Berabere",
 
 }
 
 function RockPaperScissorsSelection:constructor()
 	GUIForm.constructor(self, screenWidth/2-420/2, screenHeight/2-200/2, 420, 200, true, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Schere Stein Papier", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Taş Kağıt Makas", true, true, self)
 	self.m_Scissors = GUIImage:new(30, 40, 100, 166, RockPaperScissorsSettings.Images.Scissors, self.m_Window)
 	self.m_Scissors.onLeftClick = function () self:select("Scissors") end
 	self.m_Rock = GUIImage:new(160, 40, 100, 166, RockPaperScissorsSettings.Images.Rock, self.m_Window)
@@ -57,7 +57,7 @@ inherit(Singleton, RockPaperScissorsResult)
 
 function RockPaperScissorsResult:constructor(result, pTable)
 	GUIForm.constructor(self, screenWidth/2-420/2, screenHeight/2-240/2, 420, 240, true, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Schere Stein Papier - Ergebnis", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Taş Kağıt Makas - Sonuç", true, true, self)
 
 
 	self.m_AnimationBG =  GUIImage:new(-self.m_Width, 30, self.m_Width, self.m_Height-30, "files/images/Other/trans.png", self.m_Window)
@@ -87,7 +87,7 @@ function RockPaperScissorsResult:showAnimation(type, direction)
 end
 
 function RockPaperScissorsResult:showResult(result, pTable)
-	GUILabel:new(30, 30, 100, 30, _"Du:", self.m_Window):setAlignX("center")
+	GUILabel:new(30, 30, 100, 30, _"Sen:", self.m_Window):setAlignX("center")
 	GUIImage:new(30, 60, 100, 166, RockPaperScissorsSettings.Images[pTable[localPlayer]], self.m_Window)
 	GUILabel:new(140, 104, 140, 35, RockPaperScissorsSettings.WinText[result], self.m_Window):setAlignX("center")
 

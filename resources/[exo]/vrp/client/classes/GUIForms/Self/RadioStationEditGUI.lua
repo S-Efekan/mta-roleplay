@@ -10,9 +10,9 @@ function RadioStationEditGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
     self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Radiosender", true, true, self)
 
-	self.m_InfoLabel = GUIGridLabel:new(1, 1, 15, 1, "Die Sender kannst du im Auto oder mit dem platzierbaren Radio anhören.", self.m_Window)
+	self.m_InfoLabel = GUIGridLabel:new(1, 1, 15, 1, "Kanalları araçta veya yerleştirilebilir radyoda dinleyebilirsin.", self.m_Window)
 	self.m_StreamGrid = GUIGridGridList:new(1, 2, 15, 7, self.m_Window)
-	self.m_StreamGrid:addColumn("Senderliste", 0.4)
+	self.m_StreamGrid:addColumn("Kanal listesi", 0.4)
     self.m_StreamGrid:addColumn("", 1)
     self.m_StreamGrid.onLeftClick = bind(RadioStationEditGUI.Event_OnListItemClick, self)
 
@@ -24,21 +24,21 @@ function RadioStationEditGUI:constructor()
     self.m_UpBtn.onLeftClick = bind(RadioStationEditGUI.moveStation, self, true)
 
 
-	self.m_InfoLabel2 = GUIGridLabel:new(1, 9, 11, 1, "Füge hier einen neuen Sender mit einer Stream-URL hinzu.", self.m_Window)
-	self.m_HelpLabel = GUIGridLabel:new(11, 9, 5, 1, "(Wo finde ich die URLs?)", self.m_Window):setAlignX("right"):setClickable(true)
+	self.m_InfoLabel2 = GUIGridLabel:new(1, 9, 11, 1, "Buradan yayın adresiyle yeni bir kanal ekle.", self.m_Window)
+	self.m_HelpLabel = GUIGridLabel:new(11, 9, 5, 1, "(Adresleri nereden bulurum?)", self.m_Window):setAlignX("right"):setClickable(true)
 	self.m_HelpLabel.onLeftClick = function()
-        ShortMessage:new("Radiostationen besitzen heutzutage meistens Webstreams. Diese findest du auf der Web-Seite des Radios oder auch in sog. Stream-Listen im Internet. Wichtig ist, dass der Link möglichst direkt zu dem Audio-Player führt bzw die Musik direkt beginnt. Du kannst auch eine URL eines bestehenden Radiosenders in deinen Browser einfügen und dir somit ein Beispiel anzeigen lassen.", nil, nil, 20000)
+        ShortMessage:new("Radyoların çoğunun internet yayını vardır. Adresini radyonun sitesinde veya internetteki yayın listelerinde bulursun. Bağlantının doğrudan ses akışına gitmesi, yani müziğin hemen başlaması önemlidir. Örnek görmek için var olan bir kanalın adresini tarayıcına yapıştırabilirsin.", nil, nil, 20000)
         --GUIWebWindow:new(screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, "Das ist ganz einfach", "https://lmddgtfy.net/?q=radio%20stream%20liste", true, true)
 	end
 
 
-	self.m_NameEdit = GUIGridEdit:new(1, 10, 13, 1, self.m_Window):setCaption("Name des Senders")
+	self.m_NameEdit = GUIGridEdit:new(1, 10, 13, 1, self.m_Window):setCaption("Kanalın adı")
 	self.m_URLEdit = GUIGridEdit:new(1, 11, 14, 1, self.m_Window):setCaption("Stream-URL")
     self.m_SoundCheckBtn = GUIGridIconButton:new(15, 11, FontAwesomeSymbols.SoundOn, self.m_Window)
     self.m_SoundCheckBtn.onLeftClick = function()
         self:preListenStation(not self.m_PreListenState)
     end
-    self.m_ListBtn = GUIGridIconButton:new(14, 10, FontAwesomeSymbols.List, self.m_Window):setTooltip("aus Standard-Liste auswählen")
+    self.m_ListBtn = GUIGridIconButton:new(14, 10, FontAwesomeSymbols.List, self.m_Window):setTooltip("varsayılan listeden seç")
     self.m_ListBtn.onLeftClick = function()
         RadioStationPreviewGUI:new(self)
     end
@@ -66,7 +66,7 @@ function RadioStationEditGUI:loadList()
     self.m_StreamGrid:clear()
 	self.m_StreamIdToGridItem = {}
     for i,v in ipairs(self.m_ModifiedStreams) do
-        local url = tonumber(v[2]) and ("GTA-Radiostation "..v[2]) or v[2]
+        local url = tonumber(v[2]) and ("GTA radyosu "..v[2]) or v[2]
         local item = self.m_StreamGrid:addItem(v[1], url)
         item.m_StationId = i
 		self.m_StreamIdToGridItem[i] = item
@@ -133,7 +133,7 @@ function RadioStationEditGUI:addStation()
         self:loadList()
         self:setSelectedItemById(#self.m_ModifiedStreams)
     else
-        ErrorBox:new(_"Ungültige URL (diese muss http oder https beinhalten)")
+        ErrorBox:new(_"Geçersiz adres (http veya https içermeli)")
     end
 end
 
@@ -156,7 +156,7 @@ function RadioStationEditGUI:preListenStation(state)
             self.m_PreviewSound = playSound(url)
             self.m_PreListenState = true
         else
-            ErrorBox:new(_"Ungültige URL (diese muss http oder https beinhalten)")
+            ErrorBox:new(_"Geçersiz adres (http veya https içermeli)")
         end
     else
         setRadioChannel(0)
@@ -184,10 +184,10 @@ function RadioStationPreviewGUI:constructor(radioEditInstance)
 	self.m_Height = grid("y", 9)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Standard-Stationen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Varsayılan kanallar", true, true, self)
 	self.m_Grid = GUIGridGridList:new(1, 1, 6, 7, self.m_Window)
 	self.m_Grid:addColumn("Name", 1)
-    self.m_Btn = GUIGridButton:new(1, 8, 6, 1, "Auswählen", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(false)
+    self.m_Btn = GUIGridButton:new(1, 8, 6, 1, "Seç", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(false)
     self.m_Btn.onLeftClick = function()
         local selected = self.m_Grid:getSelectedItem()
         if selected then

@@ -113,7 +113,7 @@ function FactionManager:Event_factionSaveRank(rank,loan,rankWeapons)
 	local wpn = {}
 	if faction then
 		if tonumber(loan) > FACTION_MAX_RANK_LOANS[rank] then
-			client:sendError(_("Der maximale Lohn für diesen Rang beträgt %d$", client, FACTION_MAX_RANK_LOANS[rank]))
+			client:sendError(_("Bu rütbe için en yüksek maaş %d$", client, FACTION_MAX_RANK_LOANS[rank]))
 			return
 		end
 		if tonumber(faction.m_RankLoans[tostring(rank)]) ~= tonumber(loan) then
@@ -122,10 +122,10 @@ function FactionManager:Event_factionSaveRank(rank,loan,rankWeapons)
 					faction:setRankLoan(rank,loan)
 					success = true
 				else
-					client:sendError(_("Du kannst das Gehalt von dem Rang nicht verändern!", client))
+					client:sendError(_("Bu rütbenin maaşını değiştiremezsin!", client))
 				end
 			else
-				client:sendError(_("Du bist nicht berechtigt das Gehalt zu ändern", client))
+				client:sendError(_("Maaş değiştirme yetkin yok", client))
 			end
 		end
 
@@ -147,16 +147,16 @@ function FactionManager:Event_factionSaveRank(rank,loan,rankWeapons)
 					faction:setRankWeapons(rank,rankWeapons)
 					success = true
 				else
-					client:sendError(_("Du kannst die Waffenrechte von dem Rang nicht verändern!", client))
+					client:sendError(_("Bu rütbenin silah izinlerini değiştiremezsin!", client))
 				end
 			else
-				client:sendError(_("Du bist nicht berechtigt die Rangwaffen zu ändern", client))
+				client:sendError(_("Rütbe silahlarını değiştirme yetkin yok", client))
 			end
 		end
 		
 		if success then
 			faction:save()
-			client:sendInfo(_("Die Einstellungen für Rang %d wurden gespeichert!", client, rank))
+			client:sendInfo(_("%d. rütbenin ayarları kaydedildi!", client, rank))
 			faction:addLog(client, "Fraktion", rank..". rütbenin ayarlarını değiştirdi!")
 		end
 		self:sendInfosToClient(client)
@@ -174,7 +174,7 @@ function FactionManager:Event_factionEquipmentOptionSubmit(update)
 		client:getFaction():updateEquipmentPermissions(client, update)
 		client:triggerEvent("onRefreshEquipmentOption", client:getFaction():getEquipmentPermissions())
 	else
-		client:sendError(_("Du bist nicht berechtigt die Equipment Einstellungen zu ändern!", client))
+		client:sendError(_("Ekipman ayarlarını değiştirme yetkin yok!", client))
 	end
 end
 
@@ -199,27 +199,27 @@ function FactionManager:Command_needhelp(player)
 				if faction:isStateFaction() then
 					visibility = {factionType = "State", duty = true}
 					for k, onlinePlayer in pairs(FactionState:getSingleton():getOnlinePlayers(true, true)) do
-						onlinePlayer:sendShortMessage(_("%s %s benötigt Unterstützung!", onlinePlayer, rankName, player:getName()), "Unterstützungseinheit erforderlich", color, 20000)
+						onlinePlayer:sendShortMessage(_("%s %s destek istiyor!", onlinePlayer, rankName, player:getName()), "Destek birimi gerekli", color, 20000)
 					end
 				elseif faction:isRescueFaction() then
 					visibility = {faction = {faction:getId()}, duty = true}
 					for k, onlinePlayer in pairs(FactionRescue:getSingleton():getOnlinePlayers(true, true)) do
-						onlinePlayer:sendShortMessage(_("%s %s fordert weitere Einsatzkräfte an!", onlinePlayer, rankName, player:getName()), "Unterstützungseinheit erforderlich", color, 20000)
+						onlinePlayer:sendShortMessage(_("%s %s ek ekip istiyor!", onlinePlayer, rankName, player:getName()), "Destek birimi gerekli", color, 20000)
 					end
 				else
-					if not player:isPhoneEnabled() then player:sendError(_("Dein Handy ist ausgeschaltet!", player)) return false end
+					if not player:isPhoneEnabled() then player:sendError(_("Telefonun kapalı!", player)) return false end
 					if faction:getAllianceFaction() then
 						visibility = {faction = {faction:getId(), faction:getAllianceFaction():getId()}, duty = true}
 						--show for alliance only if there is an alliance faction
 						for k, onlinePlayer in pairs(faction:getAllianceFaction():getOnlinePlayers(true, true)) do
-							onlinePlayer:sendShortMessage(_("Bündnispartner %s benötigt Hilfe!", onlinePlayer, player:getName()), "Unterstützung erforderlich", color, 20000)
+							onlinePlayer:sendShortMessage(_("Müttefik %s yardım istiyor!", onlinePlayer, player:getName()), "Destek gerekli", color, 20000)
 						end
 					else
 						visibility = {faction = {faction:getId()}, duty = true}
 					end
 					--show for players of same faction in either case
 					for k, onlinePlayer in pairs(faction:getOnlinePlayers(true, true)) do
-						onlinePlayer:sendShortMessage(_("%s %s benötigt Hilfe!", onlinePlayer, rankName, player:getName()), "Unterstützung erforderlich", color, 20000)
+						onlinePlayer:sendShortMessage(_("%s %s yardım istiyor!", onlinePlayer, rankName, player:getName()), "Destek gerekli", color, 20000)
 					end
 				end
 
@@ -236,13 +236,13 @@ function FactionManager:Command_needhelp(player)
 					end
 				end, 20000, 1)
 			else
-				player:sendError(_("Du kannst hier keine Hilfe anfordern!", player))
+				player:sendError(_("Burada yardım isteyemezsin!", player))
 			end
 		else
-			player:sendError(_("Du bist nicht im Dienst!", player))
+			player:sendError(_("Görevde değilsin!", player))
 		end
 	else
-		player:sendError(_("Du bist nicht in der richtigen Fraktion!", player))
+		player:sendError(_("Doğru birlikte değilsin!", player))
 	end
 end
 
@@ -275,12 +275,12 @@ function FactionManager:Event_factionQuit()
 	if not faction then return end
 
 	if faction:getPlayerRank(client) == FactionRank.Leader then
-		client:sendWarning(_("Als Leader kannst du nicht die Fraktion verlassen!", client))
+		client:sendWarning(_("Lider olarak birlikten ayrılamazsın!", client))
 		return
 	end
 	faction:removePlayer(client)
-	client:sendSuccess(_("Du hast die Fraktion erfolgreich verlassen!", client))
-	faction:addLog(client, "Fraktion", "hat die Fraktion verlassen!")
+	client:sendSuccess(_("Birlikten ayrıldın!", client))
+	faction:addLog(client, "Fraktion", "birlikten ayrıldı!")
 	self:sendInfosToClient(client)
 	Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(client.m_Id)
 end
@@ -291,12 +291,12 @@ function FactionManager:Event_factionDeposit(amount)
 	if not amount then return end
 
 	if client:getMoney() < amount then
-		client:sendError(_("Du hast nicht genügend Geld!", client))
+		client:sendError(_("Yeterince paran yok!", client))
 		return
 	end
 
-	client:transferMoney(faction, amount, "Fraktion-Einlage", "Faction", "Deposit")
-	faction:addLog(client, "Kasse", toMoneyString(amount).." kasaya koydu!")
+	client:transferMoney(faction, amount, "Birliğe yatırma", "Faction", "Deposit")
+	faction:addLog(client, "Kasa", toMoneyString(amount).." kasaya koydu!")
 	self:sendInfosToClient(client)
 	faction:refreshBankAccountGUI(client)
 end
@@ -307,18 +307,18 @@ function FactionManager:Event_factionWithdraw(amount)
 	if not amount then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "withdrawMoney") then
-		client:sendError(_("Du bist nicht berechtigt Geld abzuheben!", client))
+		client:sendError(_("Para çekme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if faction:getMoney() < amount then
-		client:sendError(_("In der Fraktionskasse befindet sich nicht genügend Geld!", client))
+		client:sendError(_("Birlik kasasında yeterli para yok!", client))
 		return
 	end
 
-	faction:transferMoney(client, amount, "Fraktion-Auslage", "Faction", "Deposit")
-	faction:addLog(client, "Kasse", toMoneyString(amount).." kasadan aldı!")
+	faction:transferMoney(client, amount, "Birlikten çekme", "Faction", "Deposit")
+	faction:addLog(client, "Kasa", toMoneyString(amount).." kasadan aldı!")
 	self:sendInfosToClient(client)
 	faction:refreshBankAccountGUI(client)
 end
@@ -329,7 +329,7 @@ function FactionManager:Event_factionAddPlayer(player)
 	if not faction then return end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "invite") then
-		client:sendError(_("Du bist nicht berechtigt Fraktionsmitglieder hinzuzufügen!", client))
+		client:sendError(_("Birlik üyesi ekleme yetkin yok!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
@@ -340,7 +340,7 @@ function FactionManager:Event_factionAddPlayer(player)
 	end
 
 	if player:getFaction() then
-		client:sendError(_("Dieser Benutzer ist bereits in einer Fraktion!", client))
+		client:sendError(_("Bu kullanıcı zaten bir birlikte!", client))
 		return
 	end
 
@@ -349,10 +349,10 @@ function FactionManager:Event_factionAddPlayer(player)
 			faction:invitePlayer(player)
 			faction:addLog(client, "Fraktion", player:getName().." adlı oyuncuyu birliğe davet etti!")
 		else
-			client:sendError(_("Dieser Benutzer hat bereits eine Einladung!", client))
+			client:sendError(_("Bu kullanıcının zaten bir daveti var!", client))
 		end
 	else
-		client:sendError(_("Dieser Spieler ist bereits in der Fraktion!", client))
+		client:sendError(_("Bu oyuncu zaten birlikte!", client))
 	end
 end
 
@@ -363,29 +363,29 @@ function FactionManager:Event_factionDeleteMember(playerId, reasonInternaly, rea
 	if not faction then return end
 
 	if client:getId() == playerId then
-		client:sendError(_("Du kannst dich nicht selbst aus der Fraktion werfen!", client))
+		client:sendError(_("Kendini birlikten atamazsın!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "uninvite") then
-		client:sendError(_("Du kannst den Spieler nicht rauswerfen!", client))
+		client:sendError(_("Bu oyuncuyu atamazsın!", client))
 		-- Todo: Report possible cheat attempt
 		return
 	end
 
 	if faction:getPlayerRank(client) <= faction:getPlayerRank(playerId) then
-		client:sendError(_("Du kannst den Spieler nicht rauswerfen!", client))
+		client:sendError(_("Bu oyuncuyu atamazsın!", client))
 		return
 	end
 	
 	if faction:getPlayerRank(playerId) == FactionRank.Leader then
-		client:sendError(_("Du kannst den Fraktionsleiter nicht rauswerfen!", client))
+		client:sendError(_("Birlik liderini atamazsın!", client))
 		return
 	end
 
 	if reasonExternaly == "" then
-		client:sendError(_("Externer Grund für den Rauswurf muss ausgefüllt werden!", client))
+		client:sendError(_("Çıkarmanın açık nedeni doldurulmalı!", client))
 		return
 	end
 
@@ -401,27 +401,27 @@ end
 function FactionManager:Event_factionInvitationAccept(factionId)
 	local faction = self:getFromId(factionId)
 	if not faction then
-		client:sendError(_("Faction not found!", client))
+		client:sendError(_("Birlik bulunamadı!", client))
 		return
 	end
 
 	if faction:hasInvitation(client) then
 		if not client:getFaction() then
 			faction:addPlayer(client)
-			faction:addLog(client, "Fraktion", "ist der Fraktion beigetreten!")
-			faction:sendMessage(_("#008888Fraktion: #FFFFFF%s ist soeben der Fraktion beigetreten!", client, getPlayerName(client)),200,200,200,true)
+			faction:addLog(client, "Fraktion", "birliğe katıldı!")
+			faction:sendMessage(_("#008888Birlik: #FFFFFF%s az önce birliğe katıldı!", client, getPlayerName(client)),200,200,200,true)
 
 			HistoryPlayer:getSingleton():addJoinEntry(client.m_Id, faction:hasInvitation(client), faction.m_Id, "faction")
 
 			self:sendInfosToClient(client)
 			Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(client.m_Id)
 		else
-			client:sendError(_("Du bisd bereits einer Fraktion beigetreten!", client))
+			client:sendError(_("Zaten bir birliğe katıldın!", client))
 		end
 
 		faction:removeInvitation(client)
 	else
-		client:sendError(_("Du hast keine Einladung für diese Fraktion", client))
+		client:sendError(_("Bu birlik için davetin yok", client))
 	end
 end
 
@@ -431,12 +431,12 @@ function FactionManager:Event_factionInvitationDecline(factionId)
 
 	if faction:hasInvitation(client) then
 		faction:removeInvitation(client)
-		faction:sendMessage(_("%s hat die Fraktionseinladung abgelehnt", client, getPlayerName(client)))
-		faction:addLog(client, "Fraktion", "hat die Einladung abgelehnt!")
+		faction:sendMessage(_("%s birlik davetini reddetti", client, getPlayerName(client)))
+		faction:addLog(client, "Fraktion", "daveti reddetti!")
 
 		self:sendInfosToClient(client)
 	else
-		client:sendError(_("Du hast keine Einladung für diese Fraktion", client))
+		client:sendError(_("Bu birlik için davetin yok", client))
 	end
 end
 
@@ -452,29 +452,29 @@ function FactionManager:Event_factionRankUp(playerId, leaderSwitch)
 			end
 
 			if client:getId() == playerId then
-				client:sendError(_("Du kannst nicht deinen eigenen Rang verändern!", client))
+				client:sendError(_("Kendi rütbeni değiştiremezsin!", client))
 				return
 			end
 
 			if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "changeRank") then
-				client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+				client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 				-- Todo: Report possible cheat attempt
 				return
 			end
 
 			if faction:getPlayerRank(client) ~= FactionRank.Leader and faction:getPlayerRank(client) <= faction:getPlayerRank(playerId) + 1 then
-				client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+				client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 				return
 			end
 
 			if client:getId() == playerId then
-				client:sendError(_("Du kannst deinen eigenen Rang nicht höher setzen!", client))
+				client:sendError(_("Kendi rütbeni yükseltemezsin!", client))
 				return
 			end
 
 			if faction:getPlayerRank(playerId) + 1 >= FactionRank.Manager then
 				if LeaderCheck:getSingleton():hasPlayerLeaderBan(playerId) then
-					client:sendError(_("Dieser Spieler kann aufgrund einer Leadersperre nicht befördert werden!", client))
+					client:sendError(_("Bu oyuncu lider yasağı yüzünden yükseltilemez!", client))
 					return
 				end
 			end
@@ -498,7 +498,7 @@ function FactionManager:Event_factionRankUp(playerId, leaderSwitch)
 						delete(player)
 					else
 						if isElement(player) then
-							player:sendShortMessage(_("Du wurdest von %s auf Rang %d befördert!", player, client:getName(), faction:getPlayerRank(playerId)), faction:getName())
+							player:sendShortMessage(_("%s seni %d. rütbeye yükseltti!", player, client:getName(), faction:getPlayerRank(playerId)), faction:getName())
 							player:setPublicSync("FactionRank", faction:getPlayerRank(player))
 						end
 					end
@@ -506,10 +506,10 @@ function FactionManager:Event_factionRankUp(playerId, leaderSwitch)
 					PermissionsManager:getSingleton():onRankChange("up", client, playerId, "faction")
 					Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(playerId)
 				else
-					client:sendError(_("Mit deinem Rang kannst du Spieler maximal auf Rang %d befördern!", client, faction:getPlayerRank(client)))
+					client:sendError(_("Kendi rütbenle oyuncuları en fazla %d. rütbeye yükseltebilirsin!", client, faction:getPlayerRank(client)))
 				end
 			else
-				client:sendError(_("Du kannst Spieler nicht höher als auf Rang 6 befördern!", client))
+				client:sendError(_("Oyuncuları 6. rütbeden yukarı yükseltemezsin!", client))
 				if isOffline then delete(player) end
 			end
 			self:sendInfosToClient(client)
@@ -525,23 +525,23 @@ function FactionManager:Event_factionRankDown(playerId)
 			if not faction then return end
 
 			if not faction:isPlayerMember(client) or not faction:isPlayerMember(playerId) then
-				client:sendError(_("Du oder das Ziel sind nicht mehr in der Fraktion!", client))
+				client:sendError(_("Sen veya hedef artık birlikte değilsiniz!", client))
 				return
 			end
 
 			if client:getId() == playerId then
-				client:sendError(_("Du kannst nicht deinen eigenen Rang verändern!", client))
+				client:sendError(_("Kendi rütbeni değiştiremezsin!", client))
 				return
 			end
 
 			if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "changeRank") then
-				client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+				client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 				-- Todo: Report possible cheat attempt
 				return
 			end
 
 			if faction:getPlayerRank(client) ~= FactionRank.Leader and faction:getPlayerRank(client) <= faction:getPlayerRank(playerId) then
-				client:sendError(_("Du bist nicht berechtigt den Rang zu verändern!", client))
+				client:sendError(_("Rütbe değiştirme yetkin yok!", client))
 				return
 			end
 			
@@ -558,7 +558,7 @@ function FactionManager:Event_factionRankDown(playerId)
 						delete(player)
 					else
 						if isElement(player) then
-							player:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, client:getName(), faction:getPlayerRank(playerId)), faction:getName())
+							player:sendShortMessage(_("%s seni %d. rütbeye düşürdü!", player, client:getName(), faction:getPlayerRank(playerId)), faction:getName())
 							player:setPublicSync("FactionRank", faction:getPlayerRank(playerId))
 						end
 					end
@@ -566,10 +566,10 @@ function FactionManager:Event_factionRankDown(playerId)
 					PermissionsManager:getSingleton():onRankChange("down", client, playerId, "faction")
 					Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(playerId)
 				else
-					client:sendError(_("Du kannst ranghöhere Mitglieder nicht degradieren!", client))
+					client:sendError(_("Rütbesi senden yüksek üyeleri düşüremezsin!", client))
 				end
 			else
-				client:sendError(_("Du kannst Spieler nicht niedriger als auf Rang 0 setzen!", client))
+				client:sendError(_("Oyuncuları 0. rütbenin altına düşüremezsin!", client))
 				if isOffline then delete(player) end
 			end
 			self:sendInfosToClient(client)
@@ -586,7 +586,7 @@ function FactionManager:switchLeaders(oldLeader, newLeader)
 			faction:addLog(newLeader, "Fraktion", oldLeader:getName().." adlı oyuncuyu "..faction:getPlayerRank(oldLeader)..". rütbeye düşürdü!")
 
 			if isElement(oldLeader) then
-				oldLeader:sendShortMessage(_("Du wurdest von %s auf Rang %d degradiert!", player, Account.getNameFromId(newLeader), faction:getPlayerRank(oldLeader)), faction:getName())
+				oldLeader:sendShortMessage(_("%s seni %d. rütbeye düşürdü!", player, Account.getNameFromId(newLeader), faction:getPlayerRank(oldLeader)), faction:getName())
 				oldLeader:setPublicSync("FactionRank", faction:getPlayerRank(oldLeader))
 			end
 			
@@ -607,12 +607,12 @@ end
 
 function FactionManager:Event_factionWeaponShopBuy(weaponTable)
 	if not client.m_WeaponStoragePosition then return outputDebug("no weapon storage position for this faction implemented") end
-	if client:getFaction().m_PlayerWeapons[client:getId()] == 0 then return client:sendError(_("Du darfst keine Waffen entnehmen!", client)) end
+	if client:getFaction().m_PlayerWeapons[client:getId()] == 0 then return client:sendError(_("Silah alamazsın!", client)) end
 	if getDistanceBetweenPoints3D(client.position, client.m_WeaponStoragePosition) <= 10 then
 		local faction = client:getFaction()
 		local depot = faction.m_Depot
 		if faction:isStateFaction() and not client:isFactionDuty() then
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 			return
 		end
 		-- Stajyer ağır silah alamaz
@@ -626,7 +626,7 @@ function FactionManager:Event_factionWeaponShopBuy(weaponTable)
 		end
 		depot:takeWeaponsFromDepot(client,weaponTable)
 	else
-		client:sendError(_("Du bist zu weit entfernt", client))
+		client:sendError(_("Çok uzaktasın", client))
 	end
 end
 
@@ -642,10 +642,10 @@ function FactionManager:Event_factionRespawnVehicles(instant)
 					faction:startRespawnAnnouncement(client)
 				end
 			else
-				client:sendError(_("Es wurde bereits eine Respawn Ankündigung erstellt.", client))
+				client:sendError(_("Zaten bir yenileme duyurusu yapıldı.", client))
 			end
 		else
-			client:sendError(_("Dazu bist du nicht berechtigt.", client))
+			client:sendError(_("Bunun için yetkin yok.", client))
 		end
 	end
 end
@@ -665,7 +665,7 @@ end
 
 function FactionManager:Event_changeDiplomacy(target, diplomacy)
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "editDiplomacy") then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
@@ -674,12 +674,12 @@ function FactionManager:Event_changeDiplomacy(target, diplomacy)
 
 	if diplomacy == FACTION_DIPLOMACY["Verbündet"] then
 		if faction1:getAllianceFaction() then
-			client:sendError(_("Ihr habt bereits ein Bündnis mit der %s!", client, faction1:getAllianceFaction():getShortName()))
+			client:sendError(_("Zaten %s ile bir ittifakınız var!", client, faction1:getAllianceFaction():getShortName()))
 			client:triggerEvent("factionRetrieveDiplomacy", faction2:getId(), faction2.m_Diplomacy, faction2.m_DiplomacyPermissions, faction1.m_DiplomacyRequests)
 			return
 		end
 		if faction2:getAllianceFaction() then
-			client:sendError(_("Die Fraktion %s hat bereits ein Bündnis mit der %s!", client, faction2:getShortName(), faction2:getAllianceFaction():getShortName()))
+			client:sendError(_("%s birliğinin zaten %s ile ittifakı var!", client, faction2:getShortName(), faction2:getAllianceFaction():getShortName()))
 			client:triggerEvent("factionRetrieveDiplomacy", faction2:getId(), faction2.m_Diplomacy, faction2.m_DiplomacyPermissions, faction1.m_DiplomacyRequests)
 			return
 		end
@@ -688,11 +688,11 @@ function FactionManager:Event_changeDiplomacy(target, diplomacy)
 	if diplomacy < faction1:getDiplomacy(faction2) then
 		for index, data in pairs(faction1.m_DiplomacyRequests) do
 			if data["source"] == faction1:getId() and data["status"] == FACTION_DIPLOMACY["Verbündet"] then
-				client:sendError(_("Es läuft aktuell bereits eine Bündnis-Anfrage eurer Fraktion! Ziehe die andere Anfrage erst zurück!", client))
+				client:sendError(_("Birliğinizin zaten bekleyen bir ittifak isteği var! Önce onu geri çek!", client))
 				client:triggerEvent("factionRetrieveDiplomacy", faction2:getId(), faction2.m_Diplomacy, faction2.m_DiplomacyPermissions, faction1.m_DiplomacyRequests)
 				return
 			elseif data["target"] == faction2:getId() then
-				client:sendError(_("Es läuft aktuell bereits eine Anfrage an diese Fraktion! Ziehe die andere Anfrage erst zurück!", client))
+				client:sendError(_("Bu birliğe zaten bekleyen bir istek var! Önce onu geri çek!", client))
 				client:triggerEvent("factionRetrieveDiplomacy", faction2:getId(), faction2.m_Diplomacy, faction2.m_DiplomacyPermissions, faction1.m_DiplomacyRequests)
 				return
 			end
@@ -711,11 +711,11 @@ end
 
 function FactionManager:Event_answerDiplomacyRequest(id, answer)
 	if not client:getFaction() or not client:getFaction().m_DiplomacyRequests[id] then
-		client:sendError(_("Die Anfrage ist nicht mehr verfügbar!", client))
+		client:sendError(_("İstek artık geçerli değil!", client))
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "editDiplomacy")  then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
@@ -726,12 +726,12 @@ function FactionManager:Event_answerDiplomacyRequest(id, answer)
 
 	if answer == "accept" and diplomacy == FACTION_DIPLOMACY["Verbündet"] then
 		if faction1:getAllianceFaction() then
-			client:sendError(_("Die Fraktion %s hat bereits ein Bündnis mit der %s!", client, faction1:getShortName(), faction1:getAllianceFaction():getShortName()))
+			client:sendError(_("%s birliğinin zaten %s ile ittifakı var!", client, faction1:getShortName(), faction1:getAllianceFaction():getShortName()))
 			client:triggerEvent("factionRetrieveDiplomacy", faction2:getId(), faction2.m_Diplomacy, faction2.m_DiplomacyPermissions, faction1.m_DiplomacyRequests)
 			return
 		end
 		if faction2:getAllianceFaction() then
-			client:sendError(_("Die Fraktion %s hat bereits ein Bündnis mit der %s!", client, faction2:getShortName(), faction2:getAllianceFaction():getShortName()))
+			client:sendError(_("%s birliğinin zaten %s ile ittifakı var!", client, faction2:getShortName(), faction2:getAllianceFaction():getShortName()))
 			client:triggerEvent("factionRetrieveDiplomacy", faction2:getId(), faction2.m_Diplomacy, faction2.m_DiplomacyPermissions, faction1.m_DiplomacyRequests)
 			return
 		end
@@ -742,11 +742,11 @@ function FactionManager:Event_answerDiplomacyRequest(id, answer)
 		faction2:changeDiplomacy(faction1, diplomacy, client)
 		self:sendDiplomaciesToClient()
 	elseif answer == "decline" then
-		faction1:sendShortMessage(("%s hat eure %s an die %s abgelehnt!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction2:getShortName()))
-		faction2:sendShortMessage(("%s hat die %s der %s abgelehnt!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction1:getShortName()))
+		faction1:sendShortMessage(("%s, %s isteğinizi reddetti, alan: %s!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction2:getShortName()))
+		faction2:sendShortMessage(("%s, %s isteğini reddetti, gönderen: %s!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction1:getShortName()))
 	elseif answer == "remove" then
-		faction1:sendShortMessage(("%s hat eure %s an die %s zurückgezogen!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction2:getShortName()))
-		faction2:sendShortMessage(("%s hat die %s der %s zurückgezogen!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction1:getShortName()))
+		faction1:sendShortMessage(("%s, %s isteğinizi geri çekti, alan: %s!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction2:getShortName()))
+		faction2:sendShortMessage(("%s, %s isteğini geri çekti, gönderen: %s!"):format(client:getName(), FACTION_DIPLOMACY_REQUEST[diplomacy], faction1:getShortName()))
 	end
 
 	for index, data in pairs(faction1.m_DiplomacyRequests) do
@@ -762,15 +762,15 @@ end
 function FactionManager:Event_changePermission(permission)
 	local faction = client:getFaction()
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "editDiplomacy")  then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 	if table.find(faction.m_DiplomacyPermissions, permission) then
 		table.remove(faction.m_DiplomacyPermissions, table.find(faction.m_DiplomacyPermissions, permission))
-		faction:sendShortMessage(("Euer Bündnispartner darf nun keine %s mehr nehmen!"):format(permission == "vehicles" and "Fahrzeuge" or "Waffen"))
+		faction:sendShortMessage(("Müttefikiniz artık %s alamaz!"):format(permission == "vehicles" and "Fahrzeuge" or "Waffen"))
 	else
 		table.insert(faction.m_DiplomacyPermissions, permission)
-		faction:sendShortMessage(("Euer Bündnispartner darf nun eure %s nehmen!"):format(permission == "vehicles" and "Fahrzeuge" or "Waffen"))
+		faction:sendShortMessage(("Müttefikiniz artık sizden %s alabilir!"):format(permission == "vehicles" and "Fahrzeuge" or "Waffen"))
 	end
 	client:triggerEvent("factionRetrieveDiplomacy", faction:getId(), faction.m_Diplomacy, faction.m_DiplomacyPermissions, faction.m_DiplomacyRequests)
 end
@@ -781,26 +781,26 @@ function FactionManager:Event_ToggleLoan(playerId)
 	if not faction then return end
 
 	if not faction:isPlayerMember(client) or not faction:isPlayerMember(playerId) then
-		client:sendError(_("Du oder das Ziel sind nicht mehr im Unternehmen!", client))
+		client:sendError(_("Sen veya hedef artık şirkette değilsiniz!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "toggleLoan") then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 	
 	local current = faction:isPlayerLoanEnabled(playerId)
 
 	if faction:getPlayerRank(client) <= faction:getPlayerRank(playerId) and faction:getPlayerRank(client) ~= FactionRank.Leader then
-		client:sendError(_("Du kannst das Gehalt vom dem Spieler nicht %saktivieren", client, current and "de" or ""))
+		client:sendError(_("Oyuncunun maaşını %saçamazsın", client, current and "de" or ""))
 		return
 	end
 
 	faction:setPlayerLoanEnabled(playerId, current and 0 or 1)
 	self:sendInfosToClient(client)
 
-	faction:addLog(client, "Fraktion", ("hat das Gehalt von Spieler %s %saktiviert!"):format(Account.getNameFromId(playerId), current and "de" or ""))
+	faction:addLog(client, "Fraktion", ("maaş ayarını değiştirdi: %s, %saçıldı!"):format(Account.getNameFromId(playerId), current and "de" or ""))
 end
 
 function FactionManager:Event_ToggleWeapon(playerId)
@@ -809,31 +809,31 @@ function FactionManager:Event_ToggleWeapon(playerId)
 	if not faction then return end
 
 	if not faction:isPlayerMember(client) or not faction:isPlayerMember(playerId) then
-		client:sendError(_("Du oder das Ziel sind nicht mehr im Unternehmen!", client))
+		client:sendError(_("Sen veya hedef artık şirkette değilsiniz!", client))
 		return
 	end
 
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "toggleWeapon") then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
 	local current = faction:isPlayerWeaponEnabled(playerId)
 
 	if faction:getPlayerRank(client) <= faction:getPlayerRank(playerId) and faction:getPlayerRank(client) ~= FactionRank.Leader then
-		client:sendError(_("Du kannst die Waffenentnahme vom dem Spieler nicht %saktivieren", client, current and "de" or ""))
+		client:sendError(_("Oyuncunun silah almasını %saçamazsın", client, current and "de" or ""))
 		return
 	end
 
 	faction:setPlayerWeaponEnabled(playerId, current and 0 or 1)
 	self:sendInfosToClient(client)
 
-	faction:addLog(client, "Fraktion", ("hat die Waffenentnahme von Spieler %s %saktiviert!"):format(Account.getNameFromId(playerId), current and "de" or ""))
+	faction:addLog(client, "Fraktion", ("silah alma ayarını değiştirdi: %s, %saçıldı!"):format(Account.getNameFromId(playerId), current and "de" or ""))
 end
 
 function FactionManager:Event_requestSkins()
 	if not client:getFaction() then
-		client:sendError(_("Du gehörst keiner Fraktion an!", client))
+		client:sendError(_("Bir birliğe üye değilsin!", client))
 		return false
 	end
 	local f = client:getFaction()
@@ -843,24 +843,24 @@ end
 
 function FactionManager:Event_setPlayerDutySkin(skinId)
 	if not client:getFaction() then
-		client:sendError(_("Du gehörst keiner Fraktion an!", client))
+		client:sendError(_("Bir birliğe üye değilsin!", client))
 		return false
 	end
 	if not client:isFactionDuty() then
-		client:sendError(_("Du bist nicht im Dienst deiner Fraktion aktiv!", client))
+		client:sendError(_("Birliğinin görevinde değilsin!", client))
 		return
 	end
-	client:sendInfo(_("Kleidung gewechselt.", client))
+	client:sendInfo(_("Kıyafet değiştirildi.", client))
 	client:getFaction():changeSkin(client, skinId)
 end
 
 function FactionManager:Event_UpdateSkinPermissions(skinTable)
 	if not client:getFaction() then
-		client:sendError(_("Du gehörst keiner Fraktion an!", client))
+		client:sendError(_("Bir birliğe üye değilsin!", client))
 		return false
 	end
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "editRankSkins") then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return false
 	end
 	for i, v in pairs(skinTable) do
@@ -869,7 +869,7 @@ function FactionManager:Event_UpdateSkinPermissions(skinTable)
 			client:getFaction().m_SpecialSkin = i
 		end
 	end
-	client:sendSuccess(_("Einstellungen gespeichert!", client))
+	client:sendSuccess(_("Ayarlar kaydedildi!", client))
 
 	local f = client:getFaction()
 	local r = f:getPlayerRank(client)
@@ -878,15 +878,15 @@ end
 
 function FactionManager:Event_setPlayerDutySkinSpecial(skinId)
 	if not client:getFaction() then
-		client:sendError(_("Du gehörst keiner Fraktion an!", client))
+		client:sendError(_("Bir birliğe üye değilsin!", client))
 		return false
 	end
-	if not client:isFactionDuty() then return client:sendError(_("Du bist nicht im Dienst deiner Fraktion aktiv!", client)) end
+	if not client:isFactionDuty() then return client:sendError(_("Birliğinin görevinde değilsin!", client)) end
 	if not client:getFaction().m_SpecialSkin or tonumber(client:getFaction():getSetting("Skin", client:getFaction().m_SpecialSkin, 0)) ~= -1 then
-		client:sendError(_("Fehler bei Spezial/Aktionskleidung, bitte wende dich an deinen Leader!", client))
+		client:sendError(_("Özel/eylem kıyafetinde hata, lütfen liderine başvur!", client))
 		return false
 	end
-	client:sendInfo(_("Kleidung gewechselt.", client))
+	client:sendInfo(_("Kıyafet değiştirildi.", client))
 	if client:getModel() == client:getFaction().m_SpecialSkin then -- in special duty, stop it
 		client:getFaction():changeSkin(client, skinId)
 	else --start special duty
@@ -929,24 +929,24 @@ function FactionManager:switchFactionMembers(admin, factionId, factionIdToSwitch
 			players[factionRow.Id] = factionRow.FactionRank
 		end
 	else
-		admin:sendError(_("Die Fraktion mit der ID %s ist noch geladen!", admin, factionId))
+		admin:sendError(_("%s ID'li birlik hâlâ yüklü!", admin, factionId))
 		return
 	end
 
 	local factionToSwitchTo = self:getFromId(factionIdToSwitchTo)
 	if not factionToSwitchTo then
-		admin:sendError(_("Die Fraktion mit der ID %s ist nicht geladen!", admin, factionIdToSwitchTo))
+		admin:sendError(_("%s ID'li birlik yüklü değil!", admin, factionIdToSwitchTo))
 		return
 	end
 
 	for playerId, rank in pairs(players) do
-		HistoryPlayer:getSingleton():addLeaveEntry(playerId, admin:getId(), factionId, "faction", rank, "Fraktionstausch", "Fraktionstausch")
+		HistoryPlayer:getSingleton():addLeaveEntry(playerId, admin:getId(), factionId, "faction", rank, "Birlik değişimi", "Birlik değişimi")
 
 		HistoryPlayer:getSingleton():addJoinEntry(playerId, admin:getId(), factionIdToSwitchTo, "faction")
 		factionToSwitchTo:addPlayer(playerId, rank)
 	end
 
-	admin:sendSuccess(_("Die Fraktionsmitglieder der Fraktions ID %d wurden erfolgreich in die Fraktion %s transferiert!", admin, factionId, factionToSwitchTo:getName()))
+	admin:sendSuccess(_("%d ID'li birliğin üyeleri %s birliğine aktarıldı!", admin, factionId, factionToSwitchTo:getName()))
 end
 
 function FactionManager:factionForceOffduty(player)

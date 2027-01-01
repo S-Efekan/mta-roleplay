@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareSprint = inherit(Object)
-WareSprint.modeDesc = "Sprinte! (Leertaste)"
+WareSprint.modeDesc = "Koş! (Boşluk)"
 WareSprint.timeScale = 1.5
 
 WareSprint.ObjectPos = {

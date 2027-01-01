@@ -34,7 +34,7 @@ function Warn.addWarn(who, author, reason, duration)
 		end
 
 		if player then
-			kickPlayer(player, _("Du wurdest aufgrund von 3 Warns gebannt!", player))
+			kickPlayer(player, _("3 uyarı aldığın için yasaklandın!", player))
 		end
 	end
 end
@@ -71,12 +71,12 @@ function Warn.checkWarn(player, id, doNotSave)
 		if row then
 			local days = math.floor((row.expires - getRealTime().timestamp)/60/60/24)
 			if doNotSave then player.m_DoNotSave = true end
-			kickPlayer(player, _("Du hast 3 Warns! Der nächste läuft in %d Tagen ab!", player, days+1))
+			kickPlayer(player, _("3 uyarın var! Sıradaki uyarı %d gün sonra düşüyor!", player, days+1))
 			return false
 		end
 		return true
 	elseif Warn.getAmount(id) > 0 then
-		outputChatBox(_("Vorsicht, du hast bereits %d Verwarnung/en!", player, Warn.getAmount(id)),player, 255,0,0)
+		outputChatBox(_("Dikkat, zaten %d uyarın var!", player, Warn.getAmount(id)),player, 255,0,0)
 	end
 	return true
 end

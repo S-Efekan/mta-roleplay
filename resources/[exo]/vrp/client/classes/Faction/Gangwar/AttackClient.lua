@@ -169,9 +169,9 @@ addEvent("AttackClient:sendBreakMsg", true)
 function AttackClient.onBreakCMD( bState )
 	if pseudoSingleton then
 		if bState then
-			pseudoSingleton.m_State = "Gebraked"
+			pseudoSingleton.m_State = "Frene basıldı"
 		else
-			pseudoSingleton.m_State = "Entbraked"
+			pseudoSingleton.m_State = "Fren bırakıldı"
 		end
 		if not pseudoSingleton.m_RenderFunc then
 			pseudoSingleton.m_RenderFunc = bind( AttackClient.m_BreakRender, pseudoSingleton)
@@ -221,7 +221,7 @@ function AttackClient:createTeamBlips(playertable)
 			AttackClient.Blips[player:getName()] = {}
 			AttackClient.Blips[player:getName()][1] = Blip:new("Marker.png", player:getPosition().x, player:getPosition().y, 700, {235, 125, 15}, {235, 125, 15})
 			AttackClient.Blips[player:getName()][1]:attach(player)
-			AttackClient.Blips[player:getName()][1]:setDisplayText(player:getName(), "Anderes")
+			AttackClient.Blips[player:getName()][1]:setDisplayText(player:getName(), "Diğer")
 
 			AttackClient.Blips[player:getName()][2] = createBlipAttachedTo(player, 0, 1, 50, 200, 50, 255, 0, 700)
 			AttackClient.Blips[player:getName()][2]:setData("isGangwarBlip", true)

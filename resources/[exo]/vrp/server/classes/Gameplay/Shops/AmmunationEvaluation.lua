@@ -3,18 +3,18 @@ AmmunationEvaluation = inherit(Singleton)
 
 local damageTypes = {
 	[19] = "Rakete",
-	[37] = "Verbannt",
+	[37] = "Yasaklandı",
 	[49] = "Roadkill",
 	[50] = "Helikopterrotor / Roadkill",
 	[51] = "Explosion",
-	[52] = "Driveby",
-	[53] = "Ertrunken",
-	[54] = "Durch Fall",
+	[52] = "Araçtan ateş",
+	[53] = "Boğuldu",
+	[54] = "Düştü",
 	[55] = "Unbekannt",
-	[56] = "Nahkampf",
+	[56] = "Yakın dövüş",
 	[57] = "Waffen",
-	[59] = "Panzer-Granate",
-	[63] = "Fahrzeugexplosion"
+	[59] = "Tank mermisi",
+	[63] = "Araç patlaması"
 }
 
 local DATE_AFTER =  os.date("%Y-%m-%d",os.time()-48*60*60)
@@ -107,7 +107,7 @@ function AmmunationEvaluation:evaluate()
 			end
 			
 			if (currentCount  % 200 == 0 or currentCount == totalOrders) then
-				scope_print(("Auswertung Ammunation: %s von %s (%.2f%%)"):format(currentCount, totalOrders, (currentCount/totalOrders)*100))
+				scope_print(("Ammunation özeti: %s / %s (%.2f%%)"):format(currentCount, totalOrders, (currentCount/totalOrders)*100))
 			end
 		end
 	end
@@ -116,13 +116,13 @@ function AmmunationEvaluation:evaluate()
 	self.m_Time = postTick - preTick
 	scope_print(("Ammunation-Evaluation took %s seconds!"):format(self.m_Time/1000))
 
-	self:writeLineToFile(("Zeitraum vom %s bis %s"):format(DATE_AFTER, os.date('%Y-%m-%d %H:%M:%S', getRealTime().timestamp)))
+	self:writeLineToFile(("Dönem: %s - %s"):format(DATE_AFTER, os.date('%Y-%m-%d %H:%M:%S', getRealTime().timestamp)))
 	self:writeLineToFile("\n")
 
 	self:writeLineToFile(("**Einnahmen insgesamt %s!**"):format(toMoneyString(totalCosts)))
-	self:writeLineToCSV(("Waffe, Anzahl, Stückverkauf, Magazin, Magazinverkauf, Anteil an Toden, Anteil an Schaden")) -- setup csv-titles for ammunation 
+	self:writeLineToCSV(("Silah, adet, adet satışı, şarjör, şarjör satışı, ölümlerdeki payı, hasardaki payı")) -- setup csv-titles for ammunation 
 
-	self:writeLineToCSV(("Art, Tode, Anteil an Toden, Schaden, Antel an Schaden"), "deathmatch") -- setup csv-titles for general damage
+	self:writeLineToCSV(("Tür, ölüm, ölüm payı, hasar, hasar payı"), "deathmatch") -- setup csv-titles for general damage
 
 	local costWeapon, costMagazine, pieceOnly, weapon
 	for k, data in pairs(self.m_EvaluationTable) do
@@ -141,20 +141,20 @@ function AmmunationEvaluation:evaluate()
 			
 			
 			if AmmuNationInfo[weapon].Magazine then
-				self:writeLineToFile(("\n%s: \n Stück -> %i Stück für %s verkauft!\n Munition -> %i Munition für %s verkauft"):format((weapon and weapon > 0 and WEAPON_NAMES[weapon]) or "Schutzweste", data["Waffe"], toMoneyString(costWeapon), data["Munition"], toMoneyString(costMagazine)))
+				self:writeLineToFile(("\n%s: \n Adet -> %i adet, %s karşılığında satıldı!\n Mermi -> %i mermi, %s karşılığında satıldı"):format((weapon and weapon > 0 and WEAPON_NAMES[weapon]) or "Schutzweste", data["Waffe"], toMoneyString(costWeapon), data["Munition"], toMoneyString(costMagazine)))
 				if killData[weapon] and weapon > 0 then -- > 0 because in the ammunation 0 is considered to be a bulletproof vest whereas in gta 0 is considered the fist
-					self:writeLineToFile((" Anteil an Tötungen mit dieser Waffe: %s%%"):format(killData[weapon][2]))
+					self:writeLineToFile((" Bu silahın öldürmelerdeki payı: %s%%"):format(killData[weapon][2]))
 				end
 				if damageData[weapon] and weapon > 0 then -- > 0 because in the ammunation 0 is considered to be a bulletproof vest whereas in gta 0 is considered the fist
-					self:writeLineToFile((" Anteil an Schaden mit dieser Waffe: %s%%"):format(damageData[weapon][2]))
+					self:writeLineToFile((" Bu silahın hasardaki payı: %s%%"):format(damageData[weapon][2]))
 				end
 			else
-				self:writeLineToFile(("\n%s: \n Stück -> %i Stück für %s verkauft!"):format((weapon and weapon > 0 and WEAPON_NAMES[weapon]) or "Schutzweste", data["Waffe"], toMoneyString(costWeapon), data["Munition"]))
+				self:writeLineToFile(("\n%s: \n Adet -> %i adet, %s karşılığında satıldı!"):format((weapon and weapon > 0 and WEAPON_NAMES[weapon]) or "Schutzweste", data["Waffe"], toMoneyString(costWeapon), data["Munition"]))
 				if killData[weapon] and weapon > 0 then -- > 0 because in the ammunation 0 is considered to be a bulletproof vest whereas in gta 0 is considered the fist
-					self:writeLineToFile((" Anteil an Tötungen mit dieser Waffe: %s%%"):format(killData[weapon][2]))
+					self:writeLineToFile((" Bu silahın öldürmelerdeki payı: %s%%"):format(killData[weapon][2]))
 				end
 				if damageData[weapon] and weapon > 0 then -- > 0 because in the ammunation 0 is considered to be a bulletproof vest whereas in gta 0 is considered the fist
-					self:writeLineToFile((" Anteil an Schaden mit dieser Waffe: %s%%"):format(damageData[weapon][2]))
+					self:writeLineToFile((" Bu silahın hasardaki payı: %s%%"):format(damageData[weapon][2]))
 				end
 			end
 			
@@ -173,14 +173,14 @@ function AmmunationEvaluation:evaluate()
 	local percentageCheck = 0
 	local percentage
 	local copyKillData = {} -- used for accessing kill data outside of the sql
-	self:writeLineToFile(("\n**Totale Tötungen: %s**"):format(totalKills))
+	self:writeLineToFile(("\n**Toplam öldürme: %s**"):format(totalKills))
 	for weapon, data in pairs(killData) do 
 		weapon = scope_tonumber(weapon)
 		self:writeLineToFile((" %s - %s (%s%%)"):format(damageTypes[weapon] or WEAPON_NAMES[weapon] or getWeaponNameFromID(weapon), data[1], data[2]))
 		percentageCheck = percentageCheck + data[2]
 		copyKillData[weapon] = {data[1], data[2]}
 	end
-	self:writeLineToFile(("\n->Prozent der Tötungen die nicht in der Statistik sind: %s%%"):format(100 - percentageCheck))
+	self:writeLineToFile(("\n->İstatistikte olmayan öldürmelerin yüzdesi: %s%%"):format(100 - percentageCheck))
 	
 	percentageCheck = 0
 	self:writeLineToFile(("\n**Totaler Schaden: %s**"):format(totalDamage))
@@ -197,7 +197,7 @@ function AmmunationEvaluation:evaluate()
 		), "deathmatch") 
 
 	end
-	self:writeLineToFile(("\n-> Prozent des Schadens der nicht in der Statistik ist: %s%%"):format(100 - percentageCheck))
+	self:writeLineToFile(("\n-> İstatistikte olmayan hasarın yüzdesi: %s%%"):format(100 - percentageCheck))
 	self:writeLineToFile("\n")
 
 	debug.sethook( f0, f1, f2, f3 ) -- restore hook 

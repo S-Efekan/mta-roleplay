@@ -1,124 +1,124 @@
 QuestManager = inherit(Singleton)
 QuestManager.Quests = {
 	[1] = {
-		["Name"] = "Weihnachts-Bodyguard",
-		["Description"] = "Bringe den Weihnachtsmann zum markierten Ort in Montgomery!",
+		["Name"] = "Noel koruması",
+		["Description"] = "Noel Baba'yı Montgomery'de işaretli yere götür!",
 		["Packages"] = 5,
 	},
 	
 	[2] = {
-		["Name"] = "Weihnachtsmann-Selfie",
-		["Description"] = "Finde den Weihnachtsmann (Er ist in Los Santos) und schieße ein Foto von ihm!",
+		["Name"] = "Noel Baba ile öz çekim",
+		["Description"] = "Noel Baba'yı bul (Los Santos'ta) ve fotoğrafını çek!",
 		["Packages"] = 10,
 	},
 	[3] = {
-		["Name"] = "Weihnachts-Bodyguard",
-		["Description"] = "Bringe den Weihnachtsmann zum markierten Ort in Montgomery!",
+		["Name"] = "Noel koruması",
+		["Description"] = "Noel Baba'yı Montgomery'de işaretli yere götür!",
 		["Packages"] = 5,
 	},
 	[4] = {
-		["Name"] = "Päckchen-Transport",
-		["Description"] = "Liefere die Päckchen an den angezeigten Ort! Pass gut auf den Anhänger auf!",
+		["Name"] = "Paket taşıma",
+		["Description"] = "Paketleri gösterilen yere teslim et! Römorka dikkat et!",
 		["Packages"] = 5,
 	},
 	[5] = {
-		["Name"] = "Weihnachts-Fotograf",
-		["Description"] = "Schieße ein Foto mit mindestens 3 Spielern darauf!",
+		["Name"] = "Noel fotoğrafçısı",
+		["Description"] = "İçinde en az 3 oyuncu olan bir fotoğraf çek!",
 		["Packages"] = 5,
 	},
 	[6] = {
-		["Name"] = "Weihnachts-Morde",
-		["Description"] = "Suche die Einbrecher in den orange markierten Gegenden und bringe sie um!",
+		["Name"] = "Noel cinayetleri",
+		["Description"] = "Turuncu işaretli bölgelerde hırsızları bul ve öldür!",
 		["Packages"] = 5,
 	},
 	[7] = {
-		["Name"] = "Päckchen-Finder",
-		["Description"] = "Finde 5 Päckchen und klicke diese an!",
+		["Name"] = "Paket avcısı",
+		["Description"] = "5 paket bul ve onlara tıkla!",
 		["Packages"] = 5,
 	},
 	[8] = {
-		["Name"] = "Päckchen-Transport",
-		["Description"] = "Liefere die Päckchen an den angezeigten Ort! Pass gut auf den Anhänger auf!",
+		["Name"] = "Paket taşıma",
+		["Description"] = "Paketleri gösterilen yere teslim et! Römorka dikkat et!",
 		["Packages"] = 5,
 	},
 	[9] = {
-		["Name"] = "Glücksrad-Master",
-		["Description"] = "Spiele 3 mal am Glücksrad! Die Quest muss währenddessen von dir gestartet sein!",
+		["Name"] = "Şans çarkı ustası",
+		["Description"] = "Şans çarkını 3 kez çevir! Bu sırada görevi başlatmış olmalısın!",
 		["Packages"] = 5,
 	},
 	[10] = {
-		["Name"] = "Feierabend",
-		["Description"] = "Heute gibt es nichts zu erledigen! Hier deine Belohnung!",
+		["Name"] = "Paydos",
+		["Description"] = "Bugün yapılacak bir şey yok! İşte ödülün!",
 		["Packages"] = 5,
 	},
 	[11] = {
-		["Name"] = "Päckchen-Transport",
-		["Description"] = "Liefere die Päckchen an den angezeigten Ort! Pass gut auf den Anhänger auf!",
+		["Name"] = "Paket taşıma",
+		["Description"] = "Paketleri gösterilen yere teslim et! Römorka dikkat et!",
 		["Packages"] = 5,
 	},
 	[12] = {
-		["Name"] = "Riesenradfahrer",
-		["Description"] = "Fahre zwei Runden mit dem Riesenrad (die Gondel muss wieder an den Treppen anhalten)!",
+		["Name"] = "Dönme dolap yolcusu",
+		["Description"] = "Dönme dolapta iki tur at (kabin yeniden merdivende durmalı)!",
 		["Packages"] = 5,
 	},
 	[13] = {
-		["Name"] = "Weihnachts-Morde",
-		["Description"] = "Suche die Einbrecher in den orange markierten Gegenden und bringe sie um!",
+		["Name"] = "Noel cinayetleri",
+		["Description"] = "Turuncu işaretli bölgelerde hırsızları bul ve öldür!",
 		["Packages"] = 5,
 	},
 	[14] = {
-		["Name"] = "Mützen-Foto",
-		["Description"] = "Schieße ein Foto mit mindestens 3 Spielern die eine Weihnachtsmütze auf haben!",
+		["Name"] = "Şapkalı fotoğraf",
+		["Description"] = "İçinde Noel şapkalı en az 3 oyuncu olan bir fotoğraf çek!",
 		["Packages"] = 5,
 	},
 	[15] = {
-		["Name"] = "Weihnachts-Bodyguard",
-		["Description"] = "Bringe den Weihnachtsmann zum markierten Ort in Los Santos!",
+		["Name"] = "Noel koruması",
+		["Description"] = "Noel Baba'yı Los Santos'ta işaretli yere götür!",
 		["Packages"] = 5,
 	},
 	[16] = {
-		["Name"] = "Päckchen-Transport",
-		["Description"] = "Liefere die Päckchen an den angezeigten Ort! Pass gut auf den Anhänger auf!",
+		["Name"] = "Paket taşıma",
+		["Description"] = "Paketleri gösterilen yere teslim et! Römorka dikkat et!",
 		["Packages"] = 5,
 	},
 	[17] = {
-		["Name"] = "Vorfreude",
-		["Description"] = "Heute gibt es nichts zu erledigen! Hier deine Belohnung!",
+		["Name"] = "Bekleyiş",
+		["Description"] = "Bugün yapılacak bir şey yok! İşte ödülün!",
 		["Packages"] = 5,
 	},
 	[18] = {
-		["Name"] = "Glücksrad-Master",
-		["Description"] = "Spiele 3 mal am Glücksrad! Die Quest muss während dessen von dir gestartet sein!",
+		["Name"] = "Şans çarkı ustası",
+		["Description"] = "Şans çarkını 3 kez çevir! Bu sırada görevi başlatmış olmalısın!",
 		["Packages"] = 5,
 	},
 	[19] = {
-		["Name"] = "Päckchen-Finder",
-		["Description"] = "Finde 5 Päckchen und klicke diese an!",
+		["Name"] = "Paket avcısı",
+		["Description"] = "5 paket bul ve onlara tıkla!",
 		["Packages"] = 5,
 	},
 	[20] = {
-		["Name"] = "Administriver Fotograf",
-		["Description"] = "Schieße ein Foto mit mindestens 1 Teammitgliedern!",
+		["Name"] = "Yönetici fotoğrafı",
+		["Description"] = "İçinde en az 1 ekip üyesi olan bir fotoğraf çek!",
 		["Packages"] = 5,
 	},
 	[21] = {
-		["Name"] = "Riesenradfahrer",
-		["Description"] = "Fahre zwei Runden mit dem Riesenrad (die Gondel muss wieder an den Treppen anhalten)!",
+		["Name"] = "Dönme dolap yolcusu",
+		["Description"] = "Dönme dolapta iki tur at (kabin yeniden merdivende durmalı)!",
 		["Packages"] = 5,
 	},
 	[22] = {
-		["Name"] = "Weihnachts-Morde",
-		["Description"] = "Suche die Einbrecher in den orange markierten Gegenden und bringe sie um!",
+		["Name"] = "Noel cinayetleri",
+		["Description"] = "Turuncu işaretli bölgelerde hırsızları bul ve öldür!",
 		["Packages"] = 5,
 	},
 	[23] = {
-		["Name"] = "Glücksrad-Master",
-		["Description"] = "Spiele 3 mal am Glücksrad! Die Quest muss während dessen von dir gestartet sein!",
+		["Name"] = "Şans çarkı ustası",
+		["Description"] = "Şans çarkını 3 kez çevir! Bu sırada görevi başlatmış olmalısın!",
 		["Packages"] = 5,
 	},
 	[24] = {
-		["Name"] = "Familientag",
-		["Description"] = "Wir wollen dich heute nicht weiter aufhalten! Hier deine Belonung!",
+		["Name"] = "Aile günü",
+		["Description"] = "Bugün seni daha fazla tutmayalım! İşte ödülün!",
 		["Packages"] = 5,
 	},
 }
@@ -169,9 +169,9 @@ function QuestManager:constructor()
 			local id = tonumber(id)
 			if (id and id >= 1 and id <= 24) then
 				self:startQuest(id)
-				player:sendInfo(_("Quest %s gestartet", player, id))
+				player:sendInfo(_("%s görevi başladı", player, id))
 			else
-				player:sendError(_("Bitte eine valide Quest-Nummer (1-24) angeben!", player))
+				player:sendError(_("Lütfen geçerli bir görev numarası (1-24) yaz!", player))
 			end
 		end)
 	else
@@ -203,12 +203,12 @@ function QuestManager:startQuestForPlayer(player)
 		return false
 	end
 	if table.find(self.m_CurrentQuest:getPlayers(), player) then
-		player:sendError("Du hast die Quest bereits gestartet!")
+		player:sendError("Görevi zaten başlattın!")
 		return
 	end
 
 	if self.m_CurrentQuest:isQuestDone(player) then
-		player:sendError("Du hast die Quest bereits abgeschlossen!")
+		player:sendError("Görevi zaten tamamladın!")
 		return
 	end
 
@@ -222,7 +222,7 @@ end
 
 function QuestManager:onStartClick()
 	if not self.m_CurrentQuest then
-		client:sendError("Aktuell läuft keine Quest!")
+		client:sendError("Şu anda görev yok!")
 		return false
 	end
 	self:startQuestForPlayer(client)
@@ -230,7 +230,7 @@ end
 
 function QuestManager:onPedClick()
 	if not self.m_CurrentQuest then
-		client:sendError("Aktuell läuft keine Quest!")
+		client:sendError("Şu anda görev yok!")
 		return false
 	end
 	self.m_CurrentQuest:onClick(client)

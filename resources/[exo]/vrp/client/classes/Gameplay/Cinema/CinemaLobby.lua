@@ -42,7 +42,7 @@ function CinemaLobby:constructor(lobbyHost, settingVideoAddHostOnly, settingMana
     addEventHandler("Cinema_syncRemoveVideo", getRootElement(), self.m_SyncRemoveVideo)
 
     local key = core:get("KeyBindings", "KeyCinemaVideoGUI", KeyBinds:getSingleton().m_Keys["general"]["KeyCinemaVideoGUI"]["defaultKey"])
-    InfoBox:new(("Drücke '%s' für die Videoverwaltung!"):format(key:upper()))
+    InfoBox:new(("Video yönetimi için '%s' tuşuna bas!"):format(key:upper()))
 end
 
 function CinemaLobby:openVideoGUI()
@@ -77,10 +77,10 @@ function CinemaLobby:queueAdd(URL)
         if not(self.m_Queue[URL]) then  
             triggerServerEvent("Cinema_addVideoToQueue", resourceRoot, self.m_LobbyHost, URL)
         else
-            ErrorBox:new(_"Das Video ist bereits in der Videoliste!")
+            ErrorBox:new(_"Video zaten listede!")
         end
     else
-        ErrorBox:new(_"Dazu hast du keine Berechtigung!")
+        ErrorBox:new(_"Bunun için iznin yok!")
     end    
 end    
 
@@ -118,7 +118,7 @@ function CinemaLobby:playVideo(URL)
         triggerServerEvent("Cinema_syncVideoForPlayers", resourceRoot, self.m_LobbyHost, URL)
         triggerServerEvent("Cinema_updateCurrentlyPlaying", resourceRoot, self.m_LobbyHost, URL)
     else
-        ErrorBox:new(_"Dazu hast du keine Berechtigung!")
+        ErrorBox:new(_"Bunun için iznin yok!")
     end    
 end   
 
@@ -137,7 +137,7 @@ function CinemaLobby:removeVideo(URL)
         end    
         triggerServerEvent("Cinema_removeVideoFromQueue", resourceRoot, self.m_LobbyHost, URL)
     else
-        ErrorBox:new(_"Dazu hast du keine Berechtigung!")
+        ErrorBox:new(_"Bunun için iznin yok!")
     end    
 end      
 

@@ -9,7 +9,7 @@ function WeedBeggar:sellWeed(player, amount)
 	if not player.vehicle then
 		if self.m_Robber == player:getId() then return self:sendMessage(player, BeggarPhraseTypes.NoTrust) end
 		if player:getInventory():removeItem("Weed", amount) then
-			player:giveCombinedReward("Bettler-Handel", {
+			player:giveCombinedReward("Evsizle alışveriş", {
 				money = {
 					mode = "give",
 					bank = false,
@@ -20,7 +20,7 @@ function WeedBeggar:sellWeed(player, amount)
 				},
 				points = math.ceil(20 * amount/200),
 			})
-			player:meChat(true, ("übergibt %s %s"):format(self.m_Name, amount > 100 and "eine große Tüte" or "eine Tüte"))
+			player:meChat(true, ("%s adlı kişiye %s veriyor"):format(self.m_Name, amount > 100 and "büyük bir torba" or "bir torba"))
 			self:sendMessage(player, BeggarPhraseTypes.Thanks)
 			-- Despawn the Beggar
 			setTimer(
@@ -29,7 +29,7 @@ function WeedBeggar:sellWeed(player, amount)
 				end, 50, 1
 			)
 		else
-			player:sendError(_("Du hast nicht so viel Weed dabei!", player))
+			player:sendError(_("Üstünde o kadar ot yok!", player))
 		end
 	else
 		self:sendMessage(player, BeggarPhraseTypes.InVehicle)

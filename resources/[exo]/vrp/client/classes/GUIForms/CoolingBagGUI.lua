@@ -17,9 +17,9 @@ function CoolingBagGUI:constructor(bagName, value)
 	self.m_Size = GUILabel:new(self.m_Width*0.02, 0, 50, 30, ("%s/%s"):format(value and #value or 0, FISHING_BAGS[bagName].max), self.m_Window)
 
 	self.m_GridList = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.96, self.m_Height*0.88, self.m_Window)
-	self.m_GridList:addColumn(_"Fisch", 0.43)
-	self.m_GridList:addColumn(_"Größe (cm)", 0.3)
-	self.m_GridList:addColumn(_"Qualität", 0.17)
+	self.m_GridList:addColumn(_"Balık", 0.43)
+	self.m_GridList:addColumn(_"Boy (cm)", 0.3)
+	self.m_GridList:addColumn(_"Kalite", 0.17)
 
 	if value then
 		table.sort(value, function(a, b) return a.quality == b.quality and a.size > b.size or a.quality > b.quality end)

@@ -8,12 +8,12 @@ function HTTPDownloadGUI:constructor()
 
 	GUIForm.constructor(self, 0, 0, screenWidth, screenHeight)
 	self.m_Logo = GUILabel:new(0, screenHeight/2 - 150, screenWidth, 70, "San Andreas Roleplay", self):setFont(VRPFont(92, Fonts.Baslik)):setAlign("center", "center")
-	self.m_Text = GUILabel:new(0, screenHeight - 150 - 60/2, screenWidth, 60, "Lade Dateien herunter...", self):setAlignX("center")
+	self.m_Text = GUILabel:new(0, screenHeight - 150 - 60/2, screenWidth, 60, "Dosyalar indiriliyor...", self):setAlignX("center")
 	self.m_DownloadBar = GUIProgressBar:new(screenWidth/6, screenHeight - 75 - 25/2, screenWidth - screenWidth/3, 25, self)
 	if core:get("Login", "LoginMusic", true) then
-		self.m_MusicText = GUILabel:new(0, screenHeight - 30, screenWidth, 30, "Drücke 'm', um die Musik zu stoppen!", self):setAlignX("center")
+		self.m_MusicText = GUILabel:new(0, screenHeight - 30, screenWidth, 30, "Müziği durdurmak için 'm' tuşuna bas!", self):setAlignX("center")
 	else
-		self.m_MusicText = GUILabel:new(0, screenHeight - 30, screenWidth, 30, "Drücke 'm', um die Musik zu starten!", self):setAlignX("center")
+		self.m_MusicText = GUILabel:new(0, screenHeight - 30, screenWidth, 30, "Müziği başlatmak için 'm' tuşuna bas!", self):setAlignX("center")
 	end
 
 	fadeCamera(false, 0.1)
@@ -42,7 +42,7 @@ function HTTPDownloadGUI:launchMusic()
 		if self.m_Music then
 			destroyElement(self.m_Music)
 			self.m_Music = nil
-			self.m_MusicText:setText("Drücke 'm', um die Musik zu starten!")
+			self.m_MusicText:setText("Müziği başlatmak için 'm' tuşuna bas!")
 			core:set("Login", "LoginMusic", false)
 			self:bind("m", self.m_StartMusicFunc)
 		end
@@ -51,7 +51,7 @@ function HTTPDownloadGUI:launchMusic()
 		if not self.m_Music then
 			self.m_Music = playSound(INGAME_WEB_PATH .. "/ingame/DownloadMusic.mp3", true)
 			self.m_Music:setVolume(0.3)
-			self.m_MusicText:setText("Drücke 'm', um die Musik zu stoppen!")
+			self.m_MusicText:setText("Müziği durdurmak için 'm' tuşuna bas!")
 			core:set("Login", "LoginMusic", true)
 			self:bind("m", self.m_StopMusicFunc)
 		end
@@ -69,7 +69,7 @@ end
 
 function HTTPDownloadGUI:updateDownloadProgress(file)
 	if file and file:sub(-9, #file) == "index.xml" then
-		self:setStateText("Lade Dateiliste herunter")
+		self:setStateText("Dosya listesi indiriliyor")
 	else
 		if getRemoteRequestInfo then
 			local speedunit = getBiggestUnitByBytes(self.m_DownloadSpeed)
@@ -88,11 +88,11 @@ function HTTPDownloadGUI:updateDownloadProgress(file)
 				remainingTime = "00:00"
 			end
 
-			self:setStateText(("%.1f %s von %.1f %s heruntergeladen. Zeit verbleibend: %s (%d %s)"):format(downloaded, progressunit, toDownload, progressunit, remainingTime, downloadspeed, speedunit))
+			self:setStateText(("%.1f %s / %.1f %s indirildi. Kalan süre: %s (%d %s)"):format(downloaded, progressunit, toDownload, progressunit, remainingTime, downloadspeed, speedunit))
 			self.m_DownloadBar:setProgress(100/self.m_DownloadSize*self.m_DownloadedSize)
 			self.m_DownloadingFile = file
 		else
-			self:setStateText(("%d von %d Dateien heruntergeladen. Aktuelle Datei: %s"):format(self.m_CurrentFile, self.m_FileCount, file))
+			self:setStateText(("%d / %d dosya indirildi. Şu anki dosya: %s"):format(self.m_CurrentFile, self.m_FileCount, file))
 			self.m_DownloadBar:setProgress(100/self.m_FileCount*self.m_CurrentFile)
 			self.m_DownloadingFile = file
 			if self.m_DownloadingFile ~= self.m_LastFile then
@@ -105,7 +105,7 @@ end
 
 function HTTPDownloadGUI:markAsFailed(reason)
 	self.m_Failed = true
-	self:setStateText(("Beim Herunterladen ist ein Fehler aufgetreten: %s (Bitte versuche es später erneut oder kontaktiere einen Admin)"):format(reason))
+	self:setStateText(("İndirme sırasında hata oluştu: %s (Lütfen daha sonra yeniden dene veya bir admine ulaş)"):format(reason))
 	self.m_DownloadBar:setBackgroundColor(tocolor(125, 0, 0, 255))
 end
 
@@ -118,7 +118,7 @@ function HTTPDownloadGUI:setStatus(status, arg)
 		self:updateDownloadProgress(arg)
 	elseif status == "unpacking" then
 		self:setStateText(arg)
-		self.m_Text:setText("Entpacke Archive...")
+		self.m_Text:setText("Dosyalar açılıyor...")
 	elseif status == "waiting" then
 		self:setStateText(arg)
 	end

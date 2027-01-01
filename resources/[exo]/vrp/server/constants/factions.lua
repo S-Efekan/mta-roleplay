@@ -16,8 +16,8 @@ EVIL_FACTION_SPAWN_INTERIOR = 8
 
 
 FACTION_STATE_WT_DESTINATION = Vector3(1598.78064, -1611.63953, 12.5)
-WEAPONTRUCK_NAME = {["evil"] = "Waffentruck", ["state"] = "Staats-Waffentruck"}
-WEAPONTRUCK_NAME_SHORT = {["evil"] = "Waffentruck", ["state"] = "Staats-WT"}
+WEAPONTRUCK_NAME = {["evil"] = "Silah kamyonu", ["state"] = "Devlet silah kamyonu"}
+WEAPONTRUCK_NAME_SHORT = {["evil"] = "Silah kamyonu", ["state"] = "Devlet silah kamyonu"}
 
 WEAPONTRUCK_MIN_MEMBERS = {["evil"] = 3, ["state"] = 3}
 BANKROB_MIN_MEMBERS = DEBUG and 0 or 5
@@ -219,7 +219,7 @@ factionWTDestination[6] = Vector3(1454.41, -1328.95, 13.38)
 factionSpawnpoint[6] = {EVIL_FACTION_SPAWN_POINT, EVIL_FACTION_SPAWN_INTERIOR, 6}
 factionNavigationpoint[6] = evilFactionInteriorEnter[6]
 factionAirDropPoint[6] = Vector3(1449.13, -1304.63, 15)
-factionDTDestination[6] = {Vector3(1546.82, -1384.42, 14.02), 180, 294, "Leis Buddhakopf"}
+factionDTDestination[6] = {Vector3(1546.82, -1384.42, 14.02), 180, 294, "Lei'nin Buda başı"}
 
 -- ID 7 = Grove
 factionRankNames[7] = {
@@ -245,7 +245,7 @@ factionDTDestination[7] = {Vector3(2491.85, -1783.10, 13.67), 270, 300, "Uncle T
 -- ID 8 = Ballas
 factionRankNames[8] = {
 [0] = "Serbant",
-[1] = "Newcomer",
+[1] = "Yeni gelen",
 [2] = "Dealer",
 [3] = "Smoker",
 [4] = "Homie",
@@ -282,7 +282,7 @@ factionWTDestination[9] =   Vector3(659.08, -455.65, 16.34)
 factionSpawnpoint[9] = {EVIL_FACTION_SPAWN_POINT, EVIL_FACTION_SPAWN_INTERIOR, 9}
 factionNavigationpoint[9] = evilFactionInteriorEnter[9]
 factionAirDropPoint[9] = Vector3(664.71, -485.26, 16.19)
-factionDTDestination[9] = {Vector3(808.96, -639.48, 16.34), 186.10, 100, "Popeye Alteisen"} -- Lost MC {Vector(980.18, 274.23, 28.46), 0, 100, "Uwe Cycleangelo"}
+factionDTDestination[9] = {Vector3(808.96, -639.48, 16.34), 186.10, 100, "Popeye Hurdacılık"} -- Lost MC {Vector(980.18, 274.23, 28.46), 0, 100, "Uwe Cycleangelo"}
 
 -- ID 10 = Vatos
 factionRankNames[10] = {

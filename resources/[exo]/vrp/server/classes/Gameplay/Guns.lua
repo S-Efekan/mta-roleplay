@@ -99,7 +99,7 @@ function Guns:Event_onTaser(target)
 
 	target:setAnimation("crack", "crckdeth2",-1,true,true,false)
 	toggleAllControls(target,false, true, false)
-	target:sendInfo(_("Du wurdest von %s getazert!", target, client:getName()))
+	target:sendInfo(_("%s seni şok tabancasıyla vurdu!", target, client:getName()))
 	target.isTasered = true
 	setElementData(target, "isTasered", true)
 	setTimer ( function(target)
@@ -202,7 +202,7 @@ function Guns:Event_OnWasted(totalAmmo, killer, weapon, bodypart)
 
 		local money = source.m_SpawnedDead == 0 and not source:isNewbieProtected() and math.floor(source:getMoney()*DEATH_MONEY_LOSS) or 0
 		if money > 0 then
-			source:transferMoney(self.m_BankAccountServerCorpse, money, "beim Tod verloren", "Player", "Corpse")
+			source:transferMoney(self.m_BankAccountServerCorpse, money, "Ölünce kaybedilen", "Player", "Corpse")
 			source.m_DeathMoneyDrop = money
 		end
 		local blackMoney = source.m_SpawnedDead == 0 and math.floor(source:getBlackMoney()*DEATH_MONEY_LOSS) or 0
@@ -222,7 +222,7 @@ function Guns:Event_OnWasted(totalAmmo, killer, weapon, bodypart)
 		if inv then
 			if inv:getItemAmount("Diebesgut") > 0 then
 				inv:removeAllItem("Diebesgut")
-				outputChatBox(_("Dein Diebesgut ging verloren...", source), source, 200,0,0)
+				outputChatBox(_("Çaldığın mallar kayboldu...", source), source, 200,0,0)
 			end
 		end
 
@@ -246,7 +246,7 @@ function Guns:Event_OnWasted(totalAmmo, killer, weapon, bodypart)
 					if not killer:isInGangwar() then
 						if killerFaction:getDiplomacy(sourceFaction) == FACTION_DIPLOMACY["im Krieg"] then
 							local bonus = sourceFaction:getMoney() >= FACTION_WAR_KILL_BONUS and FACTION_WAR_KILL_BONUS or sourceFaction:getMoney()
-							sourceFaction:transferMoney(killerFaction, bonus, ("Mord von %s an %s"):format(killer:getName(), source:getName()), "Faction", "Kill")
+							sourceFaction:transferMoney(killerFaction, bonus, ("Cinayet: %s, öldürülen: %s"):format(killer:getName(), source:getName()), "Faction", "Kill")
 						end
 					end
 				end
@@ -596,11 +596,11 @@ function Guns:destroyProtectionHelmet(attacker, target)
 			if math.random(1,8) == 1 then
 				target:getInventory():removeItem("Einsatzhelm", 1)
 				destroyElement(target.m_Helmet)
-				target:meChat(true, "wird von einer Kugel am Helm getroffen, welcher zerspringt!")
+				target:meChat(true, "kaskına kurşun yedi, kask parçalandı!")
 				target.m_IsWearingHelmet = false
 				target.m_Helmet = false
 				target:setData("isFaceConcealed", false)
-				outputChatBox(_("Dein Schuss zerstörte den Helm von %s!", attacker, getPlayerName(target)), attacker, 200,200,0)
+				outputChatBox(_("Atışın %s adlı kişinin kaskını parçaladı!", attacker, getPlayerName(target)), attacker, 200,200,0)
 				target:triggerEvent("clientBloodScreen")
 				
 				return true
@@ -614,11 +614,11 @@ function Guns:destroyKevlar(attacker, target)
 		if target.m_Shirt:getData("isProtectingChest") then
 			target:getInventory():removeItem("Kevlar", 1)
 			destroyElement(target.m_Shirt)
-			target:meChat(true, "Kevlarweste wurde aufgrund der zu hohen Belastung unbrauchbar!")
+			target:meChat(true, "Kevlar yelek fazla darbe aldığı için kullanılamaz hâle geldi!")
 			target.m_IsWearingShirt = false
 			target.m_Shirt = false
 			target.m_KevlarShotsCount = nil
-			outputChatBox(_("Dein Schuss zerstörte die Kevlarweste von %s!", attacker, getPlayerName(target)), attacker, 200,200,0)
+			outputChatBox(_("Atışın %s adlı kişinin kevlar yeleğini parçaladı!", attacker, getPlayerName(target)), attacker, 200,200,0)
 			target:triggerEvent("clientBloodScreen")
 		end
 	end

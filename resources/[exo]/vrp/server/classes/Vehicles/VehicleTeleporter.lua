@@ -66,7 +66,7 @@ function VehicleTeleporter:teleport(player, type, pos, rotation, interior, dimen
 		return
 	end
 	if isVehicle and not vehicle:isLandVehicle() then
-		player:sendError(_("Du kannst diesen Eingang nur zu Fuß oder mit Bodenfahrzeugen benutzen.", player))
+		player:sendError(_("Bu girişi yalnızca yaya veya kara aracıyla kullanabilirsin.", player))
 		return
     end
 
@@ -104,7 +104,7 @@ function VehicleTeleporter:teleport(player, type, pos, rotation, interior, dimen
 					player:setRotation(rotation)
 				end
 			else
-				player:sendWarning(_("Du musst im Marker bleiben!", player))
+				player:sendWarning(_("İşaretin içinde kalmalısın!", player))
 			end
 
 			setTimer(function() --map glitch fix

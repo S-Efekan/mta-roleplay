@@ -102,21 +102,21 @@ MATERIAL_TYPES =
 
 HelpTextTitles = {
 	Jobs = {
-		Boxer = "Job: Boxer";
-		BusDriver = "Job: Busfahrer";
-		Farmer = "Job: Bauer";
-		Logistician = "Job: Logistik";
-		Lumberjack = "Job: Holzfäller";
-		Mechanic = "Job: Mechaniker";
-		Police = "Job: Polizist";
-		RoadSweeper = "Job: Straßenkehrer";
-		Trashman = "Job: Müllmann";
-		ServiceTechnician = "Job: Service-Techniker";
-		PizzaDelivery = "Job: Pizza-Lieferant";
-		HeliTransport = "Job: Helikopterpilot";
-		ForkLift = "Job: Gabelstapler-Fahrer";
-		TreasureSeeker = "Job: Schatzsucher";
-		Gravel = "Job: Kiesgruben-Arbeiter";
+		Boxer = "Meslek: Boksör";
+		BusDriver = "Meslek: Otobüs şoförü";
+		Farmer = "Meslek: Çiftçi";
+		Logistician = "Meslek: Nakliyeci";
+		Lumberjack = "Meslek: Oduncu";
+		Mechanic = "Meslek: Tamirci";
+		Police = "Meslek: Polis";
+		RoadSweeper = "Meslek: Sokak temizlikçisi";
+		Trashman = "Meslek: Çöpçü";
+		ServiceTechnician = "Meslek: Servis teknisyeni";
+		PizzaDelivery = "Meslek: Pizza kuryesi";
+		HeliTransport = "Meslek: Helikopter pilotu";
+		ForkLift = "Meslek: Forklift sürücüsü";
+		TreasureSeeker = "Meslek: Hazine avcısı";
+		Gravel = "Meslek: Madenci";
 	};
 	Minigames = {
 		ZombieSurvival = "Minigame: Zombie Survival";
@@ -130,116 +130,97 @@ HelpTextTitles = {
 
 HelpTexts = {
 	Jobs = {
-		Boxer = [[
-			Als Boxer musst du gegen andere Boxer antreten und diese im Kampf besiegen.
-			Gewinnst du den Kampf, gewinnst du ein Preisgeld.
-			Verlierst du jedoch, gehst du leer aus.
+		Boxer = [[			Boksör olarak diğer boksörlerin karşısına çıkıp onları yenmelisin.
+			Dövüşü kazanırsan para ödülü alırsın.
+			Kaybedersen eli boş dönersin.
 		]];
-		BusDriver = [[
-			Als Busfahrer musst du die Bürger von Los Santos von A nach B transportieren.
-			Im Grunde musst du nur dem roten Marker mit dem grauen Dreieck folgen und
-			kurz an den jeweiligen Bushaltestellen anhalten.
+		BusDriver = [[			Otobüs şoförü olarak Los Santos halkını bir yerden bir yere taşırsın.
+			Gri üçgenli kırmızı işareti takip edip
+			duraklarda kısa süre beklemen yeterli.
 
-			Wenn du keine Lust mehr hast und dine Tour beenden willst,
-			musst du nur aus dem Bus aussteigen und weglaufen.
+			Seferini bitirmek istersen
+			otobüsten inip uzaklaş.
 		]];
-		Farmer = [[
-			Als Farmer hast du 3 Aufgaben: sähen, ernten und beliefern.
-			Spawne zu Anfang im roten Marker einen Traktor um mit diesem auf dem Feld hinter dem Marker zu sähen.
-			Anschließend spawnst du dir einen Mähdrescher, mit welchem du nun deine Ernte einholst.
-			Anschließend holst du dir deinen kleinen Pick up Truck (ebenfalls im roten Marker) und
-			belieferst den auf der Karte angezeigten Supermarkt ("Waypoint"-Blip).
+		Farmer = [[			Çiftçi olarak 3 işin var: ekmek, biçmek ve teslim etmek.
+			Önce kırmızı işaretten bir traktör al ve işaretin arkasındaki tarlayı ek.
+			Sonra bir biçerdöver alıp ekinini biç.
+			Ardından yine kırmızı işaretten küçük kamyonetini al ve
+			haritada gösterilen markete teslimat yap ("Waypoint" işareti).
 		]];
-		Logistician = [[
-			Als Logistiker ist es dein Job, Container zum anderen Verladezentrum zu fahren.
-			Dazu hast du einen DFT-300 zur Verfügung, den du dir am roten Marker erstellen kannst.
-			Anschließend musst du unter den Ladekran fahren und warten bis der Container aufgeladen wurde.
-			Dein Ziel wird dir auf der Karte markiert.
+		Logistician = [[			Lojistikçi olarak işin konteynerleri diğer yükleme merkezine götürmek.
+			Bunun için kırmızı işaretten bir DFT-300 alabilirsin.
+			Sonra vincin altına girip konteyner yüklenene kadar bekle.
+			Hedefin haritada işaretlenir.
 		]];
-		Lumberjack = [[
-			Als Holzfäller musst du die Bäume am Hügel (gelb markiert auf der Karte)
-			fällen und sie zum Sägewerk fahren.
-			Sofern du genug Bäume gefällt hast schnappst du dir einen Flatbed und fährst in den blauen Marker, neben welchem sich ein Haufen von Bäumen angesammelt hat (deine gefällten Bäume).
-			Nun werden diese Bäume aufgeladen. Nachdem sie aufgeladen wurden musst du zum Sägewerk fahren (die rote Säge oder Punkt auf der Karte). Dort lieferst du sie ab.
+		Lumberjack = [[			Oduncu olarak tepedeki ağaçları (haritada sarı işaretli)
+			kesip kereste fabrikasına götürmelisin.
+			Yeterince ağaç kesince bir Flatbed al ve yanında kestiğin ağaçların biriktiği mavi işarete gir.
+			Ağaçlar yüklenir. Sonra kereste fabrikasına (haritadaki kırmızı testere veya nokta) sür ve orada teslim et.
 		]];
-		Mechanic = [[
-			Als Mechaniker musst du die Autos deiner Mitbürger reparieren. Du reparierst sie, indem du auf das gewünschte Auto klickst und "reparieren" wählst.
+		Mechanic = [[			Tamirci olarak halkın arabalarını tamir edersin. Bunun için araca tıklayıp "tamir et" seçeneğini seç.
 
-			ACHTUNG: im Fahrzeug muss sich ein Fahrer befinden!
+			DİKKAT: araçta bir sürücü olmalı!
 		]];
-		Police = [[
-			Als Polizist hast du die Aaufgabe die bösen Buben zu jagen.
-			Mithilfe deines Schlagstocks kannst du sie in das Gefängnis befördern.
-			Du kannst allerdings keine Wanteds verteilen, da diese automatisch vom System vergeben werden.
-			Um die Wanteds deiner Mitspieler einzusehen musst du den Polizeicomputer (F2) öffnen.
+		Police = [[			Polis olarak görevin suçluları yakalamak.
+			Copunla onları hapse gönderebilirsin.
+			Aranma seviyesini sen veremezsin, sistem kendisi verir.
+			Oyuncuların aranma seviyesini görmek için polis bilgisayarını (F2) aç.
 
-			ACHTUNG: wenn dein Karma in den negativen Bereich fällt wirst du automatisch gefeuert!
+			DİKKAT: karman eksiye düşerse otomatik olarak kovulursun!
 		]];
-		RoadSweeper = [[
-			Als Straßenkehrer hast du die Aufgabe mithilfe der Kehrmaschine die Straßen von Los Santos sauberzuhalten.
-			Laufe in den roten Marker und hole dir dein benötigtes Fahrzeug.
-			Sofern du es hast kannst du nun losfahren und über den auf der Straße liegenden Müll fahren um ihn aufzukehren.
+		RoadSweeper = [[			Sokak temizlikçisi olarak süpürge aracıyla Los Santos sokaklarını temiz tutarsın.
+			Kırmızı işarete girip aracını al.
+			Sonra yola çık ve yoldaki çöplerin üzerinden geçerek onları süpür.
 		]];
-		HeliTransport = [[
-			Du bist der Pilot eines Helikopters und musst Waren transportieren.
-			Deinen Helikopter bekommst du beim roten Marker.
-			Mit diesem begibst du dich dann zum markierten Ort an den LS-Docks, wo Waren auf dich warten.
-			Lande darauf und fliege anschließend zum angegebenen Zielort!
+		HeliTransport = [[			Bir helikopter pilotusun ve mal taşıman gerekiyor.
+			Helikopterini kırmızı işaretten alırsın.
+			Onunla LS limanında işaretli yere git, mallar seni orada bekliyor.
+			Üzerine in, sonra gösterilen hedefe uç!
 		]];
-		Trashman = [[
-			Als Müllmann musst du mit deinem Müllwagen Abfalltonnen & Container abholen.
-			Im roten Marker bekommst du dein benötigtes Fahrzeug.
-			In den Straßen von Los Santos sind Mülltonnen verteilt, neben denen du halten musst.
-			Fahre Anschließend zur Deponie zurück und lade deinen Müll in der Dump-Area aus.
+		Trashman = [[			Çöpçü olarak çöp kamyonunla kutuları ve konteynerleri toplarsın.
+			Aracını kırmızı işaretten alırsın.
+			Los Santos sokaklarında çöp kutuları var, yanlarında durmalısın.
+			Sonra çöplüğe dönüp çöpünü boşaltma alanına bırak.
 		]];
 		ServiceTechnician = [[Todo]];
-		PizzaDelivery = [[
-			Als Pizzalieferant hast du die Aufgabe die Ware des Pizza Stacks an die jeweiligen Orte zu liefern.
-			Du erhälst deine Ware beim Pizza Stack ( Marker ) und lieferst Sie zum Ziel ( Ziel-Icon beim Radar ) ab.
-			Desto schneller du dies schaffst, desto höher ist dein Bonus.
+		PizzaDelivery = [[			Pizza kuryesi olarak Pizza Stack siparişlerini adreslere götürürsün.
+			Siparişi Pizza Stack'ten (işaret) alıp hedefe (radardaki hedef simgesi) teslim et.
+			Ne kadar hızlı olursan bonusun o kadar yüksek olur.
 		]];
-		ForkLift = [[
-			Wenn du Gabelstaplerfahrer bist, kannst du mit deinem Forklift Kisten aufladen.
-			Diese musst du anschließend bei den LKW's abliefern.
-			Deinen Forklift kannst du dir am roten Marker erstellen.
+		ForkLift = [[			Forklift operatörü olarak forkliftinle kasaları yüklersin.
+			Sonra bunları kamyonlara teslim etmelisin.
+			Forkliftini kırmızı işaretten alabilirsin.
 		]];
-		TreasureSeeker = [[
-			Als Schatzsucher fährst du hinaus aufs Meer um den Grund des Meeres nach Wertgegenständen
-			abzusuchen. Anschließend hebst du diese in dein Schiff und entlädst sie am Hafen!
+		TreasureSeeker = [[			Hazine avcısı olarak denize açılıp deniz dibinde değerli eşya ararsın.
+			Bulduklarını gemine çeker ve limanda boşaltırsın!
 
-			Drücke 'Leertaste' um den "Schatz" aufzunehmen.
+			"Hazineyi" almak için boşluk tuşuna bas.
 		]];
-		Gravel = [[
-			Der Job ist in 3 Arbeitsschritte aufgeteilt die verschiedene Spieler zu gleich ausführen können.
+		Gravel = [[			Bu iş, farklı oyuncuların aynı anda yapabileceği 3 aşamadan oluşur.
 
-			1.) Abbau mit Spitzhacke: Baue die hellen Felsen direkt neben dem Dozer-Spawn mit der Spitzhacke ab. (Klicken zum Abbauen)
+			1.) Kazmayla kırma: Buldozer noktasının hemen yanındaki açık renkli kayaları kazmayla kır. (Kırmak için tıkla)
 
-			2.) Einlagern: Lagere die abgebauten Gesteinsbrocken ein indem du diese mit dem Dozer in die Behälter schiebst.
+			2.) Depolama: Kırılan taşları buldozerle haznelere iterek depola.
 
-			3.) Transport: Transportiere die eingelagerten Gesteinsbrocken mit dem Dumper aus der Kiesgrube. Zum Beladen fahre einfach unter ein Förderband.
+			3.) Taşıma: Depolanan taşları damperli kamyonla ocaktan çıkar. Yüklemek için bir taşıma bandının altına gir.
 		]];
 
 	};
 	Minigames = {
-		ZombieSurvival = [[
-			Kämpfe gegen Zombies bis zu deinem bitteren Tod! In der Area spawnen immer wieder gute Waffen,
-			die du dringend für deinen Überlebenskampf brauchst!
+		ZombieSurvival = [[			Acı sonuna kadar zombilerle savaş! Bölgede sürekli iyi silahlar çıkar,
+			hayatta kalmak için onlara çok ihtiyacın olacak!
 		]];
 		GoJump = [[
 			Minigame: GoJump
 		]];
-		SideSwipe = [[
-			Minigame: SideSwipe (Keine Highscores, da noch nicht fertig!)
+		SideSwipe = [[			Mini oyun: SideSwipe (Henüz bitmediği için rekor tutulmuyor!)
 		]];
-		SniperGame = [[
-			Erledige alle gespawnten Peds mit gezielten Kopfschüssen bevor sie die gelbe Linie übertreten!
+		SniperGame = [[			Sarı çizgiyi geçmeden önce tüm karakterleri isabetli kafa atışlarıyla indir!
 		]];
-		TCars = [[
-			Steuere beide Autos mit den Tasten 'a' und 'd' oder Pfeilsten links, rechts. Weiche den Kästchen aus und sammel jeden Punkt.
+		TCars = [[			İki arabayı 'a' ve 'd' ya da sol ve sağ ok tuşlarıyla yönet. Kutulardan kaç ve tüm puanları topla.
 		]];
-		Roulette = [[
-			Das Ziel ist wie bei jedem Glücksspiel mit einer „Wette“ Geld zu gewinnen. Man setzt einen bestimmten Betrag
-			ein Feld und vertraut auf sein Glück!
+		Roulette = [[			Amaç her şans oyununda olduğu gibi bahisle para kazanmaktır. Bir alana
+			belirli bir tutar koyar ve şansına güvenirsin!
 		]];
 
 	};
@@ -294,7 +275,7 @@ addEventHandler("onClientColShapeHit",AREA51_WARNING,function(hE)
 	if hE == localPlayer then
 		if ShortMessage then
 			if not(localPlayer:getFaction() and localPlayer:getFaction():isStateFaction()) then
-				ShortMessage:new(_"Du betrittst ein militärisches Sperrgebiet! Sei vorsichtig!")
+				ShortMessage:new(_"Yasak askeri bölgeye giriyorsun! Dikkatli ol!")
 			end
 		end
 	end
@@ -305,9 +286,9 @@ NOTIFICATION_TYPE_GAME     = 2
 
 TEXTURE_SYSTEM_HELP =
 {
-	[1] = "In diesem Modus werden Fahrzeug-Texturen erst geladen, wenn ein entsprechendes Fahrzeug in deiner Nähe ist. Dies führt dazu, dass du nur die Texturen lädst, welche du auch benötigst.\nSinnvoll bei Graifkkarten mit wenig Videospeicher",
-	[2] = "In diesem Modus werden beim einloggen alle Fahrzeug-Texturen geladen.\nAchtung: Dies führt zu einem Standbild von mehreren Sekunden! Anschließend müssen jedoch keine Texturen mehr geladen werden.\nSinnvoll bei Grafikkarten mit viel Videospeicher!",
-	[3] = "Alle optionalen Texturen (Custom-Texturen, etc.) sind ausgeschaltet und werden nicht geladen.",
+	[1] = "Bu modda araç kaplamaları ancak ilgili araç yakınına gelince yüklenir. Böylece yalnızca ihtiyacın olan kaplamalar yüklenir.\nEkran kartı belleği az olanlara uygundur",
+	[2] = "Bu modda girişte tüm araç kaplamaları yüklenir.\nDikkat: Ekran birkaç saniye donar! Sonrasında artık kaplama yüklenmez.\nEkran kartı belleği çok olanlara uygundur!",
+	[3] = "Tüm isteğe bağlı kaplamalar (özel kaplamalar vb.) kapalıdır ve yüklenmez.",
 }
 
 TEXTURE_LOADING_MODE = {STREAM = 1, PERMANENT = 2, NONE = 3, [1] = "STREAM", [2] = "PERMANENT", [3] = "NONE"}
@@ -323,8 +304,8 @@ CUSTOM_TUNINGSOUND_PATH = "files/audio/vehicles/VehicleTuning.mp3"
 
 PHONE_MODELS = {
 	{Name = "Nexus 5", Image = "Nexus_5.png", IconPreset = "Android"},
-	{Name = "iPhone schwarz", Image = "iPhone_schwarz.png", IconPreset = "iPhone"},
-	{Name = "iPhone weiß", Image = "iPhone_weiss.png", IconPreset = "iPhone"},
+	{Name = "iPhone siyah", Image = "iPhone_schwarz.png", IconPreset = "iPhone"},
+	{Name = "iPhone beyaz", Image = "iPhone_weiss.png", IconPreset = "iPhone"},
 }
 for k, v in pairs(PHONE_MODELS) do if type(v) == "table" then PHONE_MODELS[v.Name] = k end end
 
@@ -373,11 +354,11 @@ EASTEREGG_SLEEP_UPDATETICK = 1000/ EASTEREGG_MAX_UPDATE_RATE
 EASTEREGG_DISPLAY_SIZE = {x=512, y=256}
 
 JobBoxerFights = { --Gewicht, Leben, erforderliches Boxerlevel
-	{"Fliegengewicht", 50, 0},
-	{"Leichtgewicht", 75, 10},
-	{"Mittelgewicht", 100, 25},
-	{"Cruisergewicht", 150, 50},
-	{"Schwergewicht", 200, 100}
+	{"Sinek sıklet", 50, 0},
+	{"Hafif sıklet", 75, 10},
+	{"Orta sıklet", 100, 25},
+	{"Kruvazör sıklet", 150, 50},
+	{"Ağır sıklet", 200, 100}
 }
 
 JobBoxerFightRandoms = { --maxRandom, punch, block, left, right

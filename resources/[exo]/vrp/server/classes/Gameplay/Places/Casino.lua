@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 Casino = inherit(Singleton)
-Casino.MultiPlayerGameNames = {["chess"] = "Schach"}
+Casino.MultiPlayerGameNames = {["chess"] = "Satranç"}
 
 function Casino:constructor()
 	-- Small Gaming Hall
@@ -80,36 +80,36 @@ end
 
 function Casino:startMultiplayerGame(game, target)
 	if target and isElement(target) then
-		QuestionBox:new(target, _("Möchtest du mit %s eine Runde %s spielen?", target, client:getName(), Casino.MultiPlayerGameNames[game]), "acceptMultiplayerGame", "declineMultiplayerGame", false, false, client, target, game)
-		client:sendShortMessage(_("Du hast eine %s-Anfrage an %s gesendet!", client, Casino.MultiPlayerGameNames[game], target:getName()))
+		QuestionBox:new(target, _("%s ile bir el %s oynamak ister misin?", target, client:getName(), Casino.MultiPlayerGameNames[game]), "acceptMultiplayerGame", "declineMultiplayerGame", false, false, client, target, game)
+		client:sendShortMessage(_("%s isteği gönderdin, alan: %s!", client, Casino.MultiPlayerGameNames[game], target:getName()))
 	else
-		client:sendInfo(_("Spieler nicht gefunden!", client))
+		client:sendInfo(_("Oyuncu bulunamadı!", client))
 	end
 end
 
 function Casino:acceptMultiplayerGame(player, target, game)
 	if player and isElement(player) and target and isElement(target) then
 		if player:isWithinColShape(self.m_GameHallCol) and target:isWithinColShape(self.m_GameHallCol) then
-			player:sendShortMessage(_("%s hat die %s-Anfrage akzeptiert!", player, target:getName(), Casino.MultiPlayerGameNames[game]))
-			target:sendShortMessage(_("Du hast die %s-Anfrage von %s akzeptiert!", target, Casino.MultiPlayerGameNames[game], target:getName()))
+			player:sendShortMessage(_("%s, %s isteğini kabul etti!", player, target:getName(), Casino.MultiPlayerGameNames[game]))
+			target:sendShortMessage(_("%s isteğini kabul ettin, gönderen: %s!", target, Casino.MultiPlayerGameNames[game], target:getName()))
 			if game == "chess" then
 				ChessSessionManager:getSingleton():Event_newGame(player, target)
 			else
-				target:sendError(_("Unbekanntes Spiel!", target))
-				target:sendError(_("Unbekanntes Spiel!", target))
+				target:sendError(_("Bilinmeyen oyun!", target))
+				target:sendError(_("Bilinmeyen oyun!", target))
 			end
 		else
-			player:sendWarning(_("Du oder dein Partner ist nicht mehr in der Halle!", player))
-			target:sendWarning(_("Du oder dein Partner ist nicht mehr in der Halle!", target))
+			player:sendWarning(_("Sen veya rakibin artık salonda değil!", player))
+			target:sendWarning(_("Sen veya rakibin artık salonda değil!", target))
 		end
 	else
-		player:sendWarning(_("Dein Spielpartner ist offline gegangen!", player))
-		target:sendWarning(_("Dein Spielpartner ist offline gegangen!", target))
+		player:sendWarning(_("Oyun arkadaşın çevrimdışı oldu!", player))
+		target:sendWarning(_("Oyun arkadaşın çevrimdışı oldu!", target))
 	end
 end
 
 function Casino:declineMultiplayerGame(player, target, game)
-	player:sendShortMessage(_("%s hat die %s-Anfrage abgelehnt!", player, target:getName(), Casino.MultiPlayerGameNames[game]))
-	target:sendShortMessage(_("Du hast die %s-Anfrage von %s abgelehnt!", target, Casino.MultiPlayerGameNames[game], target:getName()))
+	player:sendShortMessage(_("%s, %s isteğini reddetti!", player, target:getName(), Casino.MultiPlayerGameNames[game]))
+	target:sendShortMessage(_("%s isteğini reddettin, gönderen: %s!", target, Casino.MultiPlayerGameNames[game], target:getName()))
 
 end

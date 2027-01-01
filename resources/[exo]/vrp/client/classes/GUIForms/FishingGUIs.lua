@@ -12,13 +12,13 @@ addRemoteEvents{"openFisherStatisticsGUI"}
 
 function FisherStatisticsGUI:constructor(Statistics)
 	GUIForm.constructor(self, screenWidth/2-580/2, screenHeight/2-400/2, 580, 400)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Fischer Statistiken", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Balıkçı istatistikleri", true, true, self)
 
-	GUILabel:new(10, 30, self.m_Width - 20, 30, "Ich update mich stündlich!", self.m_Window)
+	GUILabel:new(10, 30, self.m_Width - 20, 30, "Her saat başı yenileniyorum!", self.m_Window)
 
 	self.m_Statistics = GUIGridList:new(10, 60, self.m_Width-20, self.m_Height-70, self.m_Window)
 	self.m_Statistics:addColumn(_"Spieler", .6)
-	self.m_Statistics:addColumn(_"Gefangene Fische", .4)
+	self.m_Statistics:addColumn(_"Tutulan balıklar", .4)
 
 	for _, data in ipairs(Statistics) do
 		self.m_Statistics:addItem(data.Name, data.FishCaught)
@@ -37,23 +37,23 @@ inherit(Singleton, FishingInformationGUI)
 function FishingInformationGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-580/2, screenHeight/2-400/2, 580, 400)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Informationen zum Angeln", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Balıkçılık bilgileri", true, true, self)
 
 	GUILabel:new(10, 35, self.m_Width - 20, 24,
-		[[Hallo du!
-		Wenn du möchtest erkläre ich dir in mehreren Schritten wie du Angeln kannst.
+		[[Merhaba!
+		İstersen sana balık tutmayı adım adım anlatabilirim.
 
-		1) Verhalten der Fische (1:30 Minuten)
+		1) Balıkların davranışı (1:30 dakika)
 
 
-		2) Fangen der Fische (1:30 Minuten)
+		2) Balık yakalamak (1:30 dakika)
 		]]
 		--3) Handeln mit Fische (todo)
 		, self.m_Window)
 
-	local cutscene1 = GUIButton:new(10, 140, 150, 25, "Anschauen!", self.m_Window):setBackgroundColor(Color.Red)
-	local cutscene2 = GUIButton:new(10, 220, 150, 25, "Anschauen!", self.m_Window):setBackgroundColor(Color.Red)
-	local cutscene3 = GUIButton:new(10, 300, 150, 25, "Anschauen!", self.m_Window):setBackgroundColor(Color.Red):hide()
+	local cutscene1 = GUIButton:new(10, 140, 150, 25, "Bak!", self.m_Window):setBackgroundColor(Color.Red)
+	local cutscene2 = GUIButton:new(10, 220, 150, 25, "Bak!", self.m_Window):setBackgroundColor(Color.Red)
+	local cutscene3 = GUIButton:new(10, 300, 150, 25, "Bak!", self.m_Window):setBackgroundColor(Color.Red):hide()
 
 	cutscene1.onLeftClick =
 		function()
@@ -88,31 +88,31 @@ inherit(Singleton, FishingPedGUI)
 
 function FishingPedGUI:constructor(name)
 	GUIButtonMenu.constructor(self, name)
-	self:addItem(_"Shop", Color.Accent,
+	self:addItem(_"Olta, soğutucu ve yem al", Color.Accent,
 		function()
 			triggerServerEvent("shopOpenGUI", localPlayer, 80)
 			self:delete()
 		end
 	)
-	self:addItem(_"Preistabelle ansehen", Color.Accent,
+	self:addItem(_"Fiyat listesine bak", Color.Accent,
 		function()
 			triggerServerEvent("clientRequestFishPricing", localPlayer)
 			self:delete()
 		end
 	)
-	self:addItem(_"Fische verkaufen", Color.Accent,
+	self:addItem(_"Balık sat", Color.Accent,
 		function()
 			triggerServerEvent("clientRequestFishTrading", localPlayer)
 			self:delete()
 		end
 	)
-	self:addItem(_"Statistiken", Color.Accent,
+	self:addItem(_"İstatistikler", Color.Accent,
 		function()
 			triggerServerEvent("clientRequestFishStatistics", localPlayer)
 			self:delete()
 		end
 	)
-	self:addItem(_"Mehr informationen", Color.Accent,
+	self:addItem(_"Daha fazla bilgi", Color.Accent,
 		function()
 			FishingInformationGUI:new()
 			self:delete()
@@ -195,14 +195,14 @@ function EquipmentSelectionGUI:constructor(fishingRods, equipmentName, equipment
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height)
 	local window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _("%s (%s)", equipmentName, equipmentAmount), true, true, self)
-	self.m_Combobox = GUIGridCombobox:new(1, 1, 6, 1, "Angelrute auswählen", window)
+	self.m_Combobox = GUIGridCombobox:new(1, 1, 6, 1, "Olta seç", window)
 
 	for _, fishingRod in pairs(fishingRods) do
 		local item = self.m_Combobox:addItem(fishingRod)
 		item.fishingRodName = fishingRod
 	end
 
-	local button = GUIGridButton:new(7, 1, 3, 1, "Hinzufügen", window)
+	local button = GUIGridButton:new(7, 1, 3, 1, "Ekle", window)
 	button.onLeftClick =
 		function()
 			if not self.m_Combobox:getSelectedItem() then return end
@@ -300,8 +300,8 @@ function FishSpeciesGUI:constructor(fish, speciesData)
 	local caughtCount = speciesData[1]
 	local recordCaughtSize = speciesData[2] and ("%s cm"):format(speciesData[2]) or "-"
 
-	GUIGridLabel:new(1, 1, 6, 1, "Statistiken", window):setAlign("left", "top"):setFont(VRPFont(grid(1), false, true))
-	GUIGridLabel:new(1, 2, 5, 1, "Fischname:\nAnzahl gefangen:\nRekord Größe:", window):setAlign("left", "top")
+	GUIGridLabel:new(1, 1, 6, 1, "İstatistikler", window):setAlign("left", "top"):setFont(VRPFont(grid(1), false, true))
+	GUIGridLabel:new(1, 2, 5, 1, "Balık adı:\nTutulan adet:\nRekor boy:", window):setAlign("left", "top")
 	GUIGridLabel:new(5, 2, 5, 1, ("%s\n"):rep(3):format(fish.Name_DE, caughtCount, recordCaughtSize), window):setAlign("left", "top")
 
 	--local infoLabel, count = self:getInfos(caughtCount)
@@ -310,9 +310,9 @@ end
 
 local informations = {
 	{minCaughtCount = 2, text = "Orte"},
-	{minCaughtCount = 10, text = "Wetter:"},
-	{minCaughtCount = 15, text = "Jahreszeit:"},
-	{minCaughtCount = 20, text = "Uhrzeit:"},
+	{minCaughtCount = 10, text = "Hava:"},
+	{minCaughtCount = 15, text = "Mevsim:"},
+	{minCaughtCount = 20, text = "Saat:"},
 }
 function FishSpeciesGUI:getInfos(caughtCount)
 	local infos = {}

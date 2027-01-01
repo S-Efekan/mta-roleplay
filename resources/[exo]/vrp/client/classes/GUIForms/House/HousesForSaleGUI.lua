@@ -14,16 +14,16 @@ function HousesForSaleGUI:constructor(ped)
 	self.m_Height = grid("y", 12)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, ped)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Zum Verkauf stehende Häuser", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Satılık evler", true, true, self)
 	self.m_Grid = GUIGridGridList:new(1, 1, 24, 9, self.m_Window)
-	self.m_Grid:addColumn(_"Haus Nr", 0.08)
-	self.m_Grid:addColumn(_"Aktueller Besitzer", 0.27)	
-	self.m_Grid:addColumn(_"Ort", 0.27)
-	self.m_Grid:addColumn(_"Garagen", 0.10)
-	self.m_Grid:addColumn(_"Grundpreis", 0.13)
-	self.m_Grid:addColumn(_"Verkaufspreis", 0.15)
+	self.m_Grid:addColumn(_"Ev no", 0.08)
+	self.m_Grid:addColumn(_"Şimdiki sahibi", 0.27)	
+	self.m_Grid:addColumn(_"Yer", 0.27)
+	self.m_Grid:addColumn(_"Garaj", 0.10)
+	self.m_Grid:addColumn(_"Taban fiyat", 0.13)
+	self.m_Grid:addColumn(_"Satış fiyatı", 0.15)
 	
-	self.m_LocateButton = GUIGridButton:new(1, 11, 24, 1, _"Position vom Haus anzeigen", self.m_Window)
+	self.m_LocateButton = GUIGridButton:new(1, 11, 24, 1, _"Evin konumunu göster", self.m_Window)
 	self.m_LocateButton.onLeftClick = bind(self.onLocateButtonClick, self)
 
 	addRemoteEvents{"sendHousesForSale"}
@@ -38,7 +38,7 @@ end
 
 function HousesForSaleGUI:recieveHouseData(houseTbl)
 	for houseId, data in pairs(houseTbl) do
-		local garageText = data["GarageCount"] > 0 and ("%sx"):format(data["GarageCount"]) or "Keine"
+		local garageText = data["GarageCount"] > 0 and ("%sx"):format(data["GarageCount"]) or "Yok"
 		local item = self.m_Grid:addItem("#"..houseId, data["OwnerName"], data["ZoneName"], _(garageText) , toMoneyString(data["HousePrice"]), toMoneyString(data["SalePrice"]))
 		item.Id = houseId
 		item.Position = data["Position"]
@@ -50,13 +50,13 @@ function HousesForSaleGUI:onLocateButtonClick()
 		local item = self.m_Grid:getSelectedItem()
 		if item.Position then
 			local blipPos = Vector2(item.Position.x, item.Position.y)
-			ShortMessage:new("Klicke um das Haus auf der Karte zu markieren.\n(Beachte, dass du nicht in einem Interior sein darfst)", "Haus", false, -1, function()
+			ShortMessage:new("Evi haritada işaretlemek için tıkla.\n(Bir iç mekânda olmamalısın)", "Ev", false, -1, function()
 				GPS:getSingleton():startNavigationTo(item.Position)
 			end, false, blipPos, {{path = "Marker.png", pos = blipPos}})
 		else
-			ErrorBox:new(_"Fehler: Haus hat keine Position")
+			ErrorBox:new(_"Hata: Evin konumu yok")
 		end
 	else
-		WarningBox:new(_"Kein Haus ausgewählt!")
+		WarningBox:new(_"Ev seçilmedi!")
 	end
 end

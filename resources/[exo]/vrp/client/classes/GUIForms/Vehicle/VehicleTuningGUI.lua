@@ -13,7 +13,7 @@ function VehicleTuningGUI:constructor(vehicle, specialType)
 
     -- Part selection form
     do
-        self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeug-Tuning", false, true, self)
+        self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Araç modifiye", false, true, self)
         self.m_PartsList = GUIGridList:new(0, self.m_Height*0.21, self.m_Width, self.m_Height*0.72, self.m_Window)
         self.m_PartsList:addColumn(_"Name", 1)
         self.m_MuteSound = GUILabel:new(self.m_Width-55, 5, 28, 28, FontAwesomeSymbols.SoundOn, self):setFont(FontAwesome(22))
@@ -53,14 +53,14 @@ function VehicleTuningGUI:constructor(vehicle, specialType)
     -- Shopping cart form
     do
         local width, height = screenWidth*0.2, screenHeight*0.35
-        self.m_ShoppingCartWindow = GUIWindow:new(screenWidth*0.76, screenHeight*0.3, width, height, _"Warenkorb", true, false)
+        self.m_ShoppingCartWindow = GUIWindow:new(screenWidth*0.76, screenHeight*0.3, width, height, _"Sepet", true, false)
         self.m_ShoppingCartGrid = GUIGridList:new(0, 30, width, height*0.79, self.m_ShoppingCartWindow)
             :addColumn(_"Upgrade", 0.7)
-            :addColumn(_"Preis", 0.3)
+            :addColumn(_"Fiyat", 0.3)
         self.m_PriceLabel = GUILabel:new(width*0.02, height*0.9, width*0.5, height*0.1, "", self.m_ShoppingCartWindow)
         self.m_ClearButton = GUIButton:new(width*0.65-height*0.12, height*0.9, height*0.1, height*0.1, FontAwesomeSymbols.Trash, self.m_ShoppingCartWindow):setBarEnabled(false):setFont(FontAwesome(15)):setBackgroundColor(Color.Red)
         self.m_ClearButton.onLeftClick = bind(self.ClearButton_Click, self)
-		self.m_BuyButton = GUIButton:new(width*0.65, height*0.9, width*0.35, height*0.1, _"Kaufen", self.m_ShoppingCartWindow):setBackgroundColor(Color.Green)
+		self.m_BuyButton = GUIButton:new(width*0.65, height*0.9, width*0.35, height*0.1, _"Satın al", self.m_ShoppingCartWindow):setBackgroundColor(Color.Green)
         self.m_BuyButton.onLeftClick = bind(self.BuyButton_Click, self)
     end
 
@@ -143,11 +143,11 @@ function VehicleTuningGUI:initPartsList()
 
 	if VEHICLE_VARIANTS[self.m_Vehicle.model] then
 		local item
-		item = self.m_PartsList:addItem("Variante 1")
+		item = self.m_PartsList:addItem("Çeşit 1")
 		item.PartSlot = "Variant1"
 		item.onLeftClick = bind(self.PartItem_Click, self)
 
-		item = self.m_PartsList:addItem("Variante 2")
+		item = self.m_PartsList:addItem("Çeşit 2")
 		item.PartSlot = "Variant2"
 		item.onLeftClick = bind(self.PartItem_Click, self)
 	end
@@ -245,7 +245,7 @@ function VehicleTuningGUI:updatePrices()
         end
     end
 
-    self.m_PriceLabel:setText(_("Preis: %d$", overallPrice))
+    self.m_PriceLabel:setText(_("Fiyat: %d$", overallPrice))
 end
 
 function VehicleTuningGUI:resetUpgrades(reset)
@@ -296,12 +296,12 @@ function VehicleTuningGUI:addPartToCart(partId, partName, info, upgradeName)
 
     if partId == "Neon" and info == 0 then
         price = 0
-        partName = "Neon-Ausbau"
+        partName = "Neonu sök"
     end
 
 	if partId == "RadarDetector" and info == 0 then
 		price = 0
-		partName = "Radarwarngerät ausbauen"
+		partName = "Radar dedektörünü sök"
 	end
 
     local name = upgradeName and partName..": "..upgradeName or partName
@@ -379,8 +379,8 @@ function VehicleTuningGUI:PartItem_Click(item)
             self.m_UpgradeChanger:setVisible(false)
             self.m_AddToCartButton:setVisible(false)
             self.m_NeonPicker = VehicleTuningItemGrid:new(
-                "Neonröhren ein/ausbauen",
-                {[0] = _"Keine Neonröhre", [1] = _"Neonröhre einbauen"},
+                "Neon tak/sök",
+                {[0] = _"Neon yok", [1] = _"Neon tak"},
                 function(neon)
 					self.m_NewTuning:saveTuning("NeonColor", {255,0,0})
 					self.m_NewTuning:saveTuning(item.PartSlot, neon == 1)
@@ -402,7 +402,7 @@ function VehicleTuningGUI:PartItem_Click(item)
             return
         elseif item.PartSlot == "NeonColor" then
             if not self.m_NewTuning:getTuning("Neon") then
-				ErrorBox:new(_"Du hast keine Neonröhren eingebaut!")
+				ErrorBox:new(_"Takılı neonun yok!")
 				return
 			end
 			self.m_UpgradeChanger:setVisible(false)
@@ -423,10 +423,10 @@ function VehicleTuningGUI:PartItem_Click(item)
             self.m_UpgradeChanger:setVisible(false)
             self.m_AddToCartButton:setVisible(false)
             local horns = {}
-            horns[1] = _"Keine"
-            for i=2, 61 do horns[i] = _("Hupe %d", i-1) end
+            horns[1] = _"Yok"
+            for i=2, 61 do horns[i] = _("Korna %d", i-1) end
             self.m_HornPicker = VehicleTuningItemGrid:new(
-                "Hupe auswählen",
+                "Korna seç",
                 horns,
                 function (horn)
                     self.m_NewTuning:saveTuning(item.PartSlot, horn-1)
@@ -446,10 +446,10 @@ function VehicleTuningGUI:PartItem_Click(item)
             self.m_UpgradeChanger:setVisible(false)
             self.m_AddToCartButton:setVisible(false)
             local variants = {}
-            variants[255] = _"Keine Variante"
-            for i=1, #VEHICLE_VARIANTS[self.m_Vehicle.model]+1 do variants[i] = _("Variante %d", i) end
+            variants[255] = _"Varyant yok"
+            for i=1, #VEHICLE_VARIANTS[self.m_Vehicle.model]+1 do variants[i] = _("Varyant %d", i) end
             self.m_VariantPicker = VehicleTuningItemGrid:new(
-                "Variante auswählen",
+                "Varyant seç",
                 variants,
 				function (variant)
 					self.m_NewTuning:saveTuning(item.PartSlot, variant-1)
@@ -498,8 +498,8 @@ function VehicleTuningGUI:PartItem_Click(item)
             self.m_UpgradeChanger:setVisible(false)
             self.m_AddToCartButton:setVisible(false)
             self.m_NeonPicker = VehicleTuningItemGrid:new(
-                "Radarwarngerät ein/ausbauen",
-                {[0] = _"Kein Radarwarngerät", [1] = _"Radarwarngerät einbauen"},
+                "Radar dedektörü tak/sök",
+                {[0] = _"Radar dedektörü yok", [1] = _"Radar dedektörü tak"},
                 function(radarDetector)
 					self:addPartToCart(item.PartSlot, VehicleTuningGUI.SpecialTuningsNames[item.PartSlot], radarDetector)
                 end,
@@ -625,14 +625,14 @@ VehicleTuningGUI.CameraPositions = {
 }
 
 VehicleTuningGUI.SpecialTunings = {
-	{"Farbe", "Color1"},
-	{"Farbe 2", "Color2"},
-	{"Licht-Farbe", "ColorLight"},
-	{"Neonröhren", "Neon"},
-	{"Neonröhren-Farbe", "NeonColor"},
+	{"Renk", "Color1"},
+	{"Renk 2", "Color2"},
+	{"Far rengi", "ColorLight"},
+	{"Neon", "Neon"},
+	{"Neon rengi", "NeonColor"},
 	{"Spezial-Hupe", "CustomHorn"},
-	{"Variante 1", "Variant1"},
-	{"Variante 2", "Variant2"},
+	{"Çeşit 1", "Variant1"},
+	{"Çeşit 2", "Variant2"},
 	--{"Spezial-Lackierung", "Texture"},
 	{"Radarwarngerät", "RadarDetector"}
 }

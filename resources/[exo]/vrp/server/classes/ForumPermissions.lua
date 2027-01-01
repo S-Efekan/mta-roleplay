@@ -35,12 +35,12 @@ function ForumPermissions:Event_SyncGroups(factionOrCompany, id)
 	if factionOrCompany == "faction" or factionOrCompany == "company" then
 		if factionOrCompany == "faction" then
 			if client:getFaction():getPlayerRank(client) < FactionRank.Manager then
-				client:sendError(_("Du bist nicht berechtigt!", client))
+				client:sendError(_("Bunun için yetkin yok!", client))
 				return
 			end
 		else
 			if client:getCompany():getPlayerRank(client) < CompanyRank.Manager then
-				client:sendError(_("Du bist nicht berechtigt!", client))
+				client:sendError(_("Bunun için yetkin yok!", client))
 				return
 			end
 		end
@@ -50,20 +50,20 @@ function ForumPermissions:Event_SyncGroups(factionOrCompany, id)
 		end
 
 		if self.m_LastSync[factionOrCompany][id] + 5 * 60 * 1000 > getTickCount() then
-			client:sendError(_("Es kann nur alle 5 Minuten ein manuelles synchronisieren durchgeführt werden!", client))
+			client:sendError(_("Elle eşitleme yalnızca 5 dakikada bir yapılabilir!", client))
 			return
 		end
 
 		self.m_LastSync[factionOrCompany][id] = getTickCount()
 	else
 		if client:getRank() < ADMIN_RANK_PERMISSION["syncForum"] then
-			client:sendError(_("Du bist nicht berechtigt!", client))
+			client:sendError(_("Bunun için yetkin yok!", client))
 			return
 		end
 	end
 
 	Async.create(function()
-		client:sendSuccess(_("Die Synchronisation der Gruppen wurde gestartet und dieser Prozess kann ein paar Minuten in Anspruch nehmen.", client))
+		client:sendSuccess(_("Grupların eşitlenmesi başladı, bu işlem birkaç dakika sürebilir.", client))
 		ServiceSync:getSingleton():syncAllUsers(client, factionOrCompany, id)
 		self:sendForumPermissions(client, factionOrCompany, id)
 	end)(client, factionOrCompany, id)
@@ -75,12 +75,12 @@ function ForumPermissions:sendForumPermissions(player, factionOrCompany, id)
 		if factionOrCompany == "faction" or factionOrCompany == "company" then
 			if factionOrCompany == "company" then
 				if player:getCompany():getPlayerRank(player) < CompanyRank.Manager then
-					player:sendError(_("Du bist nicht berechtigt!", player))
+					player:sendError(_("Bunun için yetkin yok!", player))
 					return
 				end
 			else
 				if player:getFaction():getPlayerRank(player) < FactionRank.Manager then
-					player:sendError(_("Du bist nicht berechtigt!", player))
+					player:sendError(_("Bunun için yetkin yok!", player))
 					return
 				end
 			end
@@ -94,7 +94,7 @@ function ForumPermissions:sendForumPermissions(player, factionOrCompany, id)
 			end
 		else
 			if player:getRank() < ADMIN_RANK_PERMISSION["syncForum"] then
-				player:sendError(_("Du bist nicht berechtigt!", player))
+				player:sendError(_("Bunun için yetkin yok!", player))
 				return
 			end
 

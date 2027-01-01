@@ -11,9 +11,9 @@ inherit(Singleton, VehicleRobGUI)
 addRemoteEvents{"ShopVehicleRob:openGUI"}
 
 function VehicleRobGUI:constructor(time)
-    self.m_Countdown = ShortCountdown:new(time, "Schloss knacken", "files/images/Other/LockPick.png")
+    self.m_Countdown = ShortCountdown:new(time, "Kilidi kır", "files/images/Other/LockPick.png")
     GUIForm.constructor(self, self.m_Countdown.m_AbsoluteX+self.m_Countdown.m_Width, self.m_Countdown.m_AbsoluteY, screenWidth*0.06, screenHeight*.03, false)
-    self.m_Cancel = GUIButton:new(0, 0, self.m_Width, self.m_Height, "Abbruch", self)
+    self.m_Cancel = GUIButton:new(0, 0, self.m_Width, self.m_Height, "İptal", self)
     self.m_Cancel.onLeftClick = function()
         triggerServerEvent("ShopVehicleRob:onCancelPickingLock", localPlayer, isHealer)
         delete(self)

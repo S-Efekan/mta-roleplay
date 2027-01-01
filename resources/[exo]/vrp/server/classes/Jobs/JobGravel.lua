@@ -67,7 +67,7 @@ end
 
 function JobGravel:checkRequirements(player)
 	if not (player:getJobLevel() >= JOB_LEVEL_GRAVEL) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_GRAVEL))
+		player:sendError(_("Bu iş için en az %d. meslek seviyesi gerekli", player, JOB_LEVEL_GRAVEL))
 		return false
 	end
 	return true
@@ -144,7 +144,7 @@ function JobGravel:onGravelJobLeave(hitElement, dim)
 		if hitElement:getType() == "player" and dim then
 			if hitElement:getJob() == self then
 				if hitElement.vehicle and hitElement.vehicle.jobPlayer then
-					hitElement:sendError(_("Du hast das Jobgebiet unerlaubt mit einem Fahrzeug verlassen!", hitElement))
+					hitElement:sendError(_("İş alanından araçla izinsiz çıktın!", hitElement))
 					hitElement.vehicle:destroy()
 					JobManager:getSingleton():stopJobForPlayer(hitElement)
 				end
@@ -255,7 +255,7 @@ function JobGravel:Event_onGravelMine(rockDestroyed, times)
 		self:updateGravelAmount("mined", true)
 		table.insert(self.m_Gravel, gravel)
 	else
-		client:sendError(_("Es können keine weiteren Steine abgebaut werden, bitte mit Dozern die Steine in die Behälter schieben.", client))
+		client:sendError(_("Daha fazla taş çıkarılamaz, lütfen dozerle taşları haznelere it.", client))
 	end
 end
 
@@ -305,7 +305,7 @@ function JobGravel:Event_onCollectingContainerHit(track)
 			end)
 		else
 			self:updateGravelAmount("mined", false)
-			client:sendError(_("Das Lager ist voll! Bitte erst mit einem Dumper die Waren nach oben befördern!", client))
+			client:sendError(_("Depo dolu! Önce bir damperli kamyonla malları yukarı taşı!", client))
 			source:destroy()
 		end
 	else
@@ -339,12 +339,12 @@ function JobGravel:onDumperLoadMarkerHit(hitElement, dim)
 		if hitElement:getJob() == self then
 			if hitElement.vehicle and hitElement.vehicle:getModel() == 406 then
 				if source.isBusy then
-					hitElement:sendWarning(_("Der vordere Ladevorgang wurde noch nicht beendet! Bitte warten!", hitElement))
+					hitElement:sendWarning(_("Öndeki yükleme henüz bitmedi! Lütfen bekle!", hitElement))
 					return
 				end
 				if not hitElement.vehicle.gravelLoaded and not hitElement.gravelLoaded then
 					if self.m_GravelStock >= 1 then
-						hitElement:sendInfo(_("Bitte stelle die Dumper-Ladefläche direkt unter das Förderband!", hitElement))
+						hitElement:sendInfo(_("Lütfen kamyonun kasasını taşıma bandının tam altına getir!", hitElement))
 						hitElement.vehicle.gravelLoaded = true
 						hitElement.gravelLoaded = true
 						source.isBusy = true
@@ -366,7 +366,7 @@ function JobGravel:onDumperLoadMarkerHit(hitElement, dim)
 								end
 								)
 							else
-								player:sendError(_("Das Lager ist leer! Es können keine weiteren Steine aufgeladen werden", player))
+								player:sendError(_("Depo boş! Daha fazla taş yüklenemez", player))
 								if sourceTimer and isTimer(sourceTimer) then killTimer(sourceTimer) end
 							end
 						end, 1500, MAX_STONES_IN_DUMPER, pos, source.Track, hitElement)
@@ -375,16 +375,16 @@ function JobGravel:onDumperLoadMarkerHit(hitElement, dim)
 							marker.isBusy = false
 						end, 1500*10, 1, source)
 					else
-						hitElement:sendError(_("Das Lager ist leer! Bitte bau neues Material ab!", hitElement))
+						hitElement:sendError(_("Depo boş! Lütfen yeni malzeme çıkar!", hitElement))
 					end
 				else
-					hitElement:sendError(_("Du hast diesen Dumper bereits beladen, oder deine alte Ladung nicht abgegeben!", hitElement))
+					hitElement:sendError(_("Bu kamyonu zaten yükledin ya da eski yükünü teslim etmedin!", hitElement))
 				end
 			else
-				hitElement:sendError(_("Du sitzt in keinem Dumper!", hitElement))
+				hitElement:sendError(_("Damperli kamyonda oturmuyorsun!", hitElement))
 			end
 		else
-			hitElement:sendError(_("Du musst im Kiesgruben-Job tätig sein!", hitElement))
+			hitElement:sendError(_("Taş ocağı işinde çalışıyor olmalısın!", hitElement))
 		end
 	end
 end

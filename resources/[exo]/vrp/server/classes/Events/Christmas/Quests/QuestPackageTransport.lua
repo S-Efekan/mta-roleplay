@@ -76,7 +76,7 @@ end
 function QuestPackageTransport:detach(vehicle)
 	if vehicle.christmas and vehicle.owner and isElement(vehicle.owner) then
 		local player = vehicle.owner
-		player:sendError("Du hast die Päckchen verloren! Die Quest wurde beendet!")
+		player:sendError("Paketleri kaybettin! Görev sona erdi!")
 		self:removePlayer(player)
 	end
 end
@@ -84,7 +84,7 @@ end
 function QuestPackageTransport:exit(vehicle)
 	if vehicle.christmas and vehicle.owner and isElement(vehicle.owner) then
 		local player = vehicle.owner
-		player:sendError("Du bist ausgestiegen! Die Quest wurde beendet!")
+		player:sendError("Araçtan indin! Görev sona erdi!")
 		self:removePlayer(player)
 	end
 end
@@ -93,10 +93,10 @@ function QuestPackageTransport:onMarkerHit(player, dim)
 	if player and isElement(player) and player:getType() == "player" and dim then
 		if table.find(self:getPlayers(), player) then
 			if player.vehicle and self.m_Trailers[player] and player.vehicle.christmas and player.vehicle:getTowedByVehicle() == self.m_Trailers[player] then
-				player:sendSuccess("Du hast die Päckchen erfolgreich abgeliefert!")
+				player:sendSuccess("Paketleri teslim ettin!")
 				self:success(player)
 			else
-				player:sendError("Du hast den Anhänger nicht mehr dabei!")
+				player:sendError("Römork artık yanında değil!")
 			end
 		end
 	end

@@ -11,7 +11,7 @@ HelpGUI = inherit(GUIForm)
 inherit(Singleton, HelpGUI)
 
 local KONULAR = {
-	{"baslangic", "Başlangıç", "F1 ana menüyü açar: araçların, mülklerin, mesleğin ve üyeliklerin orada durur. Tab envanterini, F2 cüzdanını, F11 haritayı açar. Bütün tuşlar F1 menüsündeki Ayarlar sayfasında yazar.\n\nPara oturarak gelmez. Bir mesleğe girer, malzeme alıp satar, esnaf olur ya da yeraltına bulaşırsın; her işin kendi riski ve kazancı var."},
+	{"baslangic", "Başlangıç", "F1 ana menüyü açar: araçların, mülklerin, mesleğin ve üyeliklerin orada durur. Tab envanterini, F2 cüzdanını, M haritayı açar. Bütün tuşlar F1 menüsündeki Ayarlar sayfasında yazar.\n\nPara oturarak gelmez. Bir mesleğe girer, malzeme alıp satar, esnaf olur ya da yeraltına bulaşırsın; her işin kendi riski ve kazancı var."},
 	{LexiconPages.BankATM, "Banka ve bankamatik", "Nakit cebinde, kalanı banka hesabında durur. Bankamatikte para çeker, yatırır ya da başka bir oyuncuya havale edersin. Havaleyi telefondaki Banka uygulamasından da yapabilirsin."},
 	{LexiconPages.IDCard, "Cüzdan ve kimlik", "Cüzdanında kimliğin, ehliyetlerin ve ruhsatların durur. Kimliğini yanındaki bir oyuncuya gösterebilirsin; polis çevirdiğinde senden bunu ister."},
 	{LexiconPages.Group, "Firma ve çete", "Arkadaşlarınla ortak kasası, araçları ve rütbeleri olan bir firma ya da çete kurabilirsin. Kuruluş para ve oyun süresi ister, güncel şartlar kuruluş penceresinde yazar. Üyeleri, rütbeleri ve izinleri F1 menüsündeki Üyelikler sayfasından yönetirsin."},
@@ -32,6 +32,10 @@ end
 function HelpGUI.konular()
 	local liste = {}
 	for _, konu in ipairs(KONULAR) do liste[#liste + 1] = {sayfa = konu[1], ad = konu[2], metin = konu[3]} end
+	liste[#liste + 1] = {sayfa = false, ad = "Balıkçı", metin = IsRehberi.metin("balikci"), meslek = true}
+	liste[#liste + 1] = {sayfa = false, ad = "Tüccar", metin = IsRehberi.metin("tuccar"), meslek = true}
+	liste[#liste + 1] = {sayfa = false, ad = "Emlakçı", metin = IsRehberi.metin("emlakci"), meslek = true}
+	liste[#liste + 1] = {sayfa = false, ad = "Esnaf", metin = IsRehberi.metin("esnaf"), meslek = true}
 	for _, is in ipairs(JobManager:isInstantiated() and JobManager:getSingleton().m_Jobs or {}) do
 		if is.m_Description and is.m_Description ~= "" then
 			liste[#liste + 1] = {sayfa = is.m_LexiconPage or false, ad = is:getName(), metin = metniDuzle(is.m_Description), meslek = true}

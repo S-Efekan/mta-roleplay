@@ -171,7 +171,7 @@ function Company:setSetting(category, key, value, responsiblePlayer)
 	if allowed then
 		self.m_Settings:setSetting(category, key, value)
 	else
-		responsiblePlayer:sendError(_("Du bist nicht berechtigt die %s Einstellungen zu ändern!", responsiblePlayer, category))
+		responsiblePlayer:sendError(_("%s ayarlarını değiştirme yetkin yok!", responsiblePlayer, category))
 	end
 end
 
@@ -227,8 +227,8 @@ function Company:removePlayer(playerId)
 		setElementData(player, "dutyTimeCompany", 0)
 		player:setCompany(nil)
 		player:reloadBlips()
-		player:sendShortMessage(_("Du wurdest aus deinem Unternehmen entlassen!", player))
-		self:sendShortMessage(_("%s hat dein Unternehmen verlassen!", player, player:getName()))
+		player:sendShortMessage(_("Şirketinden çıkarıldın!", player))
+		self:sendShortMessage(_("%s şirketinden ayrıldı!", player, player:getName()))
 		PermissionsManager:getSingleton():syncPermissions(player, "company", true)
 	end
 
@@ -258,7 +258,7 @@ end
 
 
 function Company:sendChatMessage(sourcePlayer,message)
-	if not getElementData(sourcePlayer, "CompanyChatEnabled") then return sourcePlayer:sendError(_("Du hast den Unternehmenschat deaktiviert!", sourcePlayer)) end
+	if not getElementData(sourcePlayer, "CompanyChatEnabled") then return sourcePlayer:sendError(_("Şirket sohbetini kapattın!", sourcePlayer)) end
 	local lastMsg, msgTimeSent = sourcePlayer:getLastChatMessage()
 	if getTickCount()-msgTimeSent < (message == lastMsg and CHAT_SAME_MSG_REPEAT_COOLDOWN or CHAT_MSG_REPEAT_COOLDOWN) then -- prevent chat spam
 		cancelEvent()
@@ -284,7 +284,7 @@ function Company:sendChatMessage(sourcePlayer,message)
 end
 
 function Company:invitePlayer(player)
-    client:sendShortMessage(("Du hast %s erfolgreich in dein Unternehmen eingeladen."):format(getPlayerName(player)))
+    client:sendShortMessage(("%s adlı oyuncuyu şirketine davet ettin."):format(getPlayerName(player)))
 	player:triggerEvent("companyInvitationRetrieve", self:getId(), self:getName())
 
 	self.m_Invitations[player] = client.m_Id
@@ -493,7 +493,7 @@ function Company:changeSkin(player, skinId)
 		if minRank <= playerRank then
 			player:setModel(skinId)
 		else
-			player:sendWarning(_("Deine ausgewählte Kleidung ist erst ab Rang %s verfügbar, dir wurde eine andere gegeben.", player, minRank))
+			player:sendWarning(_("Seçtiğin kıyafet ancak %s rütbesinden sonra kullanılabilir, sana başka bir kıyafet verildi.", player, minRank))
 			player:setModel(self:getSkinsForRank(playerRank)[1])
 		end
 	else
@@ -524,7 +524,7 @@ function Company:createDutyMarker()
     				if company and company == self then
     					hitElement:triggerEvent("showDutyGUI", false, self:getId(), hitElement:isCompanyDuty())
                     else
-                        hitElement:sendError(_("Du bist nicht in diesem Unternehmen!", hitElement))
+                        hitElement:sendError(_("Bu şirkette değilsin!", hitElement))
                     end
     			end
     			cancelEvent()
@@ -535,12 +535,12 @@ end
 function Company:respawnVehicles(player)
 	local isAdmin = player and player:getRank() >= RANK.Supporter
 	if not self:isRespawnPossible() and not isAdmin then
-		return self:sendShortMessage("Fahrzeuge können nur alle 15 Minuten respawned werden!")
+		return self:sendShortMessage("Araçlar yalnızca 15 dakikada bir yenilenebilir!")
 	end
 
 	if isAdmin then
-		self:sendShortMessage("Ein Admin hat eure Fraktionsfahrzeuge respawned!")
-		player:sendShortMessage("Du hast die Fraktionsfahrzeuge respawned!")
+		self:sendShortMessage("Bir admin birlik araçlarınızı yeniledi!")
+		player:sendShortMessage("Birlik araçlarını yeniledin!")
 	end
 	local companyVehicles = VehicleManager:getSingleton():getCompanyVehicles(self.m_Id)
 	local fails = 0
@@ -559,7 +559,7 @@ function Company:respawnVehicles(player)
 		end
 	end
 
-	self:sendShortMessage(("%s/%s Fahrzeuge wurden respawned!"):format(vehicles-fails, vehicles))
+	self:sendShortMessage(("%s/%s araç yenilendi!"):format(vehicles-fails, vehicles))
 end
 
 function Company:isRespawnPossible()
@@ -577,7 +577,7 @@ function Company:phoneCall(caller)
 		if not player:getPhonePartner() then
 			if player ~= caller then
 				local color = {companyColors[self.m_Id].r, companyColors[self.m_Id].g, companyColors[self.m_Id].b}
-				triggerClientEvent(player, "callIncomingSM", resourceRoot, caller, false, ("%s ruft euch an."):format(caller:getName()), ("eingehender Anruf - %s"):format(self:getShortName()), color, "company")
+				triggerClientEvent(player, "callIncomingSM", resourceRoot, caller, false, ("%s sizi arıyor."):format(caller:getName()), ("gelen arama - %s"):format(self:getShortName()), color, "company")
 			end
 		end
 	end
@@ -593,16 +593,16 @@ function Company:phoneTakeOff(player, caller, voiceCall)
 	if player and caller then
 		if instanceof(caller, Player) and instanceof(player, Player) then -- check if we can call methods from the Player-class
 			if player.m_PhoneOn == false then
-				player:sendError(_("Dein Telefon ist ausgeschaltet!", player))
+				player:sendError(_("Telefonun kapalı!", player))
 				return
 			end
 			if player:getPhonePartner() then
-				player:sendError(_("Du telefonierst bereits!", player))
+				player:sendError(_("Zaten telefonda konuşuyorsun!", player))
 				return
 			end
 			caller:triggerEvent("callAnswer", player, voiceCall)
 			player:triggerEvent("callAnswer", caller, voiceCall)
-			self:addLog(player, "Anrufe", ("hat ein Telefonat mit %s geführt!"):format(caller:getName()))
+			self:addLog(player, "Anrufe", ("%s ile telefonda konuştu!"):format(caller:getName()))
 			caller:setPhonePartner(player)
 			player:setPhonePartner(caller)
 			for k, companyPlayer in ipairs(self:getOnlinePlayers()) do
@@ -629,11 +629,11 @@ function Company:setSafe(obj)
 				player:triggerEvent("bankAccountGUIShow", self:getName(), "companyDeposit", "companyWithdraw")
 				self:refreshBankAccountGUI(player)
 			else
-				player:sendError(_("Du bist nicht im richtigen Unternehmen!", player))
+				player:sendError(_("Doğru şirkette değilsin!", player))
 			end
 		end
 	end)
-	ElementInfo:new(obj, "Unternehmenskasse", 1.2)
+	ElementInfo:new(obj, "Şirket kasası", 1.2)
 end
 
 function Company:refreshBankAccountGUI(player)
@@ -642,7 +642,7 @@ end
 
 function Company:startRespawnAnnouncement(announcer)
 	if not self:isRespawnPossible() then
-		return self:sendShortMessage("Fahrzeuge können nur alle 15 Minuten respawned werden!")
+		return self:sendShortMessage("Araçlar yalnızca 15 dakikada bir yenilenebilir!")
 	end
 
 	for __, cPlayer in pairs(self:getOnlinePlayers()) do

@@ -14,27 +14,27 @@ addRemoteEvents{"adminFireReceiveData"}
 function AdminFireGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-400, screenHeight/2-540/2, 800, 540)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Admin-Feuer Menü", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Admin yangın menüsü", true, true, self)
 
 	self.m_Window:addBackButton(function ()  delete(self) AdminGUI:getSingleton():show() end)
 
 	self.m_FireGrid = GUIGridList:new(10, 50, self.m_Width-20, 360, self.m_Window)
 	self.m_FireGrid:addColumn(_"ID", 0.02)
 	self.m_FireGrid:addColumn(_"Name", 0.2)
-    self.m_FireGrid:addColumn(_"Ersteller", 0.15)
-	self.m_FireGrid:addColumn(_"Nachricht", 0.48)
+    self.m_FireGrid:addColumn(_"Oluşturan", 0.15)
+	self.m_FireGrid:addColumn(_"Mesaj", 0.48)
 	self.m_FireGrid:addColumn(_"Status", 0.15)
 
-	self.m_ShowAllFires = GUIButton:new(10, 460, 180, 30, "alle Feuer anzeigen",  self):setFontSize(1):setBackgroundColor(Color.Accent)
-	self.m_CreateFire = GUIButton:new(10, 500, 180, 30, "neues Feuer erstellen",  self):setFontSize(1):setBackgroundColor(Color.Green)
-	self.m_ToggleFire = GUIButton:new(200, 500, 180, 30, "Feuer starten",  self):setFontSize(1):setBackgroundColor(Color.Accent)
-	self.m_EditFire = GUIButton:new(390, 500, 180, 30, "Feuer editieren",  self):setFontSize(1):setBackgroundColor(Color.Accent)
-	self.m_DeleteFire = GUIButton:new(580, 500, 180, 30, "Feuer löschen",  self):setFontSize(1):setBackgroundColor(Color.Orange)
+	self.m_ShowAllFires = GUIButton:new(10, 460, 180, 30, "Bütün yangınları göster",  self):setFontSize(1):setBackgroundColor(Color.Accent)
+	self.m_CreateFire = GUIButton:new(10, 500, 180, 30, "Yeni yangın oluştur",  self):setFontSize(1):setBackgroundColor(Color.Green)
+	self.m_ToggleFire = GUIButton:new(200, 500, 180, 30, "Yangını başlat",  self):setFontSize(1):setBackgroundColor(Color.Accent)
+	self.m_EditFire = GUIButton:new(390, 500, 180, 30, "Yangını düzenle",  self):setFontSize(1):setBackgroundColor(Color.Accent)
+	self.m_DeleteFire = GUIButton:new(580, 500, 180, 30, "Yangını söndür",  self):setFontSize(1):setBackgroundColor(Color.Orange)
 
 	self.m_ShowAllFires.onLeftClick = function()
 		if not self.m_CurrentFireEditing then -- we use the same table, so dont override it
 			if not self.m_FireShowing then
-				self.m_ShowAllFires:setText("Markierungen löschen")
+				self.m_ShowAllFires:setText("İşaretleri sil")
 				self.m_EditFire:setEnabled(false)
 				for i, v in pairs(self.m_Fires) do
 					self.m_EditElements["blip_"..i] = Blip:new("Fire.png", v.positionTbl[1] + v.width/2, v.positionTbl[2] + v.height/2, 9999, BLIP_COLOR_CONSTANTS.Orange)
@@ -42,7 +42,7 @@ function AdminFireGUI:constructor()
 				end
 				self.m_FireShowing = true
 			else
-				self.m_ShowAllFires:setText("alle Feuer anzeigen")
+				self.m_ShowAllFires:setText("Bütün yangınları göster")
 				self.m_EditFire:setEnabled(true)
 				self:clearEditElements()
 				self.m_FireShowing = nil
@@ -56,14 +56,14 @@ function AdminFireGUI:constructor()
 
     self.m_ToggleFire.onLeftClick = function()
 		if not self.m_SelectedFireId then
-			return ErrorBox:new(_"Kein Feuer ausgewählt!")
+			return ErrorBox:new(_"Yangın seçilmedi!")
 		end
 		triggerServerEvent("adminToggleFire", localPlayer, self.m_SelectedFireId)
 	end
 
     self.m_EditFire.onLeftClick = function()
 		if not self.m_SelectedFireId then
-			return ErrorBox:new(_"Kein Feuer ausgewählt!")
+			return ErrorBox:new(_"Yangın seçilmedi!")
 		end
 		if self.m_CurrentFireEditing then
 			--TODO: save
@@ -86,20 +86,20 @@ function AdminFireGUI:constructor()
 
     self.m_DeleteFire.onLeftClick = function()
 		if not self.m_SelectedFireId then
-			return ErrorBox:new(_"Kein Feuer ausgewählt!")
+			return ErrorBox:new(_"Yangın seçilmedi!")
 		end
-		QuestionBox:new(_"Möchtest du das Feuer wirklich permanent löschen? Du kannst es auch deaktivieren, damit es nicht mehr zufällig ausbricht", function()
+		QuestionBox:new(_"Bu yangını kalıcı olarak silmek istediğine emin misin? Rastgele çıkmaması için devre dışı da bırakabilirsin", function()
 			triggerServerEvent("adminDeleteFire", localPlayer, self.m_SelectedFireId)
 		end)
 	end
 
 	-- fire edit functions
-	self.m_FireSize = GUIButton:new(80 + 190, 420, 60, 30, "Größe",  self):setFontSize(1):setBackgroundColor(tocolor(255, 255, 0)):setColor(Color.Black)
-	self.m_FirePosBL = GUIButton:new(10 + 190, 460, 60, 30, "unten l.",  self):setFontSize(1):setBackgroundColor(tocolor(255, 0, 255))
+	self.m_FireSize = GUIButton:new(80 + 190, 420, 60, 30, "Boyut",  self):setFontSize(1):setBackgroundColor(tocolor(255, 255, 0)):setColor(Color.Black)
+	self.m_FirePosBL = GUIButton:new(10 + 190, 460, 60, 30, "sol alt",  self):setFontSize(1):setBackgroundColor(tocolor(255, 0, 255))
 	self.m_NameEdit = GUIEdit:new(360, 420, 270, 30, self):setCaption("Name")
-	self.m_MessageEdit = GUIEdit:new(360, 460, 270, 30, self):setCaption("Nachricht")
-	self.m_ActiveCheck = GUICheckbox:new(640, 425, 200, 20, "aktiviert", self)
-	self.m_MsgGenerateCheck = GUICheckbox:new(640, 465, 200, 20, "generieren", self)
+	self.m_MessageEdit = GUIEdit:new(360, 460, 270, 30, self):setCaption("Mesaj")
+	self.m_ActiveCheck = GUICheckbox:new(640, 425, 200, 20, "açık", self)
+	self.m_MsgGenerateCheck = GUICheckbox:new(640, 465, 200, 20, "oluştur", self)
 
 	self.m_FireSize.onLeftClick = function()
 		local x, y = localPlayer.position.x, localPlayer.position.y
@@ -156,7 +156,7 @@ function AdminFireGUI:onReceiveData(fires, activeId)
     self:onSelectFire()
     self:onEditFire()
 	for id, fireData in pairs(fires) do
-        local state = (id == activeId and "aktiv") or (fireData["enabled"] and "geladen") or "deaktiviert"
+        local state = (id == activeId and "açık") or (fireData["enabled"] and "yüklü") or "kapalı"
         local msg = fireData["message"]
         if #msg > 40 then msg = msg:sub(0, 40).."..." end
 		item = self.m_FireGrid:addItem(id, fireData["name"], fireData["creator"], msg, state)
@@ -175,9 +175,9 @@ function AdminFireGUI:onSelectFire(id)
         self.m_DeleteFire:setVisible(true)
 
         if self.m_SelectedFireId == self.m_CurrentActiveFireId then
-            self.m_ToggleFire:setText(_"Feuer stoppen")
+            self.m_ToggleFire:setText(_"Yangını durdur")
         else
-            self.m_ToggleFire:setText(_"Feuer starten")
+            self.m_ToggleFire:setText(_"Yangını başlat")
         end
     else
         self.m_ToggleFire:setVisible(false)
@@ -201,7 +201,7 @@ function AdminFireGUI:onEditFire(id)
 		self.m_EditElements["blip_bl"]:attach(self.m_EditElements["marker_bl"])
 		self.m_EditElements["blip_tr"]:attach(self.m_EditElements["marker_tr"])
 
-		self.m_EditFire:setText("Speichern")
+		self.m_EditFire:setText("Kaydet")
 		local data = self.m_Fires[id]
 		self.m_NameEdit:setText(data.name)
 		self.m_MessageEdit:setText(data.message)
@@ -216,7 +216,7 @@ function AdminFireGUI:onEditFire(id)
 		self.m_CreateFire:setEnabled(true)
 		self.m_ToggleFire:setEnabled(true)
 		self.m_DeleteFire:setEnabled(true)
-		self.m_EditFire:setText("Feuer editieren")
+		self.m_EditFire:setText("Yangını düzenle")
 		self:clearEditElements()
 	end
 
@@ -236,7 +236,7 @@ function AdminFireGUI:updateEditBoundingBox()
 	local w = math.round(self.m_EditSavedVars.width)
 	local h = math.round(self.m_EditSavedVars.height)
 	if w < 0 or h < 0 then
-		WarningBox:new(_"Der gelbe Marker muss die obere rechte Ecke des Feuers markieren (nach Norden orientiert).")
+		WarningBox:new(_"Sarı işaret yangının sağ üst köşesini göstermeli (kuzeye göre).")
 		w, h = 0, 0
 	end
 	self.m_EditSavedVars.width = w

@@ -113,7 +113,7 @@ function FactionManager:Event_selfArrestMarker( client )
 	if not localPlayer.m_selfArrest then
 		localPlayer.m_selfArrest = true
 		QuestionBox:new(
-			_"Möchtest du dich mit Kaution stellen?",
+			_"Kefaletle teslim olmak ister misin?",
 			function ()
 				triggerServerEvent("playerSelfArrestConfirm", root )
 				localPlayer.m_selfArrest = false
@@ -151,7 +151,7 @@ function FactionManager:OnRenderSpeed()
 					local occ = getVehicleOccupant(self.m_SpeedCamVehicle)
 					local c1, c2 = getVehicleColor(self.m_SpeedCamVehicle)
 					local colName = getColorNameFromVehicle(c1, c2)
-					local text = ("Radar: %s fährt %s km/h in %sem %s!"):format(occ and occ:getName() or "-", speed, colName, vName)
+					local text = ("Radar: %s, %s km/s hızla gidiyor. Araç: %s, bölge: %s!"):format(occ and occ:getName() or "-", speed, colName, vName)
 
 					if DEBUG then ExecTimeRecorder:getSingleton():addIteration("3D/SpeedCamText", true) end
 					dxDrawText(text, 0, 1, screenWidth, screenHeight*0.8+1, tocolor(0,0,0,255), 2, "default-bold", "center", "bottom")
@@ -216,7 +216,7 @@ function FactionManager:OnRenderSpeed()
 end
 
 function FactionManager:stateFactionOfferTicket( cop )
-	ShortMessage:new(_("%s bietet dir ein Ticket für den Erlass eines Wanteds für %s an. Klicke hier um es anzunehmen!", cop:getName(), toMoneyString(TICKET_PRICE*localPlayer:getWanteds()+500)), "Wanted-Ticket", Color.DarkLightBlue, 30000)
+	ShortMessage:new(_("%s sana bir aranma seviyesini %s karşılığında silecek bir ceza makbuzu sunuyor. Kabul etmek için buraya tıkla!", cop:getName(), toMoneyString(TICKET_PRICE*localPlayer:getWanteds()+500)), "Wanted-Ticket", Color.DarkLightBlue, 30000)
 	.m_Callback = function (this)	triggerServerEvent("factionStateAcceptTicket", localPlayer, cop); delete(this)	end
 
 end

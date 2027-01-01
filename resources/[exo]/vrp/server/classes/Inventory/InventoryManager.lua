@@ -96,7 +96,7 @@ end
 
 function InventoryManager:Event_requestTrade(type, target, item, amount, money, value)
 	if (client:getPosition() - target:getPosition()).length > 10 then
-		client:sendError(_("Du bist zu weit von %s entfernt!", client, target.name))
+		client:sendError(_("%s adlı oyuncudan çok uzaktasın!", client, target.name))
 		return false
 	end
 
@@ -109,35 +109,35 @@ function InventoryManager:Event_requestTrade(type, target, item, amount, money, 
 		target.receiveRequest = {target = client, item = item, amount = amount, money = money, itemValue = value}
 
 		if client:getInventory():getItemAmount(item) >= amount then
-			local text = _("%s möchte dir %d %s schenken! Geschenk annehmen?", target, client.name, amount, item)
+			local text = _("%s sana %d %s hediye etmek istiyor! Kabul ediyor musun?", target, client.name, amount, item)
 			if money and money > 0 then
-				text = _("%s möchte dir %d %s für %d$ verkaufen! Handel annehmen?", target, client.name, amount, item, money)
+				text = _("%s sana %d %s satmak istiyor, fiyat: %d$! Kabul ediyor musun?", target, client.name, amount, item, money)
 			end
 			ShortMessageQuestion:new(client, target, text, "acceptItemTrade", "declineTrade", nil, client, target, item, amount, money)
 		else
-			client:sendError(_("Du hast nicht ausreichend %s!", client, item))
+			client:sendError(_("Yeterli %s yok!", client, item))
 		end
 	elseif type == "Weapon" then
-		if client:hasTemporaryStorage() then client:sendError(_("Du kannst aktuell keine Waffen handeln!", client)) return end
-		if target:hasTemporaryStorage() then client:sendError(_("Der Spieler kann aktuell keine Waffen handeln!", client)) return end
+		if client:hasTemporaryStorage() then client:sendError(_("Şu anda silah ticareti yapamazsın!", client)) return end
+		if target:hasTemporaryStorage() then client:sendError(_("Oyuncu şu anda silah ticareti yapamaz!", client)) return end
 
 		if client:getFaction() and (not client:getFaction():isEvilFaction()) and client:isFactionDuty() then
-			client:sendError(_("Du darfst im Dienst keine Waffen weitergeben!", client))
+			client:sendError(_("Görevdeyken silah veremezsin!", client))
 			return
 		end
 
 		if target:getWeaponLevel() < MIN_WEAPON_LEVELS[item] then
-			client:sendError(_("Das Waffenlevel von %s ist zu niedrig! (Benötigt: %i)", client, target.name, MIN_WEAPON_LEVELS[item]))
-			target:sendError(_("Dein Waffenlevel ist zu niedrig! (Benötigt: %i)", target, MIN_WEAPON_LEVELS[item]))
+			client:sendError(_("%s adlı oyuncunun silah seviyesi çok düşük! (Gereken: %i)", client, target.name, MIN_WEAPON_LEVELS[item]))
+			target:sendError(_("Silah seviyen çok düşük! (Gereken: %i)", target, MIN_WEAPON_LEVELS[item]))
 			return
 		end
 
 		client.sendRequest = {target = target, item = item, amount = amount, money = money}
 		target.receiveRequest = {target = client, item = item, amount = amount, money = money}
 
-		local text = _("%s möchte dir eine/n %s mit %d Schuss schenken! Geschenk annehmen?", target, client.name, WEAPON_NAMES[item], amount)
+		local text = _("%s sana %s ve %d mermi hediye etmek istiyor! Kabul ediyor musun?", target, client.name, WEAPON_NAMES[item], amount)
 		if money and money > 0 then
-			text = _("%s möchte dir eine/n %s mit %d Schuss für %d$ verkaufen! Handel annehmen?", target, client.name, WEAPON_NAMES[item], amount, money)
+			text = _("%s sana %s ve %d mermi satmak istiyor, fiyat: %d$! Kabul ediyor musun?", target, client.name, WEAPON_NAMES[item], amount, money)
 		end
 		ShortMessageQuestion:new(client, target, text, "acceptWeaponTrade", "declineTrade", nil, client, target, item, amount, money)
 	end
@@ -154,8 +154,8 @@ end
 function InventoryManager:Event_declineTrade(player, target)
 	if not self:validateTrading(player, target, client) then return end -- Todo: Report possible cheat attempt
 
-	target:sendError(_("Du hast das Angebot von %s abgelehnt!", target, player:getName()))
-	player:sendError(_("%s hat den Handel abgelehnt!", player, target:getName()))
+	target:sendError(_("%s adlı oyuncunun teklifini reddettin!", target, player:getName()))
+	player:sendError(_("%s ticareti reddetti!", player, target:getName()))
 
 	player.sendRequest = nil
 	target.receiveRequest = nil
@@ -171,20 +171,20 @@ function InventoryManager:Event_acceptItemTrade(player, target)
 
 	if item == "Kleidung" then
 		if not SkinInfo[tonumber(value)] then
-			player:sendError(_("Du kannst diesen Skin nicht handeln!", player))
+			player:sendError(_("Bu görünümün ticaretini yapamazsın!", player))
 			return false
 		end
 	end
 
 	if (player:getPosition() - target:getPosition()).length > 10 then
-		player:sendError(_("Du bist zu weit von %s entfernt!", player, target.name))
-		target:sendError(_("Du bist zu weit von %s entfernt!", target, player.name))
+		player:sendError(_("%s adlı oyuncudan çok uzaktasın!", player, target.name))
+		target:sendError(_("%s adlı oyuncudan çok uzaktasın!", target, player.name))
 		return false
 	end
 	if (player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty()) then
 		if (not player:getFaction():isStateFaction()) or (not player:isFactionDuty()) then
 			if ArmsDealer:getSingleton():getItemData(item) then
-				player:sendError(_("Du kannst dieses Item im Dienst nicht an Zivilisten handeln!", player))
+				player:sendError(_("Görevdeyken bu eşyayı sivillere veremezsin!", player))
 				return false
 			end
 		end
@@ -192,14 +192,14 @@ function InventoryManager:Event_acceptItemTrade(player, target)
 	if player:getInventory():getItemAmount(item) >= amount then
 		if target:getMoney() >= money then
 			if target:getInventory():giveItem(item, amount, value) then
-				player:sendInfo(_("%s hat den Handel akzeptiert!", player, target:getName()))
-				target:sendInfo(_("Du hast das Angebot von %s akzeptiert und erhälst %d %s für %d$!", target, player:getName(), amount, item, money))
+				player:sendInfo(_("%s ticareti kabul etti!", player, target:getName()))
+				target:sendInfo(_("%s adlı oyuncunun teklifini kabul ettin, aldığın: %d %s, fiyat: %d$!", target, player:getName(), amount, item, money))
 				if amount <= 10 then
-					player:meChat(true, _("übergibt %s eine Tüte!", player, target:getName()))
+					player:meChat(true, _("%s adlı kişiye bir torba veriyor!", player, target:getName()))
 				elseif amount <= 25 then
-					player:meChat(true, _("übergibt %s ein Päckchen!", player, target:getName()))
+					player:meChat(true, _("%s adlı kişiye küçük bir paket veriyor!", player, target:getName()))
 				else
-				player:meChat(true, _("übergibt %s ein Paket!", player, target:getName()))
+				player:meChat(true, _("%s adlı kişiye bir paket veriyor!", player, target:getName()))
 				end
 				player:getInventory():removeItem(item, amount, value)
 				WearableManager:getSingleton():removeWearable( player, item, value )
@@ -220,16 +220,16 @@ function InventoryManager:Event_acceptItemTrade(player, target)
 					player:setThrowingObject(nil)
 				end
 			else
-				target:sendError(_("Du hast nicht genug Platz für dieses Item!", player))
-				player:sendError(_("%s hat nicht genug Platz für dieses Item!", player, target:getName()))
+				target:sendError(_("Bu eşya için yeterli yerin yok!", player))
+				player:sendError(_("%s adlı oyuncunun bu eşya için yeterli yeri yok!", player, target:getName()))
 			end
 		else
-			player:sendError(_("%s hat nicht ausreichend Geld (%d$)!", player, target:getName(), money))
-			target:sendError(_("Du hast nicht ausreichend Geld (%d$)!", target, money))
+			player:sendError(_("%s adlı oyuncunun yeterli parası yok (%d$)!", player, target:getName(), money))
+			target:sendError(_("Yeterli paran yok (%d$)!", target, money))
 		end
 	else
-		target:sendError(_("%s hat nicht mehr ausreichend %s!", target, player:getName(), item))
-		player:sendError(_("Du hast nicht mehr ausreichend %s!", player, item))
+		target:sendError(_("%s adlı oyuncuda artık yeterli %s yok!", target, player:getName(), item))
+		player:sendError(_("Artık yeterli %s yok!", player, item))
 	end
 end
 
@@ -241,28 +241,28 @@ function InventoryManager:Event_acceptWeaponTrade(player, target)
 	local money = player.sendRequest.money
 
 	if (player:getPosition() - target:getPosition()).length > 10 then
-		player:sendError(_("Du bist zu weit von %s entfernt!", player, target.name))
-		target:sendError(_("Du bist zu weit von %s entfernt!", target, player.name))
+		player:sendError(_("%s adlı oyuncudan çok uzaktasın!", player, target.name))
+		target:sendError(_("%s adlı oyuncudan çok uzaktasın!", target, player.name))
 		return false
 	end
 
 	if player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty() then
-		player:sendError(_("Du darfst im Dienst keine Waffen weitergeben!", player))
+		player:sendError(_("Görevdeyken silah veremezsin!", player))
 		return
 	end
 
-	if player:hasTemporaryStorage() then player:sendError(_("Du kannst aktuell keine Waffen handeln!", player)) return end
-	if target:hasTemporaryStorage() then player:sendError(_("Der Spieler kann aktuell keine Waffen handeln!", player)) return end
+	if player:hasTemporaryStorage() then player:sendError(_("Şu anda silah ticareti yapamazsın!", player)) return end
+	if target:hasTemporaryStorage() then player:sendError(_("Oyuncu şu anda silah ticareti yapamaz!", player)) return end
 
 	local weaponSlot = getSlotFromWeapon(weaponId)
 	if player:getWeapon(weaponSlot) == weaponId then
 		if player:getTotalAmmo(weaponSlot) >= amount then
 			if target:getMoney() >= money then
-				player:sendInfo(_("%s hat den Handel akzeptiert!", player, target:getName()))
-				target:sendInfo(_("Du hast das Angebot von %s akzeptiert und erhälst eine/n %s mit %d Schuss für %d$!", target, player:getName(), WEAPON_NAMES[weaponId], amount, money))
+				player:sendInfo(_("%s ticareti kabul etti!", player, target:getName()))
+				target:sendInfo(_("%s adlı oyuncunun teklifini kabul ettin, aldığın: %s ve %d mermi, fiyat: %d$!", target, player:getName(), WEAPON_NAMES[weaponId], amount, money))
 				takeWeapon(player, weaponId)
 				if money > 0 then
-					target:transferMoney(player, money, "Waffen-Handel", "Gameplay", "WeaponTrade")
+					target:transferMoney(player, money, "Silah ticareti", "Gameplay", "WeaponTrade")
 				end
 				if target:getFaction() and target:getFaction():isStateFaction() and target:isFactionDuty() then
 					StateEvidence:getSingleton():addWeaponWithMunitionToEvidence(target, weaponId, amount)
@@ -270,15 +270,15 @@ function InventoryManager:Event_acceptWeaponTrade(player, target)
 				end
 				giveWeapon(target, weaponId, amount)
 			else
-				player:sendError(_("%s hat nicht ausreichend Geld (%d$)!", player, target:getName(), money))
-				target:sendError(_("Du hast nicht ausreichend Geld (%d$)!", target, money))
+				player:sendError(_("%s adlı oyuncunun yeterli parası yok (%d$)!", player, target:getName(), money))
+				target:sendError(_("Yeterli paran yok (%d$)!", target, money))
 			end
 		else
-			target:sendError(_("%s hat nicht mehr ausreichend Munition!", target, player:getName()))
-			player:sendError(_("Du hast nicht mehr ausreichend Munition!", player))
+			target:sendError(_("%s adlı oyuncunun artık yeterli mermisi yok!", target, player:getName()))
+			player:sendError(_("Artık yeterli mermin yok!", player))
 		end
 	else
-		target:sendError(_("%s hat die Waffe nicht mehr!", target, player:getName()))
-		player:sendError(_("Du hast die Waffe nicht mehr!", player))
+		target:sendError(_("Silah artık %s adlı oyuncuda değil!", target, player:getName()))
+		player:sendError(_("Silah artık sende değil!", player))
 	end
 end

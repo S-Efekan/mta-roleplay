@@ -115,7 +115,7 @@ DeathmatchManager.Maps = {
 		}
 	},
 	["caligulas"] = {
-		["Name"] = "Caligulas Keller",
+		["Name"] = "Caligula'nın bodrumu",
 		["File"] = 	"files/maps/DMArena/Caligulas.map",
 		["Selectable"] = true,
 		["Interior"] = 1,
@@ -222,7 +222,7 @@ function DeathmatchManager:constructor()
 		addCommandHandler("halloweendm", function()
 			self:createLobby("Halloween Event", "Server", "halloween", {}, "halloween", 10)
 			for index, player in pairs(getElementsByType("player")) do
-				player:sendShortMessage("Die Halloween-Deathmatch Lobby wurde geöffnet!")
+				player:sendShortMessage("Cadılar Bayramı ölüm maçı odası açıldı!")
 			end
 		end)
 	end
@@ -240,18 +240,18 @@ end
 
 function DeathmatchManager:loadServerLobbys()
 	self:createLobby("Deagle LVPD #1", "Server", "lvpd", {24}, "default", 300)
-	self:createLobby("Zufällige Waffen LVPD #1", "Server", "lvpd", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 300)
+	self:createLobby("Rastgele silahlar LVPD #1", "Server", "lvpd", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 300)
 	self:createLobby("Deagle Battlefield #1", "Server", "battlefield", {24}, "default", 300)
-	self:createLobby("Zufällige Waffen Battlefield #1", "Server", "battlefield", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 300)
+	self:createLobby("Rastgele silahlar Battlefield #1", "Server", "battlefield", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 300)
 	--self:createLobby("Sniper Battlefield #1", "Server", "battlefield", {34}, "default", 300)
 	self:createLobby("Deagle Motel #1", "Server", "motel", {24}, "default", 10)
-	self:createLobby("Zufällige Waffen Motel #1", "Server", "motel", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
+	self:createLobby("Rastgele silahlar Motel #1", "Server", "motel", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
 	self:createLobby("Deagle Atrium #1", "Server", "atrium", {24}, "default", 10)
-	self:createLobby("Zufällige Waffen Atrium #1", "Server", "atrium", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
+	self:createLobby("Rastgele silahlar Atrium #1", "Server", "atrium", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
 	self:createLobby("Deagle Caligulas Keller #1", "Server", "caligulas", {24}, "default", 10)
-	self:createLobby("Zufällige Waffen Caligulas #1", "Server", "caligulas", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
+	self:createLobby("Rastgele silahlar Caligulas #1", "Server", "caligulas", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
 	self:createLobby("Deagle Madd Dogg #1", "Server", "maddogg", {24}, "default", 10)
-	self:createLobby("Zufällige Waffen Madd Dogg #1", "Server", "maddogg", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
+	self:createLobby("Rastgele silahlar Madd Dogg #1", "Server", "maddogg", Randomizer:getRandomOf(math.random(1, #DeathmatchManager.AllowedWeapons), DeathmatchManager.AllowedWeapons), "default", 10)
 end
 
 function DeathmatchManager:requestLobbys()
@@ -283,27 +283,27 @@ end
 function DeathmatchManager:createPlayerLobby(map, weapon, password)
 	if client:getMoney() >= 500 then
 		client:transferMoney(self.m_BankServer, 500, "Deathmatch Lobby", "Gameplay", "Deathmatch")
-		local lobbyName = ("%s´s Lobby"):format(client:getName())
+		local lobbyName = ("%s odası"):format(client:getName())
 		self:createLobby(lobbyName, client, map, weapon, "default", 300, password)
 	else
-        client:sendError(_("Du hast nicht genug Geld dabei! (500$)", client))
+        client:sendError(_("Üstünde yeterli para yok! (500$)", client))
 	end
 end
 
 function DeathmatchManager:joinLobby(id)
 	if client:isFactionDuty() and client:getFaction():isStateFaction() then
-		client:sendError(_("Du darfst nicht im Dienst in eine DM-Lobby! (Fraktion)", client))
+		client:sendError(_("Görevdeyken ölüm maçı odasına giremezsin! (birlik)", client))
 		return
 	end
 
 	if client:isCompanyDuty() then
-		client:sendError(_("Du darfst nicht im Dienst in eine DM-Lobby! (Unternehmen)", client))
+		client:sendError(_("Görevdeyken ölüm maçı odasına giremezsin! (şirket)", client))
 		return
 	end
 	if DeathmatchManager.Lobbys[id] then
 		DeathmatchManager.Lobbys[id]:addPlayer(client)
 	else
-		client:sendMessage("Lobby nicht gefunden!", 255, 0, 0)
+		client:sendMessage("Oda bulunamadı!", 255, 0, 0)
 	end
 end
 

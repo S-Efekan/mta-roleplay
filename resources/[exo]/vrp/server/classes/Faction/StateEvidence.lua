@@ -48,11 +48,11 @@ function StateEvidence:createEvidencePickup( x,y,z, int, dim )
 				hitElement.evidencePickup = source
 				self:showEvidenceStorage( hitElement, source )
 			else
-				hitElement:sendError(_("Nur für Staatsfraktionisten im Dienst!", hitElement))
+				hitElement:sendError(_("Yalnızca görevdeki devlet birliği üyeleri için!", hitElement))
 			end
 		end
 	end)
-	ElementInfo:new(pickup, "Asservatenkammer", 1 )
+	ElementInfo:new(pickup, "Emanet deposu", 1 )
 	table.insert(self.m_Pickups, pickup)
 end
 
@@ -85,7 +85,7 @@ function StateEvidence:insertNewObject(type, object, amount, userid)
 			self.m_FillState = self.m_FillState + self:getObjectPrice(type, object, amount)
             return true
         else
-            FactionState:getSingleton():sendShortMessage("Die Asservatenkammer ist voll, die Waffe konnte nicht mehr eingelagert werden!")
+            FactionState:getSingleton():sendShortMessage("Emanet deposu dolu, silah konulamadı!")
         end
     end
 end
@@ -94,8 +94,8 @@ end
 function StateEvidence:addWeaponsToEvidence(player, weaponId, weaponCount, noMessage)	
 	if tonumber(weaponId) and tonumber(weaponId) then
 		if self:insertNewObject("Waffe", weaponId, weaponCount, player and player:getId() or 0) then
-			player:getFaction():addLog(player, "Asservate", ("hat %s %s konfisziert!"):format(weaponCount, WEAPON_NAMES[weaponId or 0]))
-        	if not noMessage then player:sendShortMessage(("Du hast %s %s konfisziert."):format(weaponCount, WEAPON_NAMES[weaponId or 0])) end
+			player:getFaction():addLog(player, "Deliller", ("%s %s eşyasına el koydu!"):format(weaponCount, WEAPON_NAMES[weaponId or 0]))
+        	if not noMessage then player:sendShortMessage(("%s %s eşyasına el koydun."):format(weaponCount, WEAPON_NAMES[weaponId or 0])) end
 			return true
 		end
     end
@@ -110,8 +110,8 @@ function StateEvidence:addMunitionToEvidence(player, weaponId, ammo, noMessage)
 			end
 		end
 		if self:insertNewObject("Munition", weaponId, ammo, player and player:getId() or 0) then
-			player:getFaction():addLog(player, "Asservate", ("hat %s %s-Munition konfisziert!"):format(ammo, WEAPON_NAMES[weaponId or 0]))
-        	if not noMessage then player:sendShortMessage(("Du hast %s %s-Schuss konfisziert."):format(ammo, WEAPON_NAMES[weaponId or 0])) end
+			player:getFaction():addLog(player, "Deliller", ("%s %s mermisine el koydu!"):format(ammo, WEAPON_NAMES[weaponId or 0]))
+        	if not noMessage then player:sendShortMessage(("%s %s mermisine el koydun."):format(ammo, WEAPON_NAMES[weaponId or 0])) end
 			return true
 		end
     end
@@ -120,7 +120,7 @@ end
 --one weapon with ammo (utility function, e.g. frisking)
 function StateEvidence:addWeaponWithMunitionToEvidence(player, weaponId, ammo, noMessage)	
     if self:addWeaponsToEvidence(player, weaponId, 1, true) and self:addMunitionToEvidence(player, weaponId, ammo, true) then
-		if not noMessage then player:sendShortMessage(("Du hast ein/e(n) %s mit %s Schuss konfisziert."):format(WEAPON_NAMES[weaponId or 0], ammo)) end
+		if not noMessage then player:sendShortMessage(("Bir %s ve %s mermiye el koydun."):format(WEAPON_NAMES[weaponId or 0], ammo)) end
 		return true
     end
 end
@@ -128,8 +128,8 @@ end
 --one item with optional stack size
 function StateEvidence:addItemToEvidence(player, itemName, amount, noMessage)
 	if self:insertNewObject("Item", itemName, amount, player and player:getId() or 0) then
-		player:getFaction():addLog(player, "Asservate", ("hat %s %s konfisziert!"):format(amount, itemName))
-		if not noMessage then player:sendShortMessage(("Du hast %s %s konfisziert."):format(amount, itemName)) end
+		player:getFaction():addLog(player, "Deliller", ("%s %s eşyasına el koydu!"):format(amount, itemName))
+		if not noMessage then player:sendShortMessage(("%s %s eşyasına el koydun."):format(amount, itemName)) end
 		return true
     end
 end
@@ -163,23 +163,23 @@ function StateEvidence:Event_startEvidenceTruck()
 						ActionsCheck:getSingleton():setAction("Geldtransport")
 						FactionState:getSingleton():sendMoveRequest(TSConnect.Channel.STATE)
 						StateEvidenceTruck:new(client, totalMoney)
-						PlayerManager:getSingleton():breakingNews("Ein Geld-Transporter ist unterwegs! Bitte bleiben Sie vom Transport fern!")
-						Discord:getSingleton():outputBreakingNews("Ein Geld-Transporter ist unterwegs! Bitte bleiben Sie vom Transport fern!")
+						PlayerManager:getSingleton():breakingNews("Bir para nakil aracı yolda! Lütfen araçtan uzak durun!")
+						Discord:getSingleton():outputBreakingNews("Bir para nakil aracı yolda! Lütfen araçtan uzak durun!")
 						FactionState:getSingleton():sendShortMessage(client:getName().." bir para nakliyesi başlattı!",10000)
-						StatisticsLogger:getSingleton():addActionLog("Geld-Transport", "start", client, client:getFaction(), "faction")
+						StatisticsLogger:getSingleton():addActionLog("Para nakli", "start", client, client:getFaction(), "faction")
 						sql:queryFetchSingle(function()
 							self:loadObjectData()
 						end, "DELETE FROM ??_state_evidence WHERE Id IN (??)",sql:getPrefix(), table.concat(objToDelete, ","))
 
 					else
-						client:sendError(_("In der Asservatenkammer befindet sich zu wenig Material!", client))
+						client:sendError(_("Emanet deposunda yeterli malzeme yok!", client))
 					end
 				else
-					client:sendError(_("Es müssen mindestens 3 Spieler böser Fraktionen online sein!", client))
+					client:sendError(_("Yasa dışı birliklerden en az 3 oyuncu çevrimiçi olmalı!", client))
 				end
 			end
 		else
-			client:sendError(_("Du bist nicht berechtigt einen Geldtruck zu starten!", client))
+			client:sendError(_("Para kamyonu başlatma yetkin yok!", client))
 		end
 	end
 end

@@ -25,38 +25,38 @@ function CompanyGUI:constructor()
 	local tabAllgemein = self.m_TabPanel:addTab(_"Allgemein")
 	self.m_tabAllgemein = tabAllgemein
 	self.m_CompanyNameLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.96, self.m_Height*0.10, "", tabAllgemein)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.25, self.m_Height*0.06, _"Rang:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.25, self.m_Height*0.06, _"Rütbe:", tabAllgemein)
 	self.m_CompanyRankLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.12, self.m_Width*0.4, self.m_Height*0.06, "", tabAllgemein)
 --	self.m_CompanyQuitButton = GUIButton:new(self.m_Width*0.74, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.07, _"Fraktion verlassen", tabAllgemein):setBackgroundColor(Color.Red)::setBarEnabled(true)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.1, _"Kasse:", tabAllgemein)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, _"Inhalt:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.1, _"Kasa:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, _"İçerik:", tabAllgemein)
 	self.m_CompanyMoneyLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, "", tabAllgemein)
 	--self.m_CompanyMoneyAmountEdit = GUIEdit:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.27, self.m_Height*0.07, tabAllgemein):setCaption(_"Betrag")
 	--self.m_CompanyMoneyDepositButton = GUIButton:new(self.m_Width*0.3, self.m_Height*0.39, self.m_Width*0.25, self.m_Height*0.07, _"Einzahlen", tabAllgemein):setBarEnabled(true)
 	--self.m_CompanyMoneyWithdrawButton = GUIButton:new(self.m_Width*0.56, self.m_Height*0.39, self.m_Width*0.25, self.m_Height*0.07, _"Auszahlen", tabAllgemein):setBarEnabled(true)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.1, _"Funktionen:", tabAllgemein)
-	self.m_CompanyRespawnVehicleButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Fahrzeuge respawnen", tabAllgemein):setBarEnabled(true):setTooltip("Linksklick für sofortigen Respawn \nRechtsklick für angekündigten Respawn", "button", true)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.1, _"İşlemler:", tabAllgemein)
+	self.m_CompanyRespawnVehicleButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Araçları yenile", tabAllgemein):setBarEnabled(true):setTooltip("Hemen yenilemek için sol tık \nDuyurulu yenileme için sağ tık", "button", true)
 	self.m_CompanyRespawnVehicleButton.onLeftClick = bind(self.CompanyRespawnVehicles, self, true)
 	self.m_CompanyRespawnVehicleButton.onRightClick = bind(self.CompanyRespawnVehicles, self, false)
 
 	if localPlayer:getCompany():getId() == 3 then -- San News
-		self.m_SanNewsToggleMsg = GUIButton:new(self.m_Width*0.02, self.m_Height*0.68, self.m_Width*0.3, self.m_Height*0.07, _"/sannews de/aktivieren", tabAllgemein):setBarEnabled(true)
+		self.m_SanNewsToggleMsg = GUIButton:new(self.m_Width*0.02, self.m_Height*0.68, self.m_Width*0.3, self.m_Height*0.07, _"/sannews aç/kapat", tabAllgemein):setBarEnabled(true)
 		self.m_SanNewsToggleMsg.onLeftClick = bind(self.SanNewsToggleMessage, self)
 
-		self.m_SanNewsStartStreetrace = GUIButton:new(self.m_Width*0.02, self.m_Height*0.76, self.m_Width*0.3, self.m_Height*0.07, _"Straßenrennen starten", tabAllgemein):setBarEnabled(true)
+		self.m_SanNewsStartStreetrace = GUIButton:new(self.m_Width*0.02, self.m_Height*0.76, self.m_Width*0.3, self.m_Height*0.07, _"Sokak yarışı başlat", tabAllgemein):setBarEnabled(true)
 		self.m_SanNewsStartStreetrace.onLeftClick = function() triggerServerEvent("sanNewsStartStreetrace", root) end
 		self.m_SanNewsStartStreetrace:setEnabled(false)
 
-		self.m_SanNewsAddBlip = GUIButton:new(self.m_Width*0.02, self.m_Height*0.84, self.m_Width*0.3, self.m_Height*0.07, _"Blip hinzufügen", tabAllgemein):setBarEnabled(true)
+		self.m_SanNewsAddBlip = GUIButton:new(self.m_Width*0.02, self.m_Height*0.84, self.m_Width*0.3, self.m_Height*0.07, _"İşaret ekle", tabAllgemein):setBarEnabled(true)
 		self.m_SanNewsAddBlip:setEnabled(false)
 		self.m_SanNewsAddBlip.onLeftClick =
 		function()
 			self:hide()
 			CustomF11Map:getSingleton():setCustomClickCallback(
 				function(posX, posY)
-					InputBox:new(_"Blip Beschreibung", _"Gib einen Namen für den Blip ein, der auf der F11 Karte angezeigt wird:",
+					InputBox:new(_"İşaret açıklaması", _"Haritada görünecek işaret için bir ad gir:",
 						function(text)
 							triggerServerEvent("sanNewsAddBlip", localPlayer, posX, posY, text)
 						end
@@ -68,11 +68,11 @@ function CompanyGUI:constructor()
 
 		self.m_SanNewsDeleteBlips = GUIButton:new(self.m_Width*0.33, self.m_Height*0.84, self.m_Height*0.07, self.m_Height*0.07, FontAwesomeSymbols.Trash, tabAllgemein):setFont(FontAwesome(15)):setFontSize(1):setBarEnabled(false):setBackgroundColor(Color.Red)
 		self.m_SanNewsDeleteBlips.onLeftClick = function() triggerServerEvent("sanNewsDeleteBlips", localPlayer) end
-		self.m_SanNewsDeleteBlips:setTooltip("Alle Blips löschen")
+		self.m_SanNewsDeleteBlips:setTooltip("Tüm işaretleri sil")
 		self.m_SanNewsDeleteBlips:setEnabled(false)
 	end
 
-	self.m_BindButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Binds verwalten", tabAllgemein):setBarEnabled(true)
+	self.m_BindButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Kısayolları yönet", tabAllgemein):setBarEnabled(true)
 	self.m_BindButton.onLeftClick = function()
 	if self.m_BindManageGUI then delete(self.m_BindManageGUI) end
 		self:close()
@@ -80,31 +80,31 @@ function CompanyGUI:constructor()
 		self.m_BindManageGUI:addBackButton(function() CompanyGUI:getSingleton():show() end)
 	end
 
-	self.m_SkinChangeButton = GUIButton:new(self.m_Width*0.7, self.m_Height*0.6, self.m_Width*0.28, self.m_Height*0.07, _"Kleidung wechseln", tabAllgemein):setBarEnabled(true)
+	self.m_SkinChangeButton = GUIButton:new(self.m_Width*0.7, self.m_Height*0.6, self.m_Width*0.28, self.m_Height*0.07, _"Kıyafet değiştir", tabAllgemein):setBarEnabled(true)
 	self.m_SkinChangeButton.onLeftClick = function()
 		self:close()
 		triggerServerEvent("companyRequestSkinSelection", localPlayer)
 	end
 
-	local tabMitglieder = self.m_TabPanel:addTab(_"Mitglieder")
+	local tabMitglieder = self.m_TabPanel:addTab(_"Üyeler")
 	self.m_tabMitglieder = tabMitglieder
 
 	self.m_CompanyPlayersGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.6, self.m_Height*0.8, tabMitglieder)
 	self.m_CompanyPlayersGrid:addColumn(_"", 0.06)
 	self.m_CompanyPlayersGrid:addColumn(_"Spieler", 0.44)
-	self.m_CompanyPlayersGrid:addColumn(_"Rang", 0.18)
-	self.m_CompanyPlayersGrid:addColumn(_"Aktivität", 0.27)
-	self.m_CompanyPlayersGrid:setSortable{"Spieler", "Rang", "Aktivität"}
-	self.m_CompanyPlayersGrid:setSortColumn(_"Rang", "down")
+	self.m_CompanyPlayersGrid:addColumn(_"Rütbe", 0.18)
+	self.m_CompanyPlayersGrid:addColumn(_"Etkinlik", 0.27)
+	self.m_CompanyPlayersGrid:setSortable{"Spieler", "Rütbe", "Etkinlik"}
+	self.m_CompanyPlayersGrid:setSortColumn(_"Rütbe", "down")
 
-	self.m_CompanyAddPlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.07, _"Spieler hinzufügen", tabMitglieder):setBackgroundColor(Color.Green):setBarEnabled(true)
-	self.m_CompanyRemovePlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.15, self.m_Width*0.3, self.m_Height*0.07, _"Spieler rauswerfen", tabMitglieder):setBackgroundColor(Color.Red):setBarEnabled(true)
-	self.m_CompanyRankUpButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.25, self.m_Width*0.3, self.m_Height*0.07, _"Rang hoch", tabMitglieder):setBarEnabled(true)
-	self.m_CompanyRankDownButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.35, self.m_Width*0.3, self.m_Height*0.07, _"Rang runter", tabMitglieder):setBarEnabled(true)
-	self.m_CompanyToggleLoanButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.45, self.m_Width*0.3, self.m_Height*0.07, _"Gehalt deaktivieren", tabMitglieder):setBarEnabled(true)
-	self.m_CompanyPlayerFileButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.55, self.m_Width*0.3, self.m_Height*0.07, _"Spielerakten", self.m_tabMitglieder):setBarEnabled(true)
-	self.m_CompanyForumSyncButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.65, self.m_Width*0.3, self.m_Height*0.07, _"Foren-Gruppen", self.m_tabMitglieder):setBarEnabled(true)
-	self.m_CompanyPlayerPermissionsButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"Rechte bearbeiten", self.m_tabMitglieder):setBarEnabled(true)
+	self.m_CompanyAddPlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncu ekle", tabMitglieder):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_CompanyRemovePlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.15, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncuyu çıkar", tabMitglieder):setBackgroundColor(Color.Red):setBarEnabled(true)
+	self.m_CompanyRankUpButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.25, self.m_Width*0.3, self.m_Height*0.07, _"Rütbe yükselt", tabMitglieder):setBarEnabled(true)
+	self.m_CompanyRankDownButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.35, self.m_Width*0.3, self.m_Height*0.07, _"Rütbe düşür", tabMitglieder):setBarEnabled(true)
+	self.m_CompanyToggleLoanButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.45, self.m_Width*0.3, self.m_Height*0.07, _"Maaşı kapat", tabMitglieder):setBarEnabled(true)
+	self.m_CompanyPlayerFileButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.55, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncu dosyaları", self.m_tabMitglieder):setBarEnabled(true)
+	self.m_CompanyForumSyncButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.65, self.m_Width*0.3, self.m_Height*0.07, _"Forum grupları", self.m_tabMitglieder):setBarEnabled(true)
+	self.m_CompanyPlayerPermissionsButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"İzinleri düzenle", self.m_tabMitglieder):setBarEnabled(true)
 	self.m_CompanyAddPlayerButton:setEnabled(false)
 	self.m_CompanyRemovePlayerButton:setEnabled(false)
 	self.m_CompanyRankUpButton:setEnabled(false)
@@ -163,20 +163,20 @@ function CompanyGUI:addLeaderTab()
 	if self.m_LeaderTab == false then
 		local tabLeader = self.m_TabPanel:addTab(_"Leader")
 		self.m_CompanyRangGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.6, tabLeader)
-		self.m_CompanyRangGrid:addColumn(_"Rang", 0.2)
+		self.m_CompanyRangGrid:addColumn(_"Rütbe", 0.2)
 		self.m_CompanyRangGrid:addColumn(_"Name", 0.8)
 
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.06, _"Ausgewählter Rang:", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.06, _"Seçilen rütbe:", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 		self.m_LeaderRankName = GUILabel:new(self.m_Width*0.45, self.m_Height*0.12, self.m_Width*0.4, self.m_Height*0.06, "", tabLeader)
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.2, self.m_Width*0.4, self.m_Height*0.06, _"Gehalt: (in $)", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.2, self.m_Width*0.4, self.m_Height*0.06, _"Maaş: ($)", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 		self.m_LeaderLoan = GUIEdit:new(self.m_Width*0.45, self.m_Height*0.28, self.m_Width*0.2, self.m_Height*0.06, tabLeader):setNumeric(true, true)
 		self.m_LeaderLoan:setVisible(false)
 
-		self.m_SaveRank = GUIButton:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.4, self.m_Height*0.07, _"Rang speichern", tabLeader):setBarEnabled(true)
+		self.m_SaveRank = GUIButton:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.4, self.m_Height*0.07, _"Rütbeyi kaydet", tabLeader):setBarEnabled(true)
 		self.m_SaveRank.onLeftClick = bind(self.saveRank, self)
 		self.m_SaveRank:setEnabled(false)
 
-		self.m_ChangePermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.845, self.m_Width*0.4, self.m_Height*0.07, _"Rechteverwaltung", tabLeader):setBarEnabled(true)
+		self.m_ChangePermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.845, self.m_Width*0.4, self.m_Height*0.07, _"İzin yönetimi", tabLeader):setBarEnabled(true)
 		self.m_ChangePermissions.onLeftClick = bind(self.openPermissionsGUI, self)
 		self.m_ChangePermissions:setEnabled(false)
 
@@ -243,7 +243,7 @@ function CompanyGUI:Event_companyRetrieveInfo(id, name, rank, money, players, ra
 
 				item.onLeftClick =
 					function()
-						self.m_CompanyToggleLoanButton:setText(("Gehalt %saktivieren"):format(info.loanEnabled == 1 and "de" or ""))
+						self.m_CompanyToggleLoanButton:setText(("Maaşı %saç"):format(info.loanEnabled == 1 and "de" or ""))
 					end
 			end
 
@@ -299,7 +299,7 @@ function CompanyGUI:CompanyMoneyDepositButton_Click()
 	if amount and amount > 0 then
 		triggerServerEvent("companyDeposit", root, amount)
 	else
-		ErrorBox:new(_"Bitte gebe einen gültigen Betrag ein!")
+		ErrorBox:new(_"Lütfen geçerli bir tutar gir!")
 	end
 end
 
@@ -308,7 +308,7 @@ function CompanyGUI:CompanyMoneyWithdrawButton_Click()
 	if amount and amount > 0 then
 		triggerServerEvent("companyWithdraw", root, amount)
 	else
-		ErrorBox:new(_"Bitte gebe einen gültigen Betrag ein!")
+		ErrorBox:new(_"Lütfen geçerli bir tutar gir!")
 	end
 end
 
@@ -339,7 +339,7 @@ function CompanyGUI:CompanyRemovePlayerButton_Click()
 			triggerServerEvent("companyDeleteMember", root, selectedItem.Id, internal, external)
 		end)
 	else
-		ErrorBox:new(_"Dieser Spieler ist nicht (mehr) online")
+		ErrorBox:new(_"Bu oyuncu (artık) çevrimiçi değil")
 	end
 end
 
@@ -347,7 +347,7 @@ function CompanyGUI:CompanyRankUpButton_Click()
 	local selectedItem = self.m_CompanyPlayersGrid:getSelectedItem()
 	if selectedItem and selectedItem.Id then
 		if selectedItem.Rank + 1 == CompanyRank.Leader and localPlayer:getPublicSync("CompanyRank") == CompanyRank.Leader then
-			QuestionBox:new("Bist du sicher, dass du den Spieler befördern und deinen Leaderposten abgeben möchtest?", 
+			QuestionBox:new("Oyuncuyu yükseltip liderliği ona devretmek istediğine emin misin?", 
 				function()
 					triggerServerEvent("companyRankUp", root, selectedItem.Id, true)
 				end,
@@ -391,9 +391,9 @@ function CompanyGUI:companyPlayerPermissionsButton_Click()
 	local selectedItem = self.m_CompanyPlayersGrid:getSelectedItem()
 	if selectedItem and selectedItem.Id then
 
-		self.m_PermissionsManagmentGUI = GUIButtonMenu:new(_("Rechteverwaltung"))
+		self.m_PermissionsManagmentGUI = GUIButtonMenu:new(_("İzin yönetimi"))
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo("company", "changePermissions") then
-			self.m_PermissionsManagmentGUI:addItem(_"Rechte bearbeiten", Color.Accent,
+			self.m_PermissionsManagmentGUI:addItem(_"İzinleri düzenle", Color.Accent,
 				function()
 					PlayerPermissionsGUI:new("permission", selectedItem.Rank, "company", selectedItem.Id)
 				end

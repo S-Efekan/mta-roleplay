@@ -88,7 +88,7 @@ function Core:constructor()
 
 	addCommandHandler("servertime", function(p)
 		local time = getRealTime()
-		outputChatBox(("* Es ist %02d:%02d:%02d Uhr Serverzeit"):format(time.hour, time.minute, time.second), p, 255, 100, 100)
+		outputChatBox(("* Sunucu saati %02d:%02d:%02d"):format(time.hour, time.minute, time.second), p, 255, 100, 100)
 	end)
 
 	-- Instantiate classes (Create objects)
@@ -297,10 +297,10 @@ function Core:constructor()
 
 		if GIT_BRANCH == "release/production" then
 			GlobalTimer:getSingleton():registerEvent(function()
-				outputChatBox("Achtung: Der Server wird in 10 Minuten neu gestartet!", root, 255, 0, 0)
+				outputChatBox("Dikkat: Sunucu 10 dakika içinde yeniden başlatılacak!", root, 255, 0, 0)
 			end, "Server Restart Message 1", nil, 04, 50)
 			GlobalTimer:getSingleton():registerEvent(function()
-				outputChatBox("Achtung: Der Server wird in 5 Minuten neu gestartet!", root, 255, 0, 0)
+				outputChatBox("Dikkat: Sunucu 5 dakika içinde yeniden başlatılacak!", root, 255, 0, 0)
 			end, "Server Restart Message 2", nil, 04, 55)
 		end
 	end

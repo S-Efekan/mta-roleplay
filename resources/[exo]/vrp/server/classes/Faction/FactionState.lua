@@ -176,14 +176,14 @@ function FactionState:createSelfArrestMarker( pos, int, dim )
 					if hE:getLastGotWantedLevelTime() + 180000 < getTickCount() then
 						hE:triggerEvent("playerSelfArrest")
 					else 
-						hE:sendError(_("Du darfst dich noch nicht stellen!", hE))
+						hE:sendError(_("Henüz teslim olamazsın!", hE))
 					end
 				end
 			end
 		end
 	end)
 
-	ElementInfo:new(marker, "Stellenmarker")
+	ElementInfo:new(marker, "Teslim olma noktası")
 end
 
 function FactionState:createEquipmentEvidence( pos, int, dim, rot )
@@ -194,7 +194,7 @@ function FactionState:createEquipmentEvidence( pos, int, dim, rot )
 	box:setData("clickable",true,true)
 	addEventHandler("onElementClicked", box, bind(self.Event_OnEvidenceEquipmentClick, self))
 	self.m_EvidenceEquipmentBox[#self.m_EvidenceEquipmentBox+1] = box
-	ElementInfo:new(box, "Ausrüstungskiste", 2)
+	ElementInfo:new(box, "Ekipman sandığı", 2)
 end
 
 function FactionState:Event_OnEvidenceEquipmentClick(button, state, player)
@@ -212,10 +212,10 @@ function FactionState:Event_OnEvidenceEquipmentClick(button, state, player)
 					end
 				end
 			else
-				player:sendError(_("Du bist nicht im Dienst!", player))
+				player:sendError(_("Görevde değilsin!", player))
 			end
 		else
-			player:sendError(_("Dieses Depot gehört nicht deiner Fraktion!", player))
+			player:sendError(_("Bu depo birliğine ait değil!", player))
 		end
 	end
 end
@@ -227,17 +227,17 @@ function FactionState:putEvidenceInDepot(player, box)
 	local depot = player:getFaction():getDepot()
 	if type == "Waffe" then
 		if id then
-			player:getFaction():sendShortMessage(("%s hat %s Waffe/n [ %s ] (%s $) konfesziert!"):format(player:getName(), amount, product, price))
+			player:getFaction():sendShortMessage(("%s, %s silaha [ %s ] (%s $) el koydu!"):format(player:getName(), amount, product, price))
 			StateEvidence:getSingleton():addWeaponsToEvidence(player, id, amount, true)
 		end
 	elseif type == "Munition" then
 		if id then
-			player:getFaction():sendShortMessage(("%s hat %s Munition [ %s ] (%s $) konfesziert!"):format(player:getName(), amount, product, price))
+			player:getFaction():sendShortMessage(("%s, %s mermiye [ %s ] (%s $) el koydu!"):format(player:getName(), amount, product, price))
 			StateEvidence:getSingleton():addMunitionToEvidence(player, id, amount, true)
 		end
 	else
-		player:getFaction():sendShortMessage(("%s hat %s Stück %s (%s $) konfesziert!"):format(player:getName(), amount, product, price))
-		self.m_BankAccountServer:transferMoney(player:getFaction(), price , "Schwarzmarktware", "Faction", "Schwarzmarktware")
+		player:getFaction():sendShortMessage(("%s, %s adet %s (%s $) eşyasına el koydu!"):format(player:getName(), amount, product, price))
+		self.m_BankAccountServer:transferMoney(player:getFaction(), price , "Karaborsa malı", "Faction", "Karaborsa malı")
 	end
 	box.m_Package:delete()
 end
@@ -248,7 +248,7 @@ function FactionState:Event_OnConfirmSelfArrest()
 	for _, marker in pairs(self.m_SelfBailMarker) do
 		if client:getInterior() == marker:getInterior() and getDistanceBetweenPoints3D(client:getPosition(), marker:getPosition()) < 10 then near = true end
 	end
-	if not near then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+	if not near then return client:sendError(_("Çok uzaktasın!", client)) end
 
 	local wantedLevel = client:getWanteds()
 	local jailTime = Mahkeme.yargila(client, {teslim = true})
@@ -303,9 +303,9 @@ function FactionState:loadLSPD(factionId)
 	--InteriorEnterExit:new(Vector3(1564.84, -1666.84, 28.40), Vector3(226.65, 75.95, 1005.04), 0, 0, 6, 0) -- LSPD Roof
 
 	local elevator = Elevator:new()
-	elevator:addStation("Dach - Heliports", Vector3(1564.84, -1666.84, 28.40), 90, 0, 0)
-	elevator:addStation("Innenraum", Vector3(237.89, 114.82, 1010.22), 84, 10, 0)
-	elevator:addStation("UG Garage", Vector3(1525.16, -1678.17, 5.89), 270, 0, 5)
+	elevator:addStation("Çatı - Helikopter pisti", Vector3(1564.84, -1666.84, 28.40), 90, 0, 0)
+	elevator:addStation("İç bölüm", Vector3(237.89, 114.82, 1010.22), 84, 10, 0)
+	elevator:addStation("Yer altı garajı", Vector3(1525.16, -1678.17, 5.89), 270, 0, 5)
 
 
 
@@ -327,7 +327,7 @@ function FactionState:loadFBI(factionId)
 
 	local elevator = Elevator:new()
 	elevator:addStation("Heliport", Vector3(1242, -1777.0996, 33.7), 270)
-	elevator:addStation("Erdgeschoss", Vector3(296.49, -36.23, 1032.20), 90, 10)
+	elevator:addStation("Zemin kat", Vector3(296.49, -36.23, 1032.20), 90, 10)
 
 	self:createTakeItemsPickup(Vector3(1215.7, -1822.8, 13))
 
@@ -431,20 +431,20 @@ function FactionState:createTakeItemsPickup(pos, int, dim)
 				if hitElement:isFactionDuty() and hitElement:getFaction() and hitElement:getFaction():isStateFaction() == true then
 					local veh = hitElement.vehicle
 					if instanceof(veh, FactionVehicle) and veh:getFaction():isStateFaction() then
-						hitElement:triggerEvent("showStateItemGUI", "Ausrüstungskiste")
+						hitElement:triggerEvent("showStateItemGUI", "Ekipman sandığı")
 						triggerClientEvent(hitElement, "refreshItemShopGUI", hitElement, 0, self.m_Items)
 					else
-						hitElement:sendError(_("Ungültiges Fahrzeug!", hitElement))
+						hitElement:sendError(_("Geçersiz araç!", hitElement))
 					end
 				else
-					hitElement:sendError(_("Du bist nicht im Dienst!", hitElement))
+					hitElement:sendError(_("Görevde değilsin!", hitElement))
 				end
 			else
-				hitElement:sendError(_("Du brauchst ein Fahrzeug zum einladen!", hitElement))
+				hitElement:sendError(_("Yüklemek için bir araca ihtiyacın var!", hitElement))
 			end
 		end
 	end)
-	ElementInfo:new(pickup, "Ausrüstung")
+	ElementInfo:new(pickup, "Ekipman")
 end
 
 
@@ -472,27 +472,27 @@ function FactionState:Command_ticket(source, cmd, target)
 								if targetPlayer:getMoney() >= TICKET_PRICE*targetPlayer:getWanteds() + 500 then
 									source.m_CurrentTicket = targetPlayer
 									targetPlayer:triggerEvent("stateFactionOfferTicket", source)
-									source:sendSuccess(_("Du hast %s ein Ticket für %d$ angeboten!", source,  targetPlayer:getName(), TICKET_PRICE*targetPlayer:getWanteds()+500 ))
+									source:sendSuccess(_("%s adlı oyuncuya %d$ karşılığında ceza makbuzu teklif ettin!", source,  targetPlayer:getName(), TICKET_PRICE*targetPlayer:getWanteds()+500 ))
 								else
-									source:sendError(_("%s hat nicht genug Geld dabei! (%d$)", source, targetPlayer:getName(),  TICKET_PRICE*targetPlayer:getWanteds()+500 ))
+									source:sendError(_("%s adlı oyuncunun üstünde yeterli para yok! (%d$)", source, targetPlayer:getName(),  TICKET_PRICE*targetPlayer:getWanteds()+500 ))
 								end
 							else
-								source:sendError("Der Spieler hat kein oder ein zu hohes Fahndungslevel!")
+								source:sendError("Oyuncu aranmıyor ya da aranma seviyesi çok yüksek!")
 							end
 						else
-							source:sendError("Du kannst dir kein Ticket anbieten!")
+							source:sendError("Kendine makbuz teklif edemezsin!")
 						end
 					else
-						source:sendError("Du bist zu weit weg!")
+						source:sendError("Çok uzaktasın!")
 					end
 				else
-					source:sendError("Du bist nicht im Dienst!")
+					source:sendError("Görevde değilsin!")
 				end
 			else
-				source:sendError("Ziel nicht gefunden!")
+				source:sendError("Hedef bulunamadı!")
 			end
 		end
-	else outputChatBox(_("Syntax: Für Staatsbeamte -> /ticket [ziel]", source), source, 200, 0,0)
+	else outputChatBox(_("Kullanım: Devlet memurları için -> /ticket [hedef]", source), source, 200, 0,0)
 	end
 end
 
@@ -501,11 +501,11 @@ function FactionState:Event_OnTicketAccept(cop)
 		if client:getMoney() >=  TICKET_PRICE*client:getWanteds()+500  then
 			if client:getWanteds() <= 3 then
 				if cop and isElement(cop) then
-					cop:sendSuccess(_("%s hat dein Ticket angenommen und bezahlt!", cop, client:getName()))
+					cop:sendSuccess(_("%s makbuzunu kabul etti ve ödedi!", cop, client:getName()))
 					self.m_BankAccountServer:transferMoney(cop:getFaction(),  TICKET_PRICE*client:getWanteds()+500 , "Ticket", "Faction", "Ticket")
 				end
-				client:sendSuccess(_("Du hast das Ticket angenommen! Dir wurde(n) %s Wanted(s) erlassen!", client, client:getWanteds()))
-				client:transferMoney(self.m_BankAccountServer,  TICKET_PRICE*client:getWanteds()+500 , "[SAPD] Kautionsticket", "Faction", "Ticket")
+				client:sendSuccess(_("Makbuzu kabul ettin! %s aranma seviyen silindi!", client, client:getWanteds()))
+				client:transferMoney(self.m_BankAccountServer,  TICKET_PRICE*client:getWanteds()+500 , "[SAPD] Kefalet", "Faction", "Ticket")
 				client:setWanteds(0)
 			end
 		end
@@ -536,37 +536,37 @@ function FactionState:Command_cuff(source, cmd, target)
 											if not targetPlayer:isStateCuffed() then
 												source.m_CurrentCuff = targetPlayer
 												source:triggerEvent("factionStateStartCuff", targetPlayer)
-												targetPlayer:triggerEvent("CountdownStop", "Gefesselt in")
-												targetPlayer:triggerEvent("Countdown", 10, "Gefesselt in")
-												source:triggerEvent("CountdownStop", "Gefesselt in")
-												source:triggerEvent("Countdown", 10, "Gefesselt in")
+												targetPlayer:triggerEvent("CountdownStop", "Bağlanıyorsun")
+												targetPlayer:triggerEvent("Countdown", 10, "Bağlanıyorsun")
+												source:triggerEvent("CountdownStop", "Bağlanıyorsun")
+												source:triggerEvent("Countdown", 10, "Bağlanıyorsun")
 											else
-												source:sendError("Der Spieler ist bereits gefesselt!")
+												source:sendError("Oyuncu zaten kelepçeli!")
 											end
 										else
-											source:sendError("Du kommst nicht an den Spieler heran!")
+											source:sendError("Oyuncuya ulaşamıyorsun!")
 										end
 									else
-										source:sendError("Du bist nicht im Dienst!")
+										source:sendError("Görevde değilsin!")
 									end
 								else
-									source:sendError("Du kannst dich nicht selbst fesseln!")
+									source:sendError("Kendini kelepçeleyemezsin!")
 								end
 							else
-								source:sendError("Du hast keine Handschellen dabei!")
+								source:sendError("Yanında kelepçe yok!")
 							end
 						end
 					else
-						source:sendError("Du bist zu weit weg!")
+						source:sendError("Çok uzaktasın!")
 					end
 				else
-					source:sendError("Du kannst keinen Admin im Support Modus fesseln!")
+					source:sendError("Destek modundaki bir admini kelepçeleyemezsin!")
 				end
 			else
-				source:sendError("Ziel nicht gefunden!")
+				source:sendError("Hedef bulunamadı!")
 			end
 		end
-	else outputChatBox(_("Syntax: /cuff [ziel]", source), source, 200, 0,0)
+	else outputChatBox(_("Kullanım: /cuff [hedef]", source), source, 200, 0,0)
 	end
 end
 
@@ -586,26 +586,26 @@ function FactionState:Command_uncuff( source, cmd, target )
 										source:meChat(true,targetPlayer:getName().." adlı kişinin kelepçelerini çözüyor!")
 										targetPlayer:triggerEvent("updateCuffImage", false)
 									else
-										source:sendError("Der Spieler ist nicht gefesselt!")
+										source:sendError("Oyuncu kelepçeli değil!")
 									end
 								else
-									source:sendError("Du hast keine Handschellen dabei!")
+									source:sendError("Yanında kelepçe yok!")
 								end
 							else
-								source:sendError("Du hast keine Handschellen dabei!")
+								source:sendError("Yanında kelepçe yok!")
 							end
 						end
 					else
-						source:sendError("Du kannst dich nicht selbst entfesseln!")
+						source:sendError("Kendi kelepçeni çıkaramazsın!")
 					end
 				else
-					source:sendError("Du bist zu weit weg!")
+					source:sendError("Çok uzaktasın!")
 				end
 			else
-				source:sendError("Ziel nicht gefunden!")
+				source:sendError("Hedef bulunamadı!")
 			end
 		end
-	else outputChatBox(_("Syntax: /uncuff [ziel]", source), source, 200, 0,0)
+	else outputChatBox(_("Kullanım: /uncuff [hedef]", source), source, 200, 0,0)
 	end
 end
 
@@ -635,8 +635,8 @@ function FactionState:Event_CuffSuccess( target )
 					target:setStateCuffed(true)
 					setPedWalkingStyle(target, 123)
 					source:meChat(true,target:getName().." kişisine kelepçe takıyor!")
-					source:triggerEvent("CountdownStop", "Gefesselt in", 10)
-					target:triggerEvent("CountdownStop", "Gefesselt in", 10)
+					source:triggerEvent("CountdownStop", "Bağlanıyorsun", 10)
+					target:triggerEvent("CountdownStop", "Bağlanıyorsun", 10)
 					target:triggerEvent("updateCuffImage", true)
 					target:setPublicSync("cuffed", true)
 					target:setData("cuffed", true, true) -- only for driveby resource
@@ -739,22 +739,22 @@ function FactionState:createArrestZone(x, y, z, int, dim)
 		cancelEvent()
 	end
 	)
-	ElementInfo:new(pickup, "Einsperren", 1)
+	ElementInfo:new(pickup, "Hapse at", 1)
 end
 
 function FactionState:getFullCategoryFromShurtcut(category)
 	local bMatch = false
 
-	if string.lower(category) == "auto" or string.lower(category) == "pkw" then
+	if string.lower(category) == "araba" or string.lower(category) == "otomobil" then
 		category = "Driving"
 		bMatch = true
-	elseif string.lower(category) == "motorrad" or string.lower(category) == "mt" then
+	elseif string.lower(category) == "motor" or string.lower(category) == "mt" then
 		category = "Bike"
 		bMatch = true
-	elseif string.lower(category) == "lastkraftwagen" or string.lower(category) == "lkw" then
+	elseif string.lower(category) == "kamyon" or string.lower(category) == "tir" then
 		category = "Truck"
 		bMatch = true
-	elseif string.lower(category) == "pilot" or string.lower(category) == "flug" then
+	elseif string.lower(category) == "pilot" or string.lower(category) == "ucak" then
 		category = "Pilot"
 		bMatch = true
 	end
@@ -767,181 +767,181 @@ end
 function FactionState:getFullReasonFromShortcut(reason)
 	local amount = false
 	if string.lower(reason) == "db" then
-        reason = "Drogenbesitz (>= 10)"
+        reason = "Uyuşturucu bulundurma (>= 10)"
         amount = 1
     elseif string.lower(reason) == "db2" then
-        reason = "Drogenbesitz (>= 50)"
+        reason = "Uyuşturucu bulundurma (>= 50)"
         amount = 2
     elseif string.lower(reason) == "db3" then
-        reason = "Drogenbesitz (>= 150)"
+        reason = "Uyuşturucu bulundurma (>= 150)"
         amount = 3
-    elseif string.lower(reason) == "bb" or string.lower(reason) == "beleidigung" then
-        reason = "Beleidigung"
+    elseif string.lower(reason) == "bb" or string.lower(reason) == "hakaret" then
+        reason = "Hakaret"
         amount = 1
 	elseif string.lower(reason) == "block" then
-        reason = "Behinderung von Einsatzkräften"
+        reason = "Görevliyi engelleme"
         amount = 1
 	elseif string.lower(reason) == "stress" then
-        reason = "Belästigung"
+        reason = "Taciz"
         amount = 1
     elseif string.lower(reason) == "bv" then
-        reason = "Befehlsverweigerung"
+        reason = "Emre uymama"
         amount = 1
-	elseif string.lower(reason) == "pew" or string.lower(reason) == "feuerwerk" then
-        reason = "Benutzung von Feuerwerkskörpern"
+	elseif string.lower(reason) == "pew" or string.lower(reason) == "havaifisek" then
+        reason = "Havai fişek kullanma"
         amount = 1
-    elseif string.lower(reason) == "ds" or string.lower(reason) == "diebstahl" then
-        reason = "Diebstahl"
+    elseif string.lower(reason) == "ds" or string.lower(reason) == "hirsizlik" then
+        reason = "Hırsızlık"
         amount = 1
-    elseif string.lower(reason) == "eöä" or string.lower(reason) == "ärger" then
-        reason = "Erregung öffentlichen Ärgernisses"
+    elseif string.lower(reason) == "kamu" or string.lower(reason) == "rahatsizlik" then
+        reason = "Kamu düzenini bozma"
         amount = 1
     elseif string.lower(reason) == "fof" then
-        reason = "Fahren ohne Führerschein"
+        reason = "Ehliyetsiz araç kullanma"
         amount = 1
-	elseif string.lower(reason) == "alk" or string.lower(reason) == "suff" then
-        reason = "Fahren unter Alkoholeinfluss"
+	elseif string.lower(reason) == "alkol" or string.lower(reason) == "sarhos" then
+        reason = "Alkollü araç kullanma"
         amount = 1
-    elseif string.lower(reason) == "ff" or string.lower(reason) == "fahrer" then
-        reason = "Fahrerflucht"
+    elseif string.lower(reason) == "ff" or string.lower(reason) == "surucu" then
+        reason = "Kaza yerinden kaçma"
         amount = 1
-    elseif string.lower(reason) == "illad" or string.lower(reason) == "werbung" then
-        reason = "Illegale Werbung"
+    elseif string.lower(reason) == "illad" or string.lower(reason) == "reklam" then
+        reason = "Yasa dışı reklam"
         amount = 1
-	elseif string.lower(reason) == "illrace" or string.lower(reason) == "rennen" then
-        reason = "Illegales Straßenrennen"
+	elseif string.lower(reason) == "illrace" or string.lower(reason) == "yaris" then
+        reason = "Yasa dışı sokak yarışı"
         amount = 1
     elseif string.lower(reason) == "sb" then
-        reason = "Sachbeschädigung"
+        reason = "Mala zarar verme"
         amount = 1
     elseif string.lower(reason) == "vd" then
-        reason = "Versuchter Diebstahl"
+        reason = "Hırsızlığa teşebbüs"
         amount = 1
     elseif string.lower(reason) == "kanal" then
-        reason = "Betreten der Kanalisation"
+        reason = "Kanalizasyona girme"
         amount = 2
-    elseif string.lower(reason) == "bribe" or string.lower(reason) == "schmieren" then
-        reason = "Bestechungsversuch"
+    elseif string.lower(reason) == "bribe" or string.lower(reason) == "rusvet" then
+        reason = "Rüşvet teklifi"
         amount = 2
     elseif string.lower(reason) == "sds" then
-        reason = "(Versuchter) Diebstahl von Staatsfahrzeugen"
+        reason = "Devlet aracı çalma (veya teşebbüs)"
         amount = 2
 	elseif string.lower(reason) == "da" then
         reason = "Drogenanbau/-abbau"
         amount = 2
 	elseif string.lower(reason) == "dk" then
-        reason = "Drogenkonsum"
+        reason = "Uyuşturucu kullanma"
         amount = 2
     elseif string.lower(reason) == "wd" then
-        reason = "Drohen mit Waffe"
+        reason = "Silahla tehdit"
         amount = 2
-    elseif string.lower(reason) == "drohen" or string.lower(reason) == "threat" then
-        reason = "Drohung"
+    elseif string.lower(reason) == "tehdit" or string.lower(reason) == "threat" then
+        reason = "Tehdit"
         amount = 2
     elseif string.lower(reason) == "press" or string.lower(reason) == "bm" then
-        reason = "Erpressung"
+        reason = "Şantaj"
         amount = 2
-    elseif string.lower(reason) == "flucht" or string.lower(reason) == "vkk" then
-        reason = "Flucht vor/aus Kontrolle"
+    elseif string.lower(reason) == "kacis" or string.lower(reason) == "vkk" then
+        reason = "Kontrolden kaçma"
         amount = 2
-	elseif string.lower(reason) == "handel" then
-        reason = "Handel mit verbotenen Gegenständen/Drogen"
+	elseif string.lower(reason) == "ticaret" then
+        reason = "Yasak eşya/uyuşturucu ticareti"
         amount = 2
     elseif string.lower(reason) == "kpv" then
-        reason = "Körperverletzung"
+        reason = "Yaralama"
         amount = 2
     elseif string.lower(reason) == "vw" then
-        reason = "Verweigerung zur Durchsuchung"
+        reason = "Aramayı reddetme"
         amount = 2
-    elseif string.lower(reason) == "täuschen" or string.lower(reason) == "pretend" then
-        reason = "Vortäuschen falscher Tatsachen"
+    elseif string.lower(reason) == "kandirma" or string.lower(reason) == "pretend" then
+        reason = "Yalan beyan"
         amount = 2
 	elseif string.lower(reason) == "wvk" then
-        reason = "Waffenverkauf"
+        reason = "Silah satışı"
         amount = 2
-    elseif string.lower(reason) == "svr" or string.lower(reason) == "auto" then
-        reason = "Autohaus-Überfall"
+    elseif string.lower(reason) == "svr" or string.lower(reason) == "araba" then
+        reason = "Galeri soygunu"
         amount = 3
 	elseif string.lower(reason) == "bs" or string.lower(reason) == "wn" then
         reason = "Beschuss/Waffennutzung"
         amount = 3
-    elseif string.lower(reason) == "waffen" or string.lower(reason) == "illweap" then
-        reason = "Besitz illegaler Waffen"
+    elseif string.lower(reason) == "silah" or string.lower(reason) == "illweap" then
+        reason = "Ruhsatsız silah bulundurma"
         amount = 3
-	elseif string.lower(reason) == "feldweg" then
-        reason = "Betreten des Army-Geländes"
+	elseif string.lower(reason) == "arazi" then
+        reason = "Askeri bölgeye girme"
         amount = 3
     elseif string.lower(reason) == "pd" or string.lower(reason) == "garage" then
-        reason = "Betreten der Polizeiwache/-garage"
+        reason = "Karakola/polis garajına girme"
         amount = 3
-	elseif string.lower(reason) == "hinterhof" then
-        reason = "Betreten des SAPD-Hinterhofs"
+	elseif string.lower(reason) == "arkabahce" then
+        reason = "Emniyetin arka bahçesine girme"
         amount = 3
-    elseif string.lower(reason) == "haus" or string.lower(reason) == "hr" then
-        reason = "Hauseinbruch"
+    elseif string.lower(reason) == "ev" or string.lower(reason) == "hr" then
+        reason = "Eve girme"
         amount = 3
-    elseif string.lower(reason) == "bombe" then
-        reason = "Mitführen von Sprengstoff"
+    elseif string.lower(reason) == "bomba" then
+        reason = "Patlayıcı taşıma"
         amount = 3
-    elseif string.lower(reason) == "raub" or string.lower(reason) == "rob" then
-        reason = "Raubüberfall"
+    elseif string.lower(reason) == "soygun" or string.lower(reason) == "rob" then
+        reason = "Gasp"
         amount = 3
     elseif string.lower(reason) == "rts" or string.lower(reason) == "shop" then
-        reason = "Shop-Überfall"
+        reason = "Dükkân soygunu"
         amount = 3
     elseif string.lower(reason) == "atm" then
-        reason = "Sabotage von Geldautomaten"
+        reason = "Bankamatik sabotajı"
         amount = 3
 	elseif string.lower(reason) == "exe" then
         reason = "Exekution"
         amount = 4
-	elseif string.lower(reason) == "mord" then
+	elseif string.lower(reason) == "cinayet" then
         reason = "Mord"
         amount = 4
 	elseif string.lower(reason) == "sniper" then
-        reason = "Sniperbesitz"
+        reason = "Keskin nişancı tüfeği bulundurma"
         amount = 4
     elseif string.lower(reason) == "dt" or string.lower(reason) == "weed" then
-        reason = "Drogentruck"
+        reason = "Uyuşturucu kamyonu"
         amount = 5
 	elseif string.lower(reason) == "fbi" then
-        reason = "Einbruch in die FBI-Basis"
+        reason = "FBI üssüne izinsiz girme"
         amount = 5
 	elseif string.lower(reason) == "gt" then
-        reason = "Überfall auf Geldtransport"
+        reason = "Para nakil aracına saldırı"
         amount = 5
     elseif string.lower(reason) == "wt" then
-        reason = "Waffentruck"
+        reason = "Silah kamyonu"
         amount = 5
 	elseif string.lower(reason) == "airdrop" or string.lower(reason) == "air" or string.lower(reason) == "drop" then
 		reason = "Airdrop"
 		amount = 6
     elseif string.lower(reason) == "swt" then
-        reason = "Angriff auf den Staatswaffentruck"
+        reason = "Devlet silah kamyonuna saldırı"
         amount = 6
-	elseif string.lower(reason) == "rpg" or string.lower(reason) == "granate" then
-		reason = "Besitz von Explosivwaffen"
+	elseif string.lower(reason) == "rpg" or string.lower(reason) == "el bombasi" then
+		reason = "Patlayıcı silah bulundurma"
 		amount = 6
 	elseif string.lower(reason) == "army" or string.lower(reason) == "area" or string.lower(reason) == "sasf" then
-        reason = "Einbruch in die SASF-Basis"
+        reason = "SASF üssüne izinsiz girme"
         amount = 6
     elseif string.lower(reason) == "gn" then
-        reason = "Geiselnahme"
+        reason = "Rehin alma"
         amount = 6
     elseif string.lower(reason) == "br" or string.lower(reason) == "cr" then
-        reason = "Überfall auf Bank/Casino"
+        reason = "Banka/kumarhane soygunu"
         amount = 6
     elseif string.lower(reason) == "juwe" or string.lower(reason) == "jr" then
-        reason = "Überfall auf Juwelier"
+        reason = "Kuyumcu soygunu"
         amount = 6
-	elseif string.lower(reason) == "knast" or string.lower(reason) == "hack" then
-		reason = "Gefängisausbruch"
+	elseif string.lower(reason) == "hapishane" or string.lower(reason) == "hack" then
+		reason = "Hapishaneden firar"
 		amount = 12
-    elseif string.lower(reason) == "stellen" then
-        reason = "Stellenflucht"
+    elseif string.lower(reason) == "teslim" then
+        reason = "Durdurmadan kaçma"
 		amount = 12
     elseif string.lower(reason) == "bh" then
-        reason = "Beihilfe einer Straftat"
+        reason = "Suça yardım"
         amount = false
 	end
 	return reason, amount
@@ -950,7 +950,7 @@ end
 function FactionState:sendShortMessage(text, ...)
 	for k, player in pairs(self:getOnlinePlayers()) do
 		if player:isFactionDuty() then
-			player:sendShortMessage(_(text, player), "Staat", {11, 102, 8}, ...)
+			player:sendShortMessage(_(text, player), "Devlet", {11, 102, 8}, ...)
 		end
 	end
 end
@@ -982,7 +982,7 @@ function FactionState:sendMessageWithRank(text, r, g, b, minRank, withPrefix, ..
 	local r = r or self.m_StateColor.r
 	local g = g or self.m_StateColor.g
 	local b = b or self.m_StateColor.b
-	local prefix = withPrefix and "[Staat] #ffffff" or ""
+	local prefix = withPrefix and "[Devlet] #ffffff" or ""
 
 	for k, player in pairs(self:getOnlinePlayers()) do
 		if player:getFaction():getPlayerRank(player) >= (minRank or 0) then
@@ -996,14 +996,14 @@ function FactionState:sendShortMessageWithRank(text, minRank, title, color, ...)
 	local suffix = title and ": " .. title or ""
 	for k, player in pairs(self:getOnlinePlayers()) do
 		if player:getFaction():getPlayerRank(player) >= (minRank or 0) then
-			player:sendShortMessage(text, "Staat" .. suffix, color, ...)
+			player:sendShortMessage(text, "Devlet" .. suffix, color, ...)
 		end
 	end
 end
 
 
 function FactionState:sendStateChatMessage(sourcePlayer, message)
-	if not getElementData(sourcePlayer, "StateChatEnabled") then return sourcePlayer:sendError(_("Du hast den Staatschat deaktiviert!", sourcePlayer)) end
+	if not getElementData(sourcePlayer, "StateChatEnabled") then return sourcePlayer:sendError(_("Devlet sohbetini kapattın!", sourcePlayer)) end
 	local faction = sourcePlayer:getFaction()
 	if faction and faction:isStateFaction() == true then
 		local playerId = sourcePlayer:getId()
@@ -1013,7 +1013,7 @@ function FactionState:sendStateChatMessage(sourcePlayer, message)
 		local text = ("%s %s: %s"):format(rankName,getPlayerName(sourcePlayer), message)
 		for k, player in pairs(self:getOnlinePlayers()) do
 			if getElementData(player, "StateChatEnabled") then
-				player:sendMessage(("[Staat] #ffffff %s"):format(text), self.m_StateColor.r, self.m_StateColor.g, self.m_StateColor.b, true)
+				player:sendMessage(("[Devlet] #ffffff %s"):format(text), self.m_StateColor.r, self.m_StateColor.g, self.m_StateColor.b, true)
 			end
 			if player ~= sourcePlayer then
 				receivedPlayers[#receivedPlayers+1] = player
@@ -1043,10 +1043,10 @@ function FactionState:outputMegaphone(player, ...)
 				FactionState:getSingleton():addBugLog(player, "(Megafon)", text)
 				return true
 			else
-				player:sendError(_("Du sitzt in keinem Fraktions-Fahrzeug!", player))
+				player:sendError(_("Bir birlik aracında değilsin!", player))
 			end
 		else
-			player:sendError(_("Du bist nicht im Dienst!", player))
+			player:sendError(_("Görevde değilsin!", player))
 		end
 	end
 	return false
@@ -1073,7 +1073,7 @@ function FactionState:Command_suspect(player,cmd,target,amount,...)
 					if string.len(reason) > 2 and string.len(reason) < 50 then
 						if target.m_LastWantedsByReason then
 							if target.m_LastWantedsByReason[reason] and target.m_LastWantedsByReason[reason] > getTickCount() - 3*60*1000 then -- do not allow wanteds with same reason within three minutes
-								player:sendWarning(_("%s hat bereits in den letzten drei Minuten Wanteds wegen %s bekommen!", player, target:getName(), reason))
+								player:sendWarning(_("%s son üç dakika içinde zaten aranma aldı, neden: %s!", player, target:getName(), reason))
 								return
 							end
 						else
@@ -1081,24 +1081,24 @@ function FactionState:Command_suspect(player,cmd,target,amount,...)
 						end
 						target:giveWanteds(amount)
 						CriminalRecord.officerWanted(target, amount, reason)
-						outputChatBox(_("Verbrechen begangen: %s, %s Wanted/s, Gemeldet von: %s", target, reason,amount,player:getName()), target, 255, 255, 0 )
-						local msg = ("%s hat %s %d Wanted/s wegen %s gegeben!"):format(player:getName(),target:getName(),amount, reason)
+						outputChatBox(_("İşlenen suç: %s, %s aranma, bildiren: %s", target, reason,amount,player:getName()), target, 255, 255, 0 )
+						local msg = ("%s, %s adlı kişiye %d aranma verdi, neden: %s!"):format(player:getName(),target:getName(),amount, reason)
 						player:getFaction():addLog(player, "Wanteds", target:getName().." adlı oyuncuya "..amount.." aranma verdi, sebep: "..reason)
 						self:sendMessage(msg, 255,0,0)
 						PoliceAnnouncements:getSingleton():triggerWantedSound(target, reason)
 						target.m_LastWantedsByReason[reason] = getTickCount()
 					else
-						player:sendError(_("Der Grund ist ungültig!", player))
+						player:sendError(_("Neden geçersiz!", player))
 					end
 				else
-					player:sendError(_("Der Spieler ist tot!", player))
+					player:sendError(_("Oyuncu ölü!", player))
 				end
 			end
 		else
-			player:sendError(_("Die Anzahl muss zwischen 1 und %s liegen!", player, MAX_WANTED_LEVEL))
+			player:sendError(_("Adet 1 ile %s arasında olmalı!", player, MAX_WANTED_LEVEL))
 		end
 	else
-		player:sendError(_("Du bist nicht im Dienst!", player))
+		player:sendError(_("Görevde değilsin!", player))
 	end
 end
 
@@ -1114,24 +1114,24 @@ function FactionState:Command_stvo(player, cmd, target, category, amount,...)
 					if category then
 						local newSTVO = target:getSTVO(category) + amount
 						target:setSTVO(category, newSTVO)
-						outputChatBox(_("Du hast %d STVO-Punkt/e von %s erhalten! Gesamt: %d", target, amount, player:getName(), newSTVO), target, 255, 255, 0 )
-						outputChatBox(_("Grund: %s", target, reason), target, 255, 255, 0 )
+						outputChatBox(_("%d trafik ceza puanı aldın, veren: %s! Toplam: %d", target, amount, player:getName(), newSTVO), target, 255, 255, 0 )
+						outputChatBox(_("Neden: %s", target, reason), target, 255, 255, 0 )
 
-						local msg = ("%s hat %s %d STVO-Punkt/e wegen %s gegeben!"):format(player:getName(),target:getName(),amount, reason)
+						local msg = ("%s, %s adlı kişiye %d trafik ceza puanı verdi, neden: %s!"):format(player:getName(),target:getName(),amount, reason)
 						player:getFaction():addLog(player, "STVO", target:getName().." adlı oyuncuya "..amount.." trafik ceza puanı verdi, sebep: "..reason)
 						self:sendMessage(msg, 255,0,0)
 					else
-						player:sendError(_("Die Kategorie ist ungültig!", player))
+						player:sendError(_("Kategori geçersiz!", player))
 					end
 				else
-					player:sendError(_("Der Grund ist ungültig!", player))
+					player:sendError(_("Neden geçersiz!", player))
 				end
 			end
 		else
-			player:sendError(_("Die Anzahl muss zwischen 1 und 6 liegen!", player))
+			player:sendError(_("Adet 1 ile 6 arasında olmalı!", player))
 		end
 	else
-		player:sendError(_("Du bist nicht im Dienst!", player))
+		player:sendError(_("Görevde değilsin!", player))
 	end
 end
 
@@ -1141,9 +1141,9 @@ function FactionState:Event_giveSTVO(target, category, amount, reason)
 		if client:isFactionDuty() then
 			local newSTVO = target:getSTVO(category) + amount
 			target:setSTVO(category, newSTVO)
-			outputChatBox(_("Du hast %d STVO-Punkt/e von %s erhalten! Gesamt: %d", target, amount, client:getName(), newSTVO), target, 255, 255, 0)
-			outputChatBox(_("Grund: %s", target, reason), target, 255, 255, 0 )
-			local msg = ("%s hat %s %d STVO-Punkt/e wegen %s gegeben!"):format(client:getName(),target:getName(),amount, reason)
+			outputChatBox(_("%d trafik ceza puanı aldın, veren: %s! Toplam: %d", target, amount, client:getName(), newSTVO), target, 255, 255, 0)
+			outputChatBox(_("Neden: %s", target, reason), target, 255, 255, 0 )
+			local msg = ("%s, %s adlı kişiye %d trafik ceza puanı verdi, neden: %s!"):format(client:getName(),target:getName(),amount, reason)
 			client:getFaction():addLog(client, "STVO", target:getName().." adlı oyuncuya "..amount.." trafik ceza puanı verdi, sebep: "..reason)
 			self:sendMessage(msg, 255,0,0)
 		end
@@ -1156,9 +1156,9 @@ function FactionState:Event_setSTVO(target, category, amount, reason)
 		if client:isFactionDuty() then
 			local newSTVO = tonumber(amount)
 			target:setSTVO(category, newSTVO)
-			outputChatBox(_("%s hat deine STVO-Punkt/e auf %d gesetzt!", target, client:getName(), newSTVO), target, 255, 255, 0 )
-			outputChatBox(_("Grund: %s", target, reason), target, 255, 255, 0 )
-			local msg = ("%s hat die STVO-Punkte von %s auf %d gesetzt! Grund: %s"):format(client:getName(),target:getName(),amount, reason)
+			outputChatBox(_("%s trafik ceza puanını %d yaptı!", target, client:getName(), newSTVO), target, 255, 255, 0 )
+			outputChatBox(_("Neden: %s", target, reason), target, 255, 255, 0 )
+			local msg = ("%s, %s adlı kişinin trafik ceza puanını %d yaptı! Neden: %s"):format(client:getName(),target:getName(),amount, reason)
 			client:getFaction():addLog(client, "STVO", target:getName().." adlı oyuncunun trafik ceza puanını "..amount.." yaptı! Sebep: "..reason.."!")
 			self:sendMessage(msg, 255,0,0)
 		end
@@ -1190,7 +1190,7 @@ function FactionState:Command_tie(player, cmd, tname, bool, force)
 					local target = PlayerManager:getSingleton():getPlayerFromPartOfName(tname, player)
 					if isElement(target) then
 						if target == player then
-							player:sendError(_("Du kannst dich nicht selbst fesseln!", player))
+							player:sendError(_("Kendini kelepçeleyemezsin!", player))
 							return
 						end
 						if force == true or (target:getOccupiedVehicle() and target:getOccupiedVehicle() == vehicle) then
@@ -1205,8 +1205,8 @@ function FactionState:Command_tie(player, cmd, tname, bool, force)
 								end
 
 								if not force then
-									player:sendInfo(_("Du hast %s gefesselt", player, target:getName()))
-									target:sendInfo(_("Du wurdest von %s gefesselt", target, player:getName()))
+									player:sendInfo(_("%s adlı kişiyi kelepçeledin", player, target:getName()))
+									target:sendInfo(_("%s seni kelepçeledi", target, player:getName()))
 								end
 							else
 								target.isGrabbedInVehicle = false
@@ -1220,22 +1220,22 @@ function FactionState:Command_tie(player, cmd, tname, bool, force)
 								end
 
 								if not force then
-									player:sendInfo(_("Du hast %s entfesselt", player, target:getName()))
-									target:sendInfo(_("Du wurdest von %s entfesselt", target, player:getName()))
+									player:sendInfo(_("%s adlı kişinin kelepçesini çıkardın", player, target:getName()))
+									target:sendInfo(_("%s kelepçeni çıkardı", target, player:getName()))
 								end
 							end
 						else
-							player:sendError(_("Der Spieler ist nicht in deinem Fahrzeug!", player))
+							player:sendError(_("Oyuncu aracında değil!", player))
 						end
 					end
 				else
-					player:sendError(_("Kein Ziel angegeben! Befehl: /tie [NAME]!", player))
+					player:sendError(_("Hedef girilmedi! Komut: /tie [AD]!", player))
 				end
 			else
-				player:sendError(_("Du sitzt in keinem Fraktions-Fahrzeug!", player))
+				player:sendError(_("Bir birlik aracında değilsin!", player))
 			end
 		else
-			player:sendError(_("Du bist nicht im Dienst!", player))
+			player:sendError(_("Görevde değilsin!", player))
 		end
 	end
 end
@@ -1250,7 +1250,7 @@ end
 function FactionState:Event_ArrestRequest(target)
 	if not client or not isElement(target) or getElementType(target) ~= "player" or target == client or not target:isLoggedIn() then return end
 	if not client:getFaction() or not client:getFaction():isStateFaction() then return end
-	if not client:isFactionDuty() then return client:sendError(_("Du bist nicht im Dienst!", client)) end
+	if not client:isFactionDuty() then return client:sendError(_("Görevde değilsin!", client)) end
 	local inZone = false
 	for _, col in pairs(self.m_ArrestZones) do
 		if isElementWithinColShape(target, col) and target:getInterior() == col:getInterior() and target:getDimension() == col:getDimension()
@@ -1259,8 +1259,8 @@ function FactionState:Event_ArrestRequest(target)
 			inZone = true
 		end
 	end
-	if not inZone then return client:sendError(_("Du bist zu weit entfernt!", client)) end
-	if target:getWanteds() == 0 then return client:sendError(_("Der Spieler wird nicht gesucht!", client)) end
+	if not inZone then return client:sendError(_("Çok uzaktasın!", client)) end
+	if target:getWanteds() == 0 then return client:sendError(_("Oyuncu aranmıyor!", client)) end
 	self:Event_JailPlayer(target, false, true, client)
 end
 
@@ -1389,7 +1389,7 @@ function FactionState:Event_speedRadar()
 						client.m_SpeedCol.m_Owner = client
 						addEventHandler("onColShapeHit",client.m_SpeedCol, self.m_onSpeedColHit)
 						playSoundFrontEnd(client, 101)
-						client:sendInfo("Radarfalle ist angeschaltet!")
+						client:sendInfo("Radar açık!")
 						setElementData(stateVehicle, "speedCamEnabled", true)
 					else
 						playSoundFrontEnd(client, 101)
@@ -1400,7 +1400,7 @@ function FactionState:Event_speedRadar()
 							destroyElement(client.m_SpeedCol)
 						end
 						client.m_SpeedCol = false
-						client:sendInfo("Radarfalle ist ausgeschaltet!")
+						client:sendInfo("Radar kapalı!")
 						setElementData(stateVehicle, "speedCamEnabled", false)
 					end
 				end
@@ -1412,7 +1412,7 @@ end
 function FactionState:freePlayer(player, prisonBreak)
 	if prisonBreak then
 		Hapis.firar(player)
-		player:sendShortMessage("Du bist aus dem Gefängnis ausgebrochen!")
+		player:sendShortMessage("Hapishaneden kaçtın!")
 		self:sendShortMessage(player:getName().." hapishaneden kaçtı!")
 		player:setWanteds(math.max(4, player:getWanteds()))
 	else
@@ -1441,7 +1441,7 @@ function FactionState:freePlayer(player, prisonBreak)
 end
 
 function FactionState:Event_FactionRearm()
-	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Çok uzaktasın!", client)) end
 	if client:isFactionDuty() then
 		client.m_WeaponStoragePosition = client.position
 		client:triggerEvent("showFactionWeaponShopGUI", client.m_CurrentDutyPickup)
@@ -1478,7 +1478,7 @@ function FactionState:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, pl
 	end
 
 	if getPedOccupiedVehicle(client) then
-		return client:sendError(_("Steige erst aus dem Fahrzeug aus!", client))
+		return client:sendError(_("Önce araçtan in!", client))
 	end
 	local faction = client:getFaction()
 	if faction:isStateFaction() then
@@ -1495,7 +1495,7 @@ function FactionState:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, pl
 					client:setCorrectSkin()
 				end
 				client:setFactionDuty(false)
-				client:sendInfo(_("Du bist nicht mehr im Dienst!", client))
+				client:sendInfo(_("Görevden çıktın!", client))
 				client:getInventory():removeAllItem("Taser")
 				client:getInventory():removeAllItem("Warnkegel")
 				client:getInventory():removeAllItem("Barrikade")
@@ -1530,7 +1530,7 @@ function FactionState:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, pl
 				client:checkLastDamaged()
 				takeAllWeapons(client)
 				Guns:getSingleton():setWeaponInStorage(client, false, false)
-				client:sendInfo(_("Du bist nun im Dienst!", client))
+				client:sendInfo(_("Artık görevdesin!", client))
 				client:getInventory():removeAllItem("Warnkegel")
 				client:getInventory():giveItem("Warnkegel", 5)
 				client:getInventory():removeAllItem("Einsatzhelm")
@@ -1543,10 +1543,10 @@ function FactionState:Event_toggleDuty(wasted, preferredSkin, dontChangeSkin, pl
 				if not wasted then faction:updateDutyGUI(client) end
 			end
 		else
-			client:sendError(_("Du bist zu weit entfernt!", client))
+			client:sendError(_("Çok uzaktasın!", client))
 		end
 	else
-		client:sendError(_("Du bist in keiner Staatsfraktion!", client))
+		client:sendError(_("Bir devlet birliğinde değilsin!", client))
 		return false
 	end
 end
@@ -1556,7 +1556,7 @@ function FactionState:Event_storageWeapons(player, ignoreDutyCheck) -- ignoreDut
 	if player then
 		client = player
 	end
-	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Du bist zu weit entfernt!", client)) end
+	if not self:isPlayerInDutyPickup(client) then return client:sendError(_("Çok uzaktasın!", client)) end
 	local faction = client:getFaction()
 	outputDebug("ja")
 	if faction and faction:isStateFaction() then
@@ -1615,7 +1615,7 @@ function FactionState:checkLogout(player)
 		if cop:getFaction() and cop:getFaction():isStateFaction() and cop:isFactionDuty() and not cop:isDead() and player ~= cop then
 			if player:getInterior() == cop:getInterior() and player:getDimension() == cop:getDimension() then
 				self:Event_JailPlayer(player, false, false, cop, false, false, true)
-				player:addOfflineMessage( "Du wurdest offline eingesperrt! Die Knastzeit ist dadurch länger!", 1)
+				player:addOfflineMessage( "Çevrimdışıyken hapse atıldın! Bu yüzden hapis süren daha uzun!", 1)
 				return
 			end
 		end
@@ -1633,8 +1633,8 @@ function FactionState:Event_giveWanteds(target, amount, reason)
 		if client:isFactionDuty() then
 			target:giveWanteds(amount)
 			CriminalRecord.officerWanted(target, amount, reason)
-			outputChatBox(_("Verbrechen begangen: %s, %s Wanted/s, Gemeldet von: %s", client, reason, amount, client:getName()), target, 255, 255, 0 )
-			local msg = ("%s hat %s %d Wanted/s wegen %s gegeben!"):format(client:getName(), target:getName(), amount, reason)
+			outputChatBox(_("İşlenen suç: %s, %s aranma, bildiren: %s", client, reason, amount, client:getName()), target, 255, 255, 0 )
+			local msg = ("%s, %s adlı kişiye %d aranma verdi, neden: %s!"):format(client:getName(), target:getName(), amount, reason)
 			faction:addLog(client, "Wanteds", target:getName().." adlı oyuncuya "..amount.." aranma verdi! Sebep: "..reason)
 			PoliceAnnouncements:getSingleton():triggerWantedSound(target, reason)
 			self:sendMessage(msg, 255,0,0)
@@ -1649,8 +1649,8 @@ function FactionState:Event_clearWanteds(target)
 			if target == client then return end
 			target:takeWanteds(MAX_WANTED_LEVEL)
 			CriminalRecord.reset(target)
-			outputChatBox(_("Dir wurden alle Wanteds von %s erlassen", target, client:getName()), target, 255, 255, 0 )
-			local msg = ("%s hat %s alle Wanteds erlassen!"):format(client:getName(), target:getName())
+			outputChatBox(_("%s tüm aranmalarını sildi", target, client:getName()), target, 255, 255, 0 )
+			local msg = ("%s, %s adlı kişinin tüm aranmalarını sildi!"):format(client:getName(), target:getName())
 			faction:addLog(client, "Wanteds", target:getName().." adlı oyuncunun tüm aranmasını sildi!")
 			self:sendMessage(msg, 255,0,0)
 		end
@@ -1667,21 +1667,21 @@ function FactionState:Event_grabPlayer(target)
 					for seat = 1, getVehicleMaxPassengers(vehicle) do
 						if not vehicle:getOccupant(seat) then
 							warpPedIntoVehicle(target, vehicle, seat)
-							client:sendInfo(_("%s wurde in dein Fahrzeug gezogen!", client, target:getName()))
-							target:sendInfo(_("Du wurdest von %s in das Fahrzeug gezogen!", target, client:getName()))
+							client:sendInfo(_("%s aracına çekildi!", client, target:getName()))
+							target:sendInfo(_("%s seni araca çekti!", target, client:getName()))
 							self:Command_tie(client, "tie", target:getName(), true, true)
 							return
 						end
 					end
-					client:sendError(_("Du hast keinen Platz in deinem Fahrzeug!", client))
+					client:sendError(_("Aracında yer yok!", client))
 				else
-					client:sendError(_("Der Spieler ist nicht getazert oder Tod!", client))
+					client:sendError(_("Oyuncu etkisiz hâlde ya da ölü değil!", client))
 				end
 			else
-				client:sendError(_("Du sitzt in keinem Fraktions-Fahrzeug!", client))
+				client:sendError(_("Bir birlik aracında değilsin!", client))
 			end
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -1691,11 +1691,11 @@ function FactionState:Event_friskPlayer(target)
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
 			if (target.vehicle or client.vehicle) and client.vehicle ~= target.vehicle then
-				client:sendError(_("So kannst du den Spieler nicht durchsuchen!", target))
+				client:sendError(_("Oyuncuyu bu şekilde arayamazsın!", target))
 				return
 			end
 
-			target:sendInfo(_("Der Staatsbeamte %s durchsucht dich!", target, client:getName()))
+			target:sendInfo(_("Memur %s üstünü arıyor!", target, client:getName()))
 
 			local DrugItems = self.ms_IllegalItems
 			local inv = target:getInventory()
@@ -1715,7 +1715,7 @@ function FactionState:Event_friskPlayer(target)
 
 			client:triggerEvent("showFriskGUI", target, targetWeapons, targetDrugs)
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -1725,17 +1725,17 @@ local faction = client:getFaction()
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
 			if (target.vehicle or client.vehicle) and client.vehicle ~= target.vehicle then
-				client:sendError(_("Du kannst den Spieler nicht in einem Fahrzeug auf Alkohol testen!", target))
+				client:sendError(_("Araçtaki oyuncuya alkol testi yapamazsın!", target))
 				return
 			end
-			client:meChat(true, ("führt einen Alkoholtest an %s durch!"):format(target:getName()))
-			target:meChat(true, "pustet in das Röhrchen des Alkohol-Schnelltesters...")
+			client:meChat(true, ("%s adlı kişiye alkol testi yapıyor!"):format(target:getName()))
+			target:meChat(true, "alkolmetreye üflüyor...")
 			setTimer(function(player, target)
-				player:sendInfo(_("Du hast einen Alkoholtest an %s durchgeführt!\nErgebnis: %s Promille", player, target:getName(), target.m_AlcoholLevel))
-				target:sendInfo(_("%s hat einen Alkoholtest an dir durchgeführt!\nErgebnis: %s Promille", target, player:getName(), target.m_AlcoholLevel))
+				player:sendInfo(_("%s adlı kişiye alkol testi yaptın!\nSonuç: %s promil", player, target:getName(), target.m_AlcoholLevel))
+				target:sendInfo(_("%s sana alkol testi yaptı!\nSonuç: %s promil", target, player:getName(), target.m_AlcoholLevel))
 			end, 2000, 1, client, target)
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -1744,9 +1744,9 @@ function FactionState:Event_showLicenses(target)
 	local faction = client:getFaction()
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
-			QuestionBox:new(target, _("Staatsbeamter %s fordert dich auf deinen Führerschein zu zeigen! Zeigst du ihm deinen Führerschein?", client, getPlayerName(client)), "factionStateAcceptShowLicense", "factionStateDeclineShowLicense", client, 20, client, target)
+			QuestionBox:new(target, _("Memur %s ehliyetini göstermeni istiyor! Ehliyetini gösterecek misin?", client, getPlayerName(client)), "factionStateAcceptShowLicense", "factionStateDeclineShowLicense", client, 20, client, target)
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -1769,12 +1769,12 @@ function FactionState:Event_acceptShowLicense(player, target)
 	else
 		Cuzdan:getSingleton():belgeGoster(target, player)
 	end
-	target:meChat(true, _("nickt.", target))
-	player:meChat(true, _("sieht sich den Führerschein von %s an.", player, target:getName()))
+	target:meChat(true, _("başıyla onaylar.", target))
+	player:meChat(true, _("%s adlı kişinin ehliyetine bakıyor.", player, target:getName()))
 end
 
 function FactionState:Event_declineShowLicense(player, target)
-	target:meChat(true, _("schüttelt den Kopf.", target))
+	target:meChat(true, _("başını iki yana sallar.", target))
 end
 
 function FactionState:Event_givePANote(target, note)
@@ -1782,26 +1782,26 @@ function FactionState:Event_givePANote(target, note)
 	if faction and faction:getId() == 3 then
 		if client:isFactionDuty() then
 			if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "setPaNote") then
-				client:sendError(_("Du bist nicht berechtig GWD-Noten auszuteilen!", client))
+				client:sendError(_("Eğitim notu verme yetkin yok!", client))
 				return
 			end
 			if client == target then
-				client:sendError(_("Du darfst dir nicht selber eine GWD-Noten setzen!", client))
+				client:sendError(_("Kendine eğitim notu veremezsin!", client))
 				return
 			end
 			if note > 0 and note <= 100 then
-				target:sendInfo(_("%s hat dir eine GWD-Note von %d gegeben!", target, client:getName(), note))
-				client:sendInfo(_("Du hast %s eine GWD-Note von %d gegeben!", client, target:getName(), note))
+				target:sendInfo(_("%s sana %d eğitim notu verdi!", target, client:getName(), note))
+				client:sendInfo(_("%s adlı kişiye %d eğitim notu verdin!", client, target:getName(), note))
 				target:setPaNote(note)
-				client:getFaction():addLog(client, "GWD", ("hat %s eine GWD-Note von %d gegeben!"):format(target:getName(), note))
+				client:getFaction():addLog(client, "GWD", ("%s adlı kişiye %d eğitim notu verdi!"):format(target:getName(), note))
 			else
-				client:sendError(_("Ungültige GWD-Note!", client))
+				client:sendError(_("Geçersiz eğitim notu!", client))
 			end
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	else
-		client:sendError(_("Du bist nicht im MBT!", client))
+		client:sendError(_("MBT'de değilsin!", client))
 	end
 end
 
@@ -1817,8 +1817,8 @@ function FactionState:Event_takeDrugs(target)
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
 			local DrugItems = self.ms_IllegalItems
-			client:sendMessage(_("Du hast %s folgende illegale Items abgenommen:", client, target:getName()), 255, 255, 0)
-			target:sendMessage(_("%s hat dir folgende illegale Items abgenommen:", target, client:getName()), 255, 255, 0)
+			client:sendMessage(_("%s adlı kişinin şu yasa dışı eşyalarına el koydun:", client, target:getName()), 255, 255, 0)
+			target:sendMessage(_("%s şu yasa dışı eşyalarına el koydu:", target, client:getName()), 255, 255, 0)
 			local drugsTaken = false
 			local amount = 0
 			local inv = target:getInventory()
@@ -1833,11 +1833,11 @@ function FactionState:Event_takeDrugs(target)
 				end
 			end
 			if not drugsTaken then
-				client:sendMessage(_("Keine", client), 255, 125, 0)
-				target:sendMessage(_("Keine", target), 255, 125, 0)
+				client:sendMessage(_("Yok", client), 255, 125, 0)
+				target:sendMessage(_("Yok", target), 255, 125, 0)
 			end
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -1846,8 +1846,8 @@ function FactionState:Event_takeWeapons(target)
 	local faction = client:getFaction()
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() then
-			client:sendMessage(_("Du hast %s entwaffnet!", client, target:getName()), 255, 255, 0)
-			target:sendMessage(_("%s hat dich entwaffnet!", target, client:getName()), 255, 255, 0)
+			client:sendMessage(_("%s adlı kişinin silahlarını aldın!", client, target:getName()), 255, 255, 0)
+			target:sendMessage(_("%s silahlarını aldı!", target, client:getName()), 255, 255, 0)
 			for i = 0, 8 do
 				local w = getPedWeapon(target,i)
 				if w ~= 0 then
@@ -1857,7 +1857,7 @@ function FactionState:Event_takeWeapons(target)
 			takeAllWeapons(target)
 
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -1869,24 +1869,24 @@ function FactionState:Event_putItemInVehicle(itemName, amount, inventory)
 			if veh:getFaction() and veh:getFaction():isStateFaction() then
 				if FACTION_TRUNK_SWAT_ITEMS[itemName] then
 					if client.vehicle and not (client.vehicle:getModel() == 427 or client.vehicle:getModel() == 433 or client.vehicle:getModel() == 528) then
-						client:sendError(_("Dieses Item kann nur in einen Enforcer, FBI Truck oder Barracks getan werden!", client))
+						client:sendError(_("Bu eşya yalnızca Enforcer, FBI Truck veya Barracks aracına konulabilir!", client))
 						return
 					else
 						if not client.vehicle then
-							client:sendError(_("Kein Fahrzeug gefunden!", client))
+							client:sendError(_("Araç bulunamadı!", client))
 							return
 						end
 					end
 				end
 				veh:loadFactionItem(client, itemName, amount, inventory)
 			else
-				client:sendError(_("Ungültiges Fahrzeug!", client))
+				client:sendError(_("Geçersiz araç!", client))
 			end
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	else
-		client:sendError(_("Du brauchst ein Fahrzeug zum einladen!", client))
+		client:sendError(_("Yüklemek için bir araca ihtiyacın var!", client))
 	end
 end
 
@@ -1896,10 +1896,10 @@ function FactionState:Event_takeItemFromVehicle(itemName)
 		if veh:getFaction() and veh:getFaction():isStateFaction() then
 			veh:takeFactionItem(client, itemName)
 		else
-			client:sendError(_("Ungültiges Fahrzeug!", client))
+			client:sendError(_("Geçersiz araç!", client))
 		end
 	else
-		client:sendError(_("Du bist nicht im Dienst!", client))
+		client:sendError(_("Görevde değilsin!", client))
 	end
 end
 
@@ -1908,7 +1908,7 @@ function FactionState:Event_loadJailPlayers()
 	for index, playeritem in pairs(getElementsByType("player")) do
 		if playeritem.m_JailTime and playeritem.m_JailTimer and playeritem.m_JailTime > 0 then
 			local timeLeft = playeritem.m_JailTimer:getDetails()/1000/60
-			players[playeritem] = ("%.1f / %smin"):format(timeLeft, playeritem.m_JailTime)
+			players[playeritem] = ("%.1f / %s dk"):format(timeLeft, playeritem.m_JailTime)
 		end
 	end
 	client:triggerEvent("receiveJailPlayers", players)
@@ -1919,16 +1919,16 @@ function FactionState:Event_freePlayer(target)
 	if faction and faction:isStateFaction() then
 		if client:isFactionDuty() and PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "releaseFromJail") then
 			if target and isElement(target) then
-				outputChatBox(_("Du wurdest von %s aus dem Knast entlassen!", target, client:getName()), target, 255, 255, 0 )
-				local msg = ("%s hat %s aus dem Knast entlassen!"):format(client:getName(), target:getName())
+				outputChatBox(_("%s seni hapisten çıkardı!", target, client:getName()), target, 255, 255, 0 )
+				local msg = ("%s, %s adlı kişiyi hapisten çıkardı!"):format(client:getName(), target:getName())
 				self:sendMessage(msg, 255,0,0)
 				faction:addLog(client, "Knast", target:getName().." adlı oyuncuyu hapisten çıkardı!")
 				self:freePlayer(target)
 			else
-				client:sendError(_("Spieler nicht gefunden!", client))
+				client:sendError(_("Oyuncu bulunamadı!", client))
 			end
 		else
-			client:sendError(_("Du bist nicht berechtigt einen Spieler aus dem Knast zu entlassen!", client))
+			client:sendError(_("Hapisten oyuncu çıkarma yetkin yok!", client))
 		end
 	end
 end
@@ -2005,7 +2005,7 @@ function FactionState:Event_attachBug()
 	self:refreshBugs()
 	local id = self:getFreeBug()
 	if id then
-		local typeName = source:getType() == "vehicle" and "Fahrzeug" or "Spieler"
+		local typeName = source:getType() == "vehicle" and "Araç" or "Spieler"
 
 		self.m_Bugs[id] = {
 			["element"] = source,
@@ -2018,7 +2018,7 @@ function FactionState:Event_attachBug()
 		client:triggerEvent("receiveBugs", self.m_Bugs)
 		self:sendShortMessage(client:getName().." "..id..". dinleme cihazını yerleştirdi, yer: "..typeName)
 	else
-		client:sendError(_("Alle verfügbaren Wanzen sind aktiv!", client))
+		client:sendError(_("Tüm dinleme cihazları kullanımda!", client))
 	end
 end
 
@@ -2032,45 +2032,45 @@ function FactionState:Event_bugAction(action, id)
 				self.m_Bugs[id] = {}
 				self:sendShortMessage(client:getName().." "..id..". dinleme cihazını kapattı!")
 			else
-				client:sendError(_("Du bist nicht berechtigt Wanzen zu deaktivieren", client))
+				client:sendError(_("Dinleme cihazı kapatma yetkin yok", client))
 			end
 		elseif action == "clearLog" then
 			if PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "faction", "clearBugLog") then
 				self.m_Bugs[id]["log"] = {}
-				client:sendSuccess(_("Du hast den Log der Wanze %d gelöscht!", client, id))
+				client:sendSuccess(_("%d numaralı dinleme cihazının kaydını sildin!", client, id))
 			else
-				client:sendError(_("Du bist nicht berechtigt den Log von Wanzen zu löschen", client))
+				client:sendError(_("Dinleme cihazı kaydı silme yetkin yok", client))
 			end
 		end
 		client:triggerEvent("receiveBugs", self.m_Bugs)
 	else
-		client:sendError(_("Wanze nicht verfügbar!", client))
+		client:sendError(_("Dinleme cihazı yok!", client))
 	end
 end
 
 function FactionState:Event_checkBug(element)
 	local checkElement = client
-	local text = _("deinem Körper", client)
+	local text = _("üstünden", client)
 	local price = 25
 	if element then
 		checkElement = element
-		text = _("deinem Fahrzeug", client)
+		text = _("aracından", client)
 		price = 50
 	end
 	if client:getMoney() >= price then
-		client:transferMoney(CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC), price, "Wanzen-Check", "Company", "BugCheck")
+		client:transferMoney(CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC), price, "Dinleme cihazı kontrolü", "Company", "BugCheck")
 		if checkElement:getData("Wanze") == true and checkElement.BugId then
 			local id = checkElement.BugId
 			self.m_Bugs[id]["element"].BugId = nil
 			self.m_Bugs[id]["element"]:setData("Wanze", false, true)
 			self.m_Bugs[id] = {}
 			self:sendShortMessage(id..". dinleme cihazı bulundu ve kaldırıldı!")
-			client:sendShortMessage(_("Oha! Ich habe eine Wanze von %s entfernt!", client, text))
+			client:sendShortMessage(_("Vay! %s bir dinleme cihazı söktüm!", client, text))
 		else
-			client:sendShortMessage(_("Ich habe keine Wanze an %s gefunden!", client, text))
+			client:sendShortMessage(_("Dinleme cihazı bulamadım, baktığım yer: %s!", client, text))
 		end
 	else
-		client:sendError(_("Du hast nicht genug Geld dabei! (%d$)", client, price))
+		client:sendError(_("Üstünde yeterli para yok! (%d$)", client, price))
 	end
 end
 
@@ -2088,7 +2088,7 @@ function FactionState:onAreaColShapeHit(hitElement, match)
 					if not self.m_AreaAlert then
 						self.m_AlertTimer = setTimer(self.m_AlertBind, 10000, 1)
 						triggerClientEvent("playAreaAlertMessage", root, "blue")
-						FactionManager.Map[3]:sendWarning("Es wurden unbefugte Personen in der Sperrzone gesichtet!", "Code Red", false)
+						FactionManager.Map[3]:sendWarning("Yasak bölgede yetkisiz kişiler görüldü!", "Code Red", false)
 					end
 				end
 				if isTimer(self.m_LeaveTimer) then
@@ -2167,9 +2167,9 @@ function FactionState:Event_DeactivateAreaAlarm()
 		else
 			self.m_AreaAlarmActivated = true
 		end
-		FactionManager.Map[3]:sendShortMessage(("%s hat den Area-Alarm %s!"):format(client:getName(), self.m_AreaAlarmActivated and "aktiviert" or "deaktiviert"))
+		FactionManager.Map[3]:sendShortMessage(("%s bölge alarmını değiştirdi: %s!"):format(client:getName(), self.m_AreaAlarmActivated and "açık" or "kapalı"))
 	else
-		client:sendError(_("Du bist nicht berechtigt den Area Alarm zu de/aktivieren!", client))
+		client:sendError(_("Bölge alarmını açıp kapatma yetkin yok!", client))
 	end
 end
 
@@ -2180,7 +2180,7 @@ function FactionState:Event_dragFromVehicle(target)
 			veh:seEnterExitInterior(target, false)
 		end
 		veh:vseEnterExit(target, false)
-		target:sendShortMessage(_("Du wurdest aus dem Fahrzeug gezerrt!", target))
+		target:sendShortMessage(_("Araçtan zorla indirildin!", target))
 	end
 end
 
@@ -2190,7 +2190,7 @@ function FactionState:Event_removeIllegalTunings(vehicle)
 	if client:getFaction() and client:getFaction():isStateFaction() then
 		--if vehicle:hasRadarDetector() then
 			vehicle:getTunings().m_Tuning["RadarDetector"] = 0
-			client:sendSuccess(_("Illegale Tunings entfernt!", client))
+			client:sendSuccess(_("Yasa dışı modifiyeler söküldü!", client))
 
 			local faction = client:getFaction()
 			local rankName = faction:getRankName(faction:getPlayerRank(client))
@@ -2198,10 +2198,10 @@ function FactionState:Event_removeIllegalTunings(vehicle)
 
 			if getElementData(vehicle, "OwnerType") == "player" and DatabasePlayer.getFromId(vehicle:getOwner()) then
 				vehicleOwner = DatabasePlayer.getFromId(vehicle:getOwner())
-				vehicleOwner:sendInfo(_("%s %s hat alle illegalen Tunings aus deinem Fahrzeug %s (%d) entfernt", vehicleOwner, rankName, client:getName(), getVehicleNameFromModel(vehicle:getModel()), vehicle:getId()))
+				vehicleOwner:sendInfo(_("%s %s aracındaki tüm yasa dışı modifiyeleri söktü: %s (%d)", vehicleOwner, rankName, client:getName(), getVehicleNameFromModel(vehicle:getModel()), vehicle:getId()))
 			elseif getElementData(vehicle, "OwnerType") == "group" then
 				for i, player in pairs(vehicle:getGroup():getOnlinePlayers()) do
-					player:sendInfo(_("%s %s hat alle illegalen Tunings aus eurem Fahrzeug %s (%d) entfernt", player, rankName, client:getName(), getVehicleNameFromModel(vehicle:getModel()), vehicle:getId()))
+					player:sendInfo(_("%s %s aracınızdaki tüm yasa dışı modifiyeleri söktü: %s (%d)", player, rankName, client:getName(), getVehicleNameFromModel(vehicle:getModel()), vehicle:getId()))
 				end
 			end
 			

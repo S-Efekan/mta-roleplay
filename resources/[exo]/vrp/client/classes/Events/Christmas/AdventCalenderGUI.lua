@@ -10,10 +10,10 @@ function AdventCalenderGUI:constructor()
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Noel takvimi", true, true, self)
 	self.m_Window:deleteOnClose(true)
 
-	self.m_NameLabel = GUIGridLabel:new(1, 7, 24, 1, _("Heutiges Türchen: %d. Dezember", getRealTime().monthday), self.m_Window)
-	self.m_Packages = GUIGridLabel:new(1, 8, 24, 1, _("Belohnung: 5 Päckchen"), self.m_Window)
+	self.m_NameLabel = GUIGridLabel:new(1, 7, 24, 1, _("Bugünün kapısı: %d Aralık", getRealTime().monthday), self.m_Window)
+	self.m_Packages = GUIGridLabel:new(1, 8, 24, 1, _("Ödül: 5 paket"), self.m_Window)
 
-	self.m_StartQuest = GUIGridButton:new(21, 8, 4, 1, "Türchen Öffnen", self.m_Window)
+	self.m_StartQuest = GUIGridButton:new(21, 8, 4, 1, "Kapıyı aç", self.m_Window)
 	self.m_StartQuest.onLeftClick = function()
 		triggerServerEvent("Christmas:openDoor", localPlayer)
 		delete(self)
@@ -41,15 +41,15 @@ function AdventCalenderGUI:addDay(i)
 	if getRealTime().monthday == i then
 		img = "files/images/Events/Christmas/Door.png"
 		statusColor = Color.Green
-		statusText = "aktiv"
+		statusText = "açık"
 	elseif getRealTime().monthday > i then
 		img = "files/images/Events/Christmas/DoorGray.png"
 		statusColor = Color.Red
-		statusText = "abgelaufen"
+		statusText = "süresi doldu"
 	elseif getRealTime().monthday < i then
 		img = "files/images/Events/Christmas/DoorGray.png"
 		statusColor = Color.Accent
-		statusText = "demnächst"
+		statusText = "yakında"
 	end
 	self.m_Day[i] = GUIGridImage:new(x+(i*2), y, 2, 3, img, self.m_Window)
 	GUIGridLabel:new(0.77, 0, 2, 2, tostring(i), self.m_Day[i]):setFont(VRPFont(40)):setAlignX("center"):setColor(Color.Black)

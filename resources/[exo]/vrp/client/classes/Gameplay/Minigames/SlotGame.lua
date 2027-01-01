@@ -73,7 +73,7 @@ SlotGame.Lines  =
     {{1,3}, {2,3}, {3,3}, {4,3}, {5,3}}, -- green bottom
 }
 
-SlotGame.HelpText = "Drehe mit dem Button >>Play<< \nDein Gewinn steht oben im Feld >Win<.\nDein aktueller Einsatz im Feld >Credits<.\nDu kannst diesen mit dem Button >Bet up< und >Bet down< erhöhen/vermindern.\nGelbe Linie = 1xGewinn |Rote Linie = 2xGewinn\nObere Grüne =3xGewinn | Untere Grüne = 4x Gewinn | Mittlere Grüne = 5x Gewinn\nSymbole = Alarm < Haken < Blume < Geist < Würfel < Schildkröte (< heisst weniger Wert)"
+SlotGame.HelpText = ">>Play<< düğmesiyle çevir. \nKazancın üstteki >Win< alanında yazar.\nŞu anki bahsin >Credits< alanındadır.\n>Bet up< ve >Bet down< düğmeleriyle bahsi artırıp azaltabilirsin.\nSarı çizgi = 1 kat |Kırmızı çizgi = 2 kat\nÜst yeşil = 3 kat | Alt yeşil = 4 kat | Orta yeşil = 5 kat\nSemboller = Alarm < Tik < Çiçek < Hayalet < Zar < Kaplumbağa (< daha az değerli demek)"
 SlotGame.BetAmount = 
 {
 	[1] = 50, 
@@ -110,7 +110,7 @@ function SlotGame:constructor()
 	self.m_PayLabel:setFont(VRPFont(24, Fonts.Mario256))
 	self.m_BetLabel:setText(("$ %s"):format(self.BetAmount[self.m_Bet]))
 	self.m_Help = GUIRectangle:new(self.m_Width*0.02, self.m_Height-self.m_Height*0.15, self.m_Width*0.11, self.m_Height*0.1, tocolor(100, 100, 100, 0), self)
-	self.m_Help.onLeftClick = function()  ShortMessage:new(self.HelpText, "Spielo-Automat", nil, -1) end
+	self.m_Help.onLeftClick = function()  ShortMessage:new(self.HelpText, "Slot makinesi", nil, -1) end
 	self.m_Help.onHover = function() self.m_Help:setColor(tocolor(244, 206, 66, 100)) end
 	self.m_Help.onUnhover = function() self.m_Help:setColor(tocolor(255, 255, 255, 0)) end
 	
@@ -253,7 +253,7 @@ function SlotGame:showWin()
 			self.m_WinSound = playSound("files/audio/arcade-sfx/win.ogg")
 		end
 		setSoundEffectEnabled(self.m_WinSound, "reverb", true)
-		outputChatBox(_("#FFFF00[Spielothek]#FFFFFF Du hast #00FF00$%s#FFFFFF gewonnen!", self.m_LastPay), 255, 255, 255, true)
+		outputChatBox(_("#FFFF00[Oyun salonu]#FFFFFF #00FF00$%s#FFFFFF kazandın!", self.m_LastPay), 255, 255, 255, true)
 	else 
 		self.m_StopDisable = setTimer(function() self.m_Disable = false; self.m_Play:setColor(tocolor(244, 206, 66, 100)) end, 1000, 1)
 	end

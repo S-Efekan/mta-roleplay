@@ -207,12 +207,12 @@ function FireManager:checkForFireGroundInfo(uFire)
 				end
 			end
 		end
-		if not isElementStreamedIn(uFire) then return "nicht eingestreamed" end
-		if self.m_Fires[uFire].uEffect:getPosition().z == 0 then return "z auf 0" end
-		if self.m_Fires[uFire].uEffect:getPosition().z == self.m_Fires[uFire].baseZ then return "z auf Basishöhe" end
-		return "kein Fehler gefunden"
+		if not isElementStreamedIn(uFire) then return "yakında değil" end
+		if self.m_Fires[uFire].uEffect:getPosition().z == 0 then return "z değeri 0" end
+		if self.m_Fires[uFire].uEffect:getPosition().z == self.m_Fires[uFire].baseZ then return "z değeri taban yüksekliğinde" end
+		return "hata bulunamadı"
 	end
-	return "nicht in der Tabelle"
+	return "tabloda yok"
 end
 
 --//
@@ -252,13 +252,13 @@ function FireManager:updateStatistics(tblStats, timeSinceStart, timeEstimated, w
 	end
 	local sm = self.m_StatisticShortMessage[tblStats.name]
 
-	local t = ("Zeit seit Ausbruch: %s\nFlammen: %s aktiv, %s seit Ausbruch\n\nbeteiligte Einsatzkräfte:"):format(string.duration((timeSinceStart)/1000), tblStats.firesActive, tblStats.firesTotal)
+	local t = ("Başladığından beri: %s\nAlev: %s etkin, başladığından beri %s\n\ngöreve katılan ekipler:"):format(string.duration((timeSinceStart)/1000), tblStats.firesActive, tblStats.firesTotal)
 
 	for i, v in pairs(tblStats.pointsByPlayer) do
-		t = t.. ("\n %s - %s Punkte (%s Feuer gelöscht)"):format(i:getName(), v, tblStats.firesByPlayer[i] or 0)
+		t = t.. ("\n %s - %s puan (%s yangın söndürdü)"):format(i:getName(), v, tblStats.firesByPlayer[i] or 0)
 	end
 	if DEBUG then
-		t = t.. ("\n\n~~~DEBUG~~~\nDimension (w,h): %s, %s\ngeschätzte Lösch-Zeit (min): %s"):format(w, h, string.duration((timeEstimated)/1000))
+		t = t.. ("\n\n~~~DEBUG~~~\nBoyut (g,y): %s, %s\ntahmini söndürme süresi (dk): %s"):format(w, h, string.duration((timeEstimated)/1000))
 	end
 	sm:setText(t)
 	sm:resetTimeout()
@@ -271,5 +271,5 @@ function FireManager:reloadFiresIfBugged()
 		if not count[r] then count[r] = 0 end
 		count[r] = count[r] + 1
 	end
-	ShortMessage:new(inspect(count), _"aktualisierte Feuer")
+	ShortMessage:new(inspect(count), _"güncellenen yangınlar")
 end

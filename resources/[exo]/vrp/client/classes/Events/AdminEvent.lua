@@ -13,14 +13,14 @@ function AdminEvent:sendAuctionData(data)
     self.m_AuctionData = data
     if data then
         if not self.m_AuctionMessage then
-            self.m_AuctionMessage = ShortMessage:new("", "Auktionsübersicht", Color.Accent, -1)
+            self.m_AuctionMessage = ShortMessage:new("", "Açık artırma özeti", Color.Accent, -1)
         end
         local bids = ""
         for i = 1, (math.min(#data.bids, 5)) do
             local v = data.bids[i]
             bids = bids .. "\n" .. toMoneyString(v[2]) .. ", veren: " .. v[1]
         end
-        self.m_AuctionMessage:setText(("Es wird %s versteigert, du kannst mit /bieten [Betrag] ein Gebot abgeben.\nAktuelle Gebote:%s"):format(data.name, bids))
+        self.m_AuctionMessage:setText(("%s açık artırmada, /teklif [tutar] yazarak teklif verebilirsin.\nŞu anki teklifler:%s"):format(data.name, bids))
         self.m_AuctionMessage.onLeftClick = function ()
             if not self.m_AuctionData then
                 self.m_AuctionMessage:delete()

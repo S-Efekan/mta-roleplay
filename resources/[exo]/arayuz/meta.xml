@@ -5,6 +5,7 @@
 
 	<script src="istemci/kopru.lua" type="client" cache="false"/>
 	<script src="istemci/harita.lua" type="client" cache="false"/>
+	<script src="istemci/sehirharita.lua" type="client" cache="false"/>
 	<script src="istemci/gosterge.lua" type="client" cache="false"/>
 
 	<export function="ac" type="client"/>
@@ -31,9 +32,11 @@
 	<file src="ui/css/*.css"/>
 	<file src="ui/js/*.js"/>
 	<file src="ui/fontlar/*.woff2"/>
+	<file src="ui/fontlar/*.ttf"/>
 	<file src="ui/fontlar/LISANSLAR.txt"/>
 	<file src="ui/yuz/*.webp"/>
 	<file src="harita/*.png"/>
+	<file src="harita/*.dds"/>
 	<file src="harita/yollar.txt"/>
 	<file src="harita/simge/*.png"/>
 </meta>

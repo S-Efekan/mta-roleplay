@@ -9,8 +9,8 @@ SkydivingManager = inherit(Singleton)
 
 function SkydivingManager:constructor()
 	local elevator = Elevator:new()
-	elevator:addStation("Erdgeschoss", Vector3(1570.842, -1337.266, 16.484), 308)
-	elevator:addStation("Dachgeschoss", Vector3(1548.535, -1363.746, 326.218), 172)
+	elevator:addStation("Zemin kat", Vector3(1570.842, -1337.266, 16.484), 308)
+	elevator:addStation("Çatı katı", Vector3(1548.535, -1363.746, 326.218), 172)
 
 	Skydiving.Map[1] = Skydiving:new(1, Vector3(1529.250, -1356.471, 328.5), Vector3(1523.536, -1359.087, 330.055), 104)
 	Skydiving.Map[2] = Skydiving:new(2, Vector3(1643.218, -2238.326, 12.6), Vector3(1887.5, -2493, 2076.8), 80)
@@ -25,7 +25,7 @@ function SkydivingManager:startSkydiving(id)
 			source:transferMoney(self.m_BankAccountServer, Skydiving.Costs, "Skydiving", "Gameplay", "Skydive")
 			Skydiving.Map[id]:start(source)
 		else
-			source:sendError(_("Du hast zuwenig Geld dabei! (%d$)", source, Skydiving.Costs))
+			source:sendError(_("Üstünde yeterli para yok! (%d$)", source, Skydiving.Costs))
 		end
 	else
 		source:sendError("Internal Error: Skydiving not found! ID:"..id)
@@ -47,7 +47,7 @@ end
 
 function Skydiving:onMarkerHit(hitElement, dim)
 	if hitElement.type == "player" and dim and not hitElement.vehicle then
-		QuestionBox:new(hitElement, _("Möchtest du Fallschirm springen? Kosten: %d$", hitElement, Skydiving.Costs), "skydivingStart", nil, source, 20, self.m_Id)
+		QuestionBox:new(hitElement, _("Paraşütle atlamak ister misin? Ücret: %d$", hitElement, Skydiving.Costs), "skydivingStart", nil, source, 20, self.m_Id)
 	end
 end
 
@@ -58,7 +58,7 @@ function Skydiving:start(player)
 		player:setRotation(self.m_SpawnRot)
 		giveWeapon(player, 46, 1, true)
 		player:fadeCamera(true)
-		player:sendSuccess(_("Viel Spaß beim Absprung!", player))
+		player:sendSuccess(_("İyi atlayışlar!", player))
 	end, 1000, 1)
 
 end

@@ -19,7 +19,7 @@ function ForumPermissionsGUI:constructor(factionOrCompany, id)
 	self.m_Height = grid("y", 13)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Foren-Gruppen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Forum grupları", true, true, self)
 	self.m_Window:deleteOnClose(true)
 
 	self.m_Group = GUIGridChanger:new(1, 1, 9, 1, self.m_Window)
@@ -27,7 +27,7 @@ function ForumPermissionsGUI:constructor(factionOrCompany, id)
 	self.m_Members = GUIGridGridList:new(1, 2, 9, 10, self.m_Window)
 	self.m_Members:addColumn(_"Name", 1.0)
 
-	self.m_SyncButton = GUIGridButton:new(3, 12, 5, 1, _"Synchronisieren", self.m_Window)
+	self.m_SyncButton = GUIGridButton:new(3, 12, 5, 1, _"Eşitle", self.m_Window)
 	self.m_SyncButton.onLeftClick = function()
 		triggerServerEvent("forumPermissionsSync", localPlayer, self.m_FactionOrCompany, self.m_FactionOrCompanyId)
 	end

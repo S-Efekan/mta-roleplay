@@ -41,7 +41,7 @@ function ItemPumpkin:onPumpkinClick(button, state, player)
             if player:getInventory():getFreePlacesForItem("Kürbis") >= 1 then
                 source:destroy()
                 player:getInventory():giveItem("Kürbis", 1)
-                player:sendInfo(_("Du hast einen Kürbis gesammelt!", player))
+                player:sendInfo(_("Bir balkabağı topladın!", player))
 
 				player:giveAchievement(88) -- Finde dein erstes Kürbis
 
@@ -49,7 +49,7 @@ function ItemPumpkin:onPumpkinClick(button, state, player)
 					player:giveAchievement(89) -- Kürbissammler
 				end
             else
-                player:sendError(_("Du kannst nicht soviele Kürbisse tragen! Maximal %d Stk.!", player, player:getInventory():getMaxItemAmount("Kürbis")))
+                player:sendError(_("Bu kadar balkabağı taşıyamazsın! En fazla %d adet!", player, player:getInventory():getMaxItemAmount("Kürbis")))
             end
         end
     end

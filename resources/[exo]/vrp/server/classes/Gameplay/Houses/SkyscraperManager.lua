@@ -54,7 +54,7 @@ function SkyscraperManager:addHouseToSkyscraper(player, cmd, houseId, skyscraper
 	houseId = tonumber(houseId)
 	skyscraperId = tonumber(skyscraperId)
 	if player:getRank() >= ADMIN_RANK_PERMISSION["addHouseToSkyscraper"] then
-		if not skyscraperId then player:sendMessage("Syntax: HouseId, SkyscraperId",255,0,0) return false end
+		if not skyscraperId then player:sendMessage("Kullanım: HouseId, SkyscraperId",255,0,0) return false end
 		if table.find(SkyscraperManager.Map[skyscraperId].m_Houses, houseId) then return end
 
 		HouseManager:getSingleton().m_Houses[houseId].m_SkyscraperId = skyscraperId
@@ -72,7 +72,7 @@ function SkyscraperManager:removeHouseFromSkyscraper(player, cmd, houseId, skysc
 	houseId = tonumber(houseId)
 	skyscraperId = tonumber(skyscraperId)
 	if player:getRank() >= ADMIN_RANK_PERMISSION["addHouseToSkyscraper"] then
-		if not skyscraperId then player:sendMessage("Syntax: HouseId, SkyscraperId",255,0,0) return false end
+		if not skyscraperId then player:sendMessage("Kullanım: HouseId, SkyscraperId",255,0,0) return false end
 		if not table.find(SkyscraperManager.Map[skyscraperId].m_Houses, houseId) then return end
 		local pos = player:getPosition()
 

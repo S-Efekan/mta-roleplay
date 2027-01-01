@@ -16,11 +16,11 @@ function MapEditorEditingPlayersGUI:constructor()
 	self.m_Height = grid("y", 12)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Map Editor: bearbeitende Spieler", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Harita düzenleyici: düzenleyen oyuncular", true, true, self)
     self.m_GridList = GUIGridGridList:new(1, 1, 9, 10, self.m_Window)
     self.m_GridList:addColumn("ID", 0.25)
     self.m_GridList:addColumn("Name", 0.75)
-    self.m_EndButton = GUIGridButton:new(1, 11, 9, 1, "Map Editor schließen", self.m_Window)
+    self.m_EndButton = GUIGridButton:new(1, 11, 9, 1, "Harita düzenleyiciyi kapat", self.m_Window)
 
     self.m_Window:addBackButton(
         function()

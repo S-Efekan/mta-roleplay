@@ -31,8 +31,8 @@ function Townhall:constructor()
 	local groupInfoPed = Ped.create(9, Vector3(2758.87, -2374.48, 819.24))
 	groupInfoPed:setRotation(Vector3(0, 0, 180))
 	groupInfoPed:setInterior(5)
-	groupInfoPed.Name = _"Private Firmen und Gangs"
-	groupInfoPed.Description = _"Für mehr Infos klicke mich an!"
+	groupInfoPed.Name = _"Özel firmalar ve çeteler"
+	groupInfoPed.Description = _"Daha fazla bilgi için bana tıkla!"
 	groupInfoPed.Type = 3
 	groupInfoPed.Func = function() GroupCreationGUI:new() end
 	self.m_Peds[#self.m_Peds + 1] = groupInfoPed
@@ -40,14 +40,14 @@ function Townhall:constructor()
 	--// Group property ped
 	local groupImmoPed = Ped.create(290, Vector3(2763.79, -2374.51, 819.24))
 	groupImmoPed:setRotation(Vector3(0, 0, 180))
-	groupImmoPed.Name = _"Firmen-/Gangimmobilien"
+	groupImmoPed.Name = _"Firma/çete mülkleri"
 	groupImmoPed:setInterior(5)
-	groupImmoPed.Description = _"Für mehr Infos klicke mich an!"
+	groupImmoPed.Description = _"Daha fazla bilgi için bana tıkla!"
 	groupImmoPed.Type = 5
 	groupImmoPed.Func = function()
 		if localPlayer:getGroupName() ~= "" then
 			GroupPropertyBuy:new()
-		else ErrorBox:new(_"Du hast keine Firma/Gang!")
+		else ErrorBox:new(_"Firman/çeten yok!")
 		end
 	end
 	self.m_Peds[#self.m_Peds + 1] = groupImmoPed
@@ -55,9 +55,9 @@ function Townhall:constructor()
 	--Houses for sale Ped
 	local housesForSalePed = Ped.create(290, Vector3(2762.49, -2374.51, 819.24))
 	housesForSalePed:setRotation(Vector3(0, 0, 180))
-	housesForSalePed.Name = _"Häuser"
+	housesForSalePed.Name = _"Evler"
 	housesForSalePed:setInterior(5)
-	housesForSalePed.Description = _"Für mehr Infos klicke mich an!"
+	housesForSalePed.Description = _"Daha fazla bilgi için bana tıkla!"
 	housesForSalePed.Func = function()
 		HousesForSaleGUI:new(housesForSalePed)
 	end
@@ -66,18 +66,18 @@ function Townhall:constructor()
 	-- Items
 	local itemInfoPed = Ped.create(9, Vector3( 2767.47, -2374.46, 819.24))
 	itemInfoPed:setRotation(Vector3(0, 0, 180))
-	itemInfoPed.Name = _"Ausweis / Kaufvertrag"
+	itemInfoPed.Name = _"Kimlik / satış sözleşmesi"
 	itemInfoPed:setInterior(5)
-	itemInfoPed.Description = _"Für mehr Infos klicke mich an!"
+	itemInfoPed.Description = _"Daha fazla bilgi için bana tıkla!"
 	itemInfoPed.Type = 4
 	itemInfoPed.Func = function() triggerServerEvent("shopOpenGUI", localPlayer, 50) end
 	self.m_Peds[#self.m_Peds + 1] = itemInfoPed
 
 	local unregisterVehiclePed = Ped.create(12, Vector3(2754.63, -2374.46, 819.24))
 	unregisterVehiclePed:setRotation(Vector3(0, 0, 180))
-	unregisterVehiclePed.Name = _"Fahrzeuge an-/abmelden"
+	unregisterVehiclePed.Name = _"Araç kaydı aç/sil"
 	unregisterVehiclePed:setInterior(5)
-	unregisterVehiclePed.Description = _"Für mehr Infos klicke mich an!"
+	unregisterVehiclePed.Description = _"Daha fazla bilgi için bana tıkla!"
 	unregisterVehiclePed.Type = 6
 	unregisterVehiclePed.Func = function() VehicleUnregisterGUI:new(unregisterVehiclePed) end
 	self.m_Peds[#self.m_Peds + 1] = unregisterVehiclePed
@@ -85,15 +85,15 @@ function Townhall:constructor()
 	--// VEHICLE SPAWNER PEDS
 	local itemSpawnerPed = Ped.create(171, Vector3(1767.33, -1721.86, 13.37)) -- driving school
 	itemSpawnerPed:setRotation(Vector3(0, 0, 180))
-	itemSpawnerPed.Name = _"Fahrzeugverleih"
-	itemSpawnerPed.Description = _("Fahrzeug für %s$ ausleihen!", VEHICLE_RENTAL_PRICE)
+	itemSpawnerPed.Name = _"Araç kiralama"
+	itemSpawnerPed.Description = _("%s$ karşılığında araç kirala!", VEHICLE_RENTAL_PRICE)
 	itemSpawnerPed.Func = function() end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed
 
 	local itemSpawnerPed2 = Ped.create(171, Vector3(1509.99, -1749.29, 13.55)) -- city hall
 	itemSpawnerPed2:setRotation(Vector3(0, 0, 97.13))
-	itemSpawnerPed2.Name = _"Fahrzeugverleih"
-	itemSpawnerPed2.Description = _("Fahrzeug für %s$ ausleihen!", VEHICLE_RENTAL_PRICE)
+	itemSpawnerPed2.Name = _"Araç kiralama"
+	itemSpawnerPed2.Description = _("%s$ karşılığında araç kirala!", VEHICLE_RENTAL_PRICE)
 	itemSpawnerPed2.Func = function() end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed2
 
@@ -101,8 +101,8 @@ function Townhall:constructor()
 	--// WT PED AREA
 	local itemSpawnerPed3 = Ped.create(287, Vector3(117.39, 1883.09, 17.88))
 	itemSpawnerPed3:setRotation(Vector3(0, 0, 0))
-	itemSpawnerPed3.Name = _"Ausrüstungsfahrzeug"
-	itemSpawnerPed3.Description = _"Hier startet der Waffentruck!"
+	itemSpawnerPed3.Name = _"Ekipman aracı"
+	itemSpawnerPed3.Description = _"Silah kamyonu buradan kalkar!"
 	itemSpawnerPed3.Func = function() end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed3
 
@@ -110,8 +110,8 @@ function Townhall:constructor()
 	--// WT PED SF
 	local itemSpawnerPed4 = Ped.create(307, Vector3(-1869.94, 1422.34, 7.18))
 	itemSpawnerPed4:setRotation(Vector3(0, 0, 220))
-	itemSpawnerPed4.Name = _"Illegaler Waffentruck"
-	itemSpawnerPed4.Description = _"Hier startet der Waffentruck!"
+	itemSpawnerPed4.Name = _"Yasa dışı silah kamyonu"
+	itemSpawnerPed4.Description = _"Silah kamyonu buradan kalkar!"
 	itemSpawnerPed4.Func = function() end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed4
 
@@ -119,8 +119,8 @@ function Townhall:constructor()
 	--// VEHICLE SPAWNER RESCUE
 	local itemSpawnerPed5 = Ped.create(171, Vector3(1180.90, -1331.90, 13.58))
 	itemSpawnerPed5:setRotation(Vector3(0, 0, 270))
-	itemSpawnerPed5.Name = _"Fahrzeugverleih"
-	itemSpawnerPed5.Description = _("Fahrzeug für %s$ ausleihen!", VEHICLE_RENTAL_PRICE)
+	itemSpawnerPed5.Name = _"Araç kiralama"
+	itemSpawnerPed5.Description = _("%s$ karşılığında araç kirala!", VEHICLE_RENTAL_PRICE)
 	itemSpawnerPed5.Func = function() end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed5
 
@@ -128,8 +128,8 @@ function Townhall:constructor()
 
 	local itemSpawnerPed6 = Ped.create(70, Vector3(1172.33, -1321.48, 15.40))
 	itemSpawnerPed6:setRotation(Vector3(0, 0, 270))
-	itemSpawnerPed6.Name = _"Erste Hilfe"
-	itemSpawnerPed6.Description = _"Klicke mich für Heilung an!"
+	itemSpawnerPed6.Name = _"İlk yardım"
+	itemSpawnerPed6.Description = _"İyileşmek için bana tıkla!"
 	itemSpawnerPed6.Func = function() triggerServerEvent("factionRescuePlayerHealBase", localPlayer) end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed6
 	
@@ -137,9 +137,9 @@ function Townhall:constructor()
 	--// TOWN HALL JOB LIST 
 	local itemSpawnerPed7 = Ped.create(70, Vector3(2750.27, -2374.66, 819.24))
 	itemSpawnerPed7:setRotation(Vector3(0, 0, 180))
-	itemSpawnerPed7.Name = _"Jobliste"
+	itemSpawnerPed7.Name = _"Meslek listesi"
 	itemSpawnerPed7:setInterior(5)
-	itemSpawnerPed7.Description = _"Klicke hier für Informationen!"
+	itemSpawnerPed7.Description = _"Bilgi için buraya tıkla!"
 	itemSpawnerPed7.Func = function() HelpGUI:getSingleton():openLexiconPage(LexiconPages.JobOverview) end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed7
 	
@@ -147,8 +147,8 @@ function Townhall:constructor()
 	--// DT PED 
 	local itemSpawnerPed8 = Ped.create(1, Vector3(-1096.38, -1614.74, 76.37))
 	itemSpawnerPed8:setRotation(Vector3(0, 0, 270))
-	itemSpawnerPed8.Name = _"Illegaler Weed-Transport"
-	itemSpawnerPed8.Description = _"Hier startet der Drogentruck!"
+	itemSpawnerPed8.Name = _"Yasa dışı ot sevkiyatı"
+	itemSpawnerPed8.Description = _"Uyuşturucu kamyonu buradan kalkar!"
 	itemSpawnerPed8.Func = function() end
 	self.m_Peds[#self.m_Peds + 1] = itemSpawnerPed8
 

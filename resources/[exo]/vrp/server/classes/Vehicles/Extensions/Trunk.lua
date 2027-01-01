@@ -123,7 +123,7 @@ function Trunk:addItem(player, item, amount, value)
 		if slot["Item"] == "none" then
 			if item == "Kleidung" then
 				if not SkinInfo[tonumber(value)] then
-					player:sendError(_("Du kannst diesen Skin nicht in den Kofferraum legen!", player))
+					player:sendError(_("Bu görünümü bagaja koyamazsın!", player))
 					return false
 				end
 
@@ -136,16 +136,16 @@ function Trunk:addItem(player, item, amount, value)
 				slot["Item"] = item
 				slot["Amount"] = amount
 				slot["Value"] = value
-				player:sendInfo(_("Du hast %d %s in den Kofferraum (Slot %d) gelegt!", player, amount, item, index))
+				player:sendInfo(_("Bagaja %d %s koydun (yuva %d)!", player, amount, item, index))
 				self:refreshClient(player)
 				StatisticsLogger:getSingleton():addVehicleTrunkLog(self.m_Id, player, "insert", "item", item, amount, index)
 				return
 			else
-				player:sendError(_("Du hast nicht genug %s!", player, item))
+				player:sendError(_("Yeterli %s yok!", player, item))
 			end
 		end
 	end
-	player:sendError(_("Du hast keinen freien Item-Slot in diesem Kofferraum!", player))
+	player:sendError(_("Bu bagajda boş eşya yuvası yok!", player))
 end
 
 function Trunk:takeItem(player, slot)
@@ -159,13 +159,13 @@ function Trunk:takeItem(player, slot)
 			if isCopSeizing then
 				if FactionState:getSingleton():isItemIllegal(item) then
 					success = StateEvidence:getSingleton():addItemToEvidence(player, item, amount)
-					if success then self.m_Vehicle:sendOwnerMessage(_("%s hat %d %s aus dem Kofferraum deines Fahrzeuges %s konfisziert!", player, player:getName(), amount, item, self.m_Vehicle:getName())) end
+					if success then self.m_Vehicle:sendOwnerMessage(_("%s, %d %s eşyaya el koydu, aracın: %s!", player, player:getName(), amount, item, self.m_Vehicle:getName())) end
 				else
-					player:sendError(_("Dieses Item ist nicht illegal!", player))
+					player:sendError(_("Bu eşya yasa dışı değil!", player))
 				end
 			else
 				success = player:getInventory():giveItem(item, amount, self.m_ItemSlot[slot]["Value"])
-				if success then player:sendInfo(_("Du hast %d %s aus deinem Kofferraum (Slot %d) genommen!", player, amount, item, slot)) end
+				if success then player:sendInfo(_("Bagajından %d %s aldın (yuva %d)!", player, amount, item, slot)) end
 			end
 			if success then
 				self.m_ItemSlot[slot]["Item"] = "none"
@@ -179,14 +179,14 @@ function Trunk:takeItem(player, slot)
 				self:refreshClient(player)
 			end
 		else
-			player:sendError(_("Du hast kein Item in diesem Slot!", player))
+			player:sendError(_("Bu yuvada eşya yok!", player))
 		end
 	end
 end
 
 function Trunk:takeWeapon(player, slot)
 	if not self:checkDistance(player) then return end
-	if player:hasTemporaryStorage() then player:sendError(_("Du kannst aktuell keine Waffen entnehmen!", player)) return end
+	if player:hasTemporaryStorage() then player:sendError(_("Şu anda silah alamazsın!", player)) return end
 	local isCopSeizing = player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty() --seize the weapon instead of taking it
 	if self.m_WeaponSlot[slot] then
 		if self.m_WeaponSlot[slot]["WeaponId"] > 0 then
@@ -199,25 +199,25 @@ function Trunk:takeWeapon(player, slot)
 						self.m_WeaponSlot[slot]["Amount"] = 0
 						if isCopSeizing then
 							StateEvidence:getSingleton():addWeaponWithMunitionToEvidence(player, weaponId, amount)
-							self.m_Vehicle:sendOwnerMessage(_("%s hat eine/n %s mit %d Schuss aus dem Kofferraum deines Fahrzeuges %s konfisziert!", player, player:getName(), WEAPON_NAMES[weaponId], amount, self.m_Vehicle:getName()))
+							self.m_Vehicle:sendOwnerMessage(_("%s silaha el koydu: %s, %d mermi, aracın: %s!", player, player:getName(), WEAPON_NAMES[weaponId], amount, self.m_Vehicle:getName()))
 						else
 							player:giveWeapon(weaponId, amount)
-							player:sendInfo(_("Du hast eine/n %s mit %d Schuss aus deinem Kofferraum (Slot %d) genommen!", player, WEAPON_NAMES[weaponId], amount, slot))
+							player:sendInfo(_("Bagajından aldığın: %s, %d mermi (yuva %d)!", player, WEAPON_NAMES[weaponId], amount, slot))
 						end
 						self:refreshClient(player)
 						StatisticsLogger:getSingleton():addVehicleTrunkLog(self.m_Id, player, "take", "weapon", weaponId, amount, slot)
 						return
 					else
-						player:sendError(_("Du hast bereits eine Waffe dieser Art dabei!", player))
+						player:sendError(_("Yanında zaten bu türden bir silah var!", player))
 					end
 				else
-					player:sendError(_("Dein Waffenlevel ist zu niedrig!", player))
+					player:sendError(_("Silah seviyen çok düşük!", player))
 				end
 			--else
 			--	player:sendError("Internal Error Amount to low", player)
 			--end
 		else
-			player:sendError(_("Du hast kein Item in diesem Slot!", player))
+			player:sendError(_("Bu yuvada eşya yok!", player))
 		end
 	end
 end
@@ -225,11 +225,11 @@ end
 
 function Trunk:addWeapon(player, weaponId, muni)
 	if player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty() then
-		player:sendError(_("Du darfst im Dienst keine Waffen einlagern!", player))
+		player:sendError(_("Görevdeyken silah koyamazsın!", player))
 		return
 	end
 
-	if player:hasTemporaryStorage() then player:sendError(_("Du kannst aktuell keine Waffen einlagern!", player)) return end
+	if player:hasTemporaryStorage() then player:sendError(_("Şu anda silah koyamazsın!", player)) return end
 
 	for index, slot in pairs(self.m_WeaponSlot) do
 		if slot["WeaponId"] == 0 then
@@ -239,19 +239,19 @@ function Trunk:addWeapon(player, weaponId, muni)
 					takeWeapon(player, weaponId)
 					slot["WeaponId"] = weaponId
 					slot["Amount"] = muni
-					player:sendInfo(_("Du hast eine/n %s mit %d Schuss in den Kofferraum (Slot %d) gelegt!", player, WEAPON_NAMES[weaponId], muni, index))
+					player:sendInfo(_("Bagaja koyduğun: %s, %d mermi (yuva %d)!", player, WEAPON_NAMES[weaponId], muni, index))
 					self:refreshClient(player)
 					StatisticsLogger:getSingleton():addVehicleTrunkLog(self.m_Id, player, "insert", "weapon", weaponId, muni, index)
 					return
 				else
-					player:sendInfo(_("Du hast nicht genug %s Munition!", player, WEAPON_NAMES[weaponId]))
+					player:sendInfo(_("Yeterli %s mermin yok!", player, WEAPON_NAMES[weaponId]))
 				end
 			else
-				player:sendInfo(_("Du hast keine/n %s!", player, WEAPON_NAMES[weaponId]))
+				player:sendInfo(_("Sende %s yok!", player, WEAPON_NAMES[weaponId]))
 			end
 		end
 	end
-	player:sendError(_("Du hast keinen freien Waffen-Slot in diesem Kofferraum!", player))
+	player:sendError(_("Bu bagajda boş silah yuvası yok!", player))
 end
 
 function Trunk:open(player)

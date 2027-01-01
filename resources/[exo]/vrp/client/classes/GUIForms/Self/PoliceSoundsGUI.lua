@@ -14,9 +14,9 @@ function PoliceSoundsGUI:constructor()
 	self.m_Height = grid("y", 10)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Polizei Sounds", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Polis sesleri", true, true, self)
 	
-    self.m_WantedSoundCheckBox = GUIGridCheckbox:new(1, 1, 1, 1, "Funk-Ansage bei Wantedvergabe", self.m_Window)
+    self.m_WantedSoundCheckBox = GUIGridCheckbox:new(1, 1, 1, 1, "Aranma verilince telsiz anonsu", self.m_Window)
     self.m_WantedSoundCheckBox:setChecked(core:get("Sounds", "WantedRadioEnabled", true))
     self.m_WantedSoundCheckBox.onChange = function (state)
         core:set("Sounds", "WantedRadioEnabled", state)
@@ -31,7 +31,7 @@ function PoliceSoundsGUI:constructor()
         core:set("Sounds", "WantedRadioVolume", volume)
     end
 	
-    self.m_MegaphoneCheckBox = GUIGridCheckbox:new(1, 4, 1, 1, "Megafon Lautstärke", self.m_Window)
+    self.m_MegaphoneCheckBox = GUIGridCheckbox:new(1, 4, 1, 1, "Megafon sesi", self.m_Window)
     self.m_MegaphoneCheckBox:setChecked(core:get("Sounds", "PoliceMegaphoneEnabled", true))
     self.m_MegaphoneCheckBox.onChange = function (state)
         core:set("Sounds", "PoliceMegaphoneEnabled", state)
@@ -46,7 +46,7 @@ function PoliceSoundsGUI:constructor()
         core:set("Sounds", "PoliceMegaphoneVolume", volume)
     end
     
-    self.m_SirenHallCheckBox = GUIGridCheckbox:new(1, 7, 1, 1, "Sirenenhall", self.m_Window)
+    self.m_SirenHallCheckBox = GUIGridCheckbox:new(1, 7, 1, 1, "Siren yankısı", self.m_Window)
     self.m_SirenHallCheckBox:setChecked(core:get("Sounds", "SirenhallEnabled", false))
     self.m_SirenHallCheckBox.onChange = function (state)
         core:set("Sounds", "SirenhallEnabled", state)
@@ -66,7 +66,7 @@ function PoliceSoundsGUI:constructor()
         stopSound(testsound)
     else
         if not fileExists("_custom/files/audio/police/script/Bank_004/sound_001.wav") then
-            self.m_Label = GUIGridLabel:new(1, 9, 7, 1, "Fehler: Dir fehlen Sound-Dateien, lade Sie dir im Forum herunter!", self.m_Window)
+            self.m_Label = GUIGridLabel:new(1, 9, 7, 1, "Hata: Ses dosyaların eksik!", self.m_Window)
         end
     end
 end

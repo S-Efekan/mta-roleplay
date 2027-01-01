@@ -21,7 +21,7 @@ function ToastWarning:getColor()
 end
 
 function ToastWarning:getDefaultTitle()
-	return _"Warnung"
+	return _"Uyarı"
 end
 
 addEvent("toast:warningBox", true)

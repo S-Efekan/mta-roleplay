@@ -194,7 +194,7 @@ function BlackJackManager:createTable(pos, rot, bets, id, int, dim)
 		if self.m_Players[player] then return end
         if Vector3(source:getPosition()-player:getPosition()):getLength() > 5 then return end
 		if button == "left" and state == "up" then
-			if self:getTablePlayer(source) then return player:sendShortMessage(_("Der Tisch ist schon besetzt! Rechtsklick zum Zuschauen!", player)) end
+			if self:getTablePlayer(source) then return player:sendShortMessage(_("Masa dolu! İzlemek için sağ tıkla!", player)) end
 			self:Event_onStart(player, source)
 		elseif button == "right" and state == "up" then
 			if self:getTablePlayer(source) then
@@ -207,7 +207,7 @@ function BlackJackManager:createTable(pos, rot, bets, id, int, dim)
 		if self.m_Players[player] then return end
         if Vector3(source.obj:getPosition()-player:getPosition()):getLength() > 5 then return end
 		if button == "left" and state == "up" then
-			if self:getTablePlayer(source.obj) then return player:sendShortMessage(_("Der Tisch ist schon besetzt! Rechtsklick zum Zuschauen!", player)) end
+			if self:getTablePlayer(source.obj) then return player:sendShortMessage(_("Masa dolu! İzlemek için sağ tıkla!", player)) end
 			self:Event_onStart(player, source.obj)
 		elseif button == "right" and state == "up" then
 			if self:getTablePlayer(source.obj) then

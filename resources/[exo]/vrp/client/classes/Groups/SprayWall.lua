@@ -32,7 +32,7 @@ function SprayWall:constructor(Id, wallPosition, rotation)
 		function(hitElement, matchingDimension)
 			if hitElement == localPlayer and matchingDimension then
 				if hitElement:getGroupType() == "Gang" then
-					InfoBox:new(_"Du kannst diese Wand mit der Spraydose besprühen!")
+					InfoBox:new(_"Bu duvara sprey boyayla yazabilirsin!")
 				end
 				self:setTagText(localPlayer:getGroupName())
 				addEventHandler("onClientPlayerWeaponFire", localPlayer, self.m_SprayFunc)
@@ -125,7 +125,7 @@ function SprayWall:spray(hitX, hitY, hitZ, startX, startY, startZ)
 				end
 			end
 		else
-			InfoBox:new(_"Diese Wand ist bereits mit eurem Ganglogo besprayt!")
+			InfoBox:new(_"Bu duvarda zaten çetenizin işareti var!")
 			removeEventHandler("onClientPlayerWeaponFire", localPlayer, self.m_SprayFunc)
 		end
 	end

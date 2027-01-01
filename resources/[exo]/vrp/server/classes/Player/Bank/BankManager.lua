@@ -22,18 +22,18 @@ function BankManager:Event_Withdraw(amount)
 	if isNan(amount) then return end
 
 	if client:getBankMoney() < amount then
-		client:sendError(_("Auf deinem Konto befindet sich nicht so viel Geld!", client))
+		client:sendError(_("Hesabında o kadar para yok!", client))
 		return
 	end
 
-	if client:transferBankMoney(client, amount, "Bank Auszahlung", "Bank", "Withdraw", {bank = true, silent = true}) then
+	if client:transferBankMoney(client, amount, "Bankadan çekme", "Bank", "Withdraw", {bank = true, silent = true}) then
 		client:triggerEvent("bankMoneyBalanceRetrieve", client:getBankMoney())
 	end
 end
 
 function BankManager:Event_Deposit(amount)
 	if FactionEvil:getSingleton().m_Raids[client:getName()] and not timestampCoolDown(FactionEvil:getSingleton().m_Raids[client:getName()], 15) then
-		client:sendError(_("Du kannst während eines Überfalls kein Geld einzahlen!", client))
+		client:sendError(_("Soygun sırasında para yatıramazsın!", client))
 		return
 	end
 	amount = tonumber(amount)
@@ -41,11 +41,11 @@ function BankManager:Event_Deposit(amount)
 	if isNan(amount) then return end
 
 	if client:getMoney() < amount then
-		client:sendError(_("Du hast nicht so viel Geld!", client))
+		client:sendError(_("O kadar paran yok!", client))
 		return
 	end
 
-	if client:transferMoney({client, true, true}, amount, "Bank Einzahlung", "Bank", "Deposit") then
+	if client:transferMoney({client, true, true}, amount, "Bankaya yatırma", "Bank", "Deposit") then
 		client:triggerEvent("bankMoneyBalanceRetrieve", client:getBankMoney())
 	end
 end
@@ -57,42 +57,42 @@ function BankManager:Event_Transfer(toPlayerName, amount, purpose)
 		purpose = purpose or "-"
 
 		if client:getBankMoney() < amount then
-			client:sendError(_("Nicht genügend Geld!", client))
+			client:sendError(_("Yeterli para yok!", client))
 			return
 		end
 		if toPlayerName == "San News" then
-			client:transferBankMoney(CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS), amount, ("Spende an San News von %s\nZweck: %s"):format(client:getName(), purpose), "Gameplay", "SanNewsDonation")
+			client:transferBankMoney(CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS), amount, ("San News bağışı, gönderen: %s\nAçıklama: %s"):format(client:getName(), purpose), "Gameplay", "SanNewsDonation")
 			client:triggerEvent("bankMoneyBalanceRetrieve", client:getBankMoney())
-			CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS):addLog(client, "Spenden", ("hat %d$ gespendet! (Zweck: %s)"):format(amount, purpose))
+			CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS):addLog(client, "Bağış", ("%d$ bağışladı! (Açıklama: %s)"):format(amount, purpose))
 		elseif toPlayerName == "Etkinlik ekibi" then
 			client:transferBankMoney(Admin:getSingleton().m_BankAccount, amount, ("Etkinlik ekibine bağış, gönderen: %s"):format(client:getName()), "Gameplay", "eXoTeamDonation")
 			client:triggerEvent("bankMoneyBalanceRetrieve", client:getBankMoney())
 		else
 			local id = Account.getIdFromName(toPlayerName)
 			if not id or id == 0 then
-				client:sendError(_("Dieser Spieler existiert nicht!", client))
+				client:sendError(_("Bu oyuncu yok!", client))
 				return
 			end
 
-			if client:transferBankMoney({"player", id, true}, amount, ("Überweisung von %s an %s\nZweck: %s"):format(client:getName(), toPlayerName, purpose), "Bank", "Transfer") then
+			if client:transferBankMoney({"player", id, true}, amount, ("Havale, gönderen: %s, alan: %s\nAçıklama: %s"):format(client:getName(), toPlayerName, purpose), "Bank", "Transfer") then
 
 				local toPlayer, offline = DatabasePlayer.get(id)
 				if not offline then
 					toPlayer:triggerEvent("bankMoneyBalanceRetrieve", toPlayer:getBankMoney())
-					toPlayer:sendShortMessage(_("%s hat dir %d$ überwiesen!\nZweck: %s", toPlayer, client:getName(), amount, purpose))
+					toPlayer:sendShortMessage(_("%s sana %d$ havale etti!\nAçıklama: %s", toPlayer, client:getName(), amount, purpose))
 				end
 
-				client:sendShortMessage(_("Du hast an %s %d$ überwiesen!\nZweck: %s", client, toPlayerName, amount, purpose))
+				client:sendShortMessage(_("%s adlı oyuncuya %d$ havale ettin!\nAçıklama: %s", client, toPlayerName, amount, purpose))
 				client:triggerEvent("bankMoneyBalanceRetrieve", client:getBankMoney())
 
 				if offline then
-					toPlayer:addOfflineMessage(("Du hast eine Offline-Überweisung über %s$ von %s erhalten.\nZweck: %s"):format(amount, client.name, purpose), 1)
+					toPlayer:addOfflineMessage(("Çevrimdışıyken %s$ havale aldın, gönderen: %s.\nAçıklama: %s"):format(amount, client.name, purpose), 1)
 					delete(toPlayer)
 				end
 			end
 		end
 	else
-		client:sendError(_("Ungültiger Betrag!", client))
+		client:sendError(_("Geçersiz tutar!", client))
 	end
 end
 

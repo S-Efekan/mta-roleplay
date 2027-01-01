@@ -50,13 +50,13 @@ function SprayWallManager:Event_SprayWallTagSprayed(Id)
 		if clientGroup ~= ownerGroup then
 			--if SprayWall:canBeSprayed() then
 				SprayWall:setOwner(client, clientGroup)
-				client:sendInfo(_("Du hast die Wand erfolgreich übersprüht!", client))
+				client:sendInfo(_("Duvarı kendi yazınla boyadın!", client))
 
 			--else
 
 			--end
 		else
-			client:sendInfo(_("Diese Wand wurde bereits von deiner Gang übersprüht!", client))
+			client:sendInfo(_("Bu duvar zaten çetenin yazısını taşıyor!", client))
 		end
 	end
 end

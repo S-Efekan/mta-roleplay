@@ -39,18 +39,18 @@ end
 
 function FerrisGond:clientGond()
     if self.m_Wheel.m_MovingState then
-        return client:sendWarning(_("Warte, bis die Gondel anhält!",client))
+        return client:sendWarning(_("Kabin durana kadar bekle!",client))
     end
     if client.m_FerrisGond then 
         return client.m_FerrisGond:removePlayer(client)
     elseif table.size(self.m_Occupants) > 2 then 
-        return client:sendWarning(_("Diese Gondel ist bereits voll!",client))
+        return client:sendWarning(_("Bu kabin zaten dolu!",client))
     elseif client:getMoney() < 10 then
-        return client:sendError(_("Du benötigst 10$!",client))
+        return client:sendError(_("10$ gerekli!",client))
     end
 
-    client:transferMoney(FerrisWheelManager:getSingleton():getBankAccount(), 10, "Riesenrad", "Gameplay", "FerrisWheel")
-    client:sendShortMessage(_("Bewege deine Kamera mit der Maus, zoome mit dem Mausrad. Du kannst frühzeitig aussteigen, wenn du bei angehaltenem Riesenrad auf eine Gondel klickst.", client), _("Riesenrad", client), {0, 50, 100}, 10000)
+    client:transferMoney(FerrisWheelManager:getSingleton():getBankAccount(), 10, "Dönme dolap", "Gameplay", "FerrisWheel")
+    client:sendShortMessage(_("Kamerayı fareyle çevir, fare tekeriyle yakınlaş. Dönme dolap dururken bir kabine tıklayarak erken inebilirsin.", client), _("Dönme dolap", client), {0, 50, 100}, 10000)
     self.m_Occupants[client] = getTickCount()
     client.m_FerrisGond = self
     client:attach(self.m_Object, 0, table.size(self.m_Occupants) == 1 and 0.4 or -0.4, -1.4)
@@ -67,7 +67,7 @@ function FerrisGond:removePlayer(player)
             player:triggerEvent("stopCenteredFreecam")
             self.m_Wheel:setPlayerToExitPosition(player, self.m_Id)
             triggerEvent("onFerrisWheelRide", player) -- For Quest
-            player:sendShortMessage(_("Vielen Dank für die Mitfahrt, auf wiedersehen!", player), _("Riesenrad", player), {0, 50, 100})
+            player:sendShortMessage(_("Bindiğin için teşekkürler, yine bekleriz!", player), _("Dönme dolap", player), {0, 50, 100})
         end
         if not self.m_Wheel:isWheelInUse() then
             self.m_Wheel:abortMovingStart()

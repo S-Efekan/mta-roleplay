@@ -25,37 +25,37 @@ function AppSanNews:onOpen(form)
 
 	self.m_TabPanel = GUIPhoneTabPanel:new(0, 0, form.m_Width, form.m_Height, form)
 	self.m_Tabs = {}
-	self.m_Tabs["News"] = self.m_TabPanel:addTab(_"Nachrichten", FontAwesomeSymbols.Newspaper)
+	self.m_Tabs["News"] = self.m_TabPanel:addTab(_"Haberler", FontAwesomeSymbols.Newspaper)
 	local tab = self.m_Tabs["News"]
 	self.m_NewsBrowser = GUIWebView:new(0, 0, tab.m_Width, tab.m_Height-10, (INGAME_WEB_PATH .. "/ingame/vRPphone/apps/sannews/index.php?player=%s&sessionID=%s"):format(localPlayer:getName(), localPlayer:getSessionId()), true, self.m_Tabs["News"])
 
 
-	self.m_Tabs["Advertisment"] = self.m_TabPanel:addTab(_"Werbung", FontAwesomeSymbols.Advertisement)
+	self.m_Tabs["Advertisment"] = self.m_TabPanel:addTab(_"İlan", FontAwesomeSymbols.Advertisement)
 	tab = self.m_Tabs["Advertisment"]
-	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.01, tab.m_Width*0.98, tab.m_Height*0.12, "Werbung", self.m_Tabs["Advertisment"]):setMultiline(true)
-	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.15, tab.m_Width*0.98, tab.m_Height*0.07, "Werbe-Text:", self.m_Tabs["Advertisment"]):setMultiline(true)
+	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.01, tab.m_Width*0.98, tab.m_Height*0.12, "İlan", self.m_Tabs["Advertisment"]):setMultiline(true)
+	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.15, tab.m_Width*0.98, tab.m_Height*0.07, "İlan metni:", self.m_Tabs["Advertisment"]):setMultiline(true)
 	self.m_EditBox = GUIEdit:new(tab.m_Width*0.02, tab.m_Height*0.22, tab.m_Width*0.96, tab.m_Height*0.07, self.m_Tabs["Advertisment"])
 	self.m_EditBox.onChange = function () self:calcCosts() end
 
-	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.32, tab.m_Width*0.48, tab.m_Height*0.07, "Farbe:", self.m_Tabs["Advertisment"])
+	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.32, tab.m_Width*0.48, tab.m_Height*0.07, "Renk:", self.m_Tabs["Advertisment"])
 	self.m_ColorChanger = GUIChanger:new(tab.m_Width*0.4, tab.m_Height*0.32, tab.m_Width*0.58, tab.m_Height*0.07, self.m_Tabs["Advertisment"])
 	for name, color in pairs(ColorTable) do
 		self.m_ColorChanger:addItem(name)
 	end
 	self.m_ColorChanger.onChange = function () self:calcCosts() end
 
-	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.42, tab.m_Width*0.5, tab.m_Height*0.07, "Dauer:", self.m_Tabs["Advertisment"])
+	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.42, tab.m_Width*0.5, tab.m_Height*0.07, "Süre:", self.m_Tabs["Advertisment"])
 	self.m_DurationChanger = GUIChanger:new(tab.m_Width*0.4, tab.m_Height*0.42, tab.m_Width*0.58, tab.m_Height*0.07, self.m_Tabs["Advertisment"])
 	for name, duration in pairs(AD_DURATIONS) do
 		self.m_DurationChanger:addItem(name)
 	end
 	self.m_DurationChanger.onChange = function () self:calcCosts() end
 
-	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.52, tab.m_Width*0.5, tab.m_Height*0.07, "Sender:", self.m_Tabs["Advertisment"])
+	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.52, tab.m_Width*0.5, tab.m_Height*0.07, "Gönderen:", self.m_Tabs["Advertisment"])
 	self.m_SenderNameChanger = GUIChanger:new(tab.m_Width*0.4, tab.m_Height*0.52, tab.m_Width*0.58, tab.m_Height*0.07, self.m_Tabs["Advertisment"])
 	self.m_SenderNameChanger:addItem(localPlayer:getName())
 	if localPlayer:getGroupName() and localPlayer:getGroupName() ~= "" then
-		self.m_SenderNameChanger:addItem(_"Firma / Gang")
+		self.m_SenderNameChanger:addItem(_"Firma / çete")
 	end
 	if localPlayer:getFaction() then
 		self.m_SenderNameChanger:addItem(_"Fraktion")
@@ -65,18 +65,18 @@ function AppSanNews:onOpen(form)
 	end
 
 	self.m_InfoRect = GUIRectangle:new(tab.m_Width*0.02, tab.m_Height*0.65, tab.m_Width*0.96, tab.m_Height*0.13, Color.Red, self.m_Tabs["Advertisment"])
-	self.m_InfoLabel = GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.65, tab.m_Width*0.96, tab.m_Height*0.07, "Kosten: 0$", self.m_Tabs["Advertisment"]):setFontSize(0.8):setAlignX("center")
+	self.m_InfoLabel = GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.65, tab.m_Width*0.96, tab.m_Height*0.07, "Ücret: 0$", self.m_Tabs["Advertisment"]):setFontSize(0.8):setAlignX("center")
 
-	self.m_SubmitButton = GUIButton:new(tab.m_Width*0.02, tab.m_Height*0.85, tab.m_Width*0.96, tab.m_Height*0.09, _"Werbung schalten", self.m_Tabs["Advertisment"]):setBackgroundColor(Color.Green)
+	self.m_SubmitButton = GUIButton:new(tab.m_Width*0.02, tab.m_Height*0.85, tab.m_Width*0.96, tab.m_Height*0.09, _"İlan ver", self.m_Tabs["Advertisment"]):setBackgroundColor(Color.Green)
 
 
 	self.m_SubmitButton.onLeftClick =
 		function()
-			if localPlayer:isInPrison() then return ErrorBox:new(_"Du kannst im Prison keine Werbung schalten.") end
+			if localPlayer:isInPrison() then return ErrorBox:new(_"Admin hapsindeyken ilan veremezsin.") end
 			local senderName = self.m_SenderNameChanger:getIndex()
 			--we have to do this because otherwise we can't get the correct ad type if some options are not added in the first place
 			local senderIndex = 1
-			if senderName == _"Firma / Gang" then senderIndex = 2
+			if senderName == _"Firma / çete" then senderIndex = 2
 			elseif senderName == _"Fraktion" then senderIndex = 3
 			elseif senderName == _"Unternehmen" then senderIndex = 4 end
 
@@ -84,12 +84,12 @@ function AppSanNews:onOpen(form)
 		end
 	self:calcCosts()
 
-	self.m_Tabs["FuelPrices"] = self.m_TabPanel:addTab(_"Tankpreise", FontAwesomeSymbols.Newspaper)
+	self.m_Tabs["FuelPrices"] = self.m_TabPanel:addTab(_"Yakıt fiyatları", FontAwesomeSymbols.Newspaper)
 	tab = self.m_Tabs["FuelPrices"]
 
-	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.01, tab.m_Width*0.98, tab.m_Height*0.06, "Doppelklick zum Route berechnen", self.m_Tabs["FuelPrices"]):setAlignX("center")
+	GUILabel:new(tab.m_Width*0.02, tab.m_Height*0.01, tab.m_Width*0.98, tab.m_Height*0.06, "Yol tarifi için çift tıkla", self.m_Tabs["FuelPrices"]):setAlignX("center")
 	self.m_FuelPriceGrid = GUIGridList:new(10, 40, form.m_Width-20, form.m_Height-90, tab)
-	self.m_FuelPriceGrid:addColumn("Aktuelle Tankpreise", 0.4)
+	self.m_FuelPriceGrid:addColumn("Güncel yakıt fiyatları", 0.4)
 	self.m_FuelPriceGrid:addColumn("", 0.6)
 	
 	self.m_TabPanel.onTabChanged = function(tabId)
@@ -113,22 +113,22 @@ function AppSanNews:calcCosts()
 	self.m_ColorChanger:setBackgroundColor(ColorTable[selectedColor])
 
 	if self.m_EditBox:getText():find("\\") then
-		self.m_InfoLabel:setText(_"Invalid Text!")
+		self.m_InfoLabel:setText(_"Geçersiz metin!")
 		self.m_InfoRect:setColor(Color.Red)
 		self.m_SubmitButton:setEnabled(false)
 		return
 	end
 	if length < 5 then
-		self.m_InfoLabel:setText(_"Dein Werbetext ist zu kurz! Mindestens 5 Zeichen!")
+		self.m_InfoLabel:setText(_"İlan metnin çok kısa! En az 5 karakter!")
 		self.m_InfoRect:setColor(Color.Red)
 		self.m_SubmitButton:setEnabled(false)
 	elseif length > 50 then
-		self.m_InfoLabel:setText(_"Dein Werbetext ist zu lang! Maximal 50 Zeichen!")
+		self.m_InfoLabel:setText(_"İlan metnin çok uzun! En fazla 50 karakter!")
 		self.m_InfoRect:setColor(Color.Red)
 		self.m_SubmitButton:setEnabled(false)
 	else
 		local costs = (length*AD_COST_PER_CHAR + AD_COST + durationExtra) * colorMultiplicator
-		self.m_InfoLabel:setText(_("Zeichenanzahl: %d Kosten: %d$", length, costs))
+		self.m_InfoLabel:setText(_("Karakter sayısı: %d Ücret: %d$", length, costs))
 		self.m_InfoRect:setColor(Color.Green)
 		self.m_SubmitButton:setEnabled(true)
 	end
@@ -152,12 +152,12 @@ addEventHandler("showAd", root, function(sender, text, color, duration)
 				local player = getPlayerFromName(sender.name)
 
 				if not player then
-					ErrorBox:new(_"Dieser Spieler ist nicht mehr online!")
+					ErrorBox:new(_"Bu oyuncu artık çevrimiçi değil!")
 					return
 				end
 
 				if player == localPlayer then
-					ErrorBox:new(_"Du kannst dich nicht selbst anrufen!")
+					ErrorBox:new(_"Kendini arayamazsın!")
 					return
 				end
 
@@ -174,18 +174,18 @@ addEventHandler("showAd", root, function(sender, text, color, duration)
 				triggerServerEvent("callStartSpecial", root, sender.number)
 			end
 		else
-			WarningBox:new("Dein Handy ist ausgeschaltet!")
+			WarningBox:new("Telefonun kapalı!")
 		end
 	end
 
-	currentAd = ShortMessage:new(("%s"):format(text), ("Werbung von %s"):format(sender.name), ColorTable[color], AD_DURATIONS[duration]*1000, callSender)
+	currentAd = ShortMessage:new(("%s"):format(text), ("İlan veren: %s"):format(sender.name), ColorTable[color], AD_DURATIONS[duration]*1000, callSender)
 end)
 
 function AppSanNews:Event_receiveFuelPrices(infoTbl)
 	self.m_FuelPriceGrid:clear()
 	for name, info in pairs(infoTbl) do
 		if not name:find("Tankstelle") then
-			name = name:gsub(name, _("Tankstelle %s", name))
+			name = name:gsub(name, _("Benzinlik %s", name))
 		end
 		local priceMult = (info[3] and SERVICE_FUEL_PRICE_MULTIPLICATOR) or (info[4] and EVIL_FUEL_PRICE_MULTIPLICATOR) or 1
 		self.m_FuelPriceGrid:addItemNoClick(name, "")

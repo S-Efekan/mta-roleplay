@@ -13,16 +13,16 @@ function VehicleCustomTextureGUI:constructor(vehicle, path, textures)
 
     -- Part selection form
     do
-        self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeug-Custom-Textures", false, true, self)
+        self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Özel araç kaplamaları", false, true, self)
 		self.m_Window:deleteOnClose(true)
      	GUIImage:new(0, 30, self.m_Width, self.m_Height*0.13, "files/images/Shops/CustomTexture.jpg", self.m_Window)
-		self.m_Color1 = GUIButton:new(self.m_Width*0.05, 30+self.m_Height*0.15, self.m_Width*0.42, self.m_Height*0.05, _"Farbe 1", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
-		self.m_Color2 = GUIButton:new(self.m_Width*0.53, 30+self.m_Height*0.15, self.m_Width*0.42, self.m_Height*0.05, _"Farbe 2", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+		self.m_Color1 = GUIButton:new(self.m_Width*0.05, 30+self.m_Height*0.15, self.m_Width*0.42, self.m_Height*0.05, _"Renk 1", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+		self.m_Color2 = GUIButton:new(self.m_Width*0.53, 30+self.m_Height*0.15, self.m_Width*0.42, self.m_Height*0.05, _"Renk 2", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 		
-		self.m_Remove = GUIButton:new(self.m_Width*0.05, 30+self.m_Height*0.22, self.m_Width*0.9, self.m_Height*0.05, _"Textur entfernen", self.m_Window):setBackgroundColor(Color.Red):setBarEnabled(true)
+		self.m_Remove = GUIButton:new(self.m_Width*0.05, 30+self.m_Height*0.22, self.m_Width*0.9, self.m_Height*0.05, _"Kaplamayı kaldır", self.m_Window):setBackgroundColor(Color.Red):setBarEnabled(true)
 
 		self.m_TextureList = GUIGridList:new(0, 30+self.m_Height*0.29, self.m_Width, self.m_Height*0.57, self.m_Window)
-        self.m_TextureList:addColumn(_"Name (Doppelklick zum Kauf)", 1)
+        self.m_TextureList:addColumn(_"Ad (satın almak için çift tıkla)", 1)
 		self.m_MuteSound = GUILabel:new(self.m_Width-55, 5, 28, 28, FontAwesomeSymbols.SoundOn, self):setFont(FontAwesome(22))
 		self.m_MuteSound.onLeftClick = function()
 			if self.m_Music then
@@ -72,7 +72,7 @@ function VehicleCustomTextureGUI:constructor(vehicle, path, textures)
 	end
 
 	self.m_Remove.onLeftClick = function() 
-		QuestionBox:new(_("Möchtest du wirklich alle Texturen von diesem Fahrzeug entfernen?", localPlayer),
+		QuestionBox:new(_("Bu araçtaki tüm kaplamaları kaldırmak istediğine emin misin?", localPlayer),
 		function() triggerServerEvent("vehicleCustomTextureRemove", localPlayer) end)
 	end
 
@@ -142,7 +142,7 @@ function VehicleCustomTextureGUI:initTextures(textures)
 		item.Id = row["Id"]
         item.onLeftClick = bind(self.Texture_Click, self)
 		item.onLeftDoubleClick = function()
-			QuestionBox:new(_("Möchtest du die Textur wirklich für $%s kaufen?", (self.m_Vehicle:getData("TextureCount") and self.m_Vehicle:getData("TextureCount") > 0 and convertNumber(40000)) or convertNumber(120000)),
+			QuestionBox:new(_("Kaplamayı $%s karşılığında almak istediğine emin misin?", (self.m_Vehicle:getData("TextureCount") and self.m_Vehicle:getData("TextureCount") > 0 and convertNumber(40000)) or convertNumber(120000)),
 				function()
 					triggerServerEvent("vehicleCustomTextureBuy", self.m_Vehicle, item.Id, item.Url, self.m_Tuning:getTuning("Color1"), self.m_Tuning:getTuning("Color2"))
 				end
@@ -193,15 +193,15 @@ CustomTextureInfoGUI = inherit(GUIButtonMenu)
 inherit(Singleton, CustomTextureInfoGUI)
 
 function CustomTextureInfoGUI:constructor()
-	GUIButtonMenu.constructor(self, "Fahrzeug Textur Info")
+	GUIButtonMenu.constructor(self, "Araç kaplaması bilgisi")
 
-	self:addItem(_"Hilfe/Info anzeigen",Color.Green ,
+	self:addItem(_"Yardımı/bilgiyi göster",Color.Green ,
 		function()
 			HelpGUI:getSingleton():openLexiconPage(LexiconPages.VehicleTexture)
 			delete(self)
 		end
 	)
-	self:addItem(_"Textur testen",Color.Green ,
+	self:addItem(_"Kaplamayı dene",Color.Green ,
 		function()
 			TexturePreviewGUI:getSingleton():open()
 			delete(self)

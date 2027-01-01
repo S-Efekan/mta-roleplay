@@ -266,38 +266,38 @@ function Slotmachine:giveWin(player, name, x, y, z, id)
 		local int, dim = self.m_Objects.slotmachine:getInterior(), self.m_Objects.slotmachine:getDimension()
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_stuff", int, dim)
 		local rnd = math.random(0, self.m_Prices.maxNormalRandomPrice)
-		self.m_BankAccountServer:transferMoney(player, self.m_Prices.normalPrice+rnd, "Slotmaschine", "Gameplay", "Slotmachine")
-		player:sendInfo(_("Du hast %d$ gewonnen!", player, self.m_Prices.normalPrice+rnd))
+		self.m_BankAccountServer:transferMoney(player, self.m_Prices.normalPrice+rnd, "Slot makinesi", "Gameplay", "Slotmachine")
+		player:sendInfo(_("%d$ kazandın!", player, self.m_Prices.normalPrice+rnd))
 		StatisticsLogger:addCasino( player, name, rnd)
 	elseif name == "win" then
 		local int, dim = self.m_Objects.slotmachine:getInterior(), self.m_Objects.slotmachine:getDimension()
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_stuff", int, dim)
 		local rnd = math.random(0, self.m_Prices.maxNormalRandomPrice2)
-		self.m_BankAccountServer:transferMoney(player, self.m_Prices.normalPrice2+rnd, "Slotmaschine", "Gameplay", "Slotmachine")
-		player:sendInfo(_("Du hast %d$ gewonnen!", player, self.m_Prices.normalPrice2+rnd))
+		self.m_BankAccountServer:transferMoney(player, self.m_Prices.normalPrice2+rnd, "Slot makinesi", "Gameplay", "Slotmachine")
+		player:sendInfo(_("%d$ kazandın!", player, self.m_Prices.normalPrice2+rnd))
 		StatisticsLogger:addCasino( player, name, rnd)
 	elseif name == "jackpot" then
 		local int, dim = self.m_Objects.slotmachine:getInterior(), self.m_Objects.slotmachine:getDimension()
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_jackpot", int, dim)
-		self.m_BankAccountServer:transferMoney(player, self.m_Prices.jackpot, "Slotmaschine", "Gameplay", "Slotmachine")
-		player:sendInfo(_("Du hast %d$ gewonnen!", player, self.m_Prices.jackpot))
+		self.m_BankAccountServer:transferMoney(player, self.m_Prices.jackpot, "Slot makinesi", "Gameplay", "Slotmachine")
+		player:sendInfo(_("%d$ kazandın!", player, self.m_Prices.jackpot))
 		triggerClientEvent(getRootElement(), "onSlotmachineJackpot", getRootElement(), x, y, z)
 		StatisticsLogger:addCasino( player, name, self.m_Prices.jackpot)
 	elseif name == "rare" then
 		local int, dim = self.m_Objects.slotmachine:getInterior(), self.m_Objects.slotmachine:getDimension()
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_jackpot", int, dim)
 		triggerClientEvent(getRootElement(), "onSlotmachineJackpot", getRootElement(), x, y, z)
-		outputChatBox(getPlayerName(player).." WON THE RARE JACKPOT!!!", getRootElement(), 0, 255, 0)
-		player:sendInfo(_("Du hast %d$ gewonnen!", player, self.m_Prices.rareJackpot))
-		self.m_BankAccountServer:transferMoney(player, self.m_Prices.rareJackpot, "Slotmaschine", "Gameplay", "Slotmachine")
+		outputChatBox(getPlayerName(player).." BÜYÜK İKRAMİYEYİ KAZANDI!!!", getRootElement(), 0, 255, 0)
+		player:sendInfo(_("%d$ kazandın!", player, self.m_Prices.rareJackpot))
+		self.m_BankAccountServer:transferMoney(player, self.m_Prices.rareJackpot, "Slot makinesi", "Gameplay", "Slotmachine")
 		StatisticsLogger:addCasino( player, name, self.m_Prices.rareJackpot)
 	elseif name == "drogen" then
-		player:sendInfo(_("Du hast 5 Gramm Weed gewonnen!", player))
+		player:sendInfo(_("5 gram ot kazandın!", player))
 		player:getInventory():giveItem("Weed", 5)
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_stuff", int, dim)
 		StatisticsLogger:addCasino( player, name, 5)
 	elseif name == "drogenselten" then
-		player:sendInfo(_("Du hast einen Magic Mushroom gewonnen!", player))
+		player:sendInfo(_("Bir sihirli mantar kazandın!", player))
 		player:getInventory():giveItem("Shroom", 1)
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_stuff", int, dim)
 		StatisticsLogger:addCasino( player, name, 1)
@@ -362,7 +362,7 @@ function Slotmachine:doResult(ergebnis, player)
 		self:giveWin(player, "jackpot", x, y, z, id)
 	else
 		local int, dim = self.m_Objects.slotmachine:getInterior(), self.m_Objects.slotmachine:getDimension()
-		player:sendInfo(_("Du hast leider nichts gewonnen!", player))
+		player:sendInfo(_("Ne yazık ki bir şey kazanamadın!", player))
 		triggerClientEvent(getRootElement(), "onSlotmachineSoundPlay", getRootElement(), x, y, z, "win_nothing", int, dim)
 	end
 --	self:giveWin(player, "waffen", x, y, z, id)
@@ -374,12 +374,12 @@ end
 function Slotmachine:startPlayer(player)
 	if player:getMoney() >= self.m_Prices.bet then
 		if self.canSpin == true then
-			player:transferMoney(self.m_BankAccountServer, self.m_Prices.bet, "Slotmaschine", "Gampelay", "Slotmachine")
+			player:transferMoney(self.m_BankAccountServer, self.m_Prices.bet, "Slot makinesi", "Gampelay", "Slotmachine")
 		--	triggerClientEvent(player, "onSlotmachineWintext", player, "#FF0000-$"..self.m_Prices.bet)
 			self:start(player)
 		end
 	else
-		player:sendError(_("Du benötigst %d$ um an dieser Slotmachine zu spielen!", player, self.m_Prices.bet))
+		player:sendError(_("Bu makinede oynamak için %d$ gerekli!", player, self.m_Prices.bet))
 
 	end
 end

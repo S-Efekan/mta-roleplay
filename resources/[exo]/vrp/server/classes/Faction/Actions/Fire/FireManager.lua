@@ -20,10 +20,10 @@ function FireManager:constructor()
 	self.m_FireTimer = setTimer(self.m_FireUpdateBind, 1000 * 60 * math.random(FIRE_TIME_MIN, FIRE_TIME_MAX), 1)
 
 	self.m_RandomFireStrings = { -- blablabla [...]
-		"steht in Flammen",
-		"meldet einen Brand",
-		"ist in Flammen ausgebrochen",
-		"wurde wegen eines Rauchalarms geräumt",
+		"yanıyor",
+		"yangın bildirdi",
+		"alev aldı",
+		"duman alarmı yüzünden boşaltıldı",
 	}
 
 	self:loadFirePlaces()
@@ -83,13 +83,13 @@ function FireManager:startFire(id)
 	self.m_CurrentFire:setName(self.m_Fires[id].name)
 	self.m_CurrentFire.Blip = Blip:new("Warning.png", fireTable.position.x + fireTable.width/2, fireTable.position.y + fireTable.height/2, root, 400)
 	self.m_CurrentFire.Blip:setOptionalColor(BLIP_COLOR_CONSTANTS.Orange)
-	self.m_CurrentFire.Blip:setDisplayText("Verkehrsbehinderung")
+	self.m_CurrentFire.Blip:setDisplayText("Yol kapalı")
 
 	self.m_CurrentFire:setOnUpdateHook(bind(self.onUpdateHandler, self))
 
 	self.m_CurrentFire:setOnFinishHook(bind(self.stopCurrentFire, self))
-	FactionRescue:getSingleton():sendWarning(fireTable["message"], "Brand-Meldung", true, fireTable.position + Vector3(fireTable.width/2, fireTable.height/2, 0))
-	FactionState:getSingleton():sendWarning(fireTable["message"], "Absperrung erforderlich", false, fireTable.position + Vector3(fireTable.width/2, fireTable.height/2, 0))
+	FactionRescue:getSingleton():sendWarning(fireTable["message"], "Yangın ihbarı", true, fireTable.position + Vector3(fireTable.width/2, fireTable.height/2, 0))
+	FactionState:getSingleton():sendWarning(fireTable["message"], "Çevre kapatılmalı", false, fireTable.position + Vector3(fireTable.width/2, fireTable.height/2, 0))
 end
 
 function FireManager:onUpdateHandler(stats)
@@ -100,15 +100,15 @@ function FireManager:onUpdateHandler(stats)
 				self:sendNews(self.m_Fires[self.m_CurrentFire.m_Id]["message"])
 
 				if activeRescue > 0 then
-					self:sendNews(("Es befinden sich bereits %d Rettungskräfte zur Brandbekämpfung vor Ort"):format(activeRescue))
+					self:sendNews(("Yangınla mücadele için olay yerinde zaten %d kurtarma görevlisi var"):format(activeRescue))
 				else
-					self:sendNews("Zur Zeit sind noch keine Rettungskräfte eingetroffen")
+					self:sendNews("Henüz hiçbir kurtarma ekibi ulaşmadı")
 				end
 				if acitveState > 0 then
 					if activeRescue > 0 then
-						self:sendNews(("Zusätzlich sperren %d Polizei-Streifen die umliegenden Straßen ab"):format(acitveState))
+						self:sendNews(("Ayrıca %d polis devriyesi çevredeki yolları kapatıyor"):format(acitveState))
 					else
-						self:sendNews(("Dennoch hat die Polizei %d Streifen zur Absperrung stationiert"):format(acitveState))
+						self:sendNews(("Yine de polis çevreyi kapatmak için %d devriye gönderdi"):format(acitveState))
 					end
 				end
 			end
@@ -116,19 +116,19 @@ function FireManager:onUpdateHandler(stats)
 		if (getTickCount() - stats.startTime) > 1000*60*2 and math.random(0, 5) == 0 then
 			local size, lastSize = self.m_CurrentFire:getFireSpreadSize()
 			if size == lastSize then
-				self:sendNews(("Es brennen bereits %s m²"):format(size))
+				self:sendNews(("Şimdiden %s m² yanıyor"):format(size))
 			elseif size < lastSize then
 				if activeRescue == 0 then
-					self:sendNews(("Es sind nur noch %s m² mit Flammen bedeckt"):format(size))
+					self:sendNews(("Yalnızca %s m² alev altında kaldı"):format(size))
 				else
-					self:sendNews(("Die Feuerwehr hat das Feuer eingedämmt, sodass nur noch %s m² brennen"):format(size))
+					self:sendNews(("İtfaiye yangını sınırladı, yalnızca %s m² yanıyor"):format(size))
 				end
 			else
-				self:sendNews(("Das Feuer breitet sich rasant aus, momentan erstreckt es sich bereits auf %s m²"):format(size))
+				self:sendNews(("Yangın hızla yayılıyor, şu anda %s m² alana ulaştı"):format(size))
 			end
 		end
 	else
-		self:sendNews(("Das Feuer wurde gelöscht und die Verkehrsbehinderung aufgehoben"):format(activeRescue))
+		self:sendNews(("Yangın söndürüldü ve yol trafiğe açıldı"):format(activeRescue))
 	end
 end
 
@@ -160,7 +160,7 @@ function FireManager:stopCurrentFire(stats)
 		local mostPoints = {}
 		for player, score in pairs(stats.pointsByPlayer) do
 			if isElement(player) and player:getFaction() and player:getFaction():isRescueFaction() then
-				player:giveCombinedReward("Feuer gelöscht", {
+				player:giveCombinedReward("Yangın söndürüldü", {
 					money = {
 						mode = "give",
 						bank = true,
@@ -176,12 +176,12 @@ function FireManager:stopCurrentFire(stats)
 				table.insert(mostPoints, score)
 			end
 		end
-		self.m_BankAccountServer:transferMoney(FactionRescue:getSingleton().m_Faction, moneyForFaction * table.size(stats.pointsByPlayer), "Feuer gelöscht", "Event", "Fire")
+		self.m_BankAccountServer:transferMoney(FactionRescue:getSingleton().m_Faction, moneyForFaction * table.size(stats.pointsByPlayer), "Yangın söndürüldü", "Event", "Fire")
 
 		StatisticsLogger:getSingleton():addFireLog(self.m_CurrentFire.m_Id, math.floor(getTickCount()-stats.startTime)/1000, toJSON(playersByID), (table.size(stats.pointsByPlayer) > 0) and 1 or 0, moneyForFaction * table.size(stats.pointsByPlayer))
 		
 		table.sort(mostPoints, function(a, b) return a > b end)
-		local groupLogMessage = self.m_CurrentFire.m_Id == 1000 and ("hat brennende Absturztrümmer (%s Min.) gelöscht (+%s$).") or ("hat ein ausgebrochenes Feuer (%s Min.) gelöscht (+%s$).")
+		local groupLogMessage = self.m_CurrentFire.m_Id == 1000 and ("yanan enkazı (%s dk.) söndürdü (+%s$).") or ("çıkan yangını (%s dk.) söndürdü (+%s$).")
 		FactionRescue:getSingleton().m_Faction:addLog(table.find(playersByID, mostPoints[1]), "Brand", (groupLogMessage):format(math.floor((getTickCount()-stats.startTime)/1000/60), moneyForFaction))
 	else -- fire got deleted elsewhere (e.g. admin panel)
 		delete(self.m_CurrentFire)
@@ -206,7 +206,7 @@ end
 
 function FireManager:Event_adminRequestData()
 	if client:getRank() < ADMIN_RANK_PERMISSION["fireMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!", client))
 		return
 	end
 	self:sendAdminFireData(client)
@@ -218,7 +218,7 @@ end
 
 function FireManager:Event_toggleFire(id)
 	if client:getRank() < ADMIN_RANK_PERMISSION["toggleFire"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!", client))
 		return
 	end
 	if self:getCurrentFire() then
@@ -235,13 +235,13 @@ end
 
 function FireManager:Event_createFire()
 	if client:getRank() < ADMIN_RANK_PERMISSION["editFire"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!", client))
 		return
 	end
 
-	if sql:queryExec("INSERT INTO ??_fires (Name, Creator) VALUES(?, ?);", sql:getPrefix(), "neues Feuer",	client:getName()) then
+	if sql:queryExec("INSERT INTO ??_fires (Name, Creator) VALUES(?, ?);", sql:getPrefix(), "yeni yangın",	client:getName()) then
 		self.m_Fires[sql:lastInsertId()] = {
-				["name"] = "neues Feuer",
+				["name"] = "yeni yangın",
 				["message"] = "",
 				["position"] = Vector3(0, 0, 4),
 				["positionTbl"] = {0, 0, 4},
@@ -251,16 +251,16 @@ function FireManager:Event_createFire()
 				["enabled"] = false,
 			}
 
-		client:sendSuccess(_("Feuer mit der ID %d erstellt, du kannst es nun editieren.", client, sql:lastInsertId()))
+		client:sendSuccess(_("%d ID'li yangın oluşturuldu, artık düzenleyebilirsin.", client, sql:lastInsertId()))
 		self:sendAdminFireData(client)
 	else
-		client:sendError(_("Neues Feuer konnte nicht in die Datenbank eingefügt werden.", client))
+		client:sendError(_("Yeni yangın veritabanına eklenemedi.", client))
 	end
 end
 
 function FireManager:Event_editFire(id, tblArgs)
 	if client:getRank() < ADMIN_RANK_PERMISSION["editFire"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!", client))
 		return
 	end
 	if tblArgs.generateMsg then
@@ -295,7 +295,7 @@ function FireManager:Event_editFire(id, tblArgs)
 		table.removevalue(self.m_EnabledFires, Id)
 	end
 
-	client:sendSuccess(_("Feuer %d gespeichert.", client, id))
+	client:sendSuccess(_("%d numaralı yangın kaydedildi.", client, id))
 	self:sendAdminFireData(client) -- resend data (update client UI)
 end
 
@@ -307,22 +307,22 @@ function FireManager:generateMessage(position, width, height)
 		outputDebug(v)
 		if v.m_PickupType == "House" then -- TODO: add more types
 			return ("%s in %s %s"):format(
-				((zoneName == "Mulholland" or zoneName == "Richman") and ("Eine Villa" or "Ein Haus")),
+				((zoneName == "Mulholland" or zoneName == "Richman") and ("Bir villa" or "Bir ev")),
 				zoneName,
 				self.m_RandomFireStrings[math.random(1, #self.m_RandomFireStrings)])
 		elseif v.m_PickupType == "GroupProperty" then
-			return ("Die Immobilie '%s' in %s %s"):format(
+			return ("'%s' mülkü, konum: %s %s"):format(
 				v.m_PickupName,
 				zoneName,
 				self.m_RandomFireStrings[math.random(1, #self.m_RandomFireStrings)])
 		end
 	end
-	return "keine passenden Immobilien gefunden"
+	return "uygun mülk bulunamadı"
 end
 
 function FireManager:Event_deleteFire(id)
 	if client:getRank() < ADMIN_RANK_PERMISSION["editFire"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!", client))
 		return
 	end
 	sql:queryExec("DELETE FROM ??_fires  WHERE Id = ?;", sql:getPrefix(), id)
@@ -330,6 +330,6 @@ function FireManager:Event_deleteFire(id)
 		self:stopCurrentFire()
 	end
 	self.m_Fires[id] = nil
-	client:sendSuccess(_("Feuer %d gelöscht.", client, id))
+	client:sendSuccess(_("%d numaralı yangın silindi.", client, id))
 	self:sendAdminFireData(client)
 end

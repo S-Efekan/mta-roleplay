@@ -16,7 +16,7 @@ function DrivingSchoolStudentGUI:constructor(type)
 	self.m_TypeLabel= GUILabel:new(0, 1, self.m_Width-4, 18, type, self):setAlignX("center")
 	self.m_Rectangle = GUIRectangle:new(0, 20, self.m_Width, self.m_Height-20, Color.Orange, self)
 	self.m_Image =  GUIImage:new(10, 25, 90, 90, "files/images/Other/trans.png", self)
-	self.m_InstructionLabel = GUILabel:new(5, 25, 100, 90, "Bitte steige in\nein Fahrschul\nFahrzeug ein!", self)
+	self.m_InstructionLabel = GUILabel:new(5, 25, 100, 90, "Lütfen bir\nkurs aracına\nbin!", self)
 	self.m_InstructionLabel:setColor(Color.Black):setAlignX("center"):setFont(VRPFont(25)):setMultiline(true)
 	self.m_DirectionLabel = GUILabel:new(0, self.m_Height-20, self.m_Width, 20, "", self):setColor(Color.Black):setAlignX("center")
 
@@ -32,7 +32,7 @@ end
 
 function DrivingSchoolStudentGUI:setInVehicle()
 	self.m_Image:setImage("files/images/Other/trans.png")
-	self.m_InstructionLabel:setText("Folge den\nAnweisungen\ndes\nFahrlehrers!")
+	self.m_InstructionLabel:setText("Eğitmenin\ndediklerini\nyap!")
 	self.m_DirectionLabel:setText("")
 end
 
@@ -41,25 +41,25 @@ function DrivingSchoolStudentGUI:changeDirection(direction, arg)
 		self.m_Image:setImage("files/images/Other/arrow.png")
 		self.m_Image:setRotation(0)
 		self.m_InstructionLabel:setText("")
-		self.m_DirectionLabel:setText("Gerade aus")
+		self.m_DirectionLabel:setText("Düz git")
 	elseif direction == "right" then
 		self.m_Image:setImage("files/images/Other/arrow.png")
 		self.m_Image:setRotation(90)
 		self.m_InstructionLabel:setText("")
-		self.m_DirectionLabel:setText("nach Rechts")
+		self.m_DirectionLabel:setText("Sağa")
 	elseif direction == "left" then
 		self.m_Image:setImage("files/images/Other/arrow.png")
 		self.m_Image:setRotation(270)
 		self.m_InstructionLabel:setText("")
-		self.m_DirectionLabel:setText("nach Links")
+		self.m_DirectionLabel:setText("Sola")
 	elseif direction == "turnarround" then
 		self.m_Image:setImage("files/images/Other/arrow_ta.png")
 		self.m_Image:setRotation(0)
 		self.m_InstructionLabel:setText("")
-		self.m_DirectionLabel:setText("umdrehen")
+		self.m_DirectionLabel:setText("geri dön")
 	elseif direction == "school" then
 		self.m_Image:setImage("files/images/Other/trans.png")
-		self.m_InstructionLabel:setText("Fahre nun\nzurück zur\nFahrschule!")
+		self.m_InstructionLabel:setText("Şimdi\nkursa\ngeri dön!")
 		self.m_DirectionLabel:setText("")
 	elseif direction == "break" then
 		if arg == "down" then

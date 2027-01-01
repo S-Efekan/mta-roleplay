@@ -91,18 +91,18 @@ end
 
 function ColorCarsManager:createPlayerLobby(lobbyOwner, lobbyName, password, maxPlayers)
     if lobbyOwner:isFactionDuty() and lobbyOwner:getFaction():isStateFaction() then
-		lobbyOwner:sendError(_("Du darfst im Dienst nicht in eine ColorCars Lobby!", lobbyOwner))
+		lobbyOwner:sendError(_("Görevdeyken ColorCars odasına giremezsin!", lobbyOwner))
 		return
 	end
 
     if lobbyOwner:getMoney() >= 1000 then 
         lobbyOwner:transferMoney(self.m_BankServer, 1000, "ColorCars Lobby", "Gameplay", "ColorCars")
     else
-        return lobbyOwner:sendError(_("Du hast nicht genug Geld dabei. (1000$)", lobbyOwner)) 
+        return lobbyOwner:sendError(_("Üstünde yeterli para yok. (1000$)", lobbyOwner)) 
     end
     self:createLobby(lobbyOwner, lobbyName, password, maxPlayers, false)
     ColorCarsManager.Lobbys[lobbyOwner]:addPlayer(lobbyOwner)
-    lobbyOwner:sendSuccess(_("Lobby erstellt!", lobbyOwner))
+    lobbyOwner:sendSuccess(_("Oda oluşturuldu!", lobbyOwner))
 end
 
 function ColorCarsManager:deleteLobby(lobby)
@@ -111,7 +111,7 @@ end
 
 function ColorCarsManager:addPlayerToLobby(lobby, player)
 	if player:isFactionDuty() and player:getFaction():isStateFaction() then
-		player:sendError(_("Du darfst im Dienst nicht in eine ColorCars Lobby!", player))
+		player:sendError(_("Görevdeyken ColorCars odasına giremezsin!", player))
 		return
 	end
 
@@ -165,7 +165,7 @@ end
 
 function ColorCarsManager:Event_sendCheckPasswordResult(lobby, password)
     if not ColorCarsManager.Lobbys[lobby] then
-        client:sendError(_("Keine Lobby gefunden.", client))
+        client:sendError(_("Oda bulunamadı.", client))
         client:triggerEvent("ColorCars:createLobbyGUI", self.m_ColorCarsMarker) 
     end
 
@@ -174,7 +174,7 @@ end
 
 function ColorCarsManager:Event_sendCheckIsLobbyFullResult(lobby)
     if not ColorCarsManager.Lobbys[lobby] then
-        client:sendError(_("Keine Lobby gefunden.", client))
+        client:sendError(_("Oda bulunamadı.", client))
         client:triggerEvent("ColorCars:createLobbyGUI", self.m_ColorCarsMarker) 
     end
 

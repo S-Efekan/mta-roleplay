@@ -142,14 +142,14 @@ function PrisonBreak:getWeaponsFromBox(button, state, player)
 	if not PrisonBreakManager.isAllowed(player) and not Hapis.icerideMi(player) then return end
 
 	if self.m_WeaponBoxPlayers[player:getId()] then
-		player:sendError(_("Du hast bereits Waffen aus dem Lager erhalten!", player))
+		player:sendError(_("Depodan zaten silah aldın!", player))
 		return
 	end
 
 	player:giveWeapon(24, 90)
 	player:giveWeapon(31, 250)
 	self.m_WeaponBoxPlayers[player:getId()] = true
-	player:sendSuccess(_("Du hast Waffen aus dem Lager erhalten!", player))
+	player:sendSuccess(_("Depodan silah aldın!", player))
 end
 
 function PrisonBreak:finish(success)

@@ -37,12 +37,11 @@ end
 function Discord:outputGangwarNews( text ) --TODO: do this lol
 	--if not DEBUG then
 		local textScaffhold = 
-[[
-Das Gebiet '%s' der Fraktion %s wurde von der Fraktion %s angegriffen%s. Details:
+[['%s' bölgesi (sahibi %s) %s tarafından saldırıya uğradı%s. Ayrıntılar:
 ```diff
-+++ %s (%s Verteidiger, %s Damagepunkte)
++++ %s (%s savunan, %s hasar puanı)
 %s
---- %s (%s Verteidiger, %s Damagepunkte)
+--- %s (%s savunan, %s hasar puanı)
 %s
 ```
 ]]
@@ -54,7 +53,7 @@ Das Gebiet '%s' der Fraktion %s wurde von der Fraktion %s angegriffen%s. Details
 			formFields = 
 			{
 				content=textScaffhold,
-				username="Gangwar-Ergebnisse",
+				username="Çete savaşı sonuçları",
 			},
 		}
 		fetchRemote ( "", postData, function() end )

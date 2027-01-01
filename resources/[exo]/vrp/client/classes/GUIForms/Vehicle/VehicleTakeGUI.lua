@@ -10,12 +10,12 @@ VehicleTakeGUI = inherit(GUIForm)
 function VehicleTakeGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-180, screenHeight/2-200, 360, 400)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeuge abholen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Araçları teslim al", true, true, self)
 	self.m_Window:addHelpButton(LexiconPages.VehicleTake)
 	self.m_Grid = GUIGridList:new(self.m_Width*0.02, 35, self.m_Width*0.96, self.m_Height*0.8, self.m_Window)
-		:addColumn("Fahrzeugname", 1)
+		:addColumn("Araç adı", 1)
 
-	self.m_TakeButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Freikaufen (1000$)", self.m_Window):setBarEnabled(true)
+	self.m_TakeButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Geri al (1000$)", self.m_Window):setBarEnabled(true)
 	self.m_TakeButton.onLeftClick = bind(self.TakeButton_Click, self)
 end
 
@@ -34,7 +34,7 @@ function VehicleTakeGUI:setCallback(callback)
 		self.m_Callback = function ()
 			local selectedItem = self.m_Grid:getSelectedItem()
 			if not selectedItem then
-				ErrorBox:new(_"Bitte wähle ein Fahrzeug aus!")
+				ErrorBox:new(_"Lütfen bir araç seç!")
 				return
 			end
 

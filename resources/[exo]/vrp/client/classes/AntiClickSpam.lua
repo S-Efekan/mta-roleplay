@@ -30,9 +30,9 @@ end
 
 function AntiClickSpam:checkSpam()
 	if self.m_Counter >= self.m_Warn and self.m_Counter < self.m_Block then
-		WarningBox:new(_"Achtung: Clickspam!")
+		WarningBox:new(_"Dikkat: çok hızlı tıklıyorsun!")
 	elseif self.m_Counter >= self.m_Block then
-		ErrorBox:new(_"Achtung: Clickspam - Klicken wurde gesperrt!")
+		ErrorBox:new(_"Dikkat: çok hızlı tıkladığın için tıklama kapatıldı!")
 		self:block()
 	end
 end

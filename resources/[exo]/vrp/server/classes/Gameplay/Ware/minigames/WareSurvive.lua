@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareSurvive = inherit(Object)
-WareSurvive.modeDesc = "Bleib am Leben!"
+WareSurvive.modeDesc = "Hayatta kal!"
 WareSurvive.time = 1
 local allowedWeapons = 
 {

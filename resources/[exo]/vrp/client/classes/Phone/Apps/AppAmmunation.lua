@@ -20,17 +20,16 @@ function AppAmmunation:onOpen(form)
 	self.m_Tabs = {}
 	self.m_Tabs["Info"] = self.m_TabPanel:addTab(_"Information", FontAwesomeSymbols.Info)
 	GUILabel:new(10, 10, 200, 50, _"Ammunation", self.m_Tabs["Info"])
-	GUILabel:new(10, 65, form.m_Width-20, 22, _[[
-		Hier kannst du den Lieferservice von Ammunation nutzen.
-		Wähle einfach die gewünschten Produkte aus und klicke auf bestellen.
-		Für die Lieferung wird ein Aufschlag von 50% berechnet.
+	GUILabel:new(10, 65, form.m_Width-20, 22, _[[		Ammunation'ın teslimat hizmetini buradan kullanabilirsin.
+		İstediğin ürünleri seç ve sipariş ver düğmesine tıkla.
+		Teslimat için %50 ek ücret alınır.
 
-		Das Geld wird bequem vom Konto abgebucht!
+		Para hesabından çekilir!
 	]], self.m_Tabs["Info"]):setMultiline(true)
-	self.m_Tabs["Order"] = self.m_TabPanel:addTab(_"Bestellen", FontAwesomeSymbols.CartPlus)
-	GUILabel:new(10, 10, 200, 50, _"Bestellen:", self.m_Tabs["Order"])
+	self.m_Tabs["Order"] = self.m_TabPanel:addTab(_"Sipariş ver", FontAwesomeSymbols.CartPlus)
+	GUILabel:new(10, 10, 200, 50, _"Sipariş:", self.m_Tabs["Order"])
 	self.m_WeaponChanger = GUIChanger:new(10, 65, 240, 30, self.m_Tabs["Order"])
-	self.m_WeaponChanger:addItem("<< Produkt auswählen >>")
+	self.m_WeaponChanger:addItem("<< Ürün seç >>")
 	for id, key in pairs(AmmuNationInfo) do
 		if id > 0 then
 			self.m_WeaponChanger:addItem(WEAPON_NAMES[id])
@@ -46,17 +45,17 @@ function AppAmmunation:onOpen(form)
 	end
 	self.m_WeaponName = GUILabel:new(10, 105, 240, 20, _"Ammunation", self.m_Tabs["Order"]):setAlignX("center")
 	self.m_WeaponImage = GUIImage:new(90, 130, 60, 60, "files/images/Other/trans.png", self.m_Tabs["Order"])
-	self.m_CartLabel = GUILabel:new(10, 200, 245, 30, _"In den Warenkorb legen:", self.m_Tabs["Order"])
-	self.m_WeaponBuyBtn = GUIButton:new(10, 240, 240, 25, "Waffe (0$)", self.m_Tabs["Order"])
+	self.m_CartLabel = GUILabel:new(10, 200, 245, 30, _"Sepete ekle:", self.m_Tabs["Order"])
+	self.m_WeaponBuyBtn = GUIButton:new(10, 240, 240, 25, "Silah (0$)", self.m_Tabs["Order"])
 	self.m_WeaponBuyBtn.onLeftClick = bind(self.addItemToCart,self,"weapon")
-	self.m_MagazineBuyBtn = GUIButton:new(10, 270, 240, 25, "Magazin (0$)", self.m_Tabs["Order"])
+	self.m_MagazineBuyBtn = GUIButton:new(10, 270, 240, 25, "Şarjör (0$)", self.m_Tabs["Order"])
 	self.m_MagazineBuyBtn.onLeftClick = bind(self.addItemToCart,self,"munition")
 
 	GUIRectangle:new(10, 308, 240, 2, Color.Accent, self.m_Tabs["Order"])
-	GUILabel:new(10, 310, 240, 30, _"Im Warenkorb:", self.m_Tabs["Order"])
-	self.m_SumLabel = GUILabel:new(10, 340, 240, 20, _"Gesamtsumme:", self.m_Tabs["Order"])
+	GUILabel:new(10, 310, 240, 30, _"Sepette:", self.m_Tabs["Order"])
+	self.m_SumLabel = GUILabel:new(10, 340, 240, 20, _"Toplam:", self.m_Tabs["Order"])
 	GUILabel:new(190, 310, 50, 50, FontAwesomeSymbols.Cart, self.m_Tabs["Order"]):setFont(FontAwesome(50))
-	self.m_OrderBtn = GUIButton:new(10, 365, 240, 30, "Waren bestellen", self.m_Tabs["Order"])
+	self.m_OrderBtn = GUIButton:new(10, 365, 240, 30, "Sipariş ver", self.m_Tabs["Order"])
 	self.m_OrderBtn:setBackgroundColor(Color.Green)
 	self.m_OrderBtn.onLeftClick = bind(self.order,self)
 
@@ -67,29 +66,29 @@ function AppAmmunation:onOpen(form)
 	self.m_WeaponBuyBtn:setVisible(false)
 	self.m_MagazineBuyBtn:setVisible(false)
 
-	self.m_Tabs["Basket"] = self.m_TabPanel:addTab(_"Warenkorb", FontAwesomeSymbols.Money)
-	GUILabel:new(10, 10, 200, 50, _"Warenkorb", self.m_Tabs["Basket"])
+	self.m_Tabs["Basket"] = self.m_TabPanel:addTab(_"Sepet", FontAwesomeSymbols.Money)
+	GUILabel:new(10, 10, 200, 50, _"Sepet", self.m_Tabs["Basket"])
 	self.m_CartGrid = GUIGridList:new(0, 60, 260, 285, self.m_Tabs["Basket"])
 	self.m_CartGrid:setItemHeight(20)
 	self.m_CartGrid:setFont(VRPFont(20))
 	self.m_CartGrid:addColumn(_"Ware", 0.6)
 	self.m_CartGrid:addColumn(_"Anzahl", 0.4)
-	self.m_SumLabelCart = GUILabel:new(10, 350, 240, 20, _"Gesamtsumme:", self.m_Tabs["Basket"])
-	self.m_del = GUIButton:new(10, 375, 115, 20,_"entfernen", self.m_Tabs["Basket"])
+	self.m_SumLabelCart = GUILabel:new(10, 350, 240, 20, _"Toplam:", self.m_Tabs["Basket"])
+	self.m_del = GUIButton:new(10, 375, 115, 20,_"çıkar", self.m_Tabs["Basket"])
 	self.m_del:setBackgroundColor(Color.Red)
 	self.m_del.onLeftClick = bind(self.deleteItemFromCart,self)
-	self.m_OrderBtnCart = GUIButton:new(135, 375, 115, 20,_"Bestellen", self.m_Tabs["Basket"])
+	self.m_OrderBtnCart = GUIButton:new(135, 375, 115, 20,_"Sipariş ver", self.m_Tabs["Basket"])
 	self.m_OrderBtnCart:setBackgroundColor(Color.Green)
 	self.m_OrderBtnCart.onLeftClick = bind(self.order,self)
 	self:getPlayerWeapons()
-	ShortMessage:new(_("Links-Shift halten um 10-fache Muniton zu bestellen."), _"Ammunation App", {0, 102, 102})
+	ShortMessage:new(_("10 kat mermi sipariş etmek için sol Shift'i basılı tut."), _"Ammunation uygulaması", {0, 102, 102})
 
 end
 
 function AppAmmunation:addItemToCart(typ)
 	local weaponID = self.m_SelectedWeaponId
 	if localPlayer:getWeaponLevel() < MIN_WEAPON_LEVELS[weaponID] then
-		ErrorBox:new(_("Dein Waffenlevel ist zu niedrig! (Benötigt: %i)", MIN_WEAPON_LEVELS[weaponID]))
+		ErrorBox:new(_("Silah seviyen çok düşük! (Gereken: %i)", MIN_WEAPON_LEVELS[weaponID]))
 		return
 	end
 	if typ == "weapon" then self.m_Cart[weaponID]["Waffe"] = self.m_Cart[weaponID]["Waffe"]+1 end
@@ -128,7 +127,7 @@ function AppAmmunation:updateCart()
 					name = WEAPON_NAMES[weaponID]
 					price = amount*AmmuNationInfo[weaponID].Weapon
 				elseif typ == "Munition" then
-					name = WEAPON_NAMES[weaponID].." Magazin"
+					name = WEAPON_NAMES[weaponID].." Şarjör"
 					price = amount*AmmuNationInfo[weaponID].Magazine.price
 				end
 				if weaponID == 0 then name = "Schutzweste" end
@@ -141,8 +140,8 @@ function AppAmmunation:updateCart()
 		end
 	end
 	self.m_TotalCosts = totalCosts * AMMUNATION_APP_MULTIPLICATOR
-	self.m_SumLabel:setText(_("Gesamtsumme: %d$", self.m_TotalCosts))
-	self.m_SumLabelCart:setText(_("Gesamtsumme: %d$", self.m_TotalCosts))
+	self.m_SumLabel:setText(_("Toplam: %d$", self.m_TotalCosts))
+	self.m_SumLabelCart:setText(_("Toplam: %d$", self.m_TotalCosts))
 	self:updateButtons()
 
 end
@@ -183,7 +182,7 @@ function AppAmmunation:onWeaponChange(name)
 			self.m_SelectedWeaponId = 0
 			self.m_WeaponImage:setImage(FileModdingHelper:getSingleton():getWeaponImage(-1)) 
 			self.m_WeaponName:setText(name)
-			self.m_WeaponBuyBtn:setText(_("Schutzweste (%d$)", AmmuNationInfo[0].Weapon * AMMUNATION_APP_MULTIPLICATOR))
+			self.m_WeaponBuyBtn:setText(_("Çelik yelek (%d$)", AmmuNationInfo[0].Weapon * AMMUNATION_APP_MULTIPLICATOR))
 			self.m_MagazineBuyBtn:setVisible(false)
 			self:updateButtons()
 		else
@@ -191,10 +190,10 @@ function AppAmmunation:onWeaponChange(name)
 			self.m_SelectedWeaponId = weaponID
 
 			self.m_WeaponImage:setImage(FileModdingHelper:getSingleton():getWeaponImage(weaponID))
-			self.m_WeaponName:setText(_("Waffe: %s (Level: %i)", name, MIN_WEAPON_LEVELS[weaponID]))
-			self.m_WeaponBuyBtn:setText(_("Waffe (%d$)", AmmuNationInfo[weaponID].Weapon * AMMUNATION_APP_MULTIPLICATOR))
+			self.m_WeaponName:setText(_("Silah: %s (Seviye: %i)", name, MIN_WEAPON_LEVELS[weaponID]))
+			self.m_WeaponBuyBtn:setText(_("Silah (%d$)", AmmuNationInfo[weaponID].Weapon * AMMUNATION_APP_MULTIPLICATOR))
 			if AmmuNationInfo[weaponID].Magazine then
-				self.m_MagazineBuyBtn:setText(_("Magazin (%d$)", AmmuNationInfo[weaponID].Magazine.price * AMMUNATION_APP_MULTIPLICATOR))
+				self.m_MagazineBuyBtn:setText(_("Şarjör (%d$)", AmmuNationInfo[weaponID].Magazine.price * AMMUNATION_APP_MULTIPLICATOR))
 				self.m_MagazineBuyBtn:setVisible(true)
 			else
 				self.m_MagazineBuyBtn:setVisible(false)

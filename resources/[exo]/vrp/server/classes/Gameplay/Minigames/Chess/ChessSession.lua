@@ -153,7 +153,7 @@ function ChessSession:onTimeEnd( player )
 	if player == winner then
 		winner = self.m_Players[2]
 	end
-	self:endGame( winner , "Zeit ausgelaufen!" )
+	self:endGame( winner , "Süre doldu!" )
 end
 
 function ChessSession:isThisPlayer( player )
@@ -181,7 +181,7 @@ function ChessSession:onKingFall( team )
 		else
 			team = 1
 		end
-		self:endGame( self.m_Players[team] , "Schachmatt!")
+		self:endGame( self.m_Players[team] , "Şah mat!")
 	end
 end
 
@@ -190,5 +190,5 @@ function ChessSession:Event_onPlayerQuit( )
 	if source == self.m_Players[1] then
 		winner = self.m_Players[2]
 	end
-	self:endGame( winner, "Gegner hat verlassen!")
+	self:endGame( winner, "Rakip oyundan çıktı!")
 end

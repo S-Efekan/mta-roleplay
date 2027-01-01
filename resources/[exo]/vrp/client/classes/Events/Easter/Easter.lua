@@ -26,21 +26,21 @@ Easter.HidingRabbitPositions = {
     {-1528.61, 2656.57, 56.28, 90},         --El Quebrados (M)
 }
 Easter.RabbitHints = {
-    {"Gestatten, der Osterhase. Dürfte Ich Dich um einen Gefallen bitten?", "Meine 15 Helferchen sind noch nicht wieder da...", "Einen meiner Helfer habe ich mitten in die Stadt der Abenteuer im Norden geschickt.", "Könntest Du Ihn suchen gehen? Sonst erkältet er sich noch...", "Meine Helferchen sind auch ein wenig kurzsichtig.", "Solltest Du Ihn finden, stelle Dich bitte direkt vor ihn, sonst sieht er Dich nicht."},
-    {"Ach hallo, den ersten schon gefunden?", "Der Nächste ist leider auf dem Weg nach San Fierro in der Nähe von diesem Berg abhandengekommen...", "Sein Fell war schon richtig schwarz vor Staub. Wo ist es bloß gelandet?"},
-    {"Huch, da bist Du ja wieder.", "Schlechte Neuigkeiten. Ein Helferchen sollte ja in diese Kleinstadt im Nordwesten...", "Jetzt steckt der kleine Mann aber fest und kommt von diesem riesigen Bauwerk nicht mehr weg.", "Kannst du ihn schnellstmöglich ausfindig machen? Bitte bitte bitte."},
-    {"Wieder zurück? Wunderbar, einen Moment, wo war das noch...", "Achja, das nächste Helferchen ist in der Nähe vom Ersten. Du weißt schon, in der Stadt im Norden.", "Nördlich vom Flughafen soll es vor Gangstern geflüchtet sein und sich versteckt haben.", "Mein Helferchen hat sicher Angst, bitte beeil Dich!"},
-    {"Moin moin.", "Also dieses Helferchen wollte ja eigentlich fasten.", "Und ich habs erwischt, wie es sich genüsslich ein paar Dosen Bier reinpfeift!", "Jetzt hat es sich wohl vor Scham versteckt, das Bier war auch ziemlich teuer.", "Hast Du eine Idee, wo es stecken könnte?"},
-    {"Hallo erneut, diesmal wirds knifflig.", "Leider keine Ahnung, wo mein Helferchen aus San Fierro geblieben ist.", "Ich weiß aber, dass dort in der Nähe kulturreiche Leute mit ausländischen Wurzeln leben.", "Vielleicht kannst Du etwas mit dem Hinweis anfangen?"},
-    {"*schnüff schnüff* Oh, Du bist es.", "Ich habe ganz vergessen, dass ein Helferchen noch nördlich von Los Santos verweilt.", "In der Nähe ist die Autobahn und nebenan soll mal das berühmte Rennen einer alten Gang stattgefunden haben...", "Wo könnte das bloß sein?"},
-    {"Juten Tach! Ich hatte gehofft, Dich zu sehen.", "Südlich in San Fierro hat sich wieder eines meiner Helferchen verirrt.", "Soll an einem etwas höher gelegenen Ort sein und man soll da ziemlich guten Empfang haben.", "Sagt Dir das zufällig was?"},
-    {"Ahoi, schön Dich hier zu treffen!", "Dieser kleine Frechdachs... Ein Helferchen hat mir vorhin ein Selfie von sich geschickt.", "Ich weiß nicht, wo es steckt, aber im Hintergrund ist ganz viel Elektronik vor großen Fensterscheiben.", "Und durchs Fenster sieht man...große, farbige Metallkästen oder so?", "Bitte sei so lieb und schau dich mal um."},
-    {"Hallöchen.", "Gestern Abend hatte ich das Helferchen noch gesehen, erinnere mich aber nicht mehr dran.", "Aber das war hier in der Stadt und mir fällt ein, ich habe Werbung für Verbrennungen gesehen...", "Seltsam, hat sich wohl in meine Erinnerung eingebrannt.", "Egal. Könntest Du dich bitte auf den Weg machen?"},
-    {"Da biste ja wieder!", "Diesmal habe ich keine genauen Infos, aber mein Helferlein war kurz vorher noch im Urlaub.", "Es hat sich in Las Venturas einen Hotelaufenthalt gegönnt und ist dann in einem schäbigen Stripties-Schuppen gelandet...", "Bitte bring es zurück bevor ich noch zur Therapie muss, ja?"},
-    {"Moin. Auf ein Neues!", "Ich glaube, eins meiner Helferchen will sich vor seiner Arbeit drücken.", "Er wohnt ebenfalls nördlich in der Stadt der Abenteuer, ruhige Gegend muss man sagen. Bis auf das regelmäßige Quietschen von Rädern.", "Du kannst ihm sicher Beine machen oder?"},
-    {"Ich grüße dich, hallo.", "Au weia, vielleicht ist es diesmal sogar meine Schuld, dass es sich verlaufen hat.", "Ich habe mein Helferchen in ein Labyrinth in San Fierro geschickt, um dort meine versteckten Ostereier zu finden...", "Kannst Du es bitte dort rausholen?"},
-    {"Servus und moin moin!", "Oh, also das könnte schwierig werden.", "Eins meiner Helferchen hat mich angefunkt, dass beim Angeln sein Boot den Geist aufgegeben hat und es jetzt hier feststeckt.", "Wenn Du ihm helfen könntest, wäre das klasse."},
-    {"Einen wunderschönen.", "Puh, fast alle Helferchen sind nun zurückgekehrt, jetzt fehlt nur noch eins.", "Es hat sich in einem Dorf im weiten Bone County verschanzt, nachdem es sich beim Ammunation mit Waffen eingedeckt hat.", "Bring es bitte zur Vernunft und komme dann zurück, ja?"},
+    {"Tanışalım, ben Paskalya tavşanı. Senden bir ricada bulunabilir miyim?", "15 küçük yardımcım henüz geri dönmedi...", "Yardımcılarımdan birini kuzeydeki macera şehrinin tam ortasına göndermiştim.", "Onu arar mısın? Yoksa üşütecek...", "Yardımcılarım biraz da miyoptur.", "Onu bulursan lütfen tam önünde dur, yoksa seni göremez."},
+    {"Merhaba, ilkini buldun mu bile?", "Sıradaki ne yazık ki San Fierro yolunda, şu dağın yakınında kayboldu...", "Tüyleri tozdan simsiyah olmuştu. Acaba nerede kaldı?"},
+    {"Aa, yine geldin.", "Kötü haber. Bir yardımcım kuzeybatıdaki küçük kasabaya gidecekti...", "Şimdi ufaklık mahsur kaldı, o dev yapıdan inemiyor.", "Onu bir an önce bulabilir misin? Lütfen lütfen lütfen."},
+    {"Döndün mü? Harika, bir saniye, neredeydi bu...", "Hah, sıradaki yardımcım ilkinin yakınında. Hani kuzeydeki şehirde.", "Havalimanının kuzeyinde gangsterlerden kaçıp saklanmış.", "Yardımcım kesin korkuyordur, lütfen acele et!"},
+    {"Selam selam.", "Bu küçük yardımcı aslında perhizdeydi.", "Onu keyifle birkaç kutu bira içerken yakaladım!", "Şimdi utancından saklanmış olmalı, bira da epey pahalıydı.", "Nerede olabileceğine dair bir fikrin var mı?"},
+    {"Yine merhaba, bu sefer iş zor.", "San Fierro'daki yardımcımın nerede kaldığını hiç bilmiyorum.", "Ama oraya yakın bir yerde yabancı kökenli, kültürü zengin insanların yaşadığını biliyorum.", "Bu ipucu belki işine yarar?"},
+    {"*burnunu çekiyor* Ah, sen misin.", "Bir yardımcımın hâlâ Los Santos'un kuzeyinde olduğunu tamamen unutmuşum.", "Yakınında otoyol var, yanında da eski bir çetenin ünlü yarışı yapılmış...", "Acaba neresi olabilir?"},
+    {"İyi günler! Seni göreceğimi umuyordum.", "San Fierro'nun güneyinde bir yardımcım yine yolunu kaybetti.", "Biraz yüksek bir yerdeymiş, orada telefon epey iyi çekiyormuş.", "Bu sana bir şey hatırlatıyor mu?"},
+    {"Ahoy, seni burada görmek ne güzel!", "Seni küçük yaramaz... Bir yardımcım az önce bana özçekimini gönderdi.", "Nerede olduğunu bilmiyorum ama arkasında büyük camların önünde bir sürü elektronik alet var.", "Camdan da... büyük, renkli metal kutular mı görünüyor?", "Lütfen bir bakıver."},
+    {"Selamlar.", "Dün akşam yardımcımı görmüştüm ama gerisini hatırlamıyorum.", "Ama bu şehirdeydi, bir de yanıklarla ilgili bir reklam gördüğümü hatırlıyorum...", "Tuhaf, hafızama kazınmış olmalı.", "Neyse. Yola çıkabilir misin lütfen?"},
+    {"İşte yine geldin!", "Bu sefer kesin bilgim yok ama yardımcım kısa süre önce tatildeydi.", "Las Venturas'ta bir otelde kalmış, sonra da salaş bir striptiz kulübüne düşmüş...", "Lütfen ben terapiye gitmek zorunda kalmadan onu geri getir, olur mu?"},
+    {"Selam. Yeni bir tur daha!", "Galiba yardımcılarımdan biri işten kaytarmaya çalışıyor.", "O da kuzeydeki macera şehrinde oturuyor, sakin bir semt. Düzenli gelen lastik seslerini saymazsak.", "Onu harekete geçirebilirsin, değil mi?"},
+    {"Selam, hoş geldin.", "Eyvah, yolunu kaybetmesi bu sefer belki de benim suçum.", "Sakladığım Paskalya yumurtalarını bulsun diye yardımcımı San Fierro'daki bir labirente gönderdim...", "Onu oradan çıkarır mısın lütfen?"},
+    {"Selam ve günaydın!", "Ah, bu biraz zor olabilir.", "Yardımcılarımdan biri telsizle aradı, balık tutarken teknesi bozulmuş ve burada mahsur kalmış.", "Ona yardım edersen harika olur."},
+    {"Güzel bir gün dilerim.", "Oh, neredeyse tüm yardımcılarım döndü, yalnızca biri eksik.", "Ammunation'dan silah topladıktan sonra geniş Bone County'de bir köye sığınmış.", "Lütfen aklını başına getir, sonra geri dön, olur mu?"},
 }
 addRemoteEvents{"Easter:loadHidingRabbit"}
 
@@ -48,7 +48,7 @@ function Easter:constructor()
     RabbitManager:new()
 
     self.m_Blip = Blip:new("BunnyHead.png", 1477.5, -1663, 200, {177, 162, 133})
-    self.m_Blip:setDisplayText("Osterhase")
+    self.m_Blip:setDisplayText("Paskalya tavşanı")
 
     self.m_Rabbit = createPed(304, 1480.62, -1673.24, 14.05, 180)
     RabbitManager:getSingleton():setPedRabbit(self.m_Rabbit)
@@ -56,7 +56,7 @@ function Easter:constructor()
     RabbitManager:getSingleton():addPedEggBasket(self.m_Rabbit)
 
     self.m_Marker = createMarker(1480.53, -1675.5, 13.1, "cylinder", 1, 255, 255, 255, 255)
-    triggerEvent("elementInfoCreate", localPlayer, self.m_Marker, "Osterhase", 1, "Egg", true)
+    triggerEvent("elementInfoCreate", localPlayer, self.m_Marker, "Paskalya tavşanı", 1, "Egg", true)
     addEventHandler("onClientMarkerHit", self.m_Marker, bind(self.onClientMarkerHit, self))
 
     self.m_HidingRabbits = {}
@@ -87,8 +87,8 @@ function Easter:loadHidingRabbit(rabbitsFound)
                 if matchingDim then
                     if hitElement == localPlayer then
                         DialogGUI:new(bind(self.onHidingRabbitFound, self),
-                            "Du hast mich gefunden, Danke!",
-                            "Ich kehre nun zurück zum Pershing Square!"
+                            "Beni buldun, teşekkürler!",
+                            "Şimdi Pershing Meydanı'na dönüyorum!"
                         )
                     end
                 end
@@ -115,7 +115,7 @@ function Easter:onClientMarkerHit(hitElement, matchingDim)
                 )
             else
                 DialogGUI:new(false,
-                    "Vielen herzlichen Dank für deine Hilfe!"
+                    "Yardımın için çok çok teşekkürler!"
                 )
             end
         end

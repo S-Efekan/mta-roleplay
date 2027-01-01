@@ -21,15 +21,15 @@ function FuelTankGUI:constructor(element, fuel, fuelTankSize)
 end
 
 function FuelTankGUI:onStreamIn(surface)
-	local window = GUIWindow:new(0, 0, 200, 70, "Tankwagen", true, false, surface)
+	local window = GUIWindow:new(0, 0, 200, 70, "Yakıt tankeri", true, false, surface)
 	self.m_ProgressBar = GUIProgressBar:new(5, 35, 190, 30, window):setProgress(self.m_Fuel)
-	self.m_Label = GUILabel:new(5, 35, 190, 30, self.m_Fuel * self.m_FuelMultiplicator .. " / " .. self.m_FuelTankSize .. " Liter", window):setAlign("center", "center"):setColor(Color.Black)
+	self.m_Label = GUILabel:new(5, 35, 190, 30, self.m_Fuel * self.m_FuelMultiplicator .. " / " .. self.m_FuelTankSize .. " Litre", window):setAlign("center", "center"):setColor(Color.Black)
 end
 
 function FuelTankGUI:updateFuel(fuel)
 	self.m_Fuel = fuel
 	self.m_ProgressBar:setProgress(self.m_Fuel)
-	self.m_Label:setText(math.floor(self.m_Fuel * self.m_FuelMultiplicator) .. " / " .. self.m_FuelTankSize .. " Liter")
+	self.m_Label:setText(math.floor(self.m_Fuel * self.m_FuelMultiplicator) .. " / " .. self.m_FuelTankSize .. " Litre")
 end
 
 addEventHandler("showFuelTankGUI", root,

@@ -51,7 +51,7 @@ function Skyscraper:onPickupHit(hitElement)
 		if hitElement.vehicle then return end
 		hitElement.visitingSkyscraper = self.m_Id
 		hitElement.lastSkyscraperPickup = source
-        hitElement:triggerEvent("onTryEnterExit", source, "Hochhaus")
+        hitElement:triggerEvent("onTryEnterExit", source, "Apartman")
 	end
 end
 

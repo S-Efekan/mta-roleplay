@@ -3,7 +3,7 @@ local Bar = {}
 addRemoteEvents{"barOpenMusicGUI", "barCloseMusicGUI", "barUpdateMusic"}
 
 addEventHandler("barOpenMusicGUI", root, function(barId, stream)
-	StreamGUI:new("Bar Musik ändern",
+	StreamGUI:new("Bar müziğini değiştir",
 		function(url)
 			triggerServerEvent("barShopMusicChange", localPlayer, barId, url)
 		end,

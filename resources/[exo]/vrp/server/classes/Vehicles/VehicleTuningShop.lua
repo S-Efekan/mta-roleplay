@@ -52,12 +52,12 @@ function VehicleTuningShop:constructor()
         local colshape = createColSphere(position, 3)
         addEventHandler("onColShapeHit", colshape, bind(self.EntryColShape_Hit, self, garageId))
         local blip = Blip:new("TuningGarage.png", position.x, position.y,root,600)
-		local blipText = "Tuninggarage"
+		local blipText = "Modifiye garajı"
 
 		if info[4] == "AirportPainter" then
-			blipText = blipText.." (Flugzeuge)"
+			blipText = blipText.." (uçaklar)"
 		elseif info[4] == "BoatsPainter" then
-			blipText = blipText.." (Boote)"
+			blipText = blipText.." (tekneler)"
 		end
 
 		blip:setDisplayText(blipText, BLIP_CATEGORY.VehicleMaintenance)
@@ -107,7 +107,7 @@ function VehicleTuningShop:openForAdmin(admin, vehicle)
     if vehicle:isWaterVehicle() then type = "BoatsPainter" end
     self:openFor(admin, vehicle, 1, type, true)
     else
-        admin:sendError(_("Du musst im Fahrzeug sitzen bleiben!", admin))
+        admin:sendError(_("Araçta oturmaya devam etmelisin!", admin))
     end
 end
 
@@ -155,40 +155,40 @@ function VehicleTuningShop:EntryColShape_Hit(garageId, hitElement, matchingDimen
 
         if instanceof(vehicle, CompanyVehicle) then
           if not vehicle:canBeModified() then
-              hitElement:sendError(_("Dieser Unternehmens-Wagen darf nicht getunt werden!", hitElement))
+              hitElement:sendError(_("Bu şirket aracı modifiye edilemez!", hitElement))
               return
           end
 		elseif instanceof(vehicle, FactionVehicle) then
           if not vehicle:canBeModified() then
-              hitElement:sendError(_("Dieser Fraktions-Wagen darf nicht getunt werden!", hitElement))
+              hitElement:sendError(_("Bu birlik aracı modifiye edilemez!", hitElement))
               return
           end
         elseif instanceof(vehicle, GroupVehicle) then
             if vehicle:getGroup() ~= hitElement:getGroup() then
-                hitElement:sendError(_("Du kannst dieses Fahrzeug nicht tunen!", hitElement))
+                hitElement:sendError(_("Bu aracı modifiye edemezsin!", hitElement))
                 return
             end
             if not vehicle:canBeModified()  then
-                hitElement:sendError(_("Dein Leader muss das Tunen von Fahrzeugen aktivieren! Im Firmen/Gangmenü unter Leader!", hitElement))
+                hitElement:sendError(_("Liderin araç modifiyesini açmalı! Firma/çete menüsünde Lider altında!", hitElement))
                 return
             end
             if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(hitElement, "group", "editVehicleTuning") then
-                hitElement:sendError(_("Du bist nicht berechtigt Gruppen-Fahrzeuge zu tunen!", hitElement))
+                hitElement:sendError(_("Grup araçlarını modifiye etme yetkin yok!", hitElement))
                 return
             end
         elseif vehicle:isPermanent() then
             if vehicle:getOwner() ~= hitElement:getId() then
-                hitElement:sendError(_("Du kannst nur deine eigenen Fahrzeuge tunen!", hitElement))
+                hitElement:sendError(_("Yalnızca kendi araçlarını modifiye edebilirsin!", hitElement))
                 return
             end
         else
-			hitElement:sendError(_("Du kannst dieses Fahrzeug nicht tunen!", hitElement))
+			hitElement:sendError(_("Bu aracı modifiye edemezsin!", hitElement))
 			return
         end
 
         -- removing occupants via removeFromVehicle() is not save as laggs can delay removal and the occupants end up in the interior
         if vehicle:getOccupantsCount(true) > 1 then 
-            hitElement:sendError(_("Lasse deine Mitfahrer zuerst aussteigen!", hitElement))
+            hitElement:sendError(_("Önce yolcularını indir!", hitElement))
             return
         end
 
@@ -200,7 +200,7 @@ function VehicleTuningShop:EntryColShape_Hit(garageId, hitElement, matchingDimen
 		elseif vehicleType == VehicleType.Automobile or vehicleType == VehicleType.Bike then
             self:openFor(hitElement, vehicle, garageId)
         else
-            hitElement:sendError(_("Mit diesem Fahrzeugtyp kannst du die Tuningwerkstatt nicht betreten!", hitElement))
+            hitElement:sendError(_("Bu araç türüyle modifiye garajına giremezsin!", hitElement))
         end
     end
 end
@@ -243,12 +243,12 @@ function VehicleTuningShop:Event_vehicleUpgradesBuy(cartContent)
     end
 
     if client:getBankMoney() < overallPrice and not client.m_VehicleTuningAdminMode then
-        client:sendError(_("Du hast nicht genügend Geld!", client))
+        client:sendError(_("Yeterince paran yok!", client))
         return
     end
 
     if not client.m_VehicleTuningAdminMode then
-        client:transferBankMoney(self.m_BankAccountServer, overallPrice, "Tuningshop", "Vehicle", "Tuning")
+        client:transferBankMoney(self.m_BankAccountServer, overallPrice, "Modifiye dükkânı", "Vehicle", "Tuning")
     else
         StatisticsLogger:getSingleton():addAdminVehicleAction(client, "tuningShop", vehicle, toJSON(cartContent))
     end
@@ -272,7 +272,7 @@ function VehicleTuningShop:Event_vehicleUpgradesBuy(cartContent)
 	vehicle.m_Tunings:applyTuning()
     client:triggerEvent("syncVehicleTunings", vehicle, vehicle.m_Tunings:getTunings())
 
-    client:sendSuccess(_("Upgrades gekauft!", client))
+    client:sendSuccess(_("Yükseltmeler satın alındı!", client))
 
 	if instanceof(vehicle, PermanentVehicle) then
 		vehicle:save()

@@ -14,18 +14,18 @@ function TrunkGUI:constructor(vehicle)
     GUIForm.constructor(self, screenWidth/2-620/2, screenHeight/2-400/2, 620, 400, true, false, vehicle, 5)
 
     self.ms_SlotsSettings = {
-        ["item"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Kein Item"},
-        ["weapon"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Keine Waffe"}
+        ["item"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Eşya yok"},
+        ["weapon"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Silah yok"}
     }
 
-    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeug-Kofferraum", true, true, self)
-    GUILabel:new(10, 35, 340, 35, _"Inventar:", self.m_Window)
-    self.m_LoadingLabel = GUILabel:new(10, 70, 250, 250, _"wird geladen...", self.m_Window):setAlignX("center"):setAlignY("center"):setFontSize(1):setFont(VRPFont(20))
+    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Araç bagajı", true, true, self)
+    GUILabel:new(10, 35, 340, 35, _"Envanter:", self.m_Window)
+    self.m_LoadingLabel = GUILabel:new(10, 70, 250, 250, _"yükleniyor...", self.m_Window):setAlignX("center"):setAlignY("center"):setFontSize(1):setFont(VRPFont(20))
     self.m_MyItemsGrid = GUIGridList:new(10, 70, 250, 250, self.m_Window)
-    self.m_MyItemsGrid:addColumn(_"Item/Waffe", 0.7)
+    self.m_MyItemsGrid:addColumn(_"Eşya/silah", 0.7)
     self.m_MyItemsGrid:addColumn(_"Anzahl", 0.3)
     self.m_MyItemsGrid:setVisible(false)
-    self.m_AmountLabel = GUILabel:new(10, 325, 250, 30, _"Item-Anzahl:", self.m_Window)
+    self.m_AmountLabel = GUILabel:new(10, 325, 250, 30, _"Eşya adedi:", self.m_Window)
     self.m_Amount = GUIEdit:new(10, 355, 250, 30, self.m_Window)
     self.m_Amount:setNumeric(true, true)
     self.m_AmountLabel:setVisible(false)
@@ -34,7 +34,7 @@ function TrunkGUI:constructor(vehicle)
         self:checkAmount()
     end
 
-    GUILabel:new(320, 35, 340, 35, _"Kofferraum:", self.m_Window)
+    GUILabel:new(320, 35, 340, 35, _"Bagaj:", self.m_Window)
     GUILabel:new(320, 70, 340, 25, _"Items:", self.m_Window)
 
     self.m_ItemSlots = {}
@@ -43,7 +43,7 @@ function TrunkGUI:constructor(vehicle)
     self:addSlot("item", 3, 320, 175)
     self:addSlot("item", 4, 470, 175)
 
-    GUILabel:new(320, 250, 340, 25, _"Waffen:", self.m_Window)
+    GUILabel:new(320, 250, 340, 25, _"Silahlar:", self.m_Window)
     self.m_WeaponSlots = {}
     self:addSlot("weapon", 1, 320, 280)
     self:addSlot("weapon", 2, 470, 280)
@@ -150,7 +150,7 @@ function TrunkGUI:refreshTrunkData(id, items, weapons, vehicle)
     for index, item in pairs(items) do
         if item["Item"] ~= "none" then
             self.m_ItemSlots[index].Label:setText(item["Item"])
-            self.m_ItemSlots[index].Amount:setText(_("%d Stk.", item["Amount"]))
+            self.m_ItemSlots[index].Amount:setText(_("%d ad.", item["Amount"]))
             self.m_ItemSlots[index].Image:setImage("files/images/Inventory/items/"..self.m_ItemData[item.Item]["Icon"])
             self.m_ItemSlots[index].TakeButton:setEnabled(true)
         else
@@ -164,7 +164,7 @@ function TrunkGUI:refreshTrunkData(id, items, weapons, vehicle)
         if weapon["WeaponId"] > 0 then
             local weaponName = WEAPON_NAMES[weapon["WeaponId"]]
             self.m_WeaponSlots[index].Label:setText(weaponName:len() <= 6 and weaponName or ("%s (...)"):format(weaponName:sub(1, 6)))
-            self.m_WeaponSlots[index].Amount:setText(_("%d Schuss", weapon["Amount"]))
+            self.m_WeaponSlots[index].Amount:setText(_("%d mermi", weapon["Amount"]))
             self.m_WeaponSlots[index].Image:setImage(FileModdingHelper:getSingleton():getWeaponImage(weapon.WeaponId))
             self.m_WeaponSlots[index].TakeButton:setEnabled(true)
         else
@@ -215,7 +215,7 @@ end
 function TrunkGUI:toTrunk()
 	if self.m_Id then
 		if not self.m_SelectedItemType then
-			ErrorBox:new(_"Du hast kein Item aus der Liste ausgewält!")
+			ErrorBox:new(_"Listeden eşya seçmedin!")
 			return
 		end
         if self.m_SelectedItemType == "item" then
@@ -227,14 +227,14 @@ function TrunkGUI:toTrunk()
 					self.m_LoadingLabel:setVisible(true)
 					self:resetSelected()
                 else
-                    ErrorBox:new(_"Anzahl zu hoch! Du hast nicht soviel von diesem Item!")
+                    ErrorBox:new(_"Adet çok fazla! Bu eşyadan o kadar yok!")
                 end
             else
-                ErrorBox:new(_"Ungültige Item-Anzahl!")
+                ErrorBox:new(_"Geçersiz adet!")
             end
         elseif self.m_SelectedItemType == "weapon" then
             if localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") == true then
-				ErrorBox:new(_"Du bist im Dienst, du darfst keine Waffen einlagern!")
+				ErrorBox:new(_"Görevdesin, bagaja silah koyamazsın!")
 				return
 			end
 			triggerServerEvent("trunkAddWeapon", localPlayer, self.m_Id, self.m_SelectedItem, self.m_SelectedItemAmount)
@@ -253,7 +253,7 @@ function TrunkGUI:fromTrunk(type, id)
 
     if tableName.Label:getText() ~= self.ms_SlotsSettings[type].emptyText then
         if type == "weapon" and localPlayer:getFaction() and localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") then
-            QuestionBox:new(_"Du darfst im Dienst keine privaten Waffen benutzen. Möchtest du diese Waffe stattdessen konfiszieren?", function()
+            QuestionBox:new(_"Görevdeyken özel silah kullanamazsın. Bunun yerine bu silaha el koymak ister misin?", function()
                 triggerServerEvent("trunkTake", localPlayer, self.m_Id, type, id)
                 self.m_MyItemsGrid:setVisible(false)
                 self.m_LoadingLabel:setVisible(true)
@@ -266,7 +266,7 @@ function TrunkGUI:fromTrunk(type, id)
             self.m_LoadingLabel:setVisible(true)
         end
     else
-        ErrorBox:new(_"In diesem Slot ist kein Item!")
+        ErrorBox:new(_"Bu yuvada eşya yok!")
     end
 end
 

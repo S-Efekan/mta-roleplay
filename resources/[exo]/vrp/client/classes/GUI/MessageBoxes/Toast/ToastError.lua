@@ -21,7 +21,7 @@ function ToastError:getColor()
 end
 
 function ToastError:getDefaultTitle()
-	return _"Fehler"
+	return _"Hata"
 end
 
 addEvent("toast:errorBox", true)

@@ -123,7 +123,7 @@ function Kart.receiveGhostDriver(record)
 	Kart.LastRequest = false
 
 	local unparsed = fromJSON(record)
-	if not unparsed then WarningBox:new("Für diesen Spieler ist kein Geist verfügbar!") return false end
+	if not unparsed then WarningBox:new("Bu oyuncu için hayalet yok!") return false end
 	Kart.record = table.setIndexToInteger(unparsed)
 
 	for _, v in pairs(Kart.record) do
@@ -133,7 +133,7 @@ function Kart.receiveGhostDriver(record)
 		end
 	end
 
-	InfoBox:new("Geist übernommen!")
+	InfoBox:new("Hayalet seçildi!")
 end
 
 function Kart.uploadGhostDriver()

@@ -61,6 +61,10 @@ local OYUNLAR = {balik = true, odun = true, maden = true, av = true, tarla = tru
 function ac(ekran, veri)
 	if ekran == "oyun" and not (type(veri) == "table" and OYUNLAR[veri.tur]) then return false end
 	durum.deneme = false
+	if ekran == "sehir" then
+		sehirAc(veri)
+		if veri and veri.secim then veri = {ben = veri.ben, secim = veri.secim, tus = veri.tus, gruplar = {}} end -- seçerken liste yok
+	end
 	return gonder("ac", ekran, veri or {})
 end
 -- ad verilirse yalnız o ekran açıksa kapanır
@@ -70,7 +74,15 @@ function kapat(ad)
 end
 function bildirim(metin, tur) return gonder("bildirim", metin, tur or "") end
 function ayarla(ayarlar) return gonder("ayarla", ayarlar) end
-function guncelle(ekran, veri) return gonder("guncelle", ekran, veri or {}) end
+function guncelle(ekran, veri)
+	if ekran == "sehir" and type(veri) == "table" then
+		sehirGuncelle(veri)
+		if durum.ekran ~= "sehir" then return true end
+		-- Simgelerin yeri haritada değişir; sayfadaki liste yalnız listenin kendisi değişince yeniden kurulur
+		veri = {ben = veri.ben, hedef = veri.hedef, mesafe = veri.mesafe, gruplar = veri.listeDegisti and veri.gruplar or nil}
+	end
+	return gonder("guncelle", ekran, veri or {})
+end
 function gosterge(yeni) return gonder("gosterge", yeni) end
 function sohbet(metin, tur) return gonder("sohbet", metin, tur or "") end
 function fis(satirlar) return gonder("fis", satirlar) end
@@ -108,6 +120,7 @@ local ic = {
 	end,
 	yazi = function(v) yaziAyari(v.acik) end,
 	radar = function(v) haritaKutu(v) end,
+	sehir = function(v) sehirEylem(v) end,
 	tuslar = function(v)
 		durum.tuslar = {}
 		for _, k in ipairs(v.tuslar or {}) do durum.tuslar[k] = true end
@@ -129,6 +142,7 @@ addEventHandler("arayuz:eylem", root, function(ekran, eylem, json)
 		fareAyari(durum.masada)
 	elseif eylem == "kapandi" then
 		durum.ekran, durum.masada, durum.haritali = nil, false, true
+		if ekran == "sehir" then sehirKapat() end
 		if not veri.devam then fareAyari(false) end -- yerine başka ekran açılıyorsa imleç yerinde kalır
 		yaziAyari(false)
 		calismaAyari()

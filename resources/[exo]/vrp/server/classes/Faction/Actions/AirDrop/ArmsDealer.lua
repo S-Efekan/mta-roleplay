@@ -57,11 +57,11 @@ end
 function ArmsDealer:checkoutCart(cart)
     if not ActionsCheck:getSingleton():isActionAllowed(client) then return end
     if not PermissionsManager:getSingleton():isPlayerAllowedToStart(client, "faction", "Airdrop") then
-		client:sendError(_("Du bist nicht berechtigt einen Airdrop zu starten!", client))
+		client:sendError(_("Havadan sevkiyat başlatma yetkin yok!", client))
 		return
 	end
 	if FactionState:getSingleton():countPlayers() < ARMSDEALER_MIN_MEMBERS then
-       return client:sendError(_("Es müssen mindestens %d Staatsfraktionisten online sein!",client, ARMSDEALER_MIN_MEMBERS))
+       return client:sendError(_("En az %d devlet birliği üyesi çevrimiçi olmalı!",client, ARMSDEALER_MIN_MEMBERS))
     end
     if client and client.getFaction and client:getFaction() then 
         if cart and not self.m_InAir then
@@ -101,14 +101,14 @@ function ArmsDealer:checkoutCart(cart)
                 end
                 self:processCart( self.m_Order[faction], faction)
                 StatisticsLogger:getSingleton():addActionLog("Airdrop", "start", client, faction, "faction")
-                client:getFaction():addLog(client, "Lager", ("Airdrop gestartet für $%s!"):format(self.m_TotalPrice))
+                client:getFaction():addLog(client, "Depo", ("Havadan sevkiyat başladı, tutar $%s!"):format(self.m_TotalPrice))
                 self.m_LastPlayer = client 
                 self.m_LastFaction = faction
             else 
-                client:sendError(_("Deine Fraktion hat bereits heute bestellt!", client))
+                client:sendError(_("Birliğin bugün zaten sipariş verdi!", client))
             end
         else 
-            client:sendError(_("Es läuft zurzeit bereits ein Airdrop!", client))
+            client:sendError(_("Şu anda zaten bir havadan sevkiyat var!", client))
         end
     end
 end
@@ -131,20 +131,20 @@ function ArmsDealer:processCart( order, faction )
     for category, data in pairs(categoryDisplay) do 
         text = ("%s» %s\n"):format(text, category) 
         for i, subdata in ipairs(data) do 
-            text = ("%s%s [ Stück: %s  - Preis: $%s  ]\n"):format(text, subdata[1], subdata[3], subdata[4])
+            text = ("%s%s [ Adet: %s  - Fiyat: $%s  ]\n"):format(text, subdata[1], subdata[3], subdata[4])
             self.m_TotalPrice = self.m_TotalPrice + subdata[4]
         end
         text = ("%s\n"):format(text) -- add double breakline after each category
     end
-    text = ("%s= Total-Preis: %s\n\nETA: %s"):format(text, self.m_TotalPrice, getOpticalTimestamp(etaTime+getRealTime().timestamp, true))
+    text = ("%s= Toplam fiyat: %s\n\nVarış: %s"):format(text, self.m_TotalPrice, getOpticalTimestamp(etaTime+getRealTime().timestamp, true))
     faction:sendShortMessage(text, -1)
-    faction:transferMoney(self.m_BankAccountServer, self.m_TotalPrice, "Lieferung", "Action", "Blackmarket")
+    faction:transferMoney(self.m_BankAccountServer, self.m_TotalPrice, "Teslimat", "Action", "Blackmarket")
     self.m_Blip =  Blip:new("Marker.png", endPoint.x, endPoint.y, {faction = {faction:getId()}}, 9999, BLIP_COLOR_CONSTANTS.Red)
     self.m_Blip:attach(self.m_Plane)
 
     self.m_DropBlip = Blip:new("SniperGame.png", endPoint.x, endPoint.y,  {factionType = {"State", "Evil"}}, 9999, BLIP_COLOR_CONSTANTS.Blue)
     self.m_DropIndicator = createObject(354, endPoint.x, endPoint.y, endPoint.z)
-    PlayerManager:getSingleton():breakingNews("Ein nicht identifiziertes Flugzeug ist in den Flugraum von San Andreas eingedrungen!")
+    PlayerManager:getSingleton():breakingNews("Kimliği belirsiz bir uçak San Andreas hava sahasına girdi!")
     self.m_InAir = true
 end
 
@@ -184,8 +184,8 @@ function ArmsDealer:startAirDrop(faction, order, acceleration)
 end
 
 function ArmsDealer:setupPlane(pos, time, faction, order)
-    self:sendOperatorMessage(faction, "In der Luft!")
-    ActionsCheck:getSingleton():setAction("Waffendrop")
+    self:sendOperatorMessage(faction, "Havada!")
+    ActionsCheck:getSingleton():setAction("Silah sevkiyatı")
     local acceleration = time/6000
     local startPoint = Vector3(-3000, pos.y, 100)
     local distanceToDrop = math.abs(-3000 - pos.x)
@@ -202,10 +202,10 @@ function ArmsDealer:setupPlane(pos, time, faction, order)
     self.m_Plane:attach(self.m_MoveObject, Vector3(0, 0, 0), Vector3(0, 0, 270))
     self.m_MoveObject:move(acceleration*distanceToDrop, pos.x, pos.y, 100)
     faction:setCountDown((acceleration*distanceToDrop)/1000, "Airdrop")
-    setTimer(function() self:sendOperatorMessage(faction, "Abwurf in T-10!") end, (distanceToDrop*acceleration)-10000, 1)
+    setTimer(function() self:sendOperatorMessage(faction, "Bırakmaya 10 saniye!") end, (distanceToDrop*acceleration)-10000, 1)
     setTimer(function() 
         self.m_MoveObject:move(distanceAfterDrop*acceleration, 3000, pos.y, 100) 
-        self:sendOperatorMessage(faction, "Abwurf!")
+        self:sendOperatorMessage(faction, "Bırakıldı!")
         self:startAirDrop(faction, order, acceleration)
         setTimer(function() self:clear() end, distanceAfterDrop*acceleration, 1)
     end, acceleration*distanceToDrop, 1)

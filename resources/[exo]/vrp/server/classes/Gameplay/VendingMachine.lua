@@ -43,7 +43,7 @@ function VendingMachine.Event_vendingRob()
 	if not vendingMachine then return end
 	if not client.vehicle then
 		if getTickCount() - vendingMachine.m_LastRobTime < 5*60*1000 then
-			client:sendMessage(_("Dieser Automat kann zurzeit nicht ausgeraubt werden!", client), 255, 0, 0)
+			client:sendMessage(_("Bu otomat şu anda soyulamaz!", client), 255, 0, 0)
 			return
 		end
 
@@ -52,8 +52,8 @@ function VendingMachine.Event_vendingRob()
 
 		-- Give wage
 		client:giveWanteds(1)
-		client:sendMessage("Verbrechen begangen: Automaten-Raub, 1 Wanted", 255, 255, 0)
-		BankServer.get("gameplay.vending_machine"):transferMoney(client, math.random(10, 100), "Automaten-Raub", "Gameplay", "VendingMachineRob")
+		client:sendMessage("Suç işlendi: Otomat soygunu, 1 aranma", 255, 255, 0)
+		BankServer.get("gameplay.vending_machine"):transferMoney(client, math.random(10, 100), "Otomat soygunu", "Gameplay", "VendingMachineRob")
 
 		-- give Achievement
 		client:giveAchievement(19)
@@ -61,7 +61,7 @@ function VendingMachine.Event_vendingRob()
 		-- Update rob time
 		vendingMachine.m_LastRobTime = getTickCount()
 	else
-		client:sendError(_("Steige zuerst aus deinem Fahrzeug aus!", client))
+		client:sendError(_("Önce aracından in!", client))
 	end
 end
 
@@ -72,12 +72,12 @@ function VendingMachine.Event_vendingBuySnack()
 			client:setHealth(client:getHealth() + 10)
 			StatisticsLogger:getSingleton():addHealLog(client, 10, "VendingMachine")
 			client:checkLastDamaged() 
-			client:transferMoney(BankServer.get("gameplay.vending_machine"), 20, "Automat", "Gameplay", "VendingMachine")
+			client:transferMoney(BankServer.get("gameplay.vending_machine"), 20, "Otomat", "Gameplay", "VendingMachine")
 		else
-			client:sendError(_("Du hast nicht genügend Geld!", client))
+			client:sendError(_("Yeterince paran yok!", client))
 		end
 	else
-		client:sendError(_("Steige zuerst aus deinem Fahrzeug aus!", client))
+		client:sendError(_("Önce aracından in!", client))
 	end
 end
 

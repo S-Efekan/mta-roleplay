@@ -22,8 +22,8 @@ function HUDSpeedo:constructor()
 		function(vehicle, seat)
 			if seat == 0 then
 				if VEHICLE_BIKES[vehicle:getModel()] then
-					ShortMessage:new(_"Öffne das Fahrradschloss mit 'X'!")
-					ShortMessage:new(_"Löse die Bremse mit 'G'!")
+					ShortMessage:new(_"Bisiklet kilidini 'X' ile aç!")
+					ShortMessage:new(_"Freni 'G' ile bırak!")
 				else
 					self:show()
 				end
@@ -234,7 +234,7 @@ function HUDSpeedo:Bind_SpeedLimit(key, state)
 	if state == "down" then
 		-- Tell the player that we enable cruise control
 		if not SpeedLimit:getSingleton():isEnabled() then
-			ShortMessage:new(_"Limiter aktiviert!")
+			ShortMessage:new(_"Hız sınırlayıcı açıldı!")
 		end
 
 		-- Enable cruise control and its adjustment
@@ -251,7 +251,7 @@ function HUDSpeedo:Bind_SpeedLimit(key, state)
 		-- Disable if the cruise speed hasn't changed
 		if not self.m_SpeedLimitChanged then
 			SpeedLimit:getSingleton():setEnabled(false)
-			ShortMessage:new(_"Limiter deaktiviert!")
+			ShortMessage:new(_"Hız sınırlayıcı kapatıldı!")
 		end
 
 		-- Enable radio channel switching again
@@ -294,7 +294,7 @@ function HUDSpeedo:Bind_CruiseControl(key, state)
 	if state == "down" then
 		-- Tell the player that we enable cruise control
 		if not CruiseControl:getSingleton():isEnabled() then
-			ShortMessage:new(_"Cruise-Control aktiviert!")
+			ShortMessage:new(_"Hız sabitleyici açıldı!")
 		end
 
 		-- Enable cruise control and its adjustment
@@ -311,7 +311,7 @@ function HUDSpeedo:Bind_CruiseControl(key, state)
 		-- Disable if the cruise speed hasn't changed
 		if not self.m_CruiseControlChanged then
 			CruiseControl:getSingleton():setEnabled(false)
-			ShortMessage:new(_"Cruise-Control deaktiviert!")
+			ShortMessage:new(_"Hız sabitleyici kapatıldı!")
 		end
 
 		-- Enable radio channel switching again

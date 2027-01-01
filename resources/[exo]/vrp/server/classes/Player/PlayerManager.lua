@@ -75,14 +75,14 @@ function PlayerManager:constructor()
 	addCommandHandler("shrug",bind(self.Command_playerShrug, self))
 	--addCommandHandler("BeamtenChat", Player.staticStateFactionChatHandler)
 	--addCommandHandler("g", Player.staticStateFactionChatHandler)
-	addCommandHandler("Fraktion", Player.staticFactionChatHandler,false)
+	addCommandHandler("Teskilat", Player.staticFactionChatHandler,false)
 	addCommandHandler("t", Player.staticFactionChatHandler)
-	addCommandHandler("Unternehmen", Player.staticCompanyChatHandler,false)
+	addCommandHandler("Sirket", Player.staticCompanyChatHandler,false)
 	addCommandHandler("u", Player.staticCompanyChatHandler)
-	addCommandHandler("Gruppe", Player.staticGroupChatHandler,false)
+	addCommandHandler("Grup", Player.staticGroupChatHandler,false)
 	addCommandHandler("f", Player.staticGroupChatHandler)
 	addCommandHandler("b", Player.staticFactionAllianceChatHandler)
-	addCommandHandler("BündnisChat", Player.staticFactionAllianceChatHandler)
+	addCommandHandler("Ittifak", Player.staticFactionAllianceChatHandler)
 
 	self.m_PaydayPulse = TimedPulse:new(60000)
 	self.m_PaydayPulse:registerHandler(bind(self.checkPayday, self))
@@ -160,7 +160,7 @@ function PlayerManager:Event_onPlayerFinishArcadeEasterEgg()
 	if client then
 		client:getInventory():giveItem("Stern", 1)
 		client:giveAchievement(100)
-		client:sendInfo(_("Braboy: Du hast einen Stern erhalten!", client))
+		client:sendInfo(_("Aferin: Bir yıldız aldın!", client))
 	end
 end
 
@@ -177,7 +177,7 @@ function PlayerManager:Event_OnWeaponFire(weapon, ex, ey, ez, hE, sx, sy, sz)
 			local tick = getTickCount()
 			if lastoutput+50000 <=  tick then
 				self.m_AreaDistrictShoots[area] = tick
-				source:districtChat(_("Schüsse ertönen durch die Gegend! ((%s))", source, area))
+				source:districtChat(_("Çevrede silah sesleri yankılanıyor! ((%s))", source, area))
 			end
 		end
 	end
@@ -311,11 +311,11 @@ function PlayerManager:getPlayerFromPartOfName(name, sourcePlayer,noOutput)
 			return matches[1]
 		elseif #matches >= 2 then
 			if not noOutput then
-				outputChatBox(_("Es wurden %d Spieler gefunden! Bitte genauer angeben!", sourcePlayer, #matches), sourcePlayer, 255, 0, 0)
+				outputChatBox(_("%d oyuncu bulundu! Lütfen daha açık yaz!", sourcePlayer, #matches), sourcePlayer, 255, 0, 0)
 			end
 		else
 			if not noOutput then
-				outputChatBox(_("Es wurde kein Spieler gefunden!", sourcePlayer), sourcePlayer, 255, 0, 0)
+				outputChatBox(_("Oyuncu bulunamadı!", sourcePlayer), sourcePlayer, 255, 0, 0)
 			end
 		end
 	end
@@ -342,7 +342,7 @@ function PlayerManager:playerJoin()
 		source:join()
 	else
 		outputDebugString( ("PlayerManager.playerJoin: Player-Element %s, inherited by Player-class: %s"):format(inspect(source), tostring(instanceof(source, Player))) )
-		source:kick(_("Fehler beim Spielbeitritt, melde Dich bitte im Support!", source))
+		source:kick(_("Oyuna katılırken hata oldu, lütfen destekle iletişime geç!", source))
 	end
 end
 
@@ -416,7 +416,7 @@ function PlayerManager:playerQuit(quitType, reason, responsibleElement)
 		destroyElement(DrivingSchool.m_LessonVehicles[source])
 		DrivingSchool.m_LessonVehicles[source] = nil
 		source:triggerEvent("DrivingLesson:endLesson")
-		outputChatBox(_("Du hast das Fahrzeug verlassen und die Prüfung beendet!", source), source, 200,0,0)
+		outputChatBox(_("Araçtan indin ve sınavı bitirdin!", source), source, 200,0,0)
 	end
 end
 
@@ -454,7 +454,7 @@ function PlayerManager:playerWasted(killer, killerWeapon, bodypart)
 	for key, obj in ipairs(getAttachedElements(client)) do
 		if obj:getData("MoneyBag") then
 			detachElements(obj, client)
-			client:meChat(true, "lies einen Geldbeutel fallen")
+			client:meChat(true, "bir cüzdan düşürüyor")
 		end
 	end
 
@@ -474,11 +474,11 @@ function PlayerManager:playerWasted(killer, killerWeapon, bodypart)
 					local wantedLevel = client:getWanteds()
 					if wantedLevel > 0 then
 						killer:giveAchievement(64)
-						client:sendInfo(_("Du wurdest außer Gefecht gesetzt!", client))
+						client:sendInfo(_("Etkisiz hâle getirildin!", client))
 						client.m_DeathInJail = true
 						client.m_WastedByOfficer = killer
 						Hapis.yakalamaPrimi(killer, client)
-						outputChatBox(_("Du hast den Spieler %s außer Gefecht gesetzt und er wird ins Gefängnis transportiert!", killer, getPlayerName(client)),killer,0,0,190)
+						outputChatBox(_("%s adlı oyuncuyu etkisiz hâle getirdin, hapishaneye götürülüyor!", killer, getPlayerName(client)),killer,0,0,190)
 						-- Give Achievements
 						if wantedLevel > 4 then
 							killer:giveAchievement(48)
@@ -552,9 +552,9 @@ function PlayerManager:playerChat(message, messageType)
 			local receivedPlayers = {}
 			for index = 1, #playersToSend do
 				if not source:getPublicSync("supportMode") then
-					outputChatBox(("%s sagt: %s"):format(source:getCharacterName(), message), playersToSend[index], 220, 220, 220)
+					outputChatBox(("%s: %s"):format(source:getCharacterName(), message), playersToSend[index], 220, 220, 220)
 				else
-					outputChatBox(("(%s) %s sagt: %s"):format(RANKSCOREBOARD[source:getRank() or 3] or "Admin", getPlayerName(source), message), playersToSend[index], 58, 186, 242)
+					outputChatBox(("(%s) %s: %s"):format(RANKSCOREBOARD[source:getRank() or 3] or "Admin", getPlayerName(source), message), playersToSend[index], 58, 186, 242)
 				end
 				if playersToSend[index] ~= source then
 					receivedPlayers[#receivedPlayers+1] = playersToSend[index]
@@ -564,16 +564,16 @@ function PlayerManager:playerChat(message, messageType)
 			FactionState:getSingleton():addBugLog(source, "sagt", message)
 		else
 			-- Send handy message
-			outputChatBox(_("%s (Handy) sagt: %s", phonePartner, source:getCharacterName(), message), phonePartner, 0, 255, 0)
-			outputChatBox(_("%s (Handy) sagt: %s", source, source:getCharacterName(), message), source, 0, 255, 0)
+			outputChatBox(_("%s (telefon) diyor ki: %s", phonePartner, source:getCharacterName(), message), phonePartner, 0, 255, 0)
+			outputChatBox(_("%s (telefon) diyor ki: %s", source, source:getCharacterName(), message), source, 0, 255, 0)
 			StatisticsLogger:getSingleton():addChatLog(source, "phone", message, {phonePartner})
 			local receivedPlayers = {}
 			for index = 1, #playersToSend do
 				if playersToSend[index] ~= source then
 					if not source:getPublicSync("supportMode") then
-						outputChatBox(("%s (Handy) sagt: %s"):format(source:getCharacterName(), message), playersToSend[index], 220, 220, 220)
+						outputChatBox(("%s (telefon) diyor ki: %s"):format(source:getCharacterName(), message), playersToSend[index], 220, 220, 220)
 					else
-						outputChatBox(("(%s) %s (Handy) sagt: %s"):format(RANKSCOREBOARD[source:getRank() or 3] or "Admin", getPlayerName(source), message), playersToSend[index], 58, 186, 242)
+						outputChatBox(("(%s) %s (telefon): %s"):format(RANKSCOREBOARD[source:getRank() or 3] or "Admin", getPlayerName(source), message), playersToSend[index], 58, 186, 242)
 					end
 					--if not playersToSend[index] == source then
 						receivedPlayers[#receivedPlayers+1] = playersToSend[index]
@@ -591,10 +591,10 @@ function PlayerManager:playerChat(message, messageType)
 			if source:getRank() >= 5 then
 				if source:getInterior() == 0 and  Vector3(source:getPosition() - PlayHouse:getSingleton().m_Skull.position):getLength() < 20 then
 					PlayHouse:getSingleton():open()
-					source:sendShortMessage(_("Das Gebäude wurde geöffnet!", source))
+					source:sendShortMessage(_("Bina açıldı!", source))
 				elseif source:getInterior() == 12 then
 					PlayHouse:getSingleton():close()
-					source:sendShortMessage(_("Das Gebäude wurde von außen geschlossen!", source))
+					source:sendShortMessage(_("Bina dışarıdan kapatıldı!", source))
 				end
 			end
 		end
@@ -639,7 +639,7 @@ function PlayerManager:Command_playerScream(source , cmd, ...)
 		if success then return true end -- cancel screaming if megaphone succeeds
 	end
 	for index = 1,#playersToSend do
-		outputChatBox(("%s schreit: %s"):format(source:getCharacterName(), text), playersToSend[index], 240, 240, 240)
+		outputChatBox(("%s bağırıyor: %s"):format(source:getCharacterName(), text), playersToSend[index], 240, 240, 240)
 		if playersToSend[index] ~= source then
             receivedPlayers[#receivedPlayers+1] = playersToSend[index]
         end
@@ -666,7 +666,7 @@ function PlayerManager:Command_playerWhisper(source , cmd, ...)
 	local playersToSend = source:getPlayersInChatRange(0)
 	local receivedPlayers = {}
 	for index = 1,#playersToSend do
-		outputChatBox(("%s flüstert: %s"):format(source:getCharacterName(), text), playersToSend[index], 140, 140, 140)
+		outputChatBox(("%s fısıldıyor: %s"):format(source:getCharacterName(), text), playersToSend[index], 140, 140, 140)
 		if playersToSend[index] ~= source then
 			receivedPlayers[#receivedPlayers+1] = playersToSend[index]
 		end
@@ -700,7 +700,7 @@ function PlayerManager:Command_playerOOC(source , cmd, ...)
 end
 
 function PlayerManager:Command_playerShrug(source, cmd)
-	local text = "zuckt mit den Schultern ¯\\_(ツ)_/¯"
+	local text = "omuz silkiyor ¯\\_(ツ)_/¯"
 	local lastMsg, msgTimeSent = source:getLastChatMessage()
 	if getTickCount()-msgTimeSent < (text == lastMsg and CHAT_SAME_MSG_REPEAT_COOLDOWN or CHAT_MSG_REPEAT_COOLDOWN) then -- prevent chat spam
 		return
@@ -715,20 +715,20 @@ end
 function PlayerManager:Event_playerSendMoney(amount)
 	if not client then return end
 	if FactionEvil:getSingleton().m_Raids[client:getName()] and not timestampCoolDown(FactionEvil:getSingleton().m_Raids[client:getName()], 15) then
-		client:sendError(_("Du kannst während eines Überfalls niemandem dein Geld geben!", client))
+		client:sendError(_("Soygun sırasında kimseye para veremezsin!", client))
 		return
 	end
 	amount = math.floor(amount)
 	if amount <= 0 then return end
 	if client:getMoney() >= amount then
-		client:transferMoney(source, amount, "Spieler-Zahlung", "Gameplay", "SendMoney")
-		source:sendShortMessage(_("Du hast %d$ von %s bekommen!", source, amount, client:getName()))
+		client:transferMoney(source, amount, "Oyuncu ödemesi", "Gameplay", "SendMoney")
+		source:sendShortMessage(_("%d$ aldın, gönderen: %s!", source, amount, client:getName()))
 	end
 end
 
 function PlayerManager:Event_requestWeaponLevelUp()
 	if client:getWeaponLevel() >= MAX_WEAPON_LEVEL then
-		client:sendError(_("Du hast das zurzeit mögliche Maximallevel erreicht!", client))
+		client:sendError(_("Şu anda ulaşılabilen en yüksek seviyedesin!", client))
 		return
 	end
 
@@ -736,15 +736,15 @@ function PlayerManager:Event_requestWeaponLevelUp()
 	if client:getPoints() >= requiredPoints then
 		client:incrementWeaponLevel()
 		client:givePoints(-requiredPoints)
-		client:sendInfo(_("Punkte eingetauscht!", client))
+		client:sendInfo(_("Puanlar kullanıldı!", client))
 	else
-		client:sendError(_("Du hast nicht genügend Punkte!", client))
+		client:sendError(_("Yeterli puanın yok!", client))
 	end
 end
 
 function PlayerManager:Event_requestVehicleLevelUp()
 	if client:getVehicleLevel() >= MAX_VEHICLE_LEVEL then
-		client:sendError(_("Du hast das zurzeit mögliche Maximallevel erreicht!", client))
+		client:sendError(_("Şu anda ulaşılabilen en yüksek seviyedesin!", client))
 		return
 	end
 
@@ -752,15 +752,15 @@ function PlayerManager:Event_requestVehicleLevelUp()
 	if client:getPoints() >= requiredPoints then
 		client:incrementVehicleLevel()
 		client:givePoints(-requiredPoints)
-		client:sendInfo(_("Punkte eingetauscht!", client))
+		client:sendInfo(_("Puanlar kullanıldı!", client))
 	else
-		client:sendError(_("Du hast nicht genügend Punkte!", client))
+		client:sendError(_("Yeterli puanın yok!", client))
 	end
 end
 
 function PlayerManager:Event_requestSkinLevelUp()
 	if client:getSkinLevel() >= MAX_SKIN_LEVEL then
-		client:sendError(_("Du hast das zurzeit mögliche Maximallevel erreicht!", client))
+		client:sendError(_("Şu anda ulaşılabilen en yüksek seviyedesin!", client))
 		return
 	end
 
@@ -768,15 +768,15 @@ function PlayerManager:Event_requestSkinLevelUp()
 	if client:getPoints() >= requiredPoints then
 		client:incrementSkinLevel()
 		client:givePoints(-requiredPoints)
-		client:sendInfo(_("Punkte eingetauscht!", client))
+		client:sendInfo(_("Puanlar kullanıldı!", client))
 	else
-		client:sendError(_("Du hast nicht genügend Punkte!", client))
+		client:sendError(_("Yeterli puanın yok!", client))
 	end
 end
 
 function PlayerManager:Event_requestJobLevelUp()
 	if client:getJobLevel() >= MAX_JOB_LEVEL then
-		client:sendError(_("Du hast das zurzeit mögliche Maximallevel erreicht!", client))
+		client:sendError(_("Şu anda ulaşılabilen en yüksek seviyedesin!", client))
 		return
 	end
 
@@ -784,9 +784,9 @@ function PlayerManager:Event_requestJobLevelUp()
 	if client:getPoints() >= requiredPoints then
 		client:incrementJobLevel()
 		client:givePoints(-requiredPoints)
-		client:sendInfo(_("Punkte eingetauscht!", client))
+		client:sendInfo(_("Puanlar kullanıldı!", client))
 	else
-		client:sendError(_("Du hast nicht genügend Punkte!", client))
+		client:sendError(_("Yeterli puanın yok!", client))
 	end
 end
 
@@ -847,7 +847,7 @@ function PlayerManager:Event_startAnimation(animation)
 	if client:getData("isInDeathMatch") then return end
 	if not isControlEnabled(client, "forwards") then return end
 	if client.lastAnimation and getTickCount() - client.lastAnimation < 1000 then return end
-	if client:isInGangwar() then client:sendError(_("Du kannst im Gangwar keine Animationen ausführen!", client)) return end
+	if client:isInGangwar() then client:sendError(_("Çete savaşında animasyon yapamazsın!", client)) return end
 
 	if ANIMATIONS[animation] then
 		local ani = ANIMATIONS[animation]
@@ -865,7 +865,7 @@ function PlayerManager:Event_startAnimation(animation)
 		addCommandHandler("stopanim", self.m_AnimationStopFunc)
 		client.lastAnimation = getTickCount()
 	else
-		client:sendError("Internal Error! Animation nicht gefunden!")
+		client:sendError("İç hata! Animasyon bulunamadı!")
 	end
 end
 
@@ -885,7 +885,7 @@ function PlayerManager:Event_changeWalkingstyle(walkingstyle)
 			if WALKINGSTYLES[walkingstyle] then
 				client:changeWalkingstyle(WALKINGSTYLES[walkingstyle].id)
 			else
-				client:sendError("Internal Error! Laufstil nicht gefunden!")
+				client:sendError("İç hata! Yürüyüş stili bulunamadı!")
 			end
 		end
 	end
@@ -893,7 +893,7 @@ end
 
 function PlayerManager:Event_passwordChange(old, new1, new2)
 	--Todo: Kurzfristig deaktiviert wegen Forum Login
-	client:sendError("Funktion deaktiviert!", client)
+	client:sendError("Bu özellik kapalı!", client)
 	if true then return false end
 
 	if new1 == new2 then
@@ -904,16 +904,16 @@ function PlayerManager:Event_passwordChange(old, new1, new2)
 				local newSalt = md5(math.random())
 				local newPwhash = sha256(newSalt..new1)
 				sql:queryExec("UPDATE ??_account SET Password = ?, Salt = ? WHERE Name = ? ", sql:getPrefix(), newPwhash, newSalt, client:getName())
-				client:sendInfo("Dein neues Passwort wurde gespeichert!", client)
+				client:sendInfo("Yeni parolan kaydedildi!", client)
 				client:triggerEvent("passwordChangeSuccess")
 			else
-				client:sendError("Dein bisheriges Passwort ist nicht korrekt!", client)
+				client:sendError("Mevcut parolan doğru değil!", client)
 			end
 		else
 			client:sendError("Internal Error @Password Change!", client)
 		end
 	else
-		client:sendError("Die beiden eingegebenen neuen Passwörter sind nicht identisch!", client)
+		client:sendError("Girdiğin iki yeni parola aynı değil!", client)
 	end
 end
 
@@ -924,13 +924,13 @@ end
 
 function PlayerManager:Event_gunBoxAddWeapon(weaponId, muni)
 	if client:getFaction() and client:getFaction():isStateFaction() and client:isFactionDuty() then
-		client:sendError(_("Du darfst im Dienst keine Waffen einlagern!", client))
+		client:sendError(_("Görevdeyken silah koyamazsın!", client))
 		return
 	end
 
-	if getDistanceBetweenPoints3D(client.m_CurrentGunBoxPosition, client.position) > 10 then client:sendError(_("Du bist zu weit entfernt!", client)) return end
+	if getDistanceBetweenPoints3D(client.m_CurrentGunBoxPosition, client.position) > 10 then client:sendError(_("Çok uzaktasın!", client)) return end
 
-	if client:hasTemporaryStorage() then client:sendError(_("Du kannst aktuell keine Waffen einlagern!", client)) return end
+	if client:hasTemporaryStorage() then client:sendError(_("Şu anda silah koyamazsın!", client)) return end
 	--if weaponId == 27 then client:sendError(_("Du kannst diese Waffe nicht einlagern!", client)) return end
 
 	for i= 1, 6 do
@@ -954,16 +954,16 @@ function PlayerManager:Event_gunBoxAddWeapon(weaponId, muni)
 						takeWeapon(client, weaponId)
 						slot["WeaponId"] = weaponId
 						slot["Amount"] = math.abs(muni)
-						client:sendInfo(_("Du hast eine/n %s mit %d Schuss in deine Waffenbox (Slot %d) gelegt!", client, WEAPON_NAMES[weaponId], math.abs(muni), i))
+						client:sendInfo(_("Silah kutuna koyduğun: %s, %d mermi (yuva %d)!", client, WEAPON_NAMES[weaponId], math.abs(muni), i))
 						client:triggerEvent("receiveGunBoxData", client.m_GunBox)
 						return
 					else
-						client:sendInfo(_("Du hast nicht genug %s Munition!", client, WEAPON_NAMES[weaponId]))
+						client:sendInfo(_("Yeterli %s mermin yok!", client, WEAPON_NAMES[weaponId]))
 						client:triggerEvent("receiveGunBoxData", client.m_GunBox)
 						return
 					end
 				else
-					client:sendInfo(_("Du hast keine/n %s!", client, WEAPON_NAMES[weaponId]))
+					client:sendInfo(_("Sende %s yok!", client, WEAPON_NAMES[weaponId]))
 					client:triggerEvent("receiveGunBoxData", client.m_GunBox)
 					return
 				end
@@ -971,18 +971,18 @@ function PlayerManager:Event_gunBoxAddWeapon(weaponId, muni)
 		end
 	end
 
-	client:sendError(_("Du hast keinen freien Waffen-Slot in deiner Waffenbox!", client))
+	client:sendError(_("Silah kutunda boş yuva yok!", client))
 end
 
 function PlayerManager:Event_gunBoxTakeWeapon(slotId)
 	if client:getFaction() and client:getFaction():isStateFaction() and client:isFactionDuty() then
-		client:sendError(_("Du darfst im Dienst keine privaten Waffen verwenden!", client))
+		client:sendError(_("Görevdeyken kişisel silah kullanamazsın!", client))
 		return
 	end
 
-	if getDistanceBetweenPoints3D(client.m_CurrentGunBoxPosition, client.position) > 10 then client:sendError(_("Du bist zu weit entfernt!", client)) return end
+	if getDistanceBetweenPoints3D(client.m_CurrentGunBoxPosition, client.position) > 10 then client:sendError(_("Çok uzaktasın!", client)) return end
 
-	if client:hasTemporaryStorage() then client:sendError(_("Du kannst aktuell keine Waffen entnehmen!", client)) return end
+	if client:hasTemporaryStorage() then client:sendError(_("Şu anda silah alamazsın!", client)) return end
 
 	local slot = client.m_GunBox[tostring(slotId)]
 	if slot then
@@ -992,7 +992,7 @@ function PlayerManager:Event_gunBoxTakeWeapon(slotId)
 				local amount = slot["Amount"]
 
 				if client:getWeaponLevel() < MIN_WEAPON_LEVELS[weaponId] then
-					client:sendError(_("Dein Waffenlevel ist zu niedrig! (Benötigt: %i)", client, MIN_WEAPON_LEVELS[weaponId]))
+					client:sendError(_("Silah seviyen çok düşük! (Gereken: %i)", client, MIN_WEAPON_LEVELS[weaponId]))
 					return
 				end
 
@@ -1000,11 +1000,11 @@ function PlayerManager:Event_gunBoxTakeWeapon(slotId)
 					slot["WeaponId"] = 0
 					slot["Amount"] = 0
 					client:giveWeapon(weaponId, amount)
-					client:sendInfo(_("Du hast eine/n %s mit %d Schuss aus deiner Waffenbox (Slot %d) genommen!", client, WEAPON_NAMES[weaponId], amount, slotId))
+					client:sendInfo(_("Silah kutundan aldığın: %s, %d mermi (yuva %d)!", client, WEAPON_NAMES[weaponId], amount, slotId))
 					client:triggerEvent("receiveGunBoxData", client.m_GunBox)
 					return
 				else
-					client:sendError(_("Du hast bereits eine Waffe dieser Art dabei!", client))
+					client:sendError(_("Yanında zaten bu türden bir silah var!", client))
 					client:triggerEvent("receiveGunBoxData", client.m_GunBox)
 					return
 				end
@@ -1014,7 +1014,7 @@ function PlayerManager:Event_gunBoxTakeWeapon(slotId)
 			--	return
 			--end
 		else
-			client:sendError(_("Du hast keine Waffe in diesem Slot!", client))
+			client:sendError(_("Bu yuvada silah yok!", client))
 			client:triggerEvent("receiveGunBoxData", client.m_GunBox)
 			return
 		end
@@ -1036,10 +1036,10 @@ function PlayerManager:Event_weaponLevelTraining()
 		if client:getMoney() >= WEAPON_LEVEL[nextLevel]["costs"] then
 			ShootingRanch:getSingleton():startTraining(client, nextLevel)
 		else
-			client:sendError(_("Du hast nicht genug Geld dabei!", client))
+			client:sendError(_("Üstünde yeterince para yok!", client))
 		end
 	else
-		client:sendError(_("Du hast bereits das maximale Waffenlevel!", client))
+		client:sendError(_("Zaten en yüksek silah seviyesindesin!", client))
 	end
 end
 
@@ -1056,7 +1056,7 @@ function PlayerManager:Event_playerTryToBreakoutJail()
 		if PrisonBreakManager:getSingleton():getCurrent() then
 			FactionState:getSingleton():freePlayer(client, true)
 		else
-			client:sendShortMessage("Dein Ausbruch ist fehlgeschlagen!")
+			client:sendShortMessage("Kaçışın başarısız oldu!")
 			client:moveToJail(false, true)
 		end
 	end
@@ -1067,9 +1067,9 @@ function PlayerManager:Event_OnUpdateSpawnLocation(locationId, property)
 		if HouseManager:getSingleton().m_Houses[client.visitingHouse]:isValidToEnter(client) then
 			client:setSpawnLocation(SPAWN_LOCATIONS.HOUSE)
 			client:setSpawnLocationProperty(client.visitingHouse)
-			client:sendInfo(_("Spawnposition geändert!", client))
+			client:sendInfo(_("Doğma yerin değişti!", client))
 		else
-			client:sendError(_("Du kannst dieses Haus nicht als Spawnpunkt festlegen!", client))
+			client:sendError(_("Bu evi doğma noktası yapamazsın!", client))
 		end
 	elseif locationId == SPAWN_LOCATIONS.VEHICLE then
 		if VEHICLE_MODEL_SPAWNS[source:getModel()] then
@@ -1079,26 +1079,26 @@ function PlayerManager:Event_OnUpdateSpawnLocation(locationId, property)
 
 			client:setSpawnLocation(SPAWN_LOCATIONS.VEHICLE)
 			client:setSpawnLocationProperty(source:getId())
-			client:sendInfo(_("Spawnposition geändert!", client))
+			client:sendInfo(_("Doğma yerin değişti!", client))
 		end
 	elseif locationId == SPAWN_LOCATIONS.FACTION_BASE then
 		if client:getFaction() then
 			client:setSpawnLocation(locationId)
-			client:sendInfo(_("Spawnpunkt wurde geändert.", client))
+			client:sendInfo(_("Doğma noktası değişti.", client))
 		end
 	elseif locationId == SPAWN_LOCATIONS.COMPANY_BASE then
 		if client:getCompany() then
 			client:setSpawnLocation(locationId)
-			client:sendInfo(_("Spawnpunkt wurde geändert.", client))
+			client:sendInfo(_("Doğma noktası değişti.", client))
 		end
 	elseif locationId ==  SPAWN_LOCATIONS.GROUP_BASE then
 		if client:getGroup() then
 			client:setSpawnLocation(locationId)
-			client:sendInfo(_("Spawnpunkt wurde geändert.", client))
+			client:sendInfo(_("Doğma noktası değişti.", client))
 		end
 	else
 		client:setSpawnLocation(locationId)
-		client:sendInfo(_("Spawnpunkt wurde geändert.", client))
+		client:sendInfo(_("Doğma noktası değişti.", client))
 	end
 end
 
@@ -1117,25 +1117,25 @@ function PlayerManager:Event_RequestQuickTrade(bArmor, target, value)
 	if target.deathmatchLobby then return end
 	if client.getFaction and client:getFaction() and client:getFaction():isStateFaction() and client:isFactionDuty() then
 		if not target.getFaction or not target:getFaction() then
-			client:sendError(_("Du kannst im Dienst nicht mit Zivilisten tauschen!", client))
-			target:sendError(_("Du kannst mit Beamten nicht tauschen!", target))
+			client:sendError(_("Görevdeyken sivillerle takas yapamazsın!", client))
+			target:sendError(_("Memurlarla takas yapamazsın!", target))
 			return
 		end
 		if target:getFaction():isStateFaction() and not target:isFactionDuty() then
-			client:sendError(_("Du kannst im Dienst nicht mit Zivilisten tauschen!", client))
-			target:sendError(_("Du kannst mit Beamten nicht tauschen!", target))
+			client:sendError(_("Görevdeyken sivillerle takas yapamazsın!", client))
+			target:sendError(_("Memurlarla takas yapamazsın!", target))
 			return
 		end
 	end
 	if target:getDimension() ~= client:getDimension() then return end
 	if target:getInterior() ~= client:getInterior() then return end
 	if Vector3(target.position - client.position):getLength() > 5 then
-		client:sendError(_("Du bist zu weit entfernt von dem Spieler!"))
+		client:sendError(_("Oyuncudan çok uzaktasın!"))
 	end
 	if not bArmor then
-		ShortMessageQuestion:new(client, target, ("Der Spieler %s möchte dir Munition geben!"):format(client:getName()), "PlayerManager:onAcceptQuickTrade", nil,  nil, client, target, bArmor, value)
+		ShortMessageQuestion:new(client, target, ("%s sana mermi vermek istiyor!"):format(client:getName()), "PlayerManager:onAcceptQuickTrade", nil,  nil, client, target, bArmor, value)
 	else
-		ShortMessageQuestion:new(client, target, ("Der Spieler %s möchte mit dir Schutzwesten tauschen!"):format(client:getName()), "PlayerManager:onAcceptQuickTrade", nil, nil, client, target, bArmor, value)
+		ShortMessageQuestion:new(client, target, ("%s seninle çelik yelek takas etmek istiyor!"):format(client:getName()), "PlayerManager:onAcceptQuickTrade", nil, nil, client, target, bArmor, value)
 	end
 end
 
@@ -1152,17 +1152,17 @@ function PlayerManager:Event_OnStartQuickTrade(client, target, bArmor, value)
 	if target:getDimension() ~= client:getDimension() then return end
 	if target:getInterior() ~= client:getInterior() then return end
 	if Vector3(target.position - client.position):getLength() > 5 then
-		client:sendError(_("Du bist zu weit entfernt von dem Spieler!"))
+		client:sendError(_("Oyuncudan çok uzaktasın!"))
 	end
 	if client.getFaction and client:getFaction() and client:getFaction():isStateFaction() and client:isFactionDuty() then
 		if not target.getFaction or not target:getFaction() then
-			client:sendError(_("Du kannst im Dienst nicht mit Zivilisten tauschen!", client))
-			target:sendError(_("Du kannst mit Beamten nicht tauschen!", target))
+			client:sendError(_("Görevdeyken sivillerle takas yapamazsın!", client))
+			target:sendError(_("Memurlarla takas yapamazsın!", target))
 			return
 		end
 		if target:getFaction():isStateFaction() and not target:isFactionDuty() then
-			client:sendError(_("Du kannst im Dienst nicht mit Zivilisten tauschen!", client))
-			target:sendError(_("Du kannst mit Beamten nicht tauschen!", target))
+			client:sendError(_("Görevdeyken sivillerle takas yapamazsın!", client))
+			target:sendError(_("Memurlarla takas yapamazsın!", target))
 			return
 		end
 	end
@@ -1170,10 +1170,10 @@ function PlayerManager:Event_OnStartQuickTrade(client, target, bArmor, value)
 		local armor = target:getArmor()
 		target:setArmor(client:getArmor())
 		client:setArmor(armor)
-		client:sendInfo(_("Du hast deine Schutzweste mit %s getauscht!", client, target:getName()))
-		target:sendInfo(_("Du hast deine Schutzweste mit %s getauscht!", target, client:getName()))
-		StatisticsLogger:getSingleton():itemTradeLogs( client, target, "Schutzwesten-Tausch", 0, armor)
-		StatisticsLogger:getSingleton():itemTradeLogs( target, client, "Schutzwesten-Tausch", 0, target:getArmor())
+		client:sendInfo(_("Çelik yeleğini takas ettin: %s!", client, target:getName()))
+		target:sendInfo(_("Çelik yeleğini takas ettin: %s!", target, client:getName()))
+		StatisticsLogger:getSingleton():itemTradeLogs( client, target, "Yelek takası", 0, armor)
+		StatisticsLogger:getSingleton():itemTradeLogs( target, client, "Yelek takası", 0, target:getArmor())
 	else
 		local weapon = client:getWeapon()
 		if weapon > 0 then
@@ -1184,16 +1184,16 @@ function PlayerManager:Event_OnStartQuickTrade(client, target, bArmor, value)
 				if ammo > 0 then
 					giveWeapon(target, weapon, ammo)
 					takeWeapon(client, weapon, ammo)
-					target:sendInfo(_("Du hast %s Schuss %s von %s erhalten!", target, ammo, WEAPON_NAMES[weapon], client:getName()))
-					client:sendInfo(_("Du hast %s Schuss %s an %s vergeben!", client, ammo, WEAPON_NAMES[weapon], target:getName()))
-					StatisticsLogger:getSingleton():itemTradeLogs(client, target, "Munitionsvergabe", 0, ammo)
+					target:sendInfo(_("%s mermi aldın (%s), veren: %s!", target, ammo, WEAPON_NAMES[weapon], client:getName()))
+					client:sendInfo(_("%s mermi verdin (%s), alan: %s!", client, ammo, WEAPON_NAMES[weapon], target:getName()))
+					StatisticsLogger:getSingleton():itemTradeLogs(client, target, "Mermi dağıtımı", 0, ammo)
 				end
 			else
-				client:sendError(_("Der Spieler hat die Waffe nicht!", client))
+				client:sendError(_("Oyuncuda bu silah yok!", client))
 			end
 		else
-			target:sendError(_("Der Spieler hatte keine Waffe in der Hand!", target))
-			client:sendError(_("Du hast keine Waffe in der Hand!", client))
+			target:sendError(_("Oyuncunun elinde silah yoktu!", target))
+			client:sendError(_("Elinde silah yok!", client))
 		end
 	end
 end

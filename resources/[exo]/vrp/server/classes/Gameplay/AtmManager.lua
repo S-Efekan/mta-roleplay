@@ -76,13 +76,13 @@ end
 function AtmManager:Event_onStartHacking(atm)
     if self.m_AtmCooldowns[atm] then
         if getTickCount() - self.m_AtmCooldowns[atm] < AtmManager.Cooldown then
-            client:sendError(_("Dieser Bankautomat wurde erst kürzlich sabotiert!", client))
+            client:sendError(_("Bu bankamatik kısa süre önce sabote edildi!", client))
             return
         end
     end
     if self.m_PlayerCooldowns[client:getId()] then
         if getTickCount() - self.m_PlayerCooldowns[client:getId()] < AtmManager.Cooldown then
-            client:sendError(_("Du kannst nur alle %d Minuten einen Bankautomaten sabotieren!", client, AtmManager.Cooldown/60/1000))
+            client:sendError(_("Yalnızca %d dakikada bir bankamatik sabote edebilirsin!", client, AtmManager.Cooldown/60/1000))
             return
         end
     end
@@ -109,16 +109,16 @@ function AtmManager:Event_onHackSuccess()
 
     if chance(AtmManager.HackMoneyDropChance) then
         local amount = math.random(AtmManager.HackMinMoney, AtmManager.HackMaxMoney)
-        self.m_BankAccountServer:transferMoney(client, amount, "Bankautomat sabotiert", "Gameplay", "ATM-Sabotage")
+        self.m_BankAccountServer:transferMoney(client, amount, "Bankamatik sabotajı", "Gameplay", "ATM-Sabotage")
     else
-        client:sendError(_("Das Geldfach des Bankautomaten öffnet sich nicht, scheinbar ist es durch irgendetwas blockiert!", client))
+        client:sendError(_("Bankamatiğin para bölmesi açılmıyor, bir şey engelliyor gibi!", client))
     end
 
     if chance(AtmManager.HackSuccessNotificationChance) then
         if chance(AtmManager.HackSuccessPhotoChance) then
-            FactionState:getSingleton():sendWarning("Der Sicherheitsalarm eines Bankautomaten in %s wurde ausgelöst! Ein Foto der Überwachungskamera zeigt jemanden, der auf die Personenbeschreibung von %s passt!", "Neuer Einsatz!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()), client:getName())
+            FactionState:getSingleton():sendWarning("%s bölgesindeki bir bankamatiğin alarmı çaldı! Güvenlik kamerası görüntüsündeki kişi %s tarifine uyuyor!", "Yeni görev!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()), client:getName())
         else
-            FactionState:getSingleton():sendWarning("Der Sicherheitsalarm eines Bankautomaten in %s wurde ausgelöst!", "Neuer Einsatz!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()))
+            FactionState:getSingleton():sendWarning("%s bölgesindeki bir bankamatiğin alarmı çaldı!", "Yeni görev!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()))
         end
     end
 end
@@ -132,9 +132,9 @@ function AtmManager:Event_onHackFail()
         if getTickCount() - atm.LastNotification > AtmManager.NotificationCooldown then
             atm.LastNotification = getTickCount()
             if chance(AtmManager.HackFailPhotoChance) then
-                FactionState:getSingleton():sendWarning("Ein Bankautomat in %s meldet merkwürdige Aktivitäten! Ein Foto der Überwachungskamera zeigt jemanden, der auf die Personenbeschreibung von %s passt!", "Kontrolle notwendig!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()), client:getName())
+                FactionState:getSingleton():sendWarning("%s bölgesindeki bir bankamatik şüpheli hareket bildiriyor! Güvenlik kamerası görüntüsündeki kişi %s tarifine uyuyor!", "Kontrol gerekli!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()), client:getName())
             else
-                FactionState:getSingleton():sendWarning("Ein Bankautomat in %s meldet merkwürdige Aktivitäten!", "Kontrolle notwendig!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()))
+                FactionState:getSingleton():sendWarning("%s bölgesindeki bir bankamatik şüpheli hareket bildiriyor!", "Kontrol gerekli!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()))
             end
         end
     end
@@ -144,13 +144,13 @@ function AtmManager:onBombPlace(atm, bombArea, player)
     if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return false end
     if self.m_AtmCooldowns[atm] then
         if getTickCount() - self.m_AtmCooldowns[atm] < AtmManager.Cooldown then
-            player:sendError(_("Dieser Bankautomat wurde erst kürzlich sabotiert!", player))
+            player:sendError(_("Bu bankamatik kısa süre önce sabote edildi!", player))
             return false
         end
     end
     if self.m_PlayerCooldowns[player:getId()] then
         if getTickCount() - self.m_PlayerCooldowns[player:getId()] < AtmManager.Cooldown then
-            player:sendError(_("Du kannst nur alle %d Minuten einen Bankautomaten sabotieren!", player, AtmManager.Cooldown/60/1000))
+            player:sendError(_("Yalnızca %d dakikada bir bankamatik sabote edebilirsin!", player, AtmManager.Cooldown/60/1000))
             return false
         end
     end
@@ -175,11 +175,11 @@ function AtmManager:onBombExplode(atm, bombArea, player)
 
     if chance(AtmManager.BombMoneyDropChance) then
         local amount = math.random(AtmManager.BombMinMoney, AtmManager.BombMaxMoney)
-        self.m_BankAccountServer:transferMoney(player, amount, "Bankautomat gesprengt", "Gameplay", "ATM-Sabotage")
+        self.m_BankAccountServer:transferMoney(player, amount, "Bankamatik patlatma", "Gameplay", "ATM-Sabotage")
     else
-        player:sendError(_("Die Explosion am Bankautomaten hat alle Geldscheine zerfetzt, Du gehst leer aus!", player))
+        player:sendError(_("Patlama tüm paraları parçaladı, eli boş dönüyorsun!", player))
     end
-    FactionState:getSingleton():sendWarning("Ein Bankautomat in %s meldet merkwürdige Aktivitäten!", "Kontrolle notwendig!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()))
+    FactionState:getSingleton():sendWarning("%s bölgesindeki bir bankamatik şüpheli hareket bildiriyor!", "Kontrol gerekli!", true, serialiseVector(atm:getPosition()), getZoneName(atm:getPosition()))
 end
 
 function AtmManager:onAtmObjectDestroy(object)

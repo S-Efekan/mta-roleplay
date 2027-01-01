@@ -42,7 +42,7 @@ function VehicleGuns:onShoot()
                     addEventHandler("onClientRender", root, self.m_UpdateBind)
 
                     local time = (VehicleGuns.LastShoot.LockedUntil-VehicleGuns.LastShoot.ShotAt) / 1000
-                    self.m_Countdown = ShortCountdown:new(time, "Nachladen", "files/images/Other/Bullet.png")
+                    self.m_Countdown = ShortCountdown:new(time, "Dolduruluyor", "files/images/Other/Bullet.png")
                 end
             end
         end

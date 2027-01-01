@@ -45,17 +45,17 @@ end
 
 function JobTrashman:onInfo()
 	setCameraMatrix(2107.7316894531,-2090.4301757813,15.306099891663,2107.4724121094,-2089.5229492188,14.974895477295,0,70)
-	outputChatBox(_"#0000FF[Trashman]#FFFFFF Während der Arbeit sammelst du Müll.",255,255,255,true)
-	outputChatBox(_"#0000FF[Trashman]#FFFFFF Bei dieser Stelle gibst du ihn ab.",255,255,255,true)
+	outputChatBox(_"#0000FF[Çöpçü]#FFFFFF Bu işte çöp toplarsın.",255,255,255,true)
+	outputChatBox(_"#0000FF[Çöpçü]#FFFFFF Topladığın çöpü burada bırakırsın.",255,255,255,true)
 	-- ### 1
 	setTimer(function()
 	setCameraMatrix(2110.6320800781,-2089.9690234375,14.683099746704,2111.5622558594,-2089.6557617188,14.532037734985,0,70)
-	outputChatBox(_"#0000FF[Trashman]#FFFFFF Ein Fahrzeug bekommst du von hier.",255,255,255,true)
+	outputChatBox(_"#0000FF[Çöpçü]#FFFFFF Aracını buradan alırsın.",255,255,255,true)
 	end, 5000, 1)
 	-- ### 2
 	setTimer(function()
 	setCameraMatrix(1961.2126464844,-2175.6647949219,14.784899711609,1962.0383300781,-2176.1984863281,14.60235786438,0,70)
-	outputChatBox(_"#0000FF[Trashman]#FFFFFF Diese Art von Mülltonen sind dein Gebiet.",255,255,255,true)
+	outputChatBox(_"#0000FF[Çöpçü]#FFFFFF Görevin bu tür çöp kutuları.",255,255,255,true)
 	end, 12000, 1)
 	-- ### LAST
 	setTimer(function()
@@ -99,7 +99,7 @@ function JobTrashman:Trashcan_Hit(hitElement, matchingDimension)
 		end
 
 		if not vehicle or getElementModel(vehicle) ~= 408 then
-			ErrorBox:new(_"Hierzu musst du ein Müllauto fahren!")
+			ErrorBox:new(_"Bunun için çöp kamyonu kullanmalısın!")
 			return
 		end
 

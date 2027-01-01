@@ -380,7 +380,7 @@ function LocalPlayer:onDeathTimerUp()
 		soundLength = self.m_Halleluja:getLength()
 	end
 	triggerServerEvent("destroyPlayerWastedPed",localPlayer)
-	ShortMessage:new(_"Dir konnte leider niemand mehr helfen!\nBut... have a good flight to heaven!", (soundLength-1)*1000)
+	ShortMessage:new(_"Ne yazık ki kimse sana yardım edemedi!\nCennete iyi yolculuklar!", (soundLength-1)*1000)
 
 	-- render camera drive
 	resetSkyGradient()
@@ -419,9 +419,9 @@ function LocalPlayer:createWastedTimer()
 				self.m_OnDeathTimerUp()
 			else
 				if localPlayer:isPremium() then
-					self.m_DeathMessage.m_Text = _("Du bist schwer verletzt und verblutest in %s Sekunden...\n(Drücke hier um dich umzubringen)", math.floor((MEDIC_TIME - timeGone)/1000))
+					self.m_DeathMessage.m_Text = _("Ağır yaralısın, %s saniye içinde kan kaybından öleceksin...\n(Ölmek için buraya bas)", math.floor((MEDIC_TIME - timeGone)/1000))
 				else
-					self.m_DeathMessage.m_Text = _("Du bist schwer verletzt und verblutest in %s Sekunden...", math.floor((MEDIC_TIME - timeGone)/1000))
+					self.m_DeathMessage.m_Text = _("Ağır yaralısın, %s saniye içinde kan kaybından öleceksin...", math.floor((MEDIC_TIME - timeGone)/1000))
 				end
 				self.m_DeathMessage:anyChange()
 			end
@@ -431,7 +431,7 @@ end
 
 function LocalPlayer:createDeathShortMessage()
 	if localPlayer:isPremium() then
-		self.m_DeathMessage = ShortMessage:new(_("Du bist schwer verletzt und verblutest in %s Sekunden...\n(Drücke hier um dich umzubringen)", MEDIC_TIME/1000), nil, nil, MEDIC_TIME,
+		self.m_DeathMessage = ShortMessage:new(_("Ağır yaralısın, %s saniye içinde kan kaybından öleceksin...\n(Ölmek için buraya bas)", MEDIC_TIME/1000), nil, nil, MEDIC_TIME,
 			function()
 				if self.m_Death then
 					self.m_OnDeathTimerUp()
@@ -439,13 +439,13 @@ function LocalPlayer:createDeathShortMessage()
 						killTimer(self.m_CameraTimer)
 					end
 				else
-					ErrorBox:new(_"Du bist nicht mehr tot!")
+					ErrorBox:new(_"Artık ölü değilsin!")
 					return
 				end
 			end
 		)
 	else
-		self.m_DeathMessage = ShortMessage:new(_("Du bist schwer verletzt und verblutest in %s Sekunden...", MEDIC_TIME/1000), nil, nil, MEDIC_TIME)
+		self.m_DeathMessage = ShortMessage:new(_("Ağır yaralısın, %s saniye içinde kan kaybından öleceksin...", MEDIC_TIME/1000), nil, nil, MEDIC_TIME)
 	end
 end
 
@@ -501,7 +501,7 @@ function LocalPlayer:stopDeathBleeding()
 	if self.m_DeathMessage then
 		delete(self.m_DeathMessage)
 	end
-	self.m_DeathBleedingMessage = ShortMessage:new(_"Ein Arzt schützt dich vor dem verbluten bis ein Rettungswagen eintrifft!", nil, nil, math.huge)
+	self.m_DeathBleedingMessage = ShortMessage:new(_"Ambulans gelene kadar bir doktor kan kaybını önlüyor!", nil, nil, math.huge)
 end
 
 function LocalPlayer:restartDeathBleeding()
@@ -568,15 +568,15 @@ function LocalPlayer:checkAFK()
 		local afkMinutes = self.m_AFKCheckCount*5/60
 		if afkMinutes == 12 then
 			if not localPlayer:getData("inJail") and not localPlayer:getData("inAdminPrison") then
-				outputChatBox ( _"WARNUNG: Du wirst in 3 Minuten zum AFK-Cafe befördert!", 255, 0, 0 )
-				self:sendTrayNotification(_"WARNUNG: Du wirst in 3 Minuten zum AFK-Cafe befördert!", "warning", true)
+				outputChatBox ( _"UYARI: 3 dakika içinde AFK kafesine gönderileceksin!", 255, 0, 0 )
+				self:sendTrayNotification(_"UYARI: 3 dakika içinde AFK kafesine gönderileceksin!", "warning", true)
 				self:generateAFKCode()
 				return
 			end
 		elseif afkMinutes == 14 then
 			if not localPlayer:getData("inJail") and not localPlayer:getData("inAdminPrison") then
-				outputChatBox ( _"WARNUNG: Du wirst in einer Minute zum AFK-Cafe befördert!", 255, 0, 0 )
-				self:sendTrayNotification(_"WARNUNG: Du wirst in einer Minute zum AFK-Cafe befördert!", "warning", true)
+				outputChatBox ( _"UYARI: Bir dakika içinde AFK kafesine gönderileceksin!", 255, 0, 0 )
+				self:sendTrayNotification(_"UYARI: Bir dakika içinde AFK kafesine gönderileceksin!", "warning", true)
 				return
 			end
 		elseif afkMinutes >= 15 then
@@ -599,7 +599,7 @@ function LocalPlayer:toggleAFK(state, teleport)
 	if state == true then
 		self.m_AFKCode = false
 		GUIForm.closeAll()
-		InfoBox:new(_"Du wurdest ins AFK-Cafe teleportiert!")
+		InfoBox:new(_"AFK kafesine ışınlandın!")
 
 		if localPlayer:getPublicSync("Faction:Duty") and localPlayer:getFaction() then
 			if localPlayer:getFaction():isStateFaction() then
@@ -621,7 +621,7 @@ function LocalPlayer:toggleAFK(state, teleport)
 
 		triggerServerEvent("onOnlineSlotMachineForceOut", localPlayer)
 	else
-		InfoBox:new(_("Willkommen zurück, %s!", localPlayer:getName()))
+		InfoBox:new(_("Tekrar hoş geldin, %s!", localPlayer:getName()))
 		triggerServerEvent("toggleAFK", localPlayer, false)
 		removeEventHandler ( "onClientPedDamage", localPlayer, cancelEvent)
 		self:setAFKTime() -- Set CurrentAFKTime
@@ -700,20 +700,20 @@ function LocalPlayer:generateAFKCode()
 	end
 	local fcode = table.concat(code)
 	self.m_AFKCode = fcode
-	outputChatBox(_("Um nicht ins AFK-Cafe zu kommen, gib folgenden Befehl ein: /noafk %s", fcode),255,0,0)
+	outputChatBox(_("AFK kafesine gitmemek için şu komutu yaz: /noafk %s", fcode),255,0,0)
 end
 
 function LocalPlayer:onAFKCodeInput(cmd, code)
 	if self.m_AFKCode then
 		if self.m_AFKCode == code then
-			outputChatBox(_"Vorgang abgebrochen.", 255, 0, 0)
+			outputChatBox(_"İşlem iptal edildi.", 255, 0, 0)
 			self.m_AFKCheckCount = 0
 			self.m_AFKCode = false
 		else
-			ErrorBox:new(_"Der eingegeben Code ist falsch!")
+			ErrorBox:new(_"Girilen kod yanlış!")
 		end
 	else
-		ErrorBox:new(_"Der Code ist nicht mehr gültig!")
+		ErrorBox:new(_"Kodun süresi doldu!")
 	end
 end
 
@@ -771,7 +771,7 @@ function LocalPlayer:Event_setAdmin(player, rank)
 			end)
 		end
 	else
-		ErrorBox:new(_"Clientside Admin konnte nicht verifiziert werden!")
+		ErrorBox:new(_"İstemci tarafı admin doğrulanamadı!")
 	end
 end
 
@@ -945,14 +945,14 @@ addEventHandler("showModCheck",localPlayer, function(tbl, modBan)
 		addEventHandler("onClientRender", root, function()
 			dxDrawRectangle(0,0,w,h,tocolor(255,255,255,255))
 			dxDrawImage(w*0.5-w*0.05,h*0.02,w*0.1,w*0.1,"files/images/warning.png")
-			dxDrawText("Warnung! Du darfst keine Modifikationen nutzen! \nInfos zur Sperre findest du im Control Panel auf deinem Profil unter Logs > Strafen.",0,h*0.3-tx*1.1,w,0,tocolor(150,0,0,255),3,"default-bold","center","top")
+			dxDrawText("Uyarı! Mod kullanman yasak! \nYasakla ilgili bilgi için yönetime ulaş.",0,h*0.3-tx*1.1,w,0,tocolor(150,0,0,255),3,"default-bold","center","top")
 		end)
 	else
 		addEventHandler("onClientRender", root, function()
 			dxDrawRectangle(0,0,w,h,tocolor(255,255,255,255))
 			dxDrawImage(w*0.5-w*0.05,h*0.02,w*0.1,w*0.1,"files/images/warning.png")
-			dxDrawText("Warnung! Folgende Modifikationen müssen entfernt werden, da sie in der Größe sehr stark abweichen!",0,h*0.3-tx*1.1,w,0,tocolor(150,0,0,255),3,"default-bold","center","top")
-			dxDrawText("Originale GTA3.img ist im Forum verfügbar! https://goo.gl/L6i7dR",0,h*0.3,w,0,tocolor(0,0,0,255),2,"default-bold","center","top")
+			dxDrawText("Uyarı! Boyutu çok farklı olduğu için şu modlar kaldırılmalı!",0,h*0.3-tx*1.1,w,0,tocolor(150,0,0,255),3,"default-bold","center","top")
+			dxDrawText("Orijinal GTA3.img dosyasını kullanmalısın!",0,h*0.3,w,0,tocolor(0,0,0,255),2,"default-bold","center","top")
 			dxDrawLine(0,h*0.3+tx,w,h*0.3+tx,tocolor(150,0,0,255))
 			for i = 1,#tbl do
 				dxDrawText(i.."# "..tbl[i],0,(h*0.3)+tx+i*(tx2*1.5),w,h,tocolor(0,0,0,255),2,"default","center","top")

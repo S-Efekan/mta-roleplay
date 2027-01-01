@@ -29,7 +29,7 @@ function CustomF11Map:constructor()
 
 	self.m_BlipList = GUIGridList:new(screenWidth - self.m_Height * 0.3, 0, self.m_Height * 0.3, self.m_Height)
 	self.m_BlipList:addColumn("", 0.1)
-	self.m_BlipList:addColumn("Blip-Übersicht", 0.9)
+	self.m_BlipList:addColumn("İşaret listesi", 0.9)
 	self.m_BlipList:setVisible(false)
 
 	self.m_ClickOverlay.m_CacheArea:moveToBack()
@@ -169,7 +169,7 @@ function CustomF11Map:draw()
 
 	-- Draw GPS info
 	dxDrawRectangle(0, 0, screenWidth, 30, tocolor(0, 0, 0, 140))
-	dxDrawText(_"Informationen zur Bedienung der Karte findest du im F1-Hilfemenü", screenWidth/2, 15, nil, nil, Color.White, 1, getVRPFont(self.m_Font), "center", "center")
+	dxDrawText(_"Haritanın kullanımını F1 yardım menüsünde bulabilirsin", screenWidth/2, 15, nil, nil, Color.White, 1, getVRPFont(self.m_Font), "center", "center")
 
 	-- Draw gang areas
 	for i, v in pairs(HUDRadar:getSingleton().m_Areas) do

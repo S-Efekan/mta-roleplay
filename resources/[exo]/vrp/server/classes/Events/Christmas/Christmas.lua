@@ -10,7 +10,7 @@ Christmas.ms_Bonus = {
 		["MoneyAmount"] = 15000
 	},
 	{
-		["Text"] = "250 Punkte",
+		["Text"] = "250 puan",
 		["Image"] = "Bonus_Points.png",
 		["Packages"] = 3,
 		["CandyCane"] = 10,
@@ -25,7 +25,7 @@ Christmas.ms_Bonus = {
 		["Type"] = "Special"
 	},
 	{
-		["Text"] = "Weihnachts-Skin",
+		["Text"] = "Noel kıyafeti",
 		["Image"] = "Bonus_ChristmasSkin.png",
 		["Packages"] = 60, --120
 		["CandyCane"] = 75, --150
@@ -177,12 +177,12 @@ function Christmas:Event_buyBonus(bonusId)
 	if not bonus then return end
 
 	if playerPackages < bonus["Packages"] then
-		client:sendError(_("Du hast nicht genug Päckchen! (%d)", client, bonus["Packages"]))
+		client:sendError(_("Yeterli paketin yok! (%d)", client, bonus["Packages"]))
 		return
 	end
 
 	if playerCandyCane < bonus["CandyCane"] then
-		client:sendError(_("Du hast nicht genug Zuckerstangen! (%d)", client, bonus["CandyCane"]))
+		client:sendError(_("Yeterli baston şekerin yok! (%d)", client, bonus["CandyCane"]))
 		return
 	end
 
@@ -192,7 +192,7 @@ function Christmas:Event_buyBonus(bonusId)
 		if client:getInventory():getFreePlacesForItem(bonus["ItemName"]) >= bonus["ItemAmount"] then
 			client:getInventory():giveItem(bonus["ItemName"], bonus["ItemAmount"])
 		else
-			client:sendError(_("Du hast nicht genug Platz in deinem Inventar!", client))
+			client:sendError(_("Envanterinde yeterli yer yok!", client))
 			return
 		end
 	elseif bonus["Type"] == "Vehicle" then
@@ -203,38 +203,38 @@ function Christmas:Event_buyBonus(bonusId)
 				player:triggerEvent("vehicleBought")
 			end, 100, 1, client, vehicle)
 		else
-			client:sendMessage(_("Fehler beim Erstellen des Fahrzeugs. Bitte benachrichtige einen Admin!", client), 255, 0, 0)
+			client:sendMessage(_("Araç oluşturulurken hata oldu. Lütfen bir admine haber ver!", client), 255, 0, 0)
 		end
 
 	elseif bonus["Type"] == "Money" then
-		self.m_BankServerAccount:transferMoney(client, bonus["MoneyAmount"], "Weihnachts-Event", "Event", "Weihnachten")
+		self.m_BankServerAccount:transferMoney(client, bonus["MoneyAmount"], "Noel etkinliği", "Event", "Noel")
 	elseif bonus["Type"] == "Points" then
 		client:givePoints(bonus["PointsAmount"])
-		client:sendShortMessage(_("%d Punkte erhalten!", client, bonus["PointsAmount"]))
+		client:sendShortMessage(_("%d puan aldın!", client, bonus["PointsAmount"]))
 	elseif bonus["Type"] == "Skin" then
 		client:getInventory():giveItem("Kleidung", 1, bonus["SkinId"])
-		client:sendShortMessage("Der Skin wurde in dein Inventar gelegt!")
+		client:sendShortMessage("Görünüm envanterine kondu!")
 	elseif bonus["Type"] == "Special" then
 		if bonus["Text"] == "Schutzweste" then
 			client:setArmor(100)
 		elseif bonus["Text"] == "Nick Change" then
-			outputChatBox(_("Bitte schreib ein Ticket um den Nick-Change von einem Admin durchführen zu lassen.", client), client, 0, 255, 0)
-			outputChatBox(_("Schreib unbedingt dazu, dass du diesen durchs Weichnachts Event kostenlos erhälst!", client), client, 0, 255, 0)
+			outputChatBox(_("İsim değişikliğini bir adminin yapması için lütfen destek talebi aç.", client), client, 0, 255, 0)
+			outputChatBox(_("Bunu Noel etkinliğinden ücretsiz kazandığını mutlaka yaz!", client), client, 0, 255, 0)
 		elseif bonus["Text"] == "30 Tage VIP" then
 			if DEBUG then
-				client:sendError(_("Im DEBUG Modus (Testserver) nicht verfügbar!", client))
+				client:sendError(_("DEBUG modunda (test sunucusu) kullanılamaz!", client))
 				return
 			end
 			client.m_Premium:giveEventMonth()
 		elseif bonus["Text"] == "Lebkuchen-Maske" then
 			client:getInventory():giveItem("Lebkuchen-Maske", 1)
-			client:sendShortMessage("Die Maske wurde in dein Inventar gelegt!")
+			client:sendShortMessage("Maske envanterine kondu!")
 		end
 	end
 
 	client:getInventory():removeItem("Zuckerstange", bonus["CandyCane"])
 	client:getInventory():removeItem("Päckchen", bonus["Packages"])
-	client:sendSuccess(_("Du hast erfolgreich den Bonus %s für %d Päckchen und %d Zuckerstange/n gekauft!", client, bonus["Text"], bonus["Packages"], bonus["CandyCane"]))
+	client:sendSuccess(_("%s ödülünü %d paket ve %d baston şeker karşılığında aldın!", client, bonus["Text"], bonus["Packages"], bonus["CandyCane"]))
 	StatisticsLogger:getSingleton():addEventShopLog(client, bonus["Text"], bonus["Packages"], bonus["CandyCane"])
 
 end
@@ -242,10 +242,10 @@ end
 function Christmas:openDoor()
 	if not self.m_AdventCalender[client:getId()] then
 		if client:getInventory():giveItem("Päckchen", 5) then
-			client:sendSuccess("Du hast 5 Päckchen erhalten!")
+			client:sendSuccess("5 paket aldın!")
 			self.m_AdventCalender[client:getId()] = true
 		end
 	else
-		client:sendError("Du hast das Türchen bereits geöffnet!")
+		client:sendError("Bu kapıyı zaten açtın!")
 	end
 end

@@ -22,57 +22,57 @@ function GroupGUI:constructor()
 	-- Tab: Groups
 	local tabGroups = self.m_TabPanel:addTab(_"Allgemein")
 	self.m_TabGroups = tabGroups
-	self.m_TypeLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Firma / Gang:", tabGroups)
+	self.m_TypeLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Firma / çete:", tabGroups)
 	self.m_GroupsNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.02, self.m_Width*0.4, self.m_Height*0.06, "", tabGroups)
-	self.m_GroupsNameChangeLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.02, self.m_Width*0.1, self.m_Height*0.06, _"(ändern)", tabGroups):setColor(Color.Accent)
+	self.m_GroupsNameChangeLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.02, self.m_Width*0.1, self.m_Height*0.06, _"(değiştir)", tabGroups):setColor(Color.Accent)
 	self.m_GroupsNameChangeLabel.onLeftClick = function()
-		InputBox:new(_"Namen ändern", _("Bitte gib einen neuen Name für deine Firma / Gang ein! Dies kostet dich %d$!", GROUP_RENAME_COSTS), function (name) triggerServerEvent("groupChangeName", root, name) end)
-		WarningBox:new(_"Achtung: Der Name ist nur alle 30 Tage änderbar!")
+		InputBox:new(_"Adı değiştir", _("Firman / çeten için yeni bir ad gir! Bunun ücreti %d$!", GROUP_RENAME_COSTS), function (name) triggerServerEvent("groupChangeName", root, name) end)
+		WarningBox:new(_"Dikkat: Ad yalnızca 30 günde bir değiştirilebilir!")
 	end
 	self.m_GroupsNameChangeLabel.onHover = function () self.m_GroupsNameChangeLabel:setColor(Color.White) end
 	self.m_GroupsNameChangeLabel.onUnhover = function () self.m_GroupsNameChangeLabel:setColor(Color.Accent) end
 	self.m_GroupsNameChangeLabel:setVisible(false)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.25, self.m_Height*0.06, _"Dein Rang:", tabGroups)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.25, self.m_Height*0.06, _"Rütben:", tabGroups)
 	self.m_GroupsRankLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.1, self.m_Width*0.4, self.m_Height*0.06, "", tabGroups)
-	self.m_GroupQuitButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.07, _"Verlassen", tabGroups):setBackgroundColor(Color.Red):setBarEnabled(true)
-	self.m_GroupDeleteButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.1, self.m_Width*0.3, self.m_Height*0.07, _"Löschen", tabGroups):setBackgroundColor(Color.Red):setBarEnabled(true)
+	self.m_GroupQuitButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.07, _"Çık", tabGroups):setBackgroundColor(Color.Red):setBarEnabled(true)
+	self.m_GroupDeleteButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.1, self.m_Width*0.3, self.m_Height*0.07, _"Sil", tabGroups):setBackgroundColor(Color.Red):setBarEnabled(true)
 	self.m_GroupDeleteButton:setVisible(false)
-	self.m_GroupLogsButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.2, self.m_Width*0.3, self.m_Height*0.07, _"Gruppen-Logs", tabGroups):setBarEnabled(true)
+	self.m_GroupLogsButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.2, self.m_Width*0.3, self.m_Height*0.07, _"Grup kayıtları", tabGroups):setBarEnabled(true)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.1, _"Kasse:", tabGroups)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, _"Inhalt:", tabGroups)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.1, _"Kasa:", tabGroups)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, _"İçerik:", tabGroups)
 	self.m_GroupMoneyLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, "", tabGroups)
 
 	GUILabel:new(self.m_Width*0.02, self.m_Height*0.43, self.m_Width*0.25, self.m_Height*0.06, _"Payday:", tabGroups)
 	self.m_GroupPayDayLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.43, self.m_Width*0.25, self.m_Height*0.06, "", tabGroups)
 
-	self.m_ActionLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.1, _"Aktion:", tabGroups)
-	self.m_HousRobLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.25, self.m_Height*0.06, _"Hausraub Status:", tabGroups)
+	self.m_ActionLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.1, _"Eylem:", tabGroups)
+	self.m_HousRobLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.25, self.m_Height*0.06, _"Ev soygunu durumu:", tabGroups)
 	self.m_GroupNextHouseRobLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.6, self.m_Width*0.7, self.m_Height*0.06, "", tabGroups)
-	self.m_ShopRobLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.25, self.m_Height*0.06, _"Shopraub Status:", tabGroups)
+	self.m_ShopRobLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.25, self.m_Height*0.06, _"Dükkân soygunu durumu:", tabGroups)
 	self.m_GroupNextShopRobLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.7, self.m_Width*0.7, self.m_Height*0.06, "", tabGroups)
-	self.m_ShopVehicleRobLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.8, self.m_Width*0.25, self.m_Height*0.06, _"Shopfahrzeugraub Status:", tabGroups)
+	self.m_ShopVehicleRobLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.8, self.m_Width*0.25, self.m_Height*0.06, _"Galeri aracı soygunu durumu:", tabGroups)
 	self.m_GroupNextShopVehicleRobLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.8, self.m_Width*0.7, self.m_Height*0.06, "", tabGroups)
 
-	local tabMitglieder = self.m_TabPanel:addTab(_"Mitglieder")
+	local tabMitglieder = self.m_TabPanel:addTab(_"Üyeler")
 	self.m_tabMitglieder = tabMitglieder
 
 	
 	self.m_GroupPlayersGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.6, self.m_Height*0.8, tabMitglieder)
 	self.m_GroupPlayersGrid:addColumn(_"", 0.06)
 	self.m_GroupPlayersGrid:addColumn(_"Spieler", 0.44)
-	self.m_GroupPlayersGrid:addColumn(_"Rang", 0.18)
-	self.m_GroupPlayersGrid:addColumn(_"Aktivität", 0.27)
-	self.m_GroupPlayersGrid:setSortable{"Spieler", "Rang", "Aktivität"}
-	self.m_GroupPlayersGrid:setSortColumn(_"Rang", "down")
+	self.m_GroupPlayersGrid:addColumn(_"Rütbe", 0.18)
+	self.m_GroupPlayersGrid:addColumn(_"Etkinlik", 0.27)
+	self.m_GroupPlayersGrid:setSortable{"Spieler", "Rütbe", "Etkinlik"}
+	self.m_GroupPlayersGrid:setSortColumn(_"Rütbe", "down")
 
-	self.m_GroupAddPlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.07, _"Spieler hinzufügen", tabMitglieder):setBackgroundColor(Color.Green):setBarEnabled(true)
-	self.m_GroupRemovePlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.15, self.m_Width*0.3, self.m_Height*0.07, _"Spieler rauswerfen", tabMitglieder):setBackgroundColor(Color.Red):setBarEnabled(true)
-	self.m_GroupRankUpButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.25, self.m_Width*0.3, self.m_Height*0.07, _"Rang hoch", tabMitglieder):setBarEnabled(true)
-	self.m_GroupRankDownButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.35, self.m_Width*0.3, self.m_Height*0.07, _"Rang runter", tabMitglieder):setBarEnabled(true)
-	self.m_GroupToggleLoanButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.45, self.m_Width*0.3, self.m_Height*0.07, _"Gehalt deaktivieren", tabMitglieder):setBarEnabled(true)
-	self.m_GroupPlayerPermissionsButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"Rechte bearbeiten", tabMitglieder):setBarEnabled(true)
+	self.m_GroupAddPlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncu ekle", tabMitglieder):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_GroupRemovePlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.15, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncuyu çıkar", tabMitglieder):setBackgroundColor(Color.Red):setBarEnabled(true)
+	self.m_GroupRankUpButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.25, self.m_Width*0.3, self.m_Height*0.07, _"Rütbe yükselt", tabMitglieder):setBarEnabled(true)
+	self.m_GroupRankDownButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.35, self.m_Width*0.3, self.m_Height*0.07, _"Rütbe düşür", tabMitglieder):setBarEnabled(true)
+	self.m_GroupToggleLoanButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.45, self.m_Width*0.3, self.m_Height*0.07, _"Maaşı kapat", tabMitglieder):setBarEnabled(true)
+	self.m_GroupPlayerPermissionsButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"İzinleri düzenle", tabMitglieder):setBarEnabled(true)
 	self.m_GroupAddPlayerButton:setEnabled(false)
 	self.m_GroupRemovePlayerButton:setEnabled(false)
 	self.m_GroupRankUpButton:setEnabled(false)
@@ -93,55 +93,55 @@ function GroupGUI:constructor()
 
 	local tabVehicles = self.m_TabPanel:addTab(_"Fahrzeuge")
 	self.m_TabVehicles = tabVehicles
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Fahrzeuge:", tabVehicles)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Araçlar:", tabVehicles)
 	self.m_VehiclesGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.65, self.m_Height*0.4, tabVehicles)
 	self.m_VehiclesGrid:addColumn(_"Name", 0.3)
-	self.m_VehiclesGrid:addColumn(_"Standort", 0.5)
-	self.m_VehiclesGrid:addColumn(_"Steuer", 0.2)
+	self.m_VehiclesGrid:addColumn(_"Konum", 0.5)
+	self.m_VehiclesGrid:addColumn(_"Vergi", 0.2)
 
-	GUILabel:new(self.m_Width*0.695, self.m_Height*0.09, self.m_Width*0.28, self.m_Height*0.06, _"Optionen:", tabVehicles):setColor(Color.Accent)
-	self.m_VehicleLocateButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.16, self.m_Width*0.28, self.m_Height*0.07, _"Orten", tabVehicles):setBarEnabled(true)
+	GUILabel:new(self.m_Width*0.695, self.m_Height*0.09, self.m_Width*0.28, self.m_Height*0.06, _"Seçenekler:", tabVehicles):setColor(Color.Accent)
+	self.m_VehicleLocateButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.16, self.m_Width*0.28, self.m_Height*0.07, _"Konumunu bul", tabVehicles):setBarEnabled(true)
 	self.m_VehicleRespawnButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.25, self.m_Width*0.17, self.m_Height*0.07, _"Respawn", tabVehicles):setBackgroundColor(Color.Orange):setBarEnabled(true)
 	self.m_VehicleLocateButton.onLeftClick = bind(self.VehicleLocateButton_Click, self)
 	self.m_VehicleRespawnButton.onLeftClick = bind(self.VehicleRespawnButton_Click, self)
-	self.m_VehicleRespawnAllToggle = GUICheckbox:new(self.m_Width*0.875, self.m_Height*0.26, self.m_Width*0.10, self.m_Height*0.05, "alle", tabVehicles):setFont(VRPFont(25)):setFontSize(1)
-	self.m_VehicleRemoveFromGroup = GUIButton:new(self.m_Width*0.695, self.m_Height*0.34, self.m_Width*0.28, self.m_Height*0.14, _"Fahrzeug zu Privatbesitz hinzufügen", tabVehicles):setBarEnabled(true)
+	self.m_VehicleRespawnAllToggle = GUICheckbox:new(self.m_Width*0.875, self.m_Height*0.26, self.m_Width*0.10, self.m_Height*0.05, "hepsi", tabVehicles):setFont(VRPFont(25)):setFontSize(1)
+	self.m_VehicleRemoveFromGroup = GUIButton:new(self.m_Width*0.695, self.m_Height*0.34, self.m_Width*0.28, self.m_Height*0.14, _"Aracı özel mülke al", tabVehicles):setBarEnabled(true)
 	self.m_VehicleRemoveFromGroup:setFont(VRPFont(25)):setFontSize(1)
 	self.m_VehicleRemoveFromGroup.onLeftClick = bind(self.VehicleRemoveFromGroupButton_Click, self)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.53, self.m_Width*0.25, self.m_Height*0.06, _"Privat-Fahrzeuge:", tabVehicles)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.53, self.m_Width*0.25, self.m_Height*0.06, _"Özel araçlar:", tabVehicles)
 	self.m_PrivateVehiclesGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.65, self.m_Height*0.31, tabVehicles)
 	self.m_PrivateVehiclesGrid:addColumn(_"Name", 0.3)
-	self.m_PrivateVehiclesGrid:addColumn(_"Standort", 0.5)
-	self.m_PrivateVehiclesGrid:addColumn(_"Steuer", 0.2)
+	self.m_PrivateVehiclesGrid:addColumn(_"Konum", 0.5)
+	self.m_PrivateVehiclesGrid:addColumn(_"Vergi", 0.2)
 
-	GUILabel:new(self.m_Width*0.695, self.m_Height*0.6, self.m_Width*0.28, self.m_Height*0.06, _"Optionen:", tabVehicles):setColor(Color.Accent)
-	self.m_VehicleConvertToGroupButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.67, self.m_Width*0.28, self.m_Height*0.14, _"Fahrzeug zur \nFirma/Gang hinzufügen", tabVehicles):setBarEnabled(true)
+	GUILabel:new(self.m_Width*0.695, self.m_Height*0.6, self.m_Width*0.28, self.m_Height*0.06, _"Seçenekler:", tabVehicles):setColor(Color.Accent)
+	self.m_VehicleConvertToGroupButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.67, self.m_Width*0.28, self.m_Height*0.14, _"Aracı \nfirmaya/çeteye ekle", tabVehicles):setBarEnabled(true)
 	self.m_VehicleConvertToGroupButton:setFont(VRPFont(25)):setFontSize(1)
 	self.m_VehicleConvertToGroupButton.onLeftClick = bind(self.VehicleConvertToGroupButton_Click, self)
 
-	local tabBusiness = self.m_TabPanel:addTab(_"Geschäfte")
+	local tabBusiness = self.m_TabPanel:addTab(_"İşletmeler")
 	self.m_TabBusiness = tabBusiness
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Geschäfte:", tabBusiness)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"İşletmeler:", tabBusiness)
 	self.m_ShopsGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.65, self.m_Height*0.78, tabBusiness)
 	self.m_ShopsGrid:addColumn(_"Name", 0.4)
-	self.m_ShopsGrid:addColumn(_"Standort", 0.4)
-	self.m_ShopsGrid:addColumn(_"Kasse", 0.2)
+	self.m_ShopsGrid:addColumn(_"Konum", 0.4)
+	self.m_ShopsGrid:addColumn(_"Kasa", 0.2)
 	tabBusiness:setEnabled(false)
 
 	GUIRectangle:new(self.m_Width*0.02, self.m_Height*0.87, self.m_Width*0.65, self.m_Height*0.005, Color.Accent, tabBusiness)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.875, self.m_Width*0.25, self.m_Height*0.06, _"Kasse(n) gesamt:", tabBusiness)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.875, self.m_Width*0.25, self.m_Height*0.06, _"Kasalar toplamı:", tabBusiness)
 	self.m_ShopsMoneyLabel = GUILabel:new(self.m_Width*0.56, self.m_Height*0.875, self.m_Width*0.11, self.m_Height*0.06, _"0$", tabBusiness)
-	GUILabel:new(self.m_Width*0.695, self.m_Height*0.09, self.m_Width*0.28, self.m_Height*0.06, _"Optionen:", tabBusiness):setColor(Color.Accent)
-	self.m_ShopsLocate = GUIButton:new(self.m_Width*0.695, self.m_Height*0.16, self.m_Width*0.28, self.m_Height*0.07, _"Auf Karte anzeigen", tabBusiness):setBarEnabled(true)
+	GUILabel:new(self.m_Width*0.695, self.m_Height*0.09, self.m_Width*0.28, self.m_Height*0.06, _"Seçenekler:", tabBusiness):setColor(Color.Accent)
+	self.m_ShopsLocate = GUIButton:new(self.m_Width*0.695, self.m_Height*0.16, self.m_Width*0.28, self.m_Height*0.07, _"Haritada göster", tabBusiness):setBarEnabled(true)
 	self.m_ShopsLocate.onLeftClick = bind(self.ShopLocateButton_Click, self)
 
-	GUILabel:new(self.m_Width*0.695, self.m_Height*0.3, self.m_Width*0.28, self.m_Height*0.06, _"Informationen:", tabBusiness):setColor(Color.Accent)
+	GUILabel:new(self.m_Width*0.695, self.m_Height*0.3, self.m_Width*0.28, self.m_Height*0.06, _"Bilgiler:", tabBusiness):setColor(Color.Accent)
 	GUILabel:new(self.m_Width*0.695, self.m_Height*0.36, self.m_Width*0.28, self.m_Height*0.06, _"Name:", tabBusiness)
 	self.m_ShopsNameLabel = GUILabel:new(self.m_Width*0.715, self.m_Height*0.42, self.m_Width*0.28, self.m_Height*0.06, "-", tabBusiness)
-	GUILabel:new(self.m_Width*0.695, self.m_Height*0.49, self.m_Width*0.28, self.m_Height*0.06, _"Standort:", tabBusiness)
+	GUILabel:new(self.m_Width*0.695, self.m_Height*0.49, self.m_Width*0.28, self.m_Height*0.06, _"Konum:", tabBusiness)
 	self.m_ShopsPositionLabel = GUILabel:new(self.m_Width*0.715, self.m_Height*0.55, self.m_Width*0.28, self.m_Height*0.06, "-", tabBusiness)
-	GUILabel:new(self.m_Width*0.695, self.m_Height*0.61, self.m_Width*0.28, self.m_Height*0.06, _"Letzter Raub:", tabBusiness)
+	GUILabel:new(self.m_Width*0.695, self.m_Height*0.61, self.m_Width*0.28, self.m_Height*0.06, _"Son soygun:", tabBusiness)
 	self.m_ShopsRobLabel = GUILabel:new(self.m_Width*0.715, self.m_Height*0.67, self.m_Width*0.28, self.m_Height*0.06, "-", tabBusiness)
 
 	--self.m_TabLogs = self.m_TabPanel:addTab(_"Logs")
@@ -199,9 +199,9 @@ function GroupGUI:Event_groupRetrieveInfo(id, name, rank, money, playTime, playe
 	self.m_GroupsNameLabel:setText(name)
 	self.m_GroupsRankLabel:setText(rankNames[tostring(rank)])
 	self.m_GroupMoneyLabel:setText(toMoneyString(money))
-	self.m_GroupPayDayLabel:setText(_("in %s Minuten", nextPayDay))
+	self.m_GroupPayDayLabel:setText(_("%s dakika sonra", nextPayDay))
 	self.m_TypeLabel:setText(type..":")
-	self.m_VehicleConvertToGroupButton:setText(_("Fahrzeug zur\n%s hinzufügen", type))
+	self.m_VehicleConvertToGroupButton:setText(_("Aracı\nekle: %s", type))
 
 		self.m_ActionLabel:setVisible(localPlayer:getGroupType() == "Gang" and true or false)
 		self.m_HousRobLabel:setVisible(localPlayer:getGroupType() == "Gang" and true or false)
@@ -212,27 +212,27 @@ function GroupGUI:Event_groupRetrieveInfo(id, name, rank, money, playTime, playe
 		self.m_GroupNextShopVehicleRobLabel:setVisible(localPlayer:getGroupType() == "Gang" and true or false)
 
 		if getRealTime().timestamp > actionStatus["shopRob"] then
-			self.m_GroupNextShopRobLabel:setText(_"bereits möglich")
+			self.m_GroupNextShopRobLabel:setText(_"şimdiden mümkün")
 			self.m_GroupNextShopRobLabel:setColor(Color.Green)
 		else
-			self.m_GroupNextShopRobLabel:setText(_("möglich um %s Uhr", getRealTime(actionStatus["shopRob"]).hour..":"..getRealTime(actionStatus["shopRob"]).minute))
+			self.m_GroupNextShopRobLabel:setText(_("saat %s'de mümkün", getRealTime(actionStatus["shopRob"]).hour..":"..getRealTime(actionStatus["shopRob"]).minute))
 			self.m_GroupNextShopRobLabel:setColor(Color.Red)
 		end
 		if getRealTime().timestamp > actionStatus["houseRob"] then
-			self.m_GroupNextHouseRobLabel:setText(_"bereits möglich")
+			self.m_GroupNextHouseRobLabel:setText(_"şimdiden mümkün")
 			self.m_GroupNextHouseRobLabel:setColor(Color.Green)
 		else
-			self.m_GroupNextHouseRobLabel:setText(_("möglich um %s Uhr", getRealTime(actionStatus["houseRob"]).hour..":"..getRealTime(actionStatus["houseRob"]).minute))
+			self.m_GroupNextHouseRobLabel:setText(_("saat %s'de mümkün", getRealTime(actionStatus["houseRob"]).hour..":"..getRealTime(actionStatus["houseRob"]).minute))
 			self.m_GroupNextHouseRobLabel:setColor(Color.Red)
 		end
 		if getRealTime().timestamp > actionStatus["shopVehicleRob"][1] and actionStatus["shopVehicleRob"][2]then
-			self.m_GroupNextShopVehicleRobLabel:setText(_"bereits möglich")
+			self.m_GroupNextShopVehicleRobLabel:setText(_"şimdiden mümkün")
 			self.m_GroupNextShopVehicleRobLabel:setColor(Color.Green)
 		elseif not actionStatus["shopVehicleRob"][2] then
-			self.m_GroupNextShopVehicleRobLabel:setText(_"Raub läuft")
+			self.m_GroupNextShopVehicleRobLabel:setText(_"Soygun sürüyor")
 			self.m_GroupNextShopVehicleRobLabel:setColor(Color.Red)
 		else
-			self.m_GroupNextShopVehicleRobLabel:setText(_("möglich um %s Uhr", getRealTime(actionStatus["shopVehicleRob"][1]).hour..":"..getRealTime(actionStatus["shopVehicleRob"][1]).minute))
+			self.m_GroupNextShopVehicleRobLabel:setText(_("saat %s'de mümkün", getRealTime(actionStatus["shopVehicleRob"][1]).hour..":"..getRealTime(actionStatus["shopVehicleRob"][1]).minute))
 			self.m_GroupNextShopVehicleRobLabel:setColor(Color.Red)
 		end
 
@@ -247,7 +247,7 @@ function GroupGUI:Event_groupRetrieveInfo(id, name, rank, money, playTime, playe
 
 		item.onLeftClick =
 		function()
-			self.m_GroupToggleLoanButton:setText(("Gehalt %saktivieren"):format(info.loanEnabled == 1 and "de" or ""))
+			self.m_GroupToggleLoanButton:setText(("Maaşı %saç"):format(info.loanEnabled == 1 and "de" or ""))
 		end
 	end
 
@@ -283,7 +283,7 @@ function GroupGUI:Event_groupRetrieveInfo(id, name, rank, money, playTime, playe
 				local x, y, z = getElementPosition(element)
 				position = getZoneName(x, y, z, false)
 			elseif positionType == VehiclePositionType.Mechanic then
-				position = "Autohof"
+				position = "Araç parkı"
 			end
 
 			local item = self.m_VehiclesGrid:addItem(element:getName(), position, ("%d$"):format(math.floor(element:getTax()) or 0))
@@ -329,13 +329,13 @@ function GroupGUI:Event_vehicleRetrieveInfo(vehiclesInfo)
 end
 
 function GroupGUI:GroupQuitButton_Click()
-	QuestionBox:new(_"Möchtest du deine Firma/Gang wirklich verlassen?", function()
+	QuestionBox:new(_"Firmandan/çetenden ayrılmak istediğine emin misin?", function()
 		triggerServerEvent("groupQuit", root)
 	end)
 end
 
 function GroupGUI:GroupDeleteButton_Click()
-	QuestionBox:new(_"Möchtest du deine Firma/Gang wirklich löschen\n Es werden keine Kosten erstattet!", function()
+	QuestionBox:new(_"Firmanı/çeteni silmek istediğine emin misin?\n Ödediğin para iade edilmez!", function()
 		triggerServerEvent("groupDelete", root)
 	end)
 end
@@ -353,7 +353,7 @@ function GroupGUI:GroupRemovePlayerButton_Click()
 	if selectedItem and selectedItem.Id then
 		triggerServerEvent("groupDeleteMember", root, selectedItem.Id)
 	else
-		ErrorBox:new(_"Dieser Spieler ist nicht (mehr) online")
+		ErrorBox:new(_"Bu oyuncu (artık) çevrimiçi değil")
 	end
 end
 
@@ -376,38 +376,38 @@ function GroupGUI:addLeaderTab()
 		local tabLeader = self.m_TabPanel:addTab(_"Leader")
 		self.m_TabLeader = tabLeader
 		self.m_FactionRangGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.6, tabLeader)
-		self.m_FactionRangGrid:addColumn(_"Rang", 0.2)
+		self.m_FactionRangGrid:addColumn(_"Rütbe", 0.2)
 		self.m_FactionRangGrid:addColumn(_"Name", 0.8)
 
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.06, _"Rangname:", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.06, _"Rütbe adı:", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 		self.m_LeaderRankName = GUIEdit:new(self.m_Width*0.45, self.m_Height*0.12, self.m_Width*0.4, self.m_Height*0.06, tabLeader)
 		self.m_LeaderRankName:setVisible(false)
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.2, self.m_Width*0.4, self.m_Height*0.06, _"Gehalt: (in $)", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.2, self.m_Width*0.4, self.m_Height*0.06, _"Maaş: ($)", tabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 		self.m_LeaderLoan = GUIEdit:new(self.m_Width*0.45, self.m_Height*0.28, self.m_Width*0.1, self.m_Height*0.06, tabLeader)
 		self.m_LeaderLoan:setNumeric(true, true)
 		self.m_LeaderLoan:setVisible(false)
 
-		self.m_SaveRank = GUIButton:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.4, self.m_Height*0.07, _"Rang speichern", tabLeader):setBarEnabled(true)
+		self.m_SaveRank = GUIButton:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.4, self.m_Height*0.07, _"Rütbeyi kaydet", tabLeader):setBarEnabled(true)
 		self.m_SaveRank.onLeftClick = bind(self.saveRank, self)
 		self.m_SaveRank:setEnabled(false)
 
-		self.m_ChangePermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.4, self.m_Height*0.07, _"Rechteverwaltung", tabLeader):setBarEnabled(true)
+		self.m_ChangePermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.4, self.m_Height*0.07, _"İzin yönetimi", tabLeader):setBarEnabled(true)
 		self.m_ChangePermissions.onLeftClick = bind(self.openPermissionsGUI, self)
 		self.m_ChangePermissions:setEnabled(false)
 
-		self.m_ChangeActionPermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.845, self.m_Width*0.4, self.m_Height*0.07, _"Aktionsstartberechtigungen", self.m_TabLeader):setBarEnabled(true)
+		self.m_ChangeActionPermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.845, self.m_Width*0.4, self.m_Height*0.07, _"Eylem başlatma izinleri", self.m_TabLeader):setBarEnabled(true)
 		self.m_ChangeActionPermissions.onLeftClick = bind(self.openPermissionsGUI, self)
 		self.m_ChangeActionPermissions:setEnabled(false)
 
 		GUIRectangle:new(self.m_Width*0.45, self.m_Height*0.46, self.m_Width*0.525, 2, Color.Accent, tabLeader)
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.48, self.m_Width*0.4, self.m_Height*0.09, _"Optionen:", tabLeader):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.48, self.m_Width*0.4, self.m_Height*0.09, _"Seçenekler:", tabLeader):setColor(Color.Accent)
 
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.58, self.m_Width*0.4, self.m_Height*0.06, _"Typ:", tabLeader)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.58, self.m_Width*0.4, self.m_Height*0.06, _"Tür:", tabLeader)
 		self.m_TypeLabelLeader = GUILabel:new(self.m_Width*0.7, self.m_Height*0.58, self.m_Width*0.4, self.m_Height*0.06, "", tabLeader)
-		self.m_TypeChange = GUILabel:new(self.m_Width*0.7, self.m_Height*0.58, self.m_Width*0.4, self.m_Height*0.06, _"(ändern)", tabLeader):setColor(Color.Accent)
+		self.m_TypeChange = GUILabel:new(self.m_Width*0.7, self.m_Height*0.58, self.m_Width*0.4, self.m_Height*0.06, _"(değiştir)", tabLeader):setColor(Color.Accent)
 		self.m_TypeChange.onLeftClick = function ()
 			local newType = localPlayer:getGroupType() == "Firma" and "Gang" or "Firma"
-			QuestionBox:new(_("Möchtest du wirklich deine %s in eine %s umwandeln? Kosten: 20.000$", localPlayer:getGroupType(), newType),
+			QuestionBox:new(_("%s türünü %s türüne dönüştürmek istediğine emin misin? Ücret: 20.000$", localPlayer:getGroupType(), newType),
 			    function() 	triggerServerEvent("groupChangeType", root) end
 			)
 		end
@@ -415,7 +415,7 @@ function GroupGUI:addLeaderTab()
 		self.m_TypeChange.onUnhover = function () self.m_TypeChange:setColor(Color.Accent) end
 		self.m_TypeChange:setVisible(false)
 
-		self.m_BindButton = GUIButton:new(self.m_Width*0.45, self.m_Height*62, self.m_Width*0.3, self.m_Height*0.07, _"Binds verwalten", tabLeader):setBarEnabled(true)
+		self.m_BindButton = GUIButton:new(self.m_Width*0.45, self.m_Height*62, self.m_Width*0.3, self.m_Height*0.07, _"Kısayolları yönet", tabLeader):setBarEnabled(true)
 		self.m_BindButton.onLeftClick = function()
 			if self.m_BindManageGUI then delete(self.m_BindManageGUI) end
 			self:close()
@@ -478,13 +478,13 @@ end
 function GroupGUI:VehicleRespawnButton_Click()
 	local respawnAll = self.m_VehicleRespawnAllToggle:isChecked()
 	if respawnAll then
-		QuestionBox:new(_("Möchtest du wirklich alle Fahrzeuge respawnen? Dies wird deine Firma/Gang %s kosten!", toMoneyString(self.m_VehiclesGrid:getItemCount()*100)), function()
+		QuestionBox:new(_("Tüm araçları yenilemek istediğine emin misin? Bu, firmana/çetene %s tutar!", toMoneyString(self.m_VehiclesGrid:getItemCount()*100)), function()
 			triggerServerEvent("groupRespawnAllVehicles", localPlayer)
 		end)
 	else
 		local item = self.m_VehiclesGrid:getSelectedItem()
 		if not item then
-			ErrorBox:new(_"Bitte wähle ein Fahrzeug aus!")
+			ErrorBox:new(_"Lütfen bir araç seç!")
 			return
 		end
 		triggerServerEvent("vehicleRespawn", item.VehicleElement)
@@ -494,19 +494,19 @@ end
 function GroupGUI:VehicleConvertToGroupButton_Click()
 	local item = self.m_PrivateVehiclesGrid:getSelectedItem()
 	if not item then
-		ErrorBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		ErrorBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 	if item.PositionType == VehiclePositionType.Garage then
-		ErrorBox:new(_"Das Fahrzeug darf sich nicht in der Garage befinden!")
+		ErrorBox:new(_"Araç garajda olmamalı!")
 		return
 	end
 	if item.PositionType == VehiclePositionType.Mechanic then
-		ErrorBox:new(_"Das Fahrzeug darf sich nicht im Autohof befinden!")
+		ErrorBox:new(_"Araç çekici otoparkında olmamalı!")
 		return
 	end
 
-	QuestionBox:new(_"Möchtest du das Fahrzeug wirklich in die Firma setzen?", function()
+	QuestionBox:new(_"Aracı firmaya geçirmek istediğine emin misin?", function()
 		triggerServerEvent("groupConvertVehicle", localPlayer, item.VehicleElement)
 	end)
 end
@@ -514,19 +514,19 @@ end
 function GroupGUI:VehicleRemoveFromGroupButton_Click()
 	local item = self.m_VehiclesGrid:getSelectedItem()
 	if not item then
-		ErrorBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		ErrorBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 	if item.PositionType == VehiclePositionType.Garage then
-		ErrorBox:new(_"Das Fahrzeug darf sich nicht in der Garage befinden!")
+		ErrorBox:new(_"Araç garajda olmamalı!")
 		return
 	end
 	if item.PositionType == VehiclePositionType.Mechanic then
-		ErrorBox:new(_"Das Fahrzeug darf sich nicht im Autohof befinden!")
+		ErrorBox:new(_"Araç çekici otoparkında olmamalı!")
 		return
 	end
 
-	QuestionBox:new(_"Möchtest du das Fahrzeug wirklich aus der Firma entfernen?",
+	QuestionBox:new(_"Aracı firmadan çıkarmak istediğine emin misin?",
 		function()
 			triggerServerEvent("groupRemoveVehicle", localPlayer, item.VehicleElement)
 		end
@@ -536,7 +536,7 @@ end
 function GroupGUI:VehicleLocateButton_Click()
 	local item = self.m_VehiclesGrid:getSelectedItem()
 	if not item then
-		ErrorBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		ErrorBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 
@@ -546,7 +546,7 @@ function GroupGUI:VehicleLocateButton_Click()
 		local marker = createMarker(x, y, z + 2, "arrow", .6, 60, 255, 130)
 		blip:setZ(z)
 		--[[if localPlayer has Item:'Find.dat.Car+' then]] -- TODO: add this item!
-		ShortMessage:new(_("Dieses Fahrzeug befindet sich in %s!\n(Siehe Blip auf der Karte)\n(Klicke hier, um das Blip zu löschen!)", getZoneName(x, y, z, false)), "Fahrzeugortung", Color.DarkLightBlue, -1)
+		ShortMessage:new(_("Bu araç şurada: %s!\n(Haritadaki işarete bak)\n(İşareti silmek için buraya tıkla!)", getZoneName(x, y, z, false)), "Araç bulma", Color.DarkLightBlue, -1)
 		.m_Callback =
 			function (this)
 				if blip then delete(blip) end
@@ -554,9 +554,9 @@ function GroupGUI:VehicleLocateButton_Click()
 				delete(this)
 			end
 	elseif item.PositionType == VehiclePositionType.Mechanic then
-		ShortMessage:new(_"Dieses Fahrzeug befindet sich im Autohof (Mechanic Base)!", "Fahrzeugortung", Color.DarkLightBlue)
+		ShortMessage:new(_"Bu araç çekici otoparkında (tamirci üssü)!", "Araç bulma", Color.DarkLightBlue)
 	else
-		ErrorBox:new(_"Es ist ein interner Fehler aufgetreten!")
+		ErrorBox:new(_"Bir iç hata oluştu!")
 	end
 end
 
@@ -588,14 +588,14 @@ end
 function GroupGUI:ShopLocateButton_Click()
 	local item = self.m_ShopsGrid:getSelectedItem()
 	if not item then
-		ErrorBox:new(_"Bitte wähle ein Geschäft aus!")
+		ErrorBox:new(_"Lütfen bir işletme seç!")
 		return
 	end
 
 	local x, y, z = item.Position.x, item.Position.y, item.Position.z
 	local blip = Blip:new("Marker.png", x, y, 9999, {200, 0, 0})
 	blip:setZ(z)
-	ShortMessage:new(_("Das Geschäft befindet sich in %s!\n(Siehe Blip auf der Karte)\n(Klicke hier um das Blip zu löschen!)", getZoneName(x, y, z, false)), item.ShopName, Color.DarkLightBlue, -1)
+	ShortMessage:new(_("İşletme şurada: %s!\n(Haritadaki işarete bak)\n(İşareti silmek için buraya tıkla!)", getZoneName(x, y, z, false)), item.ShopName, Color.DarkLightBlue, -1)
 	.m_Callback = function (this)
 		if blip then
 			delete(blip)
@@ -619,9 +619,9 @@ function GroupGUI:groupPlayerPermissionsButton_Click()
 	local selectedItem = self.m_GroupPlayersGrid:getSelectedItem()
 	if selectedItem and selectedItem.Id then
 
-		self.m_PermissionsManagmentGUI = GUIButtonMenu:new(_("Rechteverwaltung"))
+		self.m_PermissionsManagmentGUI = GUIButtonMenu:new(_("İzin yönetimi"))
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo("group", "changePermissions") then
-		self.m_PermissionsManagmentGUI:addItem(_"Rechte bearbeiten", Color.Accent,
+		self.m_PermissionsManagmentGUI:addItem(_"İzinleri düzenle", Color.Accent,
 			function()
 				PlayerPermissionsGUI:new("permission", selectedItem.Rank, "group", selectedItem.Id)
 			end)

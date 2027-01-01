@@ -18,13 +18,13 @@ end
 
 function Arayuz.ac(ekran, veri, dinleyen)
 	Arayuz.m_Dinleyen[ADLI[ekran] and veri.ad or ekran] = dinleyen
-	return Arayuz.cagir("ac", ekran, veri)
+	return Arayuz.cagir("ac", ekran, turkceTablo(veri))
 end
 
 function Arayuz.kapat(ad) return Arayuz.cagir("kapat", ad) end
-function Arayuz.guncelle(ad, veri) return Arayuz.cagir("guncelle", ad, veri) end
+function Arayuz.guncelle(ad, veri) return Arayuz.cagir("guncelle", ad, turkceTablo(veri)) end
 function Arayuz.acik(ad) return Arayuz.cagir("acikEkran") == ad end
-function Arayuz.bildirim(metin, tur) return Arayuz.cagir("bildirim", metin, tur) end
+function Arayuz.bildirim(metin, tur) return Arayuz.cagir("bildirim", turkce(metin), tur) end
 
 -- Oyuncu bir şey yazarken, ara sahnede ya da giriş ekranındayken menü tuşları çalışmaz
 function Arayuz.bosMu()

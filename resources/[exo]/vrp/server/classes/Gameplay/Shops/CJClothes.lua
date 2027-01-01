@@ -35,7 +35,7 @@ function CJClothes:constructor(id, name, position, rotation, typeData, dimension
 		addEventHandler("onElementClicked", self.m_Ped, function(button, state, player)
 			if button =="left" and state == "down" then
 				local cjName, cjPrice = unpack(SkinInfo[0])
-				QuestionBox:new(player, _("Dieser Kleidungshändler ist nur für den %s-Skin möchtest du diesen für %d$ kaufen?", player, cjName, cjPrice), "skinBuy", nil, source, 10, 0)
+				QuestionBox:new(player, _("Bu mağaza yalnızca %s görünümü için, bu görünümü %d$ karşılığında almak ister misin?", player, cjName, cjPrice), "skinBuy", nil, source, 10, 0)
 			end
 		end)
 	end
@@ -47,7 +47,7 @@ function CJClothes:onCJClothesMarkerHit(hitElement, dim)
 			hitElement:triggerEvent("showClothesShopGUI", self.m_Id, source.typeId, source.clothes, self.m_ClothesMarker)
 		else
 			local cjName, cjPrice = unpack(SkinInfo[0])
-			QuestionBox:new(hitElement, _("Diese Kleidung ist nur für den %s-Skin möchtest du diesen für %d$ kaufen?", hitElement, cjName, cjPrice), "skinBuy", nil, source, 10, 0)
+			QuestionBox:new(hitElement, _("Bu kıyafet yalnızca %s görünümü için, bu görünümü %d$ karşılığında almak ister misin?", hitElement, cjName, cjPrice), "skinBuy", nil, source, 10, 0)
 		end
 	end
 end
@@ -58,7 +58,7 @@ function CJClothes:onTattooMarkerHit(hitElement, dim)
 			hitElement:triggerEvent("showTattooSelectionGUI", self.m_Id, self.m_ClothesMarker)
 		else
 			local cjName, cjPrice = unpack(SkinInfo[0])
-			QuestionBox:new(hitElement, _("Diese Tattoos sind nur für den %s-Skin möchtest du diesen für %d$ kaufen?", hitElement, cjName, cjPrice), "skinBuy", nil, source, 10, 0)
+			QuestionBox:new(hitElement, _("Bu dövmeler yalnızca %s görünümü için, bu görünümü %d$ karşılığında almak ister misin?", hitElement, cjName, cjPrice), "skinBuy", nil, source, 10, 0)
 		end
 	end
 end
@@ -70,5 +70,5 @@ function CJClothes:onTattoSelection(player, typeId)
 end
 
 function CJClothes:onShopEnter(player)
-	player:sendShortMessage(_("Herzlich Willkommen im %s!", player, self.m_Name))
+	player:sendShortMessage(_("Hoş geldin: %s!", player, self.m_Name))
 end

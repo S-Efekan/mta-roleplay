@@ -117,7 +117,7 @@ function Gangwar:onAreaPayday()
 				self.m_BankAccountServer:transferMoney(facObj, amount+amount2, "Gangwar-Payday", "Faction", "Gangwar")
 				facObj:sendMessage("Çete savaşı geliri: #FFFFFFBirliğinizin aldığı: "..amount.." $ (Çevrimiçi üye başına: "..GANGWAR_PAYOUT_PER_PLAYER.." ve bölge başına: "..GANGWAR_PAYOUT_PER_AREA.."$)" , 0, 200, 0, true)
 			else
-				facObj:sendMessage("Gangwar Payday: Es sind nicht genügend Spieler online für den Gangwar-Payday!" , 200, 0, 0, true)
+				facObj:sendMessage("Çete savaşı geliri: Yeterince oyuncu çevrimiçi değil!" , 200, 0, 0, true)
 			end
 		end
 	end
@@ -275,7 +275,7 @@ function Gangwar:attackArea( player )
 	local faction = player.m_Faction
 	if faction then
 		if faction:isStateFaction() == true or faction.m_Id == 4 then
-			return player:sendError(_("Du bist nicht berechtigt am Gangwar teilzunehmen!",  player))
+			return player:sendError(_("Çete savaşına katılma yetkin yok!",  player))
 		end
 		local id = player.m_Faction.m_Id
 		local mArea = player.m_InsideArea
@@ -303,13 +303,13 @@ function Gangwar:attackArea( player )
 										self.m_LastFaction1 = faction 
 										self.m_LastFaction2 = faction2
 									else
-										player:sendError(_("Dieses Gebiet ist noch nicht attackierbar!",  player))
+										player:sendError(_("Bu bölgeye henüz saldırılamaz!",  player))
 									end
 								else 
 									player:sendError(_("Çete savaşı "..remainingTime.." saniye daha beklemede!",  player))
 								end
 							else
-								player:sendError(_("Es läuft zurzeit ein Gangwar!",  player))
+								player:sendError(_("Şu anda bir çete savaşı sürüyor!",  player))
 							end
 						else
 							player:sendError(_("Rakip birlikten en az "..GANGWAR_MIN_PLAYERS.." kişi çevrimiçi olmalı!",  player))
@@ -318,15 +318,15 @@ function Gangwar:attackArea( player )
 						player:sendError(_("Birliğinden en az "..GANGWAR_MIN_PLAYERS.." kişi çevrimiçi olmalı!",  player))
 					end
 				else
-					player:sendError(_("Du kannst dich nicht selbst angreifen!",  player))
+					player:sendError(_("Kendinize saldıramazsınız!",  player))
 				end
 			else
-				player:sendError(_("Du bist an keinem Gebiet!",  player))
+				player:sendError(_("Bir bölgede değilsin!",  player))
 			end
 		else
-			player:sendError(_("Du bist an keinem Gebiet!",  player))
+			player:sendError(_("Bir bölgede değilsin!",  player))
 		end
 	else
-		player:sendError(_("Du bist in keiner Fraktion!",  player))
+		player:sendError(_("Bir birlikte değilsin!",  player))
 	end
 end

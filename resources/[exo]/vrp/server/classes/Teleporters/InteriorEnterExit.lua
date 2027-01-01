@@ -24,7 +24,7 @@ function InteriorEnterExit:constructor(entryPosition, interiorPosition, enterRot
 	self.m_ExitMarker = createMarker(Vector3(interiorPosition.x, interiorPosition.y, interiorPosition.z-1), "cylinder", 1.2, 255, 255, 255, 200)
 	--local colExit = createColSphere(Vector3(interiorPosition.x, interiorPosition.y, interiorPosition.z-0.8), 2)
 
-	ElementInfo:new(self.m_ExitMarker, "Ausgang", 1.2, "Walking", true)
+	ElementInfo:new(self.m_ExitMarker, "Çıkış", 1.2, "Walking", true)
 
   	self.m_ExitMarker:setInterior(interiorInterior or 0)
   	self.m_ExitMarker:setDimension(interiorDimension or 0)
@@ -69,7 +69,7 @@ function InteriorEnterExit:enter(player)
 	if self.m_Locked == 0 or self.m_Locked == 2 then
 		self:teleport(player, "enter", unpack(self.m_EntranceData))
 	else
-		player:sendInfo(_("Der Eingang ist verschlossen!", client))
+		player:sendInfo(_("Giriş kilitli!", client))
 	end
 end
 
@@ -77,7 +77,7 @@ function InteriorEnterExit:exit(player)
 	if self.m_Locked == 0  or self.m_Locked == 1 then
 		self:teleport(player, "exit", unpack(self.m_ExitData))
 	else
-		player:sendInfo(_("Der Ausgang ist verschlossen!", client))
+		player:sendInfo(_("Çıkış kilitli!", client))
 	end
 end
 
@@ -111,7 +111,7 @@ function InteriorEnterExit:teleport(player, type, pos, rotation, interior, dimen
 			if getDistanceBetweenPoints3D(player:getPosition(), type == "enter" and self.m_EnterMarker:getPosition() or self.m_ExitMarker:getPosition()) > 15 then
 				fadeCamera(player, true)
 				setElementFrozen(player, false)
-				player:sendError("Fehler beim Teleportieren! Du bist zu weit vom Marker entfernt!")
+				player:sendError("Işınlanırken hata oldu! İşaretten çok uzaktasın!")
 				return
 			end
 			setElementDimension(player,dimension)
@@ -177,7 +177,7 @@ function InteriorEnterExit:onExitColHit(hitElement)
 	if getElementType(hitElement) == "player" and hitElement:getDimension() == source:getDimension() then
 		if hitElement:getInterior() == source:getInterior() then
 			hitElement.m_LastEnterExit = {self.m_Id, "exit"}
-			hitElement:triggerEvent("onTryEnterExit", self.m_ExitMarker, self.m_ExitText or "Ausgang")
+			hitElement:triggerEvent("onTryEnterExit", self.m_ExitMarker, self.m_ExitText or "Çıkış")
 		end
 	end
 end

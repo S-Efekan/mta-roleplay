@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareMurder = inherit(Object)
-WareMurder.modeDesc = "Ein Killer ist unterwegs!"
+WareMurder.modeDesc = "Bir katil dolaşıyor!"
 WareMurder.time = 1.4
 local allowedWeapons =
 {
@@ -29,7 +29,7 @@ function WareMurder:giveWeapons()
 			local murder = math.random(1, #self.m_Super.m_Players)
 			self.m_Murder = self.m_Super.m_Players[murder]
 			if isElement(self.m_Murder) then
-				self.m_Murder:sendShortMessage("Du bist der Mörder!")
+				self.m_Murder:sendShortMessage("Katil sensin!")
 				giveWeapon(self.m_Murder, randWeap, 9999, true)
 			end
 		end

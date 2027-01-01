@@ -49,7 +49,7 @@ function Elevator:addStation(name, position, rot, int, dim)
 		self.m_Stations[stationID].marker:setDimension(dim)
 		markerColShape:setDimension(dim)
 	end
-	ElementInfo:new(self.m_Stations[stationID].marker, "Aufzug", 1.2, "ArrowsAlt", true)
+	ElementInfo:new(self.m_Stations[stationID].marker, "Asansör", 1.2, "ArrowsAlt", true)
 	addEventHandler("onColShapeHit", markerColShape, bind(self.onStationMarkerHit, self) )
 	addEventHandler("onColShapeLeave", markerColShape, bind(self.onStationMarkerLeave, self) )
 end
@@ -75,7 +75,7 @@ end
 function Elevator:onStationMarkerHit(hitElement, dim)
 	if source.m_Marker and hitElement:getType() == "player" and hitElement:getDimension() == source:getDimension() then
 		hitElement.m_ElevatorData = {self, source.m_Marker}
-		hitElement:triggerEvent("onTryEnterExit", source.m_Marker, "Aufzug")
+		hitElement:triggerEvent("onTryEnterExit", source.m_Marker, "Asansör")
 	end
 end
 

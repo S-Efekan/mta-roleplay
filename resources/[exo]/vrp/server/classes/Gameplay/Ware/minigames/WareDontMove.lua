@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareDontMove = inherit(Object)
-WareDontMove.modeDesc = "Beweg dich nicht!"
+WareDontMove.modeDesc = "Kıpırdama!"
 WareDontMove.timeScale = 0.4
 
 addRemoteEvents{"Ware:clientMoved"}

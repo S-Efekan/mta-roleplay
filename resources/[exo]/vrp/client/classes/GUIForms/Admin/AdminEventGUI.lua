@@ -25,32 +25,32 @@ function AdminEventGUI:constructor(money)
 
 	self.m_TabGeneral = self.m_TabPanel:addTab(_"Allgemein")
 
-	self.m_EventToggleButton = GUIButton:new(10, 50, 250, 30, "Event starten",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Blue)
+	self.m_EventToggleButton = GUIButton:new(10, 50, 250, 30, "Etkinliği başlat",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Blue)
 	self.m_EventToggleButton.onLeftClick = function() triggerServerEvent("adminEventToggle", localPlayer) end
 
 	self.m_EventButton = {}
 
-	self.m_EventButton["setPortPoint"] = GUIButton:new(10, 85, 250, 30, "Teleportpunkt setzen",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
+	self.m_EventButton["setPortPoint"] = GUIButton:new(10, 85, 250, 30, "Işınlanma noktası koy",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
 	self.m_EventButton["setPortPoint"].onLeftClick = function() triggerServerEvent("adminEventTrigger", localPlayer, "setTeleportPoint") end
 
-	self.m_EventButton["portPlayers"] = GUIButton:new(10, 120, 250, 30, "Spieler porten",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
+	self.m_EventButton["portPlayers"] = GUIButton:new(10, 120, 250, 30, "Oyuncu ışınla",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
 	self.m_EventButton["portPlayers"].onLeftClick = function() triggerServerEvent("adminEventTrigger", localPlayer, "teleportPlayers") end
 
-	self.m_EventButton["startNewAuction"] = GUIButton:new(270, 50, 250, 30, "Auktion starten",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
+	self.m_EventButton["startNewAuction"] = GUIButton:new(270, 50, 250, 30, "Açık artırmayı başlat",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
 	self.m_EventButton["startNewAuction"].onLeftClick = function()
-		InputBox:new("Auktionsgut benennen", "Bitte gebe einen Namen für das Auktionsgut ein (z.B. 'das Fahrzeug [Fahrzeugname]'):", function(text)
+		InputBox:new("Satılacak şeyi adlandır", "Açık artırmadaki ürün için bir ad gir (örn. '[araç adı] aracı'):", function(text)
 			triggerServerEvent("adminEventTrigger", localPlayer, "startAuction", text)
 		end)
 	end
 
-	self.m_EventButton["removeHighestAuctionBid"] = GUIButton:new(270, 85, 250, 30, "höchstes Gebot entfernen",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
+	self.m_EventButton["removeHighestAuctionBid"] = GUIButton:new(270, 85, 250, 30, "en yüksek teklifi kaldır",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
 	self.m_EventButton["removeHighestAuctionBid"].onLeftClick = function() triggerServerEvent("adminEventTrigger", localPlayer, "removeHighestAuctionBid") end
-	self.m_EventButton["stopAuction"] = GUIButton:new(270, 120, 250, 30, "Auktion stoppen",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
+	self.m_EventButton["stopAuction"] = GUIButton:new(270, 120, 250, 30, "Açık artırmayı durdur",  self.m_TabGeneral):setFontSize(1):setBackgroundColor(Color.Orange)
 	self.m_EventButton["stopAuction"].onLeftClick = function() triggerServerEvent("adminEventTrigger", localPlayer, "stopAuction") end
 
 	---------------------------------------
 
-	self.m_TabPlayer = self.m_TabPanel:addTab(_"Teilnehmer")
+	self.m_TabPlayer = self.m_TabPanel:addTab(_"Katılımcılar")
 
 	self.m_PlayerSearch = GUIEdit:new(10, 10, 200, 30, self.m_TabPlayer)
 	self.m_PlayerSearch.onChange = function () self:searchPlayer() end
@@ -69,26 +69,26 @@ function AdminEventGUI:constructor(money)
 
 	self.m_VehiclesGrid = GUIGridList:new(10, 35, 400, 425, self.m_TabVehicles)
 	self.m_VehiclesGrid:addColumn(_"Fahrzeuge", 0.4)
-	self.m_VehiclesGrid:addColumn(_"Gefreezt", 0.2)
+	self.m_VehiclesGrid:addColumn(_"Donduruldu", 0.2)
 	self.m_VehiclesGrid:addColumn(_"Spieler", 0.4)
 	self.m_RefreshButton = GUIButton:new(10, 470, 30, 30, FontAwesomeSymbols.Refresh, self.m_TabVehicles):setFont(FontAwesome(15))
 	self.m_RefreshButton.onLeftClick = function ()
 		triggerServerEvent("adminEventRequestData", localPlayer)
 	end
 
-	GUILabel:new(420, 35, 300, 30, "Fahrzeuge erstellen:", self.m_TabVehicles)
+	GUILabel:new(420, 35, 300, 30, "Araç oluştur:", self.m_TabVehicles)
 
 	GUILabel:new(420, 65, 50, 20, "Anzahl", self.m_TabVehicles)
 	self.m_Amount = GUIEdit:new(420, 85, 50, 30, self.m_TabVehicles)
 	self.m_Amount:setNumeric(true, true)
 
-	GUILabel:new(480, 65, 70, 20, "Richtung", self.m_TabVehicles)
+	GUILabel:new(480, 65, 70, 20, "Yön", self.m_TabVehicles)
 	self.m_DirectionChanger = GUIChanger:new(480, 85, 90, 30, self.m_TabVehicles)
 	self.m_DirectionChanger:addItem("L")
 	self.m_DirectionChanger:addItem("R")
 	self.m_DirectionChanger:addItem("V")
 	self.m_DirectionChanger:addItem("H")
-	self.m_EventButton["createVehicles"] = GUIButton:new(580, 85, 190, 30, "Fahrzeug duplizieren", self.m_TabVehicles):setFontSize(1)
+	self.m_EventButton["createVehicles"] = GUIButton:new(580, 85, 190, 30, "Aracı çoğalt", self.m_TabVehicles):setFontSize(1)
 	self.m_EventButton["createVehicles"].onLeftClick = function()
 		if self.m_Amount:getText() and tonumber(self.m_Amount:getText()) and tonumber(self.m_Amount:getText()) > 0 then
 			local direction = self.m_DirectionChanger:getSelectedItem()
@@ -96,12 +96,12 @@ function AdminEventGUI:constructor(money)
 		end
 	end
 
-	GUILabel:new(420, 130, 300, 30, "Alle Fahrzeuge:", self.m_TabVehicles)
+	GUILabel:new(420, 130, 300, 30, "Tüm araçlar:", self.m_TabVehicles)
 	self.m_EventButton["unfreezeAllVehicles"] = GUIButton:new(420, 160, 100, 30, "entfreezen", self.m_TabVehicles):setBackgroundColor(Color.Green):setFontSize(1)
 	self.m_EventButton["unfreezeAllVehicles"].onLeftClick = function() triggerServerEvent("adminEventAllVehiclesAction", localPlayer, "unfreeze") end
 	self.m_EventButton["freezeAllVehicles"] = GUIButton:new(530, 160, 100, 30, "freezen", self.m_TabVehicles):setBackgroundColor(Color.Orange):setFontSize(1)
 	self.m_EventButton["freezeAllVehicles"].onLeftClick = function() triggerServerEvent("adminEventAllVehiclesAction", localPlayer, "freeze") end
-	self.m_EventButton["deleteAllVehicles"] = GUIButton:new(640, 160, 100, 30, "löschen", self.m_TabVehicles):setBackgroundColor(Color.Red):setFontSize(1)
+	self.m_EventButton["deleteAllVehicles"] = GUIButton:new(640, 160, 100, 30, "sil", self.m_TabVehicles):setBackgroundColor(Color.Red):setFontSize(1)
 	self.m_EventButton["deleteAllVehicles"].onLeftClick = function() triggerServerEvent("adminEventAllVehiclesAction", localPlayer, "delete") end
 
 	addEventHandler("adminEventReceiveData", root, bind(self.onReceiveData, self))
@@ -119,7 +119,7 @@ function AdminEventGUI:onHide()
 end
 
 function AdminEventGUI:onReceiveData(eventActive, players, vehicles, auctionData)
-	self.m_EventToggleButton:setText(eventActive and _"Event beenden" or _"Event starten")
+	self.m_EventToggleButton:setText(eventActive and _"Etkinliği bitir" or _"Etkinliği başlat")
 	self.m_PlayersGrid:clear()
 	self.m_VehiclesGrid:clear()
 	if eventActive then
@@ -133,7 +133,7 @@ function AdminEventGUI:onReceiveData(eventActive, players, vehicles, auctionData
 
 		for index, vehicle in pairs(vehicles) do
 			if vehicle and isElement(vehicle) then
-				self.m_VehiclesGrid:addItem(vehicle:getName(), vehicle:isFrozen() and _"Ja" or _"Nein", vehicle:getOccupant(1) or "keiner")
+				self.m_VehiclesGrid:addItem(vehicle:getName(), vehicle:isFrozen() and _"Evet" or _"Hayır", vehicle:getOccupant(1) or "hiç kimse")
 			end
 		end
 		if auctionData then

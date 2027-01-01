@@ -78,7 +78,7 @@ function RcVanExtension:toggleRC(player, rcVehicle, state, force, death)
 			player:setPublicSync("isInvisible", true)
 			
 			if isTimer(RcVanExtensionLoadBatteryTimer[self:getId()][rcVehicle]) then killTimer(RcVanExtensionLoadBatteryTimer[self:getId()][rcVehicle]) end
-			player:triggerEvent("Countdown", RcVanExtensionBattery[self:getId()][rcVehicle] or 15*60, "Batterie")
+			player:triggerEvent("Countdown", RcVanExtensionBattery[self:getId()][rcVehicle] or 15*60, "Batarya")
 			self.m_RcVehicleBatteryTimer[rcVehicle] = setTimer(bind(self.toggleRC, self), RcVanExtensionBattery[self:getId()][rcVehicle] and RcVanExtensionBattery[self:getId()][rcVehicle]*1000 or 15*60*1000, 1, player, rcVehicle, false, true)
 			
 			self.m_RcVehicleRange[rcVehicle] = createColSphere(0, 0, 0, 500)
@@ -111,12 +111,12 @@ function RcVanExtension:toggleRC(player, rcVehicle, state, force, death)
 			addEventHandler("onColShapeLeave", self.m_RcVehicleRange[rcVehicle], self.m_RcVehicle[rcVehicle].m_RcVanExtensionColShapeLeave)
 
 		else
-			player:sendError(_("Du kannst das RC Fahrzeug noch nicht wieder nutzen.", player))
+			player:sendError(_("RC aracını henüz tekrar kullanamazsın.", player))
 		end
 	else
 		if force then
 			RcVanExtensionLastUse[self:getId()][rcVehicle] = getRealTime().timestamp
-			player:sendWarning(_("Dein RC Fahrzeug ist zerstört.", player))
+			player:sendWarning(_("RC aracın yok oldu.", player))
 		else
 			RcVanExtensionLastUse[self:getId()][rcVehicle] = getRealTime().timestamp - RC_TOGGLE_COOLDOWN
 		end
@@ -152,7 +152,7 @@ function RcVanExtension:toggleRC(player, rcVehicle, state, force, death)
 		RcVanExtensionBattery[self:getId()][rcVehicle] = self.m_RcVehicleBatteryTimer[rcVehicle]:getDetails()/1000 
 		if isTimer(self.m_RcVehicleBatteryTimer[rcVehicle]) then killTimer(self.m_RcVehicleBatteryTimer[rcVehicle]) end
 		if isTimer(player.m_rveOutOfRangeTimer) then killTimer(player.m_rveOutOfRangeTimer) end
-		player:triggerEvent("CountdownStop", "Batterie")
+		player:triggerEvent("CountdownStop", "Batarya")
 		player:triggerEvent("CountdownStop", "Connection lost")
 		player:triggerEvent("RVE:withinRange")
 

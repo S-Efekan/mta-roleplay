@@ -19,7 +19,7 @@ function TransportBeggar:acceptTransport(player)
 				local pos = Randomizer:getRandomTableValue(BeggarTransportPositions)
 				self:warpIntoVehicle(veh, seat)
 
-				player:meChat(true, ("bittet %s in sein Fahrzeug"):format(self.m_Name))
+				player:meChat(true, ("%s adlı kişiyi aracına davet ediyor"):format(self.m_Name))
 				self:sendMessage(player, BeggarPhraseTypes.Destination, getZoneName(pos.x, pos.y, pos.z))
 				player.beggarTransportVehicle = veh
 				player.beggarTransportStartPos = player.position
@@ -29,7 +29,7 @@ function TransportBeggar:acceptTransport(player)
 				setElementVisibleTo(player.beggarTransportMarker, player, true)
 
 				player.beggarTransportBlip = Blip:new("Marker.png", pos.x, pos.y, player, 9999, BLIP_COLOR_CONSTANTS.Red)
-				player.beggarTransportBlip:setDisplayText(("Ziel von %s"):format(self.m_Name))
+				player.beggarTransportBlip:setDisplayText(("%s hedefi"):format(self.m_Name))
 				if self.m_ColShape then self.m_ColShape:destroy() end
 
 				self.m_onTransportExitBind = bind(self.onTransportExit, self)
@@ -45,15 +45,15 @@ function TransportBeggar:acceptTransport(player)
 						local player = hitElement
 						if player.vehicle and veh:getOccupant(seat) == self then
 							local distance = getDistanceBetweenPoints3D(player.beggarTransportStartPos, player.position)/1000
-							player:giveCombinedReward("Bettler-Transport", {
+							player:giveCombinedReward("Evsiz taşıma", {
 								points = math.ceil(7*distance),
 							})
-							player:meChat(true, ("lässt %s aus seinem Fahrzeug"):format(self.m_Name))
+							player:meChat(true, ("%s adlı kişiyi aracından indiriyor"):format(self.m_Name))
 							self:sendMessage(player, BeggarPhraseTypes.Thanks)
 							self:deleteTransport(player)
 							return
 						else
-							player:sendError(_("Du hast den Bettler nicht dabei", player))
+							player:sendError(_("Dilenci yanında değil", player))
 
 						end
 					end
@@ -63,24 +63,24 @@ function TransportBeggar:acceptTransport(player)
 			end
 		end
 
-		player:sendError(_("Dein Fahrzeug hat keinen freien Sitzplatz!", player))
+		player:sendError(_("Aracında boş koltuk yok!", player))
 		return
 
 	else
-		player:sendError(_("Du sitzt in keinem Fahrzeug!", player))
+		player:sendError(_("Bir araçta değilsin!", player))
 	end
 end
 
 function TransportBeggar:onTransportExit(exitPlayer)
 	if exitPlayer.beggarTransportMarker or exitPlayer == self then
-		exitPlayer:sendError(_("Bettler-Transport fehlgeschlagen", exitPlayer))
+		exitPlayer:sendError(_("Dilenci taşıma başarısız", exitPlayer))
 		self:deleteTransport(exitPlayer)
 	end
 end
 
 function TransportBeggar:onTransportDestroy()
 	local player = vehicle:getOccupant()
-	player:sendError(_("Bettler-Transport fehlgeschlagen", player))
+	player:sendError(_("Dilenci taşıma başarısız", player))
 	self:deleteTransport(player)
 end
 

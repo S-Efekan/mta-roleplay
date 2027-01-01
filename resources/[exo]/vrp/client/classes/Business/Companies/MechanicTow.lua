@@ -7,13 +7,13 @@ function MechanicTow:constructor()
 	self.m_Ped:setFrozen(true)
 	self.m_Ped:setData("onClickEvent",
 		function()
-			self.ms_SelectionGUI = GUIButtonMenu:new("Fahrzeug Art")
-			self.ms_SelectionGUI:addItem(_"Privat Fahrzeug", Color.Accent,
+			self.ms_SelectionGUI = GUIButtonMenu:new("Araç türü")
+			self.ms_SelectionGUI:addItem(_"Özel araç", Color.Accent,
 				function()
 					triggerServerEvent("mechanicOpenTakeGUI", localPlayer, "permanentVehicle")
 				end
 			)
-			self.ms_SelectionGUI:addItem(_"Firma/Gruppen Fahrzeug", Color.Accent,
+			self.ms_SelectionGUI:addItem(_"Firma/çete aracı", Color.Accent,
 				function()
 					triggerServerEvent("mechanicOpenTakeGUI", localPlayer, "groupVehicle")
 				end
@@ -21,7 +21,7 @@ function MechanicTow:constructor()
 		end
 	)
 
-	SpeakBubble3D:new(self.m_Ped, _"Fahrzeug freikaufen", _"Klicke mich an!")
+	SpeakBubble3D:new(self.m_Ped, _"Aracı geri al", _"Bana tıkla!")
 	NonCollisionArea:new("Cuboid", {Vector3(2425.22, -2143.81, 12), 23, 18, 5})
 
 	self.m_BugPed = createPed(50, 2433.48, -2102.80, 13.55, 180)
@@ -30,7 +30,7 @@ function MechanicTow:constructor()
 	self.m_BugPed:setData("NPC:Immortal", true)
 	self.m_BugPed:setFrozen(true)
 
-	SpeakBubble3D:new(self.m_BugPed, _"Ich kann Wanzen aufspüren", _"Klicke mich an!")
+	SpeakBubble3D:new(self.m_BugPed, _"Dinleme cihazlarını bulabilirim", _"Bana tıkla!")
 
 	self.m_RenderFuelHoles = {}
 	self.m_RequestFill = bind(MechanicTow.requestFill, self)
@@ -82,7 +82,7 @@ end
 
 function MechanicTow:requestFill(vehicle, fuel)
 	if not vehicle.controller then
-		ErrorBox:new(_"In dem Fahrzeug sitzt kein Spieler")
+		ErrorBox:new(_"Araçta oyuncu yok")
 		return
 	end
 

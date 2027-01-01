@@ -49,7 +49,7 @@ function GroupPropertyManager:OnMessageTextChange( text )
 		if client then
 			if client.m_LastPropertyPickup then
 				client.m_LastPropertyPickup.m_Message = text
-				client:sendInfo("Die Eingangsnachricht wurde aktualisiert!")
+				client:sendInfo("Giriş mesajı güncellendi!")
 			end
 		end
 	end
@@ -61,7 +61,7 @@ function GroupPropertyManager:OnRequestPropertyItemDepot(id)
 			if PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "manageImmoDepot") then
 				client.m_LastPropertyPickup:getDepot():showItemDepot(client, client.m_LastPropertyPickup)
 			else
-				return client:sendError(_("Du bist nicht berechtigt das Depot zu verwalten"))
+				return client:sendError(_("Depoyu yönetme yetkin yok"))
 			end
 		end
 	end
@@ -130,11 +130,11 @@ end
 
 function GroupPropertyManager:BuyProperty( Id )
 	if not client:getGroup() then
-		client:sendError(_("Du bist in keiner Firma oder Gang!", client))
+		client:sendError(_("Bir firmada veya çetede değilsin!", client))
 		return
 	end
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "buyProperty") then
-		client:sendError(_("Du bist nicht berechtigt eine Immobilie für deine Firma/Gang zu kaufen!", client))
+		client:sendError(_("Firman/çeten için mülk satın alma yetkin yok!", client))
 		return
 	end
 
@@ -142,7 +142,7 @@ function GroupPropertyManager:BuyProperty( Id )
 	local property = GroupPropertyManager:getSingleton().Map[Id]
 	local propCount = self:getPropsForPlayer( client )
 	if #propCount > 0 then
-		return 	client:sendError(_("Deine Firma/Gang besitzt bereits eine Immobilie", client))
+		return 	client:sendError(_("Firmanın/çetenin zaten bir mülkü var", client))
 	end
 	if property then
 		local price = property.m_Price
@@ -153,9 +153,9 @@ function GroupPropertyManager:BuyProperty( Id )
 				property.m_OwnerID = newOwner.m_Id or false
 				sql:queryExec("UPDATE ??_group_property SET GroupId=? WHERE Id=?", sql:getPrefix(), newOwner.m_Id, property.m_Id)
 				property.m_Open = 1
-				newOwner:transferMoney(self.m_BankAccountServer, price, "Immobilie "..property.m_Name.." gekauft!", "Group", "PropertyBuy")
-				newOwner:addLog(client, "Immobilien", _("hat die Immobilie '%s' für %d$ gekauft!", client, property.m_Name, property.m_Price))
-				client:sendInfo("Du hast die Immobilie gekauft!")
+				newOwner:transferMoney(self.m_BankAccountServer, price, "Mülk "..property.m_Name.." satın alındı!", "Group", "PropertyBuy")
+				newOwner:addLog(client, "Immobilien", _("'%s' mülkünü %d$ karşılığında satın aldı!", client, property.m_Name, property.m_Price))
+				client:sendInfo("Mülkü satın aldın!")
 				if property.m_Pickup and isElement(property.m_Pickup) then
 					setPickupType(property.m_Pickup, 3, PICKUP_ARROW)
 				end
@@ -167,13 +167,13 @@ function GroupPropertyManager:BuyProperty( Id )
 				end
 				StatisticsLogger:GroupBuyImmoLog( property.m_OwnerID or 0, "BUY", property.m_Id)
 			else
-				client:sendError(_("Diese Immobilie ist bereits vergeben!", client))
+				client:sendError(_("Bu mülkün zaten bir sahibi var!", client))
 			end
 		else
-			client:sendError(_("In deiner Firmen/Gang-Kasse befindet sich nicht genug Geld!", client))
+			client:sendError(_("Firma/çete kasanda yeterli para yok!", client))
 		end
 	else
-		client:sendError(_("Immobilie nicht gefunden!", client))
+		client:sendError(_("Mülk bulunamadı!", client))
 		outputDebugString("GroupPropertyManager:BuyProperty: Immobile ID "..Id.." not found!")
 	end
 end
@@ -181,11 +181,11 @@ end
 function GroupPropertyManager:SellProperty(  )
 	if client then
 		if not client:getGroup() then
-			client:sendError(_("Du bist in keiner Firma oder Gang!", client))
+			client:sendError(_("Bir firmada veya çetede değilsin!", client))
 			return
 		end
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "sellProperty") then
-			client:sendError(_("Du bist nicht berechtigt diese Immobilie zu verkaufen!", client))
+			client:sendError(_("Bu mülkü satma yetkin yok!", client))
 			return
 		end
 
@@ -203,9 +203,9 @@ function GroupPropertyManager:SellProperty(  )
 				if property.m_Pickup and isElement(property.m_Pickup) then
 					setPickupType(property.m_Pickup, 3, PICKUP_FOR_SALE)
 				end
-				self.m_BankAccountServer:transferMoney(group, sellMoney, "Immobilie "..property.m_Name.." verkauft!", "Group", "PropertySell")
-				group:addLog(client, "Immobilien", _("hat die Immobilie '%s' verkauft!", client, property.m_Name))
-				client:sendInfo("Sie haben die Immobilie verkauft! Das Geld befindet sich in der Firmen/Gangkasse!")
+				self.m_BankAccountServer:transferMoney(group, sellMoney, "Mülk "..property.m_Name.." satıldı!", "Group", "PropertySell")
+				group:addLog(client, "Immobilien", _("'%s' mülkünü sattı!", client, property.m_Name))
+				client:sendInfo("Mülkü sattın! Para firma/çete kasasında!")
 				for key, player in ipairs( pOwner:getOnlinePlayers() ) do
 					player:triggerEvent("destroyGroupBlip",property.m_Id)
 					player:triggerEvent("forceGroupPropertyClose")

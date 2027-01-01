@@ -23,7 +23,7 @@ function Admin:constructor()
         [6] = "Servermanager",
         [7] = "Developer",
         [8] = "StellvProjektleiter",
-        [9] = "Projektleiter"
+        [9] = "Proje lideri"
 	}
 
 	self.m_RankColors = {
@@ -170,10 +170,10 @@ function Admin:Event_OnAdminGangwarReset( id, ts )
 			area:update()
 			area.m_RadarArea:delete()
 			area:createRadar()
-			self:sendShortMessage(_("%s hat die Attackier-Zeit des Gebietes %s geändert!", client, client:getName(), Gangwar:getSingleton().m_Areas[id].m_Name))
+			self:sendShortMessage(_("%s, %s bölgesinin saldırı saatini değiştirdi!", client, client:getName(), Gangwar:getSingleton().m_Areas[id].m_Name))
 			client:sendInfo(_("Bölgenin açılacağı zaman: "..day.."/"..month.."/"..year.." "..hour..":"..minute, client))
 			client:triggerEvent("gangwarRefresh")
-			StatisticsLogger:getSingleton():addAdminAction( client, "GW-AttackTime", "Gebiet: "..Gangwar:getSingleton().m_Areas[id].m_Name.."; AttackTime: "..day.."/"..month.."/"..year.." "..hour..":"..minute.."h !")
+			StatisticsLogger:getSingleton():addAdminAction( client, "GW-AttackTime", "Bölge: "..Gangwar:getSingleton().m_Areas[id].m_Name.."; AttackTime: "..day.."/"..month.."/"..year.." "..hour..":"..minute.."h !")
 		end
 	end
 end
@@ -183,9 +183,9 @@ function Admin:Event_OnAdminLoginFix( id  )
 		if tonumber(id) then
 			if DatabasePlayer.Map[tonumber(id)] then
 				DatabasePlayer.Map[tonumber(id)] = nil
-				client:sendInfo(_("Die Aktion war erfolgreich (ID: %s)", client, id))
+				client:sendInfo(_("İşlem başarılı (ID: %s)", client, id))
 			else
-				client:sendInfo(_("Der Account (ID %s) ist nicht in Benutzung!", client, id))
+				client:sendInfo(_("Hesap (ID %s) kullanımda değil!", client, id))
 			end
 		end
 	end
@@ -203,9 +203,9 @@ function Admin:Event_OnAdminGangwarChangeOwner( id, faction)
 				area:update()
 				area.m_RadarArea:delete()
 				area:createRadar()
-				client:sendInfo(_("Das Gebiet wurde umgesetzt!", client))
-				self:sendShortMessage(_("%s hat das Gebiet %s der Fraktion %s gesetzt!", client, client:getName(), Gangwar:getSingleton().m_Areas[id].m_Name, faction:getShortName()))
-				StatisticsLogger:getSingleton():addAdminAction( client, "Gangwar-Gebiet", "Gebiet: " ..Gangwar:getSingleton().m_Areas[id].m_Name.." Fraktion: "..faction:getShortName().." !")
+				client:sendInfo(_("Bölge aktarıldı!", client))
+				self:sendShortMessage(_("%s, %s bölgesini %s birliğine verdi!", client, client:getName(), Gangwar:getSingleton().m_Areas[id].m_Name, faction:getShortName()))
+				StatisticsLogger:getSingleton():addAdminAction( client, "Çete savaşı bölgesi", "Bölge: " ..Gangwar:getSingleton().m_Areas[id].m_Name.." Birlik: "..faction:getShortName().." !")
 				client:triggerEvent("gangwarRefresh")
 			end
 		end
@@ -285,7 +285,7 @@ function Admin:openAdminMenu(player)
 		player:triggerEvent("showAdminMenu", self.m_BankAccount:getMoney())
 		player:triggerEvent("adminRefreshEventMoney", self.m_BankAccount:getMoney())
 	else
-		player:sendError(_("Du bist kein Admin!", player))
+		player:sendError(_("Admin değilsin!", player))
 	end
 end
 
@@ -339,7 +339,7 @@ function Admin:Event_respawnFactionVehicles(Id)
     local faction = FactionManager:getSingleton():getFromId(Id)
     if faction and client:getRank() >= ADMIN_RANK_PERMISSION["respawnFaction"] then
         faction:respawnVehicles(client)
-        client:sendShortMessage(_("%s Fahrzeuge respawnt", client, faction:getShortName()))
+        client:sendShortMessage(_("%s aracı yenilendi", client, faction:getShortName()))
 		StatisticsLogger:addAdminAction(client, "respawnFaction", faction:getShortName())
     end
 end
@@ -348,7 +348,7 @@ function Admin:Event_respawnCompanyVehicles(Id)
     local company = CompanyManager:getSingleton():getFromId(Id)
     if company and client:getRank() >= ADMIN_RANK_PERMISSION["respawnCompany"] then
         company:respawnVehicles(client)
-        client:sendShortMessage(_("%s Fahrzeuge respawnt", client, company:getName()))
+        client:sendShortMessage(_("%s aracı yenilendi", client, company:getName()))
 		StatisticsLogger:addAdminAction(client, "respawnCompany", company:getShortName())
     end
 end
@@ -387,22 +387,22 @@ function Admin:command(admin, cmd, targetName, ...)
 			local pos = {x, y, z}
 			self:Event_adminTriggerFunction(cmd, pos, nil, nil, admin)
 		else
-			admin:sendError("Ungültige Koordinaten: /gotocords [x] [y] [z]")
+			admin:sendError("Geçersiz koordinat: /gotocords [x] [y] [z]")
 		end
 	elseif cmd == "crespawn" then
 		if targetName and tonumber(targetName) and tonumber(targetName) > 0 then
 			self:Event_adminTriggerFunction("respawnRadius", targetName, nil, nil, admin)
 		else
-			admin:sendError("Radius ungültig: /crespawn [radius]")
+			admin:sendError("Geçersiz yarıçap: /crespawn [yarıçap]")
 		end
 	elseif cmd == "disablereg" then
 		if admin:getRank() >= ADMIN_RANK_PERMISSION["disablereg"] then
-			self:sendShortMessage(_("%s hat die Registration deaktiviert!", admin, admin:getName()))
+			self:sendShortMessage(_("%s kaydı kapattı!", admin, admin:getName()))
 			StatisticsLogger:getSingleton():addAdminAction(admin, "register", "Register disabled")
 		end
 	elseif cmd == "enablereg" then
 		if admin:getRank() >= ADMIN_RANK_PERMISSION["disablereg"] then
-			self:sendShortMessage(_("%s hat die Registration aktiviert!", admin, admin:getName()))
+			self:sendShortMessage(_("%s kaydı açtı!", admin, admin:getName()))
 			StatisticsLogger:getSingleton():addAdminAction(admin, "register", "Register enabled")
 		end
     else
@@ -425,7 +425,7 @@ function Admin:command(admin, cmd, targetName, ...)
                                 self:Event_playerFunction(cmd, target, reason, arg1, admin)
                                 return
                             else
-                                admin:sendError(_("Befehl: /%s [Ziel] [Dauer] [Grund]", admin, cmd))
+                                admin:sendError(_("Komut: /%s [hedef] [süre] [neden]", admin, cmd))
                                 return
                             end
                         end
@@ -434,13 +434,13 @@ function Admin:command(admin, cmd, targetName, ...)
             end
         end
         if cmd == "spect" or cmd == "unprison" or cmd == "freeze" then
-            admin:sendError(_("Befehl: /%s [Ziel]", admin, cmd))
+            admin:sendError(_("Komut: /%s [hedef]", admin, cmd))
             return
         elseif cmd == "rkick" or cmd == "permaban" or cmd == "cookie" then
-            admin:sendError(_("Befehl: /%s [Ziel] [Grund]", admin, cmd))
+            admin:sendError(_("Komut: /%s [hedef] [neden]", admin, cmd))
             return
         else
-            admin:sendError(_("Befehl: /%s [Ziel] [Dauer] [Grund]", admin, cmd))
+            admin:sendError(_("Komut: /%s [hedef] [süre] [neden]", admin, cmd))
             return
         end
 	end
@@ -457,7 +457,7 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
     end
 
     if admin:getRank() < ADMIN_RANK_PERMISSION[func] then
-		admin:sendError(_("Du darfst diese Aktion nicht ausführen!", admin))
+		admin:sendError(_("Bu işlemi yapamazsın!", admin))
 		return
 	end
 
@@ -468,7 +468,7 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
 			self:toggleSupportMode(admin)
 		end
 	elseif func == "clearchat" then
-		self:sendShortMessage(_("%s den aktuellen Chat gelöscht!", admin, admin:getName()))
+		self:sendShortMessage(_("%s sohbeti temizledi!", admin, admin:getName()))
 		for index, player in pairs(Element.getAllByType("player")) do
 			for i=0, 2100 do
 				player:sendMessage(" ")
@@ -477,13 +477,13 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
 		StatisticsLogger:getSingleton():addAdminAction( admin, "clearChat", false)
 		outputChatBox("Sohbeti temizleyen: "..getPlayerName(admin),root, 200, 0, 0)
 	elseif func == "clearAd" then
-		self:sendShortMessage(_("%s die aktuelle Werbung gelöscht!", admin, admin:getName()))
+		self:sendShortMessage(_("%s şu anki ilanı sildi!", admin, admin:getName()))
 		for index, player in pairs(Element.getAllByType("player")) do
 			player:triggerEvent("closeAd")
 		end
 		StatisticsLogger:getSingleton():addAdminAction( admin, "clearAd", false)
 	elseif func == "resetAction" then
-		self:sendShortMessage(_("%s hat die Aktionssperre resettet! Aktionen können wieder gestartet werden!", admin, admin:getName()))
+		self:sendShortMessage(_("%s eylem kilidini sıfırladı! Eylemler yeniden başlatılabilir!", admin, admin:getName()))
 		ActionsCheck:getSingleton():reset()
 		StatisticsLogger:getSingleton():addAdminAction( admin, "resetAction", false)
 	elseif func == "respawnRadius" then
@@ -503,7 +503,7 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
 				count = count + 1
 			end
 		end
-		self:sendShortMessage(_("%s hat %d Fahrzeuge in einem Radius von %d respawnt!", admin, admin:getName(), count, radius))
+		self:sendShortMessage(_("%s, %d aracı %d yarıçapında yeniledi!", admin, admin:getName(), count, radius))
 	elseif func == "adminAnnounce" then
 		local text = target
 		triggerClientEvent("breakingNews", root, ("%s: %s"):format(client:getName(), text), "Admin Ankündigung", {255, 150, 0}, {0, 0, 0})
@@ -514,26 +514,26 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
 		if amount and amount > 0 and reason then
 			if func == "eventMoneyDeposit" then
 
-				if admin:transferMoney(self.m_BankAccount, amount, "Admin-Event-Kasse", "Admin", "Deposit") then
+				if admin:transferMoney(self.m_BankAccount, amount, "Etkinlik kasası", "Admin", "Deposit") then
 					self.m_BankAccount:save()
 					StatisticsLogger:getSingleton():addAdminAction(admin, "eventKasse", tostring("+"..amount))
-					self:sendShortMessage(_("%s hat %d$ in die Eventkasse gelegt!", admin, admin:getName(), amount))
+					self:sendShortMessage(_("%s etkinlik kasasına %d$ koydu!", admin, admin:getName(), amount))
 					self:openAdminMenu(admin)
 				else
-					admin:sendError(_("Du hast nicht genug Geld dabei!", admin))
+					admin:sendError(_("Üstünde yeterince para yok!", admin))
 				end
 			else
-				if self.m_BankAccount:transferMoney({admin, false}, amount, "Admin-Event-Kasse", "Admin", "Withraw") then
+				if self.m_BankAccount:transferMoney({admin, false}, amount, "Etkinlik kasası", "Admin", "Withraw") then
 					self.m_BankAccount:save()
 					StatisticsLogger:getSingleton():addAdminAction(admin, "eventKasse", tostring("-"..amount))
-					self:sendShortMessage(_("%s hat %d$ aus der Eventkasse genommen!", admin, admin:getName(), amount))
+					self:sendShortMessage(_("%s etkinlik kasasından %d$ aldı!", admin, admin:getName(), amount))
 					self:openAdminMenu(admin)
 				else
-					admin:sendError(_("In der Kasse ist nicht soviel Geld!", admin))
+					admin:sendError(_("Kasada o kadar para yok!", admin))
 				end
 			end
 		else
-			admin:sendError(_("Betrag oder Grund ungültig!", admin))
+			admin:sendError(_("Tutar veya neden geçersiz!", admin))
 		end
 	elseif func == "gotocords" then
 		local x, y, z = unpack(target)
@@ -547,7 +547,7 @@ function Admin:Event_adminTriggerFunction(func, target, reason, duration, admin)
 		else
 			admin:setPosition(x, y, z)
 		end
-		self:sendShortMessage(_("%s hat sich nach %s geportet!", admin, admin:getName(), getZoneName(x, y, z)))
+		self:sendShortMessage(_("%s, %s konumuna ışınlandı!", admin, admin:getName(), getZoneName(x, y, z)))
 		StatisticsLogger:getSingleton():addAdminAction(admin, "goto", "Coords ("..x..","..y..","..z..")")
 	end
 end
@@ -563,7 +563,7 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
     end
 
 	if admin:getRank() < ADMIN_RANK_PERMISSION[func] then
-		admin:sendError(_("Du darfst diese Aktion nicht ausführen!", admin))
+		admin:sendError(_("Bu işlemi yapamazsın!", admin))
 		return
 	end
 
@@ -576,51 +576,51 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 			target:setFrozen(false)
 			target:setData("Admin:IsFrozen", false, true)
 			toggleAllControls(target, true, true, false)
-			self:sendShortMessage(_("%s hat %s entfreezt!", admin, admin:getName(), target:getName()))
-			target:sendShortMessage(_("Du wurdest von %s entfreezt", target, admin:getName()))
+			self:sendShortMessage(_("%s, %s adlı oyuncuyu çözdü!", admin, admin:getName(), target:getName()))
+			target:sendShortMessage(_("%s seni çözdü", target, admin:getName()))
 			target.m_IsAdminFrozen = false
 		else
 			if target.vehicle then target:removeFromVehicle() end
 			target:setFrozen(true)
 			target:setData("Admin:IsFrozen", true, true)
 			toggleAllControls(target, false, true, false)
-			self:sendShortMessage(_("%s hat %s gefreezt!", admin, admin:getName(), target:getName()))
-			target:sendShortMessage(_("Du wurdest von %s gefreezt", target, admin:getName()))
+			self:sendShortMessage(_("%s, %s adlı oyuncuyu dondurdu!", admin, admin:getName(), target:getName()))
+			target:sendShortMessage(_("%s seni dondurdu", target, admin:getName()))
 			target.m_IsAdminFrozen = true
 		end
 	elseif func == "rkick" then
-		self:sendShortMessage(_("%s hat %s gekickt! Grund: %s", admin, admin:getName(), target:getName(), reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu attı! Neden: %s", admin, admin:getName(), target:getName(), reason))
 		outputChatBox(target:getName().." oyundan atıldı, atan: "..admin:getName(),root, 200, 0, 0)
 		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 		kickPlayer(target, admin, reason)
 	elseif func == "prison" then
 		duration = tonumber(duration)
 		if duration then
-			self:sendShortMessage(_("%s hat %s für %d Minuten ins Prison gesteckt! Grund: %s", admin, admin:getName(), target:getName(), duration, reason))
+			self:sendShortMessage(_("%s, %s adlı oyuncuyu %d dakika admin hapsine attı! Neden: %s", admin, admin:getName(), target:getName(), duration, reason))
 			target:setPrison(duration*60)
 			self:addPunishLog(admin, target, func, reason, duration*60)
 			outputChatBox(getPlayerName(target).." "..duration.." dk. admin hapsine atıldı, atan: "..getPlayerName(admin),root, 200, 0, 0)
 			outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 		else
-		outputChatBox("Syntax: /prison [ziel] [Zeit in Minuten] [Grund]",admin,200,0,0)
+		outputChatBox("Kullanım: /prison [hedef] [dakika] [neden]",admin,200,0,0)
 		end
 	elseif func == "unprison" then
 		if target then
 			if target.m_PrisonTime > 0 then
-				self:sendShortMessage(_("%s hat %s aus dem Prison gelassen!", admin, admin:getName(), target:getName()))
+				self:sendShortMessage(_("%s, %s adlı oyuncuyu admin hapsinden çıkardı!", admin, admin:getName(), target:getName()))
 				target:endPrison()
 				self:addPunishLog(admin, target, func)
-			else admin:sendError("Spieler ist nicht im Prison!")
+			else admin:sendError("Oyuncu admin hapsinde değil!")
 			end
 		else
-			outputChatBox("Syntax: /unprison [ziel]",admin,200,0,0)
+			outputChatBox("Kullanım: /unprison [oyuncu]",admin,200,0,0)
 		end
 	elseif func == "timeban" then
 		if not target then return end
 		if not duration then return end
 		if not reason then return end
 		duration = tonumber(duration)
-		self:sendShortMessage(_("%s hat %s für %d Stunden gebannt! Grund: %s", admin, admin:getName(), target:getName(), duration, reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu %d saat yasakladı! Neden: %s", admin, admin:getName(), target:getName(), duration, reason))
 		self:addPunishLog(admin, target, func, reason, duration*60*60)
 		outputChatBox(getPlayerName(target).." "..duration.." saat yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
 		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
@@ -628,7 +628,7 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 	elseif func == "permaban" then
 		if not target then return end
 		if not reason or #reason == 0 then return end
-		self:sendShortMessage(_("%s hat %s permanent gebannt! Grund: %s", admin, admin:getName(), target:getName(), reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu kalıcı yasakladı! Neden: %s", admin, admin:getName(), target:getName(), reason))
 		self:addPunishLog(admin, target, func, reason, 0)
 		outputChatBox(getPlayerName(target).." yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
 		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
@@ -638,18 +638,18 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 		if not duration then return end
 		if not reason then return end
 		duration = tonumber(duration)
-		self:sendShortMessage(_("%s hat %s verwarnt! Ablauf in %d Tagen, Grund: %s", admin, admin:getName(), target:getName(), duration, reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu uyardı! %d gün sonra silinir, neden: %s", admin, admin:getName(), target:getName(), duration, reason))
 
 		local targetId = target:getId()
 		Warn.addWarn(target, admin, reason, duration*60*60*24)
 
 		if target and isElement(target) then
-			target:sendMessage(_("Du wurdest von %s verwarnt! Ablauf in %s Tagen, Grund: %s", target, admin:getName(), duration, reason), 255, 0, 0)
+			target:sendMessage(_("%s seni uyardı! %s gün sonra silinir, neden: %s", target, admin:getName(), duration, reason), 255, 0, 0)
 		end
 		self:addPunishLog(admin, targetId, func, reason, duration*60*60*24)
 	elseif func == "removeWarn" then
 		if not target then return end
-		self:sendShortMessage(_("%s hat einen Warn von %s entfernt!", admin, admin:getName(), target:getName()))
+		self:sendShortMessage(_("%s, %s adlı oyuncunun bir uyarısını sildi!", admin, admin:getName(), target:getName()))
 		local id = reason
 		Warn.removeWarn(target, id)
 		self:addPunishLog(admin, target, func, "", 0)
@@ -660,7 +660,7 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 			if (type(admin.m_SpectStop) == "function") then
 				admin.m_SpectStop()
 			else
-				admin:sendError("Beende das spectaten zuerst!")
+				admin:sendError("Önce izlemeyi bitir!")
 				return
 			end
 		end
@@ -684,7 +684,7 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 					admin:triggerEvent("stopCenteredFreecam")
 					admin:triggerEvent("stopWeaponRecorder")
 					StatisticsLogger:getSingleton():addAdminAction(admin, "spectEnd", target)
-					self:sendShortMessage(_("%s hat das specten von %s beendet!", admin, admin:getName(), target:getName()))
+					self:sendShortMessage(_("%s, %s adlı oyuncuyu izlemeyi bitirdi!", admin, admin:getName(), target:getName()))
 					unbindKey(admin, "space", "down")
 					admin:setFrozen(false)
 					if admin:isInVehicle() then admin:getOccupiedVehicle():setFrozen(false) end
@@ -706,8 +706,8 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 		table.insert(target.spectBy, admin)
 
 		StatisticsLogger:getSingleton():addAdminAction( admin, "spect", target)
-		self:sendShortMessage(_("%s spected %s!", admin, admin:getName(), target:getName()))
-		admin:sendInfo(_("Drücke Leertaste zum beenden!", admin))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu izliyor!", admin, admin:getName(), target:getName()))
+		admin:sendInfo(_("Bitirmek için boşluk tuşuna bas!", admin))
 
 		admin:setInterior(target.interior)
 		admin:setCameraInterior(target.interior)
@@ -733,20 +733,20 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 
 				Async.create(function(ac, changeTarget, admin, reason, oldName)
 					if changeTarget:setNewNick(admin, reason) then
-						ac:sendShortMessage(_("%s hat %s in %s umbenannt!", admin, admin:getName(), oldName, reason))
+						ac:sendShortMessage(_("%s, %s adlı oyuncunun adını %s yaptı!", admin, admin:getName(), oldName, reason))
 					end
 				end)(self, changeTarget, admin, reason, oldName)
 			end
 		else
-			admin:sendError(_("Ungültiges Ziel!", admin))
+			admin:sendError(_("Geçersiz hedef!", admin))
 		end
 	elseif func == "cookie" then
 		local reason = reason:gsub("_", " ")
 		if target:getInventory():giveItem("Keks", 1) then
-			target:sendSuccess(_("%s hat dir einen Keks gegeben! Grund: %s", target, admin:getName(), reason))
-			self:sendShortMessage(_("%s hat %s einen Keks gegeben! Grund: %s", admin, admin:getName(), target:getName(), reason))
+			target:sendSuccess(_("%s sana bir kurabiye verdi! Neden: %s", target, admin:getName(), reason))
+			self:sendShortMessage(_("%s, %s adlı oyuncuya bir kurabiye verdi! Neden: %s", admin, admin:getName(), target:getName(), reason))
 		else
-			admin:sendError(_("Es ist kein Platz für einen Keks in %s's Inventar.", admin, target:getName()))
+			admin:sendError(_("%s adlı oyuncunun envanterinde kurabiye için yer yok.", admin, target:getName()))
 		end
 	elseif func == "throwaway" then
 		if target and isElement(target) then
@@ -754,7 +754,7 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 				target:removeFromVehicle()
 			end
 			ThrowObject:new(admin, target:getModel()):replaceEntity(target)
-			StatisticsLogger:getSingleton():addAdminAction(admin, "Spielerwurf", target)
+			StatisticsLogger:getSingleton():addAdminAction(admin, "Oyuncu fırlatma", target)
 		end
 	elseif func == "modsBan" then
 		if not target then return end
@@ -762,16 +762,16 @@ function Admin:Event_playerFunction(func, target, reason, duration, admin)
 		if not reason then return end
 		duration = tonumber(duration)
 		if duration == 0 then
-			self:sendShortMessage(_("%s hat %s eine permanente Sperre für Modifikationen gegeben! Grund: %s", admin, admin:getName(), target:getName(), reason))
+			self:sendShortMessage(_("%s, %s adlı oyuncuya kalıcı mod yasağı verdi! Neden: %s", admin, admin:getName(), target:getName(), reason))
 		else
-			self:sendShortMessage(_("%s hat %s eine %s-tägige Sperre für Modifikationen gegeben! Grund: %s", admin, admin:getName(), target:getName(), duration, reason))
+			self:sendShortMessage(_("%s, %s adlı oyuncuya %s günlük mod yasağı verdi! Neden: %s", admin, admin:getName(), target:getName(), duration, reason))
 		end
 		self:addPunishLog(admin, target, func, reason, duration*60*60*24)
 		ModdingCheck:getSingleton():addBan(target:getId(), admin:getId(), duration, reason)
 	elseif func == "removeModsBan" then
 		if not target then return end
 		if not reason then return end
-		self:sendShortMessage(_("%s hat Modifikationen für %s wieder freigegeben! Grund: %s", admin, admin:getName(), target:getName(), reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncunun mod yasağını kaldırdı! Neden: %s", admin, admin:getName(), target:getName(), reason))
 		self:addPunishLog(admin, target, "removeModsBan", reason, 0)
 		ModdingCheck:getSingleton():removeBan(target:getId())
 	end
@@ -788,26 +788,26 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
     end
 
 	if admin:getRank() < ADMIN_RANK_PERMISSION[func] then
-		admin:sendError(_("Du darfst diese Aktion nicht ausführen!", admin))
+		admin:sendError(_("Bu işlemi yapamazsın!", admin))
 		return
 	end
 
 	if not target then return end
 	local targetId = Account.getIdFromName(target)
 	if not targetId or targetId == 0 then
-		admin:sendError(_("Spieler nicht gefunden!", admin))
+		admin:sendError(_("Oyuncu bulunamadı!", admin))
 		return
 	end
 
 	if func == "offlinePermaban" then
 		if not reason or #reason == 0 then return end
-		self:sendShortMessage(_("%s hat %s offline permanent gebannt! Grund: %s", admin, admin:getName(), target, reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu çevrimdışıyken kalıcı yasakladı! Neden: %s", admin, admin:getName(), target, reason))
 		Ban.addBan(targetId, admin, reason)
 		self:addPunishLog(admin, targetId, func, reason, 0)
 		outputChatBox(target.." yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
 		outputChatBox("Sebep: "..reason,root, 200, 0, 0)
     elseif func == "offlineTimeban" then
-		self:sendShortMessage(_("%s hat %s offline für %d Stunden gebannt! Grund: %s", admin, admin:getName(), target, duration, reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu çevrimdışıyken %d saat yasakladı! Neden: %s", admin, admin:getName(), target, duration, reason))
 		if tonumber(duration) then
 			if type(reason) == "string" then
 				Ban.addBan(targetId, admin, reason, duration*60*60)
@@ -815,13 +815,13 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 				outputChatBox(target.." "..duration.." saat yasaklandı, veren: "..getPlayerName(admin),root, 200, 0, 0)
 				outputChatBox("Sebep: "..reason,root, 200, 0, 0)
 			else
-				admin:sendError("Keinen Grund angegeben!")
+				admin:sendError("Neden girilmedi!")
 			end
 		else
-			admin:sendError("Keine Dauer angegeben!")
+			admin:sendError("Süre girilmedi!")
 		end
     elseif func == "offlineUnban" then
-		self:sendShortMessage(_("%s hat %s offline entbannt!", admin, admin:getName(), target))
+		self:sendShortMessage(_("%s, %s adlı oyuncunun yasağını çevrimdışıyken kaldırdı!", admin, admin:getName(), target))
 		self:addPunishLog(admin, targetId, func, reason, 0)
 		sql:queryExec("DELETE FROM ??_bans WHERE serial = ? OR player_id = ?;", sql:getPrefix(), Account.getLastSerialFromId(targetId), targetId)
 		outputChatBox(target.." adlı oyuncunun yasağını kaldıran: "..getPlayerName(admin),root, 200, 0, 0)
@@ -833,17 +833,17 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 					if isOffline then
 						changeTarget:load()
 						if changeTarget:setNewNick(admin, reason) then
-							self:sendShortMessage(_("%s hat %s in %s umbenannt!", admin, admin:getName(), target, reason))
+							self:sendShortMessage(_("%s, %s adlı oyuncunun adını %s yaptı!", admin, admin:getName(), target, reason))
 							changeTarget:addOfflineMessage("Admin "..admin:getName().." ismini değiştirdi. Eski: "..target..", yeni: "..reason,1)
 							delete(changeTarget)
 							return
 						end
 						delete(changeTarget) -- delete it anyways if nickchange didn't succeed
 					else
-						admin:sendError(_("Der Spieler ist online!", admin))
+						admin:sendError(_("Oyuncu çevrimiçi!", admin))
 					end
 				else
-					admin:sendError(_("Spieler nicht gefunden!", admin))
+					admin:sendError(_("Oyuncu bulunamadı!", admin))
 				end
 			end
 		)()
@@ -851,11 +851,11 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 		if not duration then return end
 		if not reason then return end
 		duration = tonumber(duration)
-		self:sendShortMessage(_("%s hat %s offline verwarnt! Ablauf in %d Tagen, Grund: %s", admin, admin:getName(), target, duration, reason))
+		self:sendShortMessage(_("%s, %s adlı oyuncuyu çevrimdışıyken uyardı! %d gün sonra silinir, neden: %s", admin, admin:getName(), target, duration, reason))
 		Warn.addWarn(targetId, admin, reason, duration*60*60*24)
 		self:addPunishLog(admin, targetId, func, reason, duration*60*60*24)
 	elseif func == "removeOfflineWarn" then
-		self:sendShortMessage(_("%s hat einen Warn von %s entfernt! (Offline)", admin, admin:getName(), target))
+		self:sendShortMessage(_("%s, %s adlı oyuncunun bir uyarısını sildi! (Çevrimdışı)", admin, admin:getName(), target))
 		local id = reason
 		Warn.removeWarn(targetId, id)
 		self:addPunishLog(admin, targetId, func, "", 0)
@@ -868,7 +868,7 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 				if targetPlayer then
 					if isOffline then
 						targetPlayer:load()
-						self:sendShortMessage(_("%s hat %s für %d Minuten offline ins Prison gesteckt! Grund: %s", admin, admin:getName(), target, duration, reason))
+						self:sendShortMessage(_("%s, %s adlı oyuncuyu %d dakika çevrimdışıyken admin hapsine attı! Neden: %s", admin, admin:getName(), target, duration, reason))
 						self:addPunishLog(admin, targetId, func, reason, duration*60)
 						targetPlayer:setPrison(duration*60)
 						delete(targetPlayer)
@@ -883,7 +883,7 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 			if targetPlayer then
 				if isOffline then
 					targetPlayer:load()
-					self:sendShortMessage(_("%s hat %s aus dem Prison gelassen!", admin, admin:getName(), target))
+					self:sendShortMessage(_("%s, %s adlı oyuncuyu admin hapsinden çıkardı!", admin, admin:getName(), target))
 					targetPlayer:endPrison()
 					self:addPunishLog(admin, targetId, func)
 					delete(targetPlayer)
@@ -894,25 +894,25 @@ function Admin:Event_offlineFunction(func, target, reason, duration, admin)
 		if tonumber(duration) then
 			if type(reason) == "string" then
 				if duration == 0 then
-					self:sendShortMessage(_("%s hat %s eine permanente Sperre für Modifikationen gegeben! Grund: %s", admin, admin:getName(), target, reason))
+					self:sendShortMessage(_("%s, %s adlı oyuncuya kalıcı mod yasağı verdi! Neden: %s", admin, admin:getName(), target, reason))
 				else
-					self:sendShortMessage(_("%s hat %s eine %s-tägige Sperre für Modifikationen gegeben! Grund: %s", admin, admin:getName(), target, duration, reason))
+					self:sendShortMessage(_("%s, %s adlı oyuncuya %s günlük mod yasağı verdi! Neden: %s", admin, admin:getName(), target, duration, reason))
 				end
 				self:addPunishLog(admin, Account.getIdFromName(target), "modsBan", reason, duration*60*60*24)
 				ModdingCheck:getSingleton():addBan(Account.getIdFromName(target), admin:getId(), duration, reason)
 			else
-				admin:sendError("Keinen Grund angegeben!")
+				admin:sendError("Neden girilmedi!")
 			end
 		else
-			admin:sendError("Keine Dauer angegeben!")
+			admin:sendError("Süre girilmedi!")
 		end
 	elseif func == "offlineRemoveModsBan" then
 		if type(reason) == "string" then
-			self:sendShortMessage(_("%s hat Modifikationen für %s wieder freigegeben! Grund: %s", admin, admin:getName(), target, reason))
+			self:sendShortMessage(_("%s, %s adlı oyuncunun mod yasağını kaldırdı! Neden: %s", admin, admin:getName(), target, reason))
 			self:addPunishLog(admin, Account.getIdFromName(target), "removeModsBan", reason, 0)
 			ModdingCheck:getSingleton():removeBan(Account.getIdFromName(target))
 		else
-			admin:sendError("Keinen Grund angegeben!")
+			admin:sendError("Neden girilmedi!")
 		end
 	else
         outputDebug("Event_offlineFunction Error - Function not found")
@@ -956,7 +956,7 @@ function Admin:chat(player,cmd,...)
 			StatisticsLogger:getSingleton():addAdminAction( player, "a", text)
 		end
 	else
-		player:sendError(_("Du bist kein Admin!", player))
+		player:sendError(_("Admin değilsin!", player))
 	end
 end
 
@@ -969,8 +969,8 @@ end
 function Admin:toggleSupportMode(player)
     if not player:getPublicSync("supportMode") then
         player:setPublicSync("supportMode", true)
-        player:sendInfo(_("Support Modus aktiviert!", player))
-        self:sendShortMessage(_("%s hat den Support Modus aktiviert!", player, player:getName()))
+        player:sendInfo(_("Destek modu açıldı!", player))
+        self:sendShortMessage(_("%s destek modunu açtı!", player, player:getName()))
         player:setPublicSync("Admin:OldSkin", player:getModel())
 		player:setModel(260)
 		--player:setWalkingStyle(138)
@@ -980,12 +980,12 @@ function Admin:toggleSupportMode(player)
 			player:triggerEvent("superman:toggle", true)
 		end
 		player:triggerEvent("disableDamage", true )
-		StatisticsLogger:getSingleton():addAdminAction(player, "SupportMode", "aktiviert")
+		StatisticsLogger:getSingleton():addAdminAction(player, "SupportMode", "açık")
 		bindKey(player, "j", "down", self.m_ToggleJetPackBind)
     else
         player:setPublicSync("supportMode", false)
-        player:sendInfo(_("Support Modus deaktiviert!", player))
-        self:sendShortMessage(_("%s hat den Support Modus deaktiviert!", player, player:getName()))
+        player:sendInfo(_("Destek modu kapatıldı!", player))
+        self:sendShortMessage(_("%s destek modunu kapattı!", player, player:getName()))
 		player:setModel(player:getPublicSync("Admin:OldSkin"))
 		--player:setWalkingStyle(0)
         self:toggleSupportArrow(player, false)
@@ -994,7 +994,7 @@ function Admin:toggleSupportMode(player)
 			player:triggerEvent("superman:toggle", false)
 		end
 		player:triggerEvent("disableDamage", false)
-		StatisticsLogger:getSingleton():addAdminAction(player, "SupportMode", "deaktiviert")
+		StatisticsLogger:getSingleton():addAdminAction(player, "SupportMode", "kapalı")
 		self:toggleJetPack(player)
 		unbindKey(player, "j", "down", self.m_ToggleJetPackBind)
     end
@@ -1018,11 +1018,11 @@ end
 function Admin:toggleTicketSupportMode(player)
 	if not player:getPublicSync("ticketsupportMode") then
         player:setPublicSync("ticketsupportMode", true)
-        player:sendInfo(_("Ticketsupport Modus aktiviert!", player))
-        self:sendShortMessage(_("%s hat den Ticketsupport Modus aktiviert!", player, player:getName()))
+        player:sendInfo(_("Bilet destek modu açıldı!", player))
+        self:sendShortMessage(_("%s bilet destek modunu açtı!", player, player:getName()))
         self:toggleTicketsupportArrow(player, true)
 		player.m_TicketsupMode = true
-		StatisticsLogger:getSingleton():addAdminAction(player, "TicketsupportMode", "aktiviert")
+		StatisticsLogger:getSingleton():addAdminAction(player, "TicketsupportMode", "açık")
 		toggleAllControls(player, false, true, false)
 
 		if isPedInVehicle(player) then
@@ -1030,11 +1030,11 @@ function Admin:toggleTicketSupportMode(player)
 		end
     else
         player:setPublicSync("ticketsupportMode", false)
-        player:sendInfo(_("Ticketsupport Modus deaktiviert!", player))
-        self:sendShortMessage(_("%s hat den Ticketsupport Modus deaktiviert!", player, player:getName()))
+        player:sendInfo(_("Bilet destek modu kapatıldı!", player))
+        self:sendShortMessage(_("%s bilet destek modunu kapattı!", player, player:getName()))
         self:toggleTicketsupportArrow(player, false)
 		player.m_TicketsupMode = false
-		StatisticsLogger:getSingleton():addAdminAction(player, "TicketsupportMode", "deaktiviert")
+		StatisticsLogger:getSingleton():addAdminAction(player, "TicketsupportMode", "kapalı")
 		toggleAllControls(player, true)
     end
 end
@@ -1087,7 +1087,7 @@ function Admin:ochat(player,cmd,...)
 		outputChatBox(("[ %s %s ]: %s"):format(_(rankName, player), player:getName(), msg), root, 50, 200, 255)
 		StatisticsLogger:getSingleton():addAdminAction( player, "o", ("[ %s %s ]: %s"):format(_(rankName, player), player:getName(), msg))
 	else
-		player:sendError(_("Du bist kein Admin!", player))
+		player:sendError(_("Admin değilsin!", player))
 	end
 end
 
@@ -1097,22 +1097,22 @@ function Admin:onlineList(player)
 		outputChatBox(" ", player, 50, 200, 255)
 		outputChatBox(" ", player, 50, 200, 255)
 		outputChatBox(" ", player, 50, 200, 255)
-		outputChatBox("Folgende Teammitglieder sind online:", player, 50, 200, 255)
+		outputChatBox("Çevrimiçi ekip üyeleri:", player, 50, 200, 255)
 		for onlineAdmin, rank in kspairs(self.m_OnlineAdmins, function(a, b) return a:getRank() > b:getRank() end) do
 			if onlineAdmin:getPublicSync("supportMode") or onlineAdmin:getPublicSync("ticketsupportMode") then
-				outputChatBox(("    • %s #ffffff%s (Aktiv)"):format(self.m_RankNames[rank], onlineAdmin:getName()), player, unpack(self.m_RankColors[rank]))
+				outputChatBox(("    • %s #ffffff%s (görevde)"):format(self.m_RankNames[rank], onlineAdmin:getName()), player, unpack(self.m_RankColors[rank]))
 			end
 		end
 		for onlineAdmin, rank in kspairs(self.m_OnlineAdmins, function(a, b) return a:getRank() > b:getRank() end) do
 			if not onlineAdmin:getPublicSync("supportMode") and not onlineAdmin:getPublicSync("ticketsupportMode") then
-				outputChatBox(("    • %s #ffffff%s (Inaktiv)"):format(self.m_RankNames[rank], onlineAdmin:getName()), player, 192, 192, 192, true)
+				outputChatBox(("    • %s #ffffff%s (görevde değil)"):format(self.m_RankNames[rank], onlineAdmin:getName()), player, 192, 192, 192, true)
 			end
 		end
 		outputChatBox(" ", player, 50, 200, 255)
 		outputChatBox(" ", player, 50, 200, 255)
 		outputChatBox(" ", player, 50, 200, 255)
 	else
-		outputChatBox("Derzeit sind keine Teammitglieder online!", player, 255, 0, 0)
+		outputChatBox("Şu anda çevrimiçi ekip üyesi yok!", player, 255, 0, 0)
 	end
 end
 
@@ -1121,7 +1121,7 @@ function Admin:goToPlayer(player,cmd,target)
 		if target then
 			local target = PlayerManager:getSingleton():getPlayerFromPartOfName(target,player)
 			if isElement(target) then
-                self:sendShortMessage(_("%s hat sich zu %s geportet!", player, player:getName(), target:getName()))
+                self:sendShortMessage(_("%s, %s adlı oyuncunun yanına ışınlandı!", player, player:getName(), target:getName()))
                 local dim,int = target:getDimension(), target:getInterior()
 				local pos = target:getPosition()
 				pos.x = pos.x + 0.01
@@ -1133,10 +1133,10 @@ function Admin:goToPlayer(player,cmd,target)
 				StatisticsLogger:getSingleton():addAdminAction( player2, "goto", target:getName())
 			end
 		else
-			player:sendError(_("Kein Ziel eingegeben!", player))
+			player:sendError(_("Hedef girilmedi!", player))
 		end
 	else
-		player:sendError(_("Du bist kein Admin!", player))
+		player:sendError(_("Admin değilsin!", player))
 	end
 end
 
@@ -1145,7 +1145,7 @@ function Admin:getHerePlayer(player, cmd, target)
 		if target then
 			local target = PlayerManager:getSingleton():getPlayerFromPartOfName(target,player)
 			if isElement(target) then
-                self:sendShortMessage(_("%s hat %s zu sich geportet!", player, player:getName(), target:getName()))
+                self:sendShortMessage(_("%s, %s adlı oyuncuyu yanına getirdi!", player, player:getName(), target:getName()))
                 local dim,int = player:getDimension(), player:getInterior()
 				local pos = player:getPosition()
 				pos.x = pos.x + 0.1
@@ -1157,10 +1157,10 @@ function Admin:getHerePlayer(player, cmd, target)
 				StatisticsLogger:getSingleton():addAdminAction( player, "gethere", target2:getName())
 			end
 		else
-			player:sendError(_("Kein Ziel eingegeben!", player))
+			player:sendError(_("Hedef girilmedi!", player))
 		end
 	else
-		player:sendError(_("Du bist kein Admin!", player))
+		player:sendError(_("Admin değilsin!", player))
 	end
 end
 
@@ -1188,13 +1188,13 @@ function Admin:teleportTo(player,cmd,ort)
 						player:setDimension(v["dimension"] or 0)
 					end
 					StatisticsLogger:getSingleton():addAdminAction(player, "goto", "TP "..ort)
-					self:sendShortMessage(_("%s hat sich zu %s geportet!", player, player:getName(), ort))
+					self:sendShortMessage(_("%s, %s adlı oyuncunun yanına ışınlandı!", player, player:getName(), ort))
 					return
 				end
 			end
-			player:sendError(_("Ungültiger Ort! Tippe /tp um alle Orte zu sehen!", player))
+			player:sendError(_("Geçersiz yer! Tüm yerleri görmek için /tp yaz!", player))
 		else
-			outputChatBox("Hier sind alle Orte aufgelistet:", player, 255, 255, 0 )
+			outputChatBox("Tüm yerlerin listesi:", player, 255, 255, 0 )
 			local strings = false
 			local currentTyp = false
 			local already = {}
@@ -1221,7 +1221,7 @@ function Admin:teleportTo(player,cmd,ort)
 			end
 		end
 	else
-		player:sendError(_("Du bist kein Admin!", player))
+		player:sendError(_("Admin değilsin!", player))
 	end
 end
 
@@ -1242,7 +1242,7 @@ function Admin:Event_adminSetPlayerFaction(targetPlayer, Id, rank, internal, ext
 		end
 
         if Id == 0 then
-            client:sendInfo(_("Du hast den Spieler aus seiner Fraktion entfernt!", client))
+            client:sendInfo(_("Oyuncuyu birliğinden çıkardın!", client))
         else
             local faction = FactionManager:getSingleton():getFromId(Id)
     		if faction then
@@ -1255,7 +1255,7 @@ function Admin:Event_adminSetPlayerFaction(targetPlayer, Id, rank, internal, ext
 				Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(targetPlayer.m_Id)
     			client:sendInfo(_("Oyuncu ekibe alındı: "..faction:getName(), client))
     		else
-    			client:sendError(_("Fraktion nicht gefunden!", client))
+    			client:sendError(_("Birlik bulunamadı!", client))
     		end
         end
 
@@ -1275,7 +1275,7 @@ function Admin:Event_adminSetPlayerCompany(targetPlayer, Id, rank, internal, ext
 		end
 
         if Id == 0 then
-            client:sendInfo(_("Du hast den Spieler aus seinem Unternehmen entfernt!", client))
+            client:sendInfo(_("Oyuncuyu şirketinden çıkardın!", client))
         else
             local company = CompanyManager:getSingleton():getFromId(Id)
     		if company then
@@ -1287,7 +1287,7 @@ function Admin:Event_adminSetPlayerCompany(targetPlayer, Id, rank, internal, ext
 				Async.create(function(id) ServiceSync:getSingleton():syncPlayer(id) end)(targetPlayer.m_Id)
     			client:sendInfo(_("Oyuncu şirkete alındı: "..company:getName(), client))
     		else
-    			client:sendError(_("Unternehmen nicht gefunden!", client))
+    			client:sendError(_("Şirket bulunamadı!", client))
     		end
         end
 	end
@@ -1318,7 +1318,7 @@ function Admin:Event_portVehicle(veh)
 		veh:setPosition(pos.x+1, pos.y+1, pos.z+1)
         veh:setInGarage(false)
         veh:setPositionType(VehiclePositionType.World)
-		client:sendInfo(_("Das Fahrzeug wurde zu dir geportet!", client))
+		client:sendInfo(_("Araç yanına getirildi!", client))
 		StatisticsLogger:getSingleton():addAdminVehicleAction(client, "vehiclePort", veh, "vehicle to admin")
     end
 end
@@ -1332,7 +1332,7 @@ function Admin:Event_portToVehicle(veh)
 		client:setInterior(veh:getInterior())
 		client:setDimension(veh:getDimension())
 		client:setPosition(pos.x+1, pos.y+1, pos.z+1)
-		client:sendInfo(_("Du wurdest zum Fahrzeug geportet!", client))
+		client:sendInfo(_("Araca ışınlandın!", client))
 		StatisticsLogger:getSingleton():addAdminVehicleAction(client, "vehiclePort", veh, "admin to vehicle")
     end
 end
@@ -1351,7 +1351,7 @@ function Admin:Event_EditVehicle(veh, changes)
 
 			end
 		else
-			client:sendError("Das Fahrzeug wurde nicht gefunden.")
+			client:sendError("Araç bulunamadı.")
 		end
     end
 end
@@ -1372,13 +1372,13 @@ function Admin:addFactionVehicle(player, cmd, factionID)
 					veh:setColor(fc.r, fc.g, fc.b, fc.r1, fc.g1, fc.b1)
 					veh:getTunings():saveColors()
 				else
-					player:sendError(_("Fraktion nicht gefunden!", player))
+					player:sendError(_("Birlik bulunamadı!", player))
 				end
 			else
-				player:sendError(_("Befehl: /addFactionVehicle [FactionID]!", player))
+				player:sendError(_("Komut: /addFactionVehicle [FactionID]!", player))
 			end
 		else
-			player:sendError(_("Du sitzt in keinem Fahrzeug!", player))
+			player:sendError(_("Bir araçta değilsin!", player))
 		end
 	end
 end
@@ -1398,13 +1398,13 @@ function Admin:addCompanyVehicle(player, cmd, companyID)
 					veh:setColor(cc.r, cc.g, cc.b, cc.r, cc.g, cc.b)
 					veh:getTunings():saveColors()
 				else
-					player:sendError(_("Unternehmen nicht gefunden!", player))
+					player:sendError(_("Şirket bulunamadı!", player))
 				end
 			else
-				player:sendError(_("Befehl: /addCompanyVehicle [CompanyID]!", player))
+				player:sendError(_("Komut: /addCompanyVehicle [CompanyID]!", player))
 			end
 		else
-			player:sendError(_("Du sitzt in keinem Fahrzeug!", player))
+			player:sendError(_("Bir araçta değilsin!", player))
 		end
 	end
 end
@@ -1422,9 +1422,9 @@ function Admin:getVehFromId(player, cmd, vehId)
                     end
                 end
             end
-            player:sendError(_("Keine Fahrzeug gefunden!", player))
+            player:sendError(_("Araç bulunamadı!", player))
         else
-            player:sendError(_("Keine ID Angegeben!", player))
+            player:sendError(_("ID girilmedi!", player))
         end
     end
 end
@@ -1440,7 +1440,7 @@ function Admin:Event_vehicleDespawn(reason)
 	end
 
 	if not source:isRespawnAllowed() then
-		client:sendError(_("Dieses Fahrzeug kann nicht despawnt werden!", client))
+		client:sendError(_("Bu araç kaldırılamaz!", client))
 		return
 	end
 
@@ -1448,7 +1448,7 @@ function Admin:Event_vehicleDespawn(reason)
 
 	if source:isPermanent() then
 		StatisticsLogger:getSingleton():addAdminVehicleAction(client, "despawn", source, reason)
-		self:sendShortMessage(_("%s hat das Fahrzeug %s von %s despawnt (Grund: %s).", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "", reason))
+		self:sendShortMessage(_("%s, %s aracını kaldırdı, sahibi: %s (Neden: %s).", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "", reason))
 
 		if getElementData(source, "OwnerName") then
 			local targetId = Account.getIdFromName(getElementData(source, "OwnerName"))
@@ -1456,22 +1456,22 @@ function Admin:Event_vehicleDespawn(reason)
 				local delTarget, isOffline = DatabasePlayer.get(targetId)
 				if delTarget then
 					if isOffline then
-						delTarget:addOfflineMessage(("Dein Fahrzeug (%s) wurde von %s despawnt (%s)!"):format(source:getName(), client:getName(), reason))
+						delTarget:addOfflineMessage(("Aracın (%s) %s tarafından kaldırıldı (%s)!"):format(source:getName(), client:getName(), reason))
 						delete(delTarget)
 					else
-						delTarget:sendShortMessage(_("Dein Fahrzeug (%s) wurde von %s despawnt! Grund: %s", client, source:getName(), client:getName(), reason), -1)
+						delTarget:sendShortMessage(_("Aracın (%s) %s tarafından kaldırıldı! Neden: %s", client, source:getName(), client:getName(), reason), -1)
 					end
 				end
 			end
 			if instanceof(source, GroupVehicle) then
-				source:getGroup():sendShortMessage(_("Euer Fahrzeug (%s) wurde von %s despawnt! Grund: %s", client, source:getName(), client:getName(), reason), -1)
+				source:getGroup():sendShortMessage(_("Aracınız (%s) %s tarafından kaldırıldı! Neden: %s", client, source:getName(), client:getName(), reason), -1)
 			end
 		end
 
 		source:setDimension(PRIVATE_DIMENSION_SERVER)
 		source.despawned = true
 	elseif instanceof(source, TemporaryVehicle) then
-		client:sendInfo(_("Du hast das Fahrzeug %s gelöscht!", client, source:getName()))
+		client:sendInfo(_("%s aracını sildin!", client, source:getName()))
 		source:destroy()
 	end
 end
@@ -1481,7 +1481,7 @@ function Admin:Command_MarkPos(player, add)
 		if not add then
 			local markPos = getElementData(player, "Admin_MarkPos")
 			if markPos then
-				player:sendInfo("Du hast dich zu Markierung geportet!")
+				player:sendInfo("İşaretine ışınlandın!")
 				if getPedOccupiedVehicle(player) then
 					player = getPedOccupiedVehicle(player)
 				end
@@ -1490,14 +1490,14 @@ function Admin:Command_MarkPos(player, add)
 				player:setPosition(markPos[1])
 				setCameraTarget(player)
 			else
-				player:sendError("Du hast keine Markierung /mark")
+				player:sendError("İşaretin yok /mark")
 			end
 		else
 			local pos = player:getPosition()
 			local dim = player:getDimension()
 			local interior = player:getInterior()
 			setElementData(player, "Admin_MarkPos", {pos, interior, dim})
-			player:sendInfo("Markierung gesetzt!")
+			player:sendInfo("İşaret kondu!")
 		end
 	end
 end
@@ -1529,7 +1529,7 @@ function Admin:runPlayerString(player, cmd, target, ...)
 
 			--self:sendShortMessage(_("%s hat /dpcrun benutzt!\n %s", player, player:getName(), codeString))
 	  	else
-			player:sendError(_("Kein Ziel gefunden!", player))
+			player:sendError(_("Hedef bulunamadı!", player))
 		end
 	end
 end
@@ -1541,7 +1541,7 @@ function Admin:Event_OnClientRunStringResult(result)
 end
 
 function Admin:checkOverlappingVehicles()
-	QuestionBox:new(client,  _("Warnung! Diese Funktion ist performance-lastig",client), "admin:acceptOverlappingCheck")
+	QuestionBox:new(client,  _("Uyarı! Bu işlev performansı zorlar",client), "admin:acceptOverlappingCheck")
 end
 
 function Admin:Event_OnAcceptOverlapCheck()
@@ -1575,12 +1575,12 @@ function Admin:Event_OnAcceptOverlapCheck()
 		end
 		outputChatBox("^^^ Üst üste binmiş olabilecek "..#OVERLAPPING_VEHICLES.." araç bulundu! ^^^", source, 200, 50, 0)
 	else
-		source:sendError("Erst ab Administrator!")
+		source:sendError("Yalnız yöneticiler kullanabilir!")
 	end
 end
 
 function Admin:sendNewPlayerMessage(name)
-	self:sendShortMessage(("%s hat sich soeben registriert! Hilf ihm am besten etwas auf die Sprünge!"):format(name), "Neuer Spieler!", nil, 15000)
+	self:sendShortMessage(("%s az önce kayıt oldu! Ona biraz yardımcı ol!"):format(name), "Yeni oyuncu!", nil, 15000)
 end
 
 function Admin:placeObject(player, cmd, model)
@@ -1593,7 +1593,7 @@ function Admin:placeObject(player, cmd, model)
 		player.m_PlacingInfo = {["model"] = model}
 		return true
 	else
-		player:sendError(_("Syntax: /placeObject [Model-ID]", player))
+		player:sendError(_("Kullanım: /placeObject [Model-ID]", player))
 	end
 end
 
@@ -1619,14 +1619,14 @@ function Admin:Event_forceTransaction(amount, from, fromType, to, toType)
 	if fromType == "player" then
 		local id = Account.getIdFromName(from)
 		if not id or id == 0 then
-			client:sendError(_("Der Spieler, der Geld abgezogen bekommen soll, existiert nicht!", client))
+			client:sendError(_("Parası çekilecek oyuncu yok!", client))
 			return
 		end
 		fromBankAccount = BankAccount.loadByOwner(id, 1)
 
 	elseif fromType == "faction" then
 		local id = FactionManager:getSingleton():getFromName(from) and FactionManager:getSingleton():getFromName(from):getId() or false
-		if not tonumber(id) then client:sendError("Die Fraktion, von der Geld abgezogen werden soll, existiert nicht!") return end
+		if not tonumber(id) then client:sendError("Parası çekilecek birlik yok!") return end
 		if id == 1 or id == 2 or id == 3 then
 			fromBankAccount = FactionState:getSingleton().m_BankAccountServer
 		else
@@ -1636,16 +1636,16 @@ function Admin:Event_forceTransaction(amount, from, fromType, to, toType)
 
 	elseif fromType == "company" then
 		local id = CompanyManager:getSingleton():getFromName(from) and CompanyManager:getSingleton():getFromName(from):getId() or false
-		if not tonumber(id) then client:sendError("Das Unternehmen, von dem Geld abgezogen werden soll, existiert nicht!") return end
+		if not tonumber(id) then client:sendError("Parası çekilecek şirket yok!") return end
 		fromBankAccount = BankAccount.loadByOwner(id, 3)
 
 	elseif fromType == "group" then
 		local id = GroupManager:getSingleton():getFromName(from) and GroupManager:getSingleton():getFromName(from):getId() or false
-		if not tonumber(id) then client:sendError("Die Gruppe, von der Geld abgezogen werden soll, existiert nicht!") return end
+		if not tonumber(id) then client:sendError("Parası çekilecek grup yok!") return end
 		fromBankAccount = BankAccount.loadByOwner(id, 8)
 
 	elseif fromType == "admin" then
-		from = "Adminkasse"
+		from = "Yönetici kasası"
 		fromBankAccount = self.m_BankAccount
 
 	end
@@ -1654,14 +1654,14 @@ function Admin:Event_forceTransaction(amount, from, fromType, to, toType)
 	if toType == "player" then
 		local id = Account.getIdFromName(to)
 		if not id or id == 0 then
-			client:sendError(_("Der Spieler, dem Geld überwiesen werden soll, existiert nicht!", client))
+			client:sendError(_("Para gönderilecek oyuncu yok!", client))
 			return
 		end
 		toBankAccount = BankAccount.loadByOwner(id, 1)
 
 	elseif toType == "faction" then
 		local id = FactionManager:getSingleton():getFromName(to) and FactionManager:getSingleton():getFromName(to):getId() or false
-		if not tonumber(id) then client:sendError("Die Fraktion, der Geld überwiesen werden soll, existiert nicht!") return end
+		if not tonumber(id) then client:sendError("Para gönderilecek birlik yok!") return end
 		if id == 1 or id == 2 or id == 3 then
 			toBankAccount = FactionState:getSingleton().m_BankAccountServer
 		else
@@ -1670,25 +1670,25 @@ function Admin:Event_forceTransaction(amount, from, fromType, to, toType)
 
 	elseif toType == "company" then
 		local id = CompanyManager:getSingleton():getFromName(to) and CompanyManager:getSingleton():getFromName(to):getId() or false
-		if not tonumber(id) then client:sendError("Das Unternehmen, dem Geld überwiesen werden soll, existiert nicht!") return end
+		if not tonumber(id) then client:sendError("Para gönderilecek şirket yok!") return end
 		toBankAccount = BankAccount.loadByOwner(id, 3)
 
 	elseif toType == "group" then
 		local id = GroupManager:getSingleton():getFromName(to) and GroupManager:getSingleton():getFromName(to):getId() or false
-		if not tonumber(id) then client:sendError("Der Gruppe, der Geld überwiesen werden soll, existiert nicht!") return end
+		if not tonumber(id) then client:sendError("Para gönderilecek grup yok!") return end
 		toBankAccount = BankAccount.loadByOwner(id, 8)
 
 	elseif toType == "admin" then
-		to = "Adminkasse"
+		to = "Yönetici kasası"
 		toBankAccount = self.m_BankAccount
 
 	end
 
 	if fromBankAccount and toBankAccount then
-		fromBankAccount:transferMoney(toBankAccount, amount, ("Erzwungene Transaktion von %s"):format(client:getName()), "Admin", "TransactionForce")
+		fromBankAccount:transferMoney(toBankAccount, amount, ("Zorunlu işlem, yapan: %s"):format(client:getName()), "Admin", "TransactionForce")
 		fromBankAccount:save()
 		toBankAccount:save()
-		client:sendShortMessage(("Transaktion über %s$ von %s zu %s erfolgreich!"):format(addComas(tostring(amount)), from, to))
+		client:sendShortMessage(("%s$ tutarındaki işlem başarılı: %s -> %s!"):format(addComas(tostring(amount)), from, to))
 	end
 end
 
@@ -1724,22 +1724,22 @@ end
 
 function Admin:Event_adminDelteMultiAccount(id)
 	if client:getRank() < RANK.Administrator then
-		client:sendError("Du bist nicht berechtigt!")
+		client:sendError("Bunun için yetkin yok!")
 		return
 	end
 
 	local result = sql:queryExec("DELETE FROM ??_account_multiaccount WHERE ID = ?", sql:getPrefix(), tonumber(id))
 	if result then
-		client:sendInfo("Der Multi-Account wurde gelöscht!")
+		client:sendInfo("Çoklu hesap silindi!")
 		client:triggerEvent("adminRemoveMultiAccountFromList", id)
 	else
-		client:sendError("Der Multi-Account konnte nicht gelöscht werden!")
+		client:sendError("Çoklu hesap silinemedi!")
 	end
 end
 
 function Admin:Event_adminCreateMultiAccount(serial, name, multiAccountName, allowCreate)
 	if client:getRank() < RANK.Administrator then
-		client:sendError("Du bist nicht berechtigt!")
+		client:sendError("Bunun için yetkin yok!")
 		return
 	end
 
@@ -1749,7 +1749,7 @@ function Admin:Event_adminCreateMultiAccount(serial, name, multiAccountName, all
 		if result then
 			linkedToTable[#linkedToTable+1] = result.Id
 		else
-			client:sendError(_("Es existiert kein Spieler mit dem Namen %s!", client, name))
+			client:sendError(_("%s adında bir oyuncu yok!", client, name))
 			return
 		end
 	end
@@ -1760,7 +1760,7 @@ function Admin:Event_adminCreateMultiAccount(serial, name, multiAccountName, all
 			if result then
 				linkedToTable[#linkedToTable+1] = result.Id
 			else
-				client:sendError(_("Es existiert kein Spieler mit dem Namen %s!", client, multiAccountName))
+				client:sendError(_("%s adında bir oyuncu yok!", client, multiAccountName))
 				return
 			end
 		end
@@ -1769,9 +1769,9 @@ function Admin:Event_adminCreateMultiAccount(serial, name, multiAccountName, all
 	local allowCreate = (#linkedToTable < 2 and fromboolean(allowCreate)) or 0
 	local result, numrows, lastInsertID = sql:queryFetch("INSERT INTO ??_account_multiaccount (Serial, LinkedTo, allowCreate, Admin, Timestamp) VALUES (?, ?, ?, ?, ?)", sql:getPrefix(), serial, toJSON(linkedToTable), allowCreate, client:getId(), getRealTime().timestamp)
 	if result then
-		client:sendInfo("Der Multi-Account wurde erstellt!")
+		client:sendInfo("Çoklu hesap oluşturuldu!")
 	else
-		client:sendError("Der Multi-Account konnte nicht erstellt werden!")
+		client:sendError("Çoklu hesap oluşturulamadı!")
 	end
 end
 
@@ -1789,16 +1789,16 @@ end
 
 function Admin:Event_adminDeleteAccountFromSerial(userId, serial)
 	if client:getRank() < RANK.Administrator then
-		client:sendError("Du bist nicht berechtigt!")
+		client:sendError("Bunun için yetkin yok!")
 		return
 	end
 
 	local result = sql:queryExec("DELETE FROM ??_account_to_serial WHERE PlayerId = ? AND Serial = ?", sql:getPrefix(), userId, serial)
 	if result then
-		client:sendInfo("Der Account wurde von der Serial getrennt!")
+		client:sendInfo("Hesap seri numarasından ayrıldı!")
 		client:triggerEvent("adminDeleteAccountFromSerialList", userId)
 	else
-		client:sendError("Der Account konnte von der Serial nicht getrennt werden!")
+		client:sendError("Hesap seri numarasından ayrılamadı!")
 	end
 end
 
@@ -1834,12 +1834,12 @@ function Admin:Event_adminStopVehicleForSale(reason)
 	if client:getRank() >= ADMIN_RANK_PERMISSION["endVehicleSale"] then
 		if getElementData(source, "GroupType") then
 			source:setForSale(false, 0)
-			source:getGroup():sendShortMessage(_("Der Verkauf vom Fahrzeug %s (%s) wurde von %s beendet! Grund: %s", client, source:getName(), source:getId(), client:getName(), reason), -1)
+			source:getGroup():sendShortMessage(_("%s (%s) aracının satışını %s bitirdi! Neden: %s", client, source:getName(), source:getId(), client:getName(), reason), -1)
 			StatisticsLogger:getSingleton():addAdminVehicleAction(client, "endSale", source, reason)
-			self:sendShortMessage(_("%s hat das Fahrzeug %s (%s) von %s aus dem Verkauf genommen (Grund: %s).", client, client:getName(), source:getName(), source:getId(), source:getGroup():getName(), reason))
+			self:sendShortMessage(_("%s, %s (%s) aracını satıştan kaldırdı, sahibi: %s (Neden: %s).", client, client:getName(), source:getName(), source:getId(), source:getGroup():getName(), reason))
 		end
 	else
-		client:sendError("Du bist nicht berechtigt!")
+		client:sendError("Bunun için yetkin yok!")
 	end
 end
 
@@ -1851,12 +1851,12 @@ function Admin:Event_adminStopVehicleForRent(reason)
 	if client:getRank() >= ADMIN_RANK_PERMISSION["endVehicleSale"] then
 		if getElementData(source, "GroupType") then
 			source:setForRent(false, 0)
-			source:getGroup():sendShortMessage(_("Die Vermietung vom Fahrzeug %s (%s) wurde von %s beendet! Grund: %s", client, source:getName(), source:getId(), client:getName(), reason), -1)
+			source:getGroup():sendShortMessage(_("%s (%s) aracının kiralanmasını %s bitirdi! Neden: %s", client, source:getName(), source:getId(), client:getName(), reason), -1)
 			StatisticsLogger:getSingleton():addAdminVehicleAction(client, "endRent", source, reason)
-			self:sendShortMessage(_("%s hat die Vermietung des Fahrzeug %s (%s) von %s beendet! (Grund: %s).", client, client:getName(), source:getName(), source:getId(), source:getGroup():getName(), reason))
+			self:sendShortMessage(_("%s, %s (%s) aracının kiralanmasını bitirdi, sahibi: %s! (Neden: %s).", client, client:getName(), source:getName(), source:getId(), source:getGroup():getName(), reason))
 		end
 	else
-		client:sendError("Du bist nicht berechtigt!")
+		client:sendError("Bunun için yetkin yok!")
 	end
 end
 

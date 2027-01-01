@@ -12,7 +12,7 @@ addRemoteEvents{"showStateFactionArrestGUI"}
 
 function StateFactionArrestGUI:constructor(col)
 	GUIForm.constructor(self, screenWidth/2-(300/2), screenHeight/2-(370/2), 300, 370, true, false, col, 5)
-	self.m_Window = GUIWindow:new(0,0,300,500,_"Arrest-Menü",true,true,self)
+	self.m_Window = GUIWindow:new(0,0,300,500,_"Tutuklama menüsü",true,true,self)
 
 	self.m_List = GUIGridList:new(30, 80, self.m_Width-60, 170, self.m_Window)
 	self.m_List:addColumn(_"Name", 0.7)
@@ -77,7 +77,7 @@ function StateFactionArrestGUI:factionArrest()
 			self:refreshGrid()
 		end, 250, 1)
 	else
-		ErrorBox:new(_"Du hast keinen Spieler ausgewählt!")
+		ErrorBox:new(_"Oyuncu seçmedin!")
 	end
 end
 

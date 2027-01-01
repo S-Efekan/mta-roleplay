@@ -26,14 +26,14 @@ end
 function WearableShirt:use(player, itemId, bag, place, itemName)
 	local inventory = player:getInventory()
 	local value = inventory:getItemValueByBag( bag, place)
-	if player.m_PrisonTime > 0 then player:sendError(_("Im Prison nicht erlaubt!", player)) return end
-	if player.m_JailTime > 0 then player:sendError(_("Im Gefängnis nicht erlaubt!", player)) return end
+	if player.m_PrisonTime > 0 then player:sendError(_("Admin hapsinde yasak!", player)) return end
+	if player.m_JailTime > 0 then player:sendError(_("Hapishanede yasak!", player)) return end
 	if value then --// for texture usage later
 
 	end
 	if not player.m_IsWearingShirt and not player.m_Shirt then --// if the player clicks onto the Shirt without currently wearing one
 		if itemName == "Kevlar" and not (player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty()) then
-			player:sendError(_("Du bist nicht im Dienst! Das Item wurde abgenommen.", player))
+			player:sendError(_("Görevde değilsin! Eşya senden alındı.", player))
 			player:getInventory():removeAllItem(self:getName())
 			return
 		end
@@ -88,7 +88,7 @@ function WearableShirt:use(player, itemId, bag, place, itemName)
 		triggerEvent("WeaponAttach:unconcealWeapons", player)
 	else --// else the player must have clicked on another Shirt otherwise this instance of the class would have not been called
 		if itemName == "Kevlar" and not (player:getFaction() and player:getFaction():isStateFaction() and player:isFactionDuty()) then
-			player:sendError(_("Du bist nicht im Dienst! Das Item wurde abgenommen.", player))
+			player:sendError(_("Görevde değilsin! Eşya senden alındı.", player))
 			player:getInventory():removeAllItem(self:getName())
 			return
 		end

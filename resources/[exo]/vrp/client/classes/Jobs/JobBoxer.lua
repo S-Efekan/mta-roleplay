@@ -38,7 +38,7 @@ function JobBoxer:startJob(type)
     if localPlayer:getPrivateSync("Stat_BoxerLevel") >= JobBoxerFights[type][3] then
         triggerServerEvent("boxerJobStartJob", localPlayer, type)
     else
-        ErrorBox:new(_"Dein Boxerlevel ist zu niedrig!")
+        ErrorBox:new(_"Boksör seviyen çok düşük!")
     end
 end
 

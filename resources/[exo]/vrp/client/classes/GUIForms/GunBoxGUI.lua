@@ -14,19 +14,19 @@ function GunBoxGUI:constructor(gunBoxObject)
     GUIForm.constructor(self, screenWidth/2-620/2, screenHeight/2-400/2, 620, 400, true, false, gunBoxObject)
 
     self.ms_SlotsSettings = {
-        ["weapon"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Keine Waffe"}
+        ["weapon"] = {["color"] = Color.Satir, ["btnColor"] = Color.Accent, ["emptyText"] = _"Silah yok"}
     }
 
-    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Waffenbox", true, true, self)
+    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Silah dolabı", true, true, self)
 	self.m_Window:deleteOnClose(true)
-    GUILabel:new(10, 35, 340, 35, _"Deine Waffen:", self.m_Window)
-    self.m_LoadingLabel = GUILabel:new(10, 70, 250, 250, _"wird geladen...", self.m_Window):setAlignX("center"):setAlignY("center"):setFontSize(1):setFont(VRPFont(20))
+    GUILabel:new(10, 35, 340, 35, _"Silahların:", self.m_Window)
+    self.m_LoadingLabel = GUILabel:new(10, 70, 250, 250, _"yükleniyor...", self.m_Window):setAlignX("center"):setAlignY("center"):setFontSize(1):setFont(VRPFont(20))
     self.m_MyWeaponsGrid = GUIGridList:new(10, 70, 250, 250, self.m_Window)
     self.m_MyWeaponsGrid:addColumn(_"Waffe", 0.7)
     self.m_MyWeaponsGrid:addColumn(_"Munition", 0.3)
     self.m_MyWeaponsGrid:setVisible(false)
 
-    GUILabel:new(320, 35, 340, 35, _"Waffenbox:", self.m_Window)
+    GUILabel:new(320, 35, 340, 35, _"Silah dolabı:", self.m_Window)
     GUILabel:new(320, 70, 340, 25, _"Items:", self.m_Window)
 
     self.m_WeaponSlots = {}
@@ -93,7 +93,7 @@ function GunBoxGUI:refreshData(weapons)
     			if weapon["WeaponId"] > 0 then
     	            local weaponName = WEAPON_NAMES[weapon["WeaponId"]]
     	            self.m_WeaponSlots[index].Label:setText(weaponName:len() <= 6 and weaponName or ("%s (...)"):format(weaponName:sub(1, 6)))
-    	            self.m_WeaponSlots[index].Amount:setText(_("%d Schuss", weapon["Amount"]))
+    	            self.m_WeaponSlots[index].Amount:setText(_("%d mermi", weapon["Amount"]))
     	            self.m_WeaponSlots[index].Image:setImage(FileModdingHelper:getSingleton():getWeaponImage(weapon.WeaponId))
     	            self.m_WeaponSlots[index].TakeButton:setEnabled(true)
     	        else
@@ -105,7 +105,7 @@ function GunBoxGUI:refreshData(weapons)
             else
                 self.m_WeaponSlots[index].TakeButton:setEnabled(false)
                 self.m_WeaponSlots[index].Amount:setText("")
-                self.m_WeaponSlots[index].Label:setText("Keine Waffe")
+                self.m_WeaponSlots[index].Label:setText("Silah yok")
                 self.m_WeaponSlots[index].Image:setImage("files/images/Other/premium.png")
             end
 		end
@@ -132,7 +132,7 @@ function GunBoxGUI:fromBox(id)
         self.m_MyWeaponsGrid:setVisible(false)
         self.m_LoadingLabel:setVisible(true)
     else
-        ErrorBox:new(_"In diesem Slot ist keine Waffe!")
+        ErrorBox:new(_"Bu yuvada silah yok!")
     end
 end
 

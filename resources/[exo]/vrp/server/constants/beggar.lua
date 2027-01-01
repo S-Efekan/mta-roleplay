@@ -1,104 +1,104 @@
 BeggarPhraseTypes = {Help = 1, Thanks = 2, NoHelp = 3, Rob = 4, Decline = 5, InVehicle = 6, NoTrust = 7, Destination = 8}
 BeggarHelpPhrases = {
 	{ -- Type: Money
-		"Ey du! Haste mal nen Euro?",
-        "Eine kleine Spende für den Abschaum der Gesellschaft?",
-        "Ich brauche dringend Geld für ein Monatsticket beim EPT!"
+		"Hey sen! Bi bozukluğun var mı?",
+        "Toplumun dibine küçük bir bağış yapar mısın?",
+        "Aylık otobüs kartı için acilen para lazım!"
 	};
 	{ -- Type: Food
-		"I.. Ic.. Ich hab so Hunger... Hast du einen Burger?",
-        "Ich sterbe fast vor Hunger - du hast nicht zufällig einen Burger für mich?"
+		"B.. Be.. Ben çok açım... Hamburgerin var mı?",
+        "Açlıktan ölüyorum, bana verecek bir hamburgerin yok mu?"
 	};
 	{ -- Type: Transport
-		"Du da! Ich hab kein Geld für ein Taxi! Kannst du mich fahren?",
-		"Hilfe, ich hab mich verlaufen! Nimmst du mich mit?",
+		"Sen oradaki! Taksiye param yok! Beni bırakır mısın?",
+		"İmdat, kayboldum! Beni de götürür müsün?",
 	};
 	{ -- Type: Weed
-		"Hast du Weed? Ich zahle einen guten Preis!",
-        "Ich brauch GRAS! SOFORT!!!",
-        "Du siehst mir aus wie ein Drogenkurier, hast du auch was für mich?"
+		"Ot var mı? İyi para veririm!",
+        "Ot lazım! HEMEN!!!",
+        "Torbacıya benziyorsun, bana da bir şeyin var mı?"
 	};
     { -- Type: Heroin
-		"Hey! Bock auf nen Heroin Trip?",
-		"Pssst, du da! Habe das beste Heroin der Stadt!"
+		"Hey! Bir eroin yolculuğuna var mısın?",
+		"Pşşt, sen! Şehrin en iyi eroini bende!"
 	};
 }
 
 BeggarThanksPhrases = {
 	{ -- Type: Money
-		"Vielen Dank. Jetzt kann ich mir wieder Bier kaufen!",
-        "Danke dir! Und mach nicht die gleichen Fehler wie ich!",
-        "Da wird sich gleich eine ganz bestimmte Stripperin freuen - danke!"
+		"Çok teşekkürler. Artık yine bira alabilirim!",
+        "Sağ ol! Benim yaptığım hataları yapma!",
+        "Belli bir striptizci buna çok sevinecek, sağ ol!"
 	};
 	{ -- Type: Food
-		"Danke Meister, meine Ratte wäre fast verhungert.",
-        "Danke... ich bin zwar Vegetarier, aber das Fleisch kann ich ja wegwerfen..",
-        "Danke dir, der Abfall vom Cluckin' Bell schmeckt einfach nicht",
-        "Grazie! Iste viele beeesser als der Miiist von Pizza Stack!"
+		"Sağ ol usta, sıçanım açlıktan ölüyordu.",
+        "Sağ ol... gerçi vejetaryenim ama eti atarım artık..",
+        "Sağ ol, Cluckin' Bell'in artıkları hiç güzel değil",
+        "Grazie! Bu, Pizza Stack'in çöpünden çoook daha iyi!"
 	};
 	{ -- Type: Transport
-		"Vielen Dank, genau da musste ich hin!",
-        "Danke Kollege, San Andreas braucht mehr von deiner Sorte!",
-        "Hier ist doch ein viel besserer Platz zum Betteln."
+		"Çok sağ ol, tam da buraya gelecektim!",
+        "Sağ ol dostum, San Andreas'a senin gibiler lazım!",
+        "Burası dilenmek için çok daha iyi bir yer."
 	};
     { -- Type: Weed
-		"Schön, mit dir Geschäfte zu machen.",
-        "Danke, ich brauche das Zeug echt dringend!",
-        "Das wird ein tolles Geburtstagsgeschenk!"
+		"Seninle iş yapmak güzeldi.",
+        "Sağ ol, bu şeye çok ihtiyacım var!",
+        "Harika bir doğum günü hediyesi olacak!"
 	};
 	{ -- Type: Heroin
-		"Schön, mit dir Geschäfte zu machen.",
-        "Nimm nicht zu viel davon!",
-        "Ich bin nicht schuld, wenn du im Krankenhaus aufwachst!"
+		"Seninle iş yapmak güzeldi.",
+        "Çok fazla alma!",
+        "Hastanede uyanırsan suç bende değil!"
 	};
 }
 
 BeggarNoHelpPhrases = {
-	"You mofugga!",
-    "Dann halt nicht.",
-    "Ja lauf ruhig weg!",
-    "Einen schönen Tag noch.",
-    "Man sieht sich immer zwei Mal im Leben!",
-    "Heute nicht so sozial drauf?",
-    "Ach komm schon!",
-    "Mach doch nicht diesen!",
-    "Du kannst mich doch hier nicht zurücklassen!",
-    "Komm wieder zurück!"
+	"Seni pis herif!",
+    "Peki, istemezsen isteme.",
+    "Kaç bakalım!",
+    "İyi günler.",
+    "İnsan hayatta hep iki kez karşılaşır!",
+    "Bugün pek yardımsever değil misin?",
+    "Hadi ama!",
+    "Yapma böyle ya!",
+    "Beni burada bırakamazsın!",
+    "Geri dön!"
 }
 
 BeggarRobPhrases = {
-	"Ich habe eh schon nichts. Und da willst du mir noch mehr nehmen?",
-    "Das ist doch nun wirklich das allerletzte!",
-    "Womit hab ich das nur verdient?",
-    "Wenn du wüsstest wo die Scheine schon überall waren...",
-    "Und dann nennen die Leute MICH den 'Abschaum der Gesellschaft'! Pff..."
+	"Zaten hiçbir şeyim yok. Bir de elimdekini mi alacaksın?",
+    "Bu kadarı da fazla artık!",
+    "Bunu hak edecek ne yaptım ben?",
+    "O paraların nerelerden geçtiğini bir bilsen...",
+    "Bir de insanlar BANA 'toplumun dibi' diyor! Pff..."
 }
 
 BeggarDeclinePhrases = {
-	"Ne, da will ich nicht mit!",
-	"Das kostet bestimmt Geld. Zieh ab!",
-	"In DAS Vehikel? Abgelehnt.",
-	"Ich habs mir anders überlegt.",
-    "Sorry, I have a boyfriend!"
+	"Yok, oraya gitmek istemiyorum!",
+	"Bu kesin paralıdır. Bas git!",
+	"Bu arabaya mı? Olmaz.",
+	"Fikrimi değiştirdim.",
+    "Kusura bakma, sevgilim var!"
 }
 
 BeggarInVehiclePhrases = {
-	"Du wirst doch wohl noch Zeit zum Aussteigen haben!"
+	"İnecek kadar vaktin vardır herhâlde!"
 }
 
 
 BeggarNoTrustPhrases = {
-	"Mit dir will ich nichts mehr zu tun haben!",
-    "Zieh Leine!",
-    "Nö, dich mag ich nicht mehr.",
-    "Erst klauen und dann Geschäfte machen? Nein danke!",
-    "Mit Terroristen verhandle ich nicht!"
+	"Seninle artık işim olmaz!",
+    "Uza!",
+    "Yok, seni artık sevmiyorum.",
+    "Önce çal, sonra iş yap, öyle mi? Hayır, sağ ol!",
+    "Teröristlerle pazarlık yapmam!"
 }
 
 BeggarDestinationPhrases = {
-    "Ich möchte nach %s.",
-    "Kannst du mich bitte bei %s rauslassen?",
-    "Und auf geht's nach %s!"
+    "%s tarafına gitmek istiyorum.",
+    "Beni şurada indirir misin: %s?",
+    "Haydi gidelim: %s!"
 }
 
 BeggarTransportPositions = {
@@ -129,42 +129,42 @@ BeggarItemBuy = {
 	["Heroin"] = {["amount"] = 5, ["pricePerAmount"] = 30}
 }
 
-BeggarNames = { -- Wer namen zwischendrin einfügt wird erschossen!
-    "Uwe",
-    "Karsten Stahl",
-    "Donetasty S.",
-    "Jizzynex H.",
-    "Scheißhaus Schorsch",
-    "Pfandflaschen Tony",
-    "Trompeten Heinz",
-    "Vodka Willi",
-    "Fliesentisch Klaus",
-    "Gürtelrosen Sepp",
-    "Detlev Maier",
-    "Gustav Gans",
-    "Jürgen Chefs",
-    "Leon Messi",
-    "Christian Ronald",
-    "Manfred Neuer",
-    "Stomas Müllner",
-    "Freddy Feuerfelsen",
-    "Schteven K.",
-    "Johann Arschgucker",
-    "Axel Schweiß",
-    "Gisela von Hinten",
-    "Peter Peters",
-    "Tim Buktu",
-    "Reiner Ernst",
-    "Ernst Haft",
-    "Klieh Doris",
-    "Rosa Loch",
-    "Wilma Lutschen",
-    "Marie Juhana",
-    "Ernst Scherz",
-	"Stummy Stumpf",
-    "Jesus",
-    "Donald Trump",
-    "Maestro Emm"
+BeggarNames = { -- sıra önemli, araya ekleme
+    "Hurdacı Nuri",
+    "Köprüaltı Kazım",
+    "Tuvaletçi Şükrü",
+    "Şişeci Tony",
+    "Trompetçi Hüsnü",
+    "Votkacı Vasil",
+    "Fayans Kadir",
+    "Zonalı Sefer",
+    "Kartoncu Rıza",
+    "Sakallı Cemal",
+    "Patron Cevat",
+    "Çolak Mustafa",
+    "Kasketli Yusuf",
+    "Kaleci Sabri",
+    "Tahsin Değirmenci",
+    "Mangal Freddy",
+    "Serseri Bilal",
+    "Dalgın Yaşar",
+    "Ekrem Terli",
+    "Gülizar Arkadan",
+    "Parkçı Recep",
+    "Sandalcı Temel",
+    "Çakmak Erol",
+    "Ciddi Kemal",
+    "Bitli Doris",
+    "Gül Ana",
+    "Simitçi Halide",
+    "Duman Marie",
+    "Şakacı Şaban",
+    "Kısa Stumpy",
+    "Uzun Saçlı Jesus",
+    "Milyoner Donald",
+    "Maestro Emin",
+    "Ayyaş Selim",
+    "Sokak Ozanı Veli"
 }
 
 BeggarAnimations = {

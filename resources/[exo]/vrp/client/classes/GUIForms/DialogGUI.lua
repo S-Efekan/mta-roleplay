@@ -36,7 +36,7 @@ function DialogGUI:fillLabel(text)
             int = int + 1
             self.m_Text:setText(string.sub(text, 1, int))
             if int == #text then
-                self.m_HelpText:setText("↓ Drücke Leertaste ↓")
+                self.m_HelpText:setText("↓ Boşluk tuşuna bas ↓")
                 self.m_Down = Animation.Move:new(self.m_HelpText, 225, 0, 215)
                 self.m_Down.onFinish = function() Animation.Move:new(self.m_HelpText, 225, 0, 210) end
                 self.m_AdviceTimer = setTimer(

@@ -176,7 +176,7 @@ function DeathmatchHalloween:startRound()
 		self.m_CheckMarkerTimer = setTimer(self.m_CheckMarkerBind, 1000, 0)
 		self.m_ZombieHealTimer = setTimer(self.m_ZombieHealBind, 2500, 0)
 	else
-		self:sendShortMessage("Es sind leider zuwenige Spieler in der Arena (min. 4). Die Lobby wird geschlossen!")
+		self:sendShortMessage("Arenada yeterli oyuncu yok (en az 4). Oda kapatılıyor!")
 		delete(self)
 	end
 end
@@ -192,12 +192,12 @@ function DeathmatchHalloween:setPlayerTeamProperties(player, team)
 		player:setArmor(0)
 		player:setWalkingStyle(120)
 	end
-	player:sendShortMessage(_("Du wurdest ins Team der %s gesetzt!", player, team))
+	player:sendShortMessage(_("Takımın: %s!", player, team))
 end
 
 function DeathmatchHalloween:addPlayer(player)
 	if not self.m_IsOpen then
-		player:sendError(_("Die Arena ist bereits geschlossen! Bitte komme zur nächsten Runde wieder", player))
+		player:sendError(_("Arena zaten kapandı! Lütfen sonraki turda tekrar gel", player))
 		return
 	end
 	DeathmatchLobby.addPlayer(self, player)
@@ -260,7 +260,7 @@ function DeathmatchHalloween:removePlayer(player, isServerStop)
 		local pumpkins = kills * 5
 		player:getInventory():giveItem("Suessigkeiten", sweets)
 		player:getInventory():giveItem("Kürbis", pumpkins)
-		player:sendShortMessage(_("Du hast für deine %d Kills %d Süßigkeiten und %d Kürbisse erhalten!", player, kills, sweets, pumpkins))
+		player:sendShortMessage(_("%d öldürmen için %d şeker ve %d balkabağı aldın!", player, kills, sweets, pumpkins))
 	end
 
 	self:checkAlivePlayers()
@@ -271,7 +271,7 @@ function DeathmatchHalloween:isDamageAllowed(player, attacker, weapon)
 		if self.m_Players[player].Team ~= self.m_Players[attacker].Team then
 			return true
 		else
-			attacker:sendShortMessage("Du darfst nicht auf Teamkollegen schießen!")
+			attacker:sendShortMessage("Takım arkadaşlarına ateş edemezsin!")
 		end
 	end
 	return false
@@ -318,13 +318,13 @@ function DeathmatchHalloween:checkMarkers()
 			if shape.Team ~= DeathmatchHalloween.Teams[1] then
 				shape.Team = DeathmatchHalloween.Teams[1]
 				shape.Marker:setColor(unpack(DeathmatchHalloween.MarkerColor[DeathmatchHalloween.Teams[1]]))
-				self:sendShortMessage(string.format("Ein Marker wurde von den %s eingenommen!", DeathmatchHalloween.Teams[1]))
+				self:sendShortMessage(string.format("Bir işaret ele geçirildi, yeni sahibi: %s!", DeathmatchHalloween.Teams[1]))
 				self:refreshGUI()
 			end
 		elseif shape.Score == 0 then
 			shape.Marker:setColor(unpack(DeathmatchHalloween.MarkerColor[DeathmatchHalloween.Teams[3]]))
 			if (shape.Team ~= DeathmatchHalloween.Teams[3]) then
-				self:sendShortMessage(string.format("Ein Marker wurde neutralisiert!"))
+				self:sendShortMessage(string.format("Bir işaret etkisiz hâle getirildi!"))
 				shape.Team = DeathmatchHalloween.Teams[3]
 			end
 			self:refreshGUI()
@@ -334,18 +334,18 @@ function DeathmatchHalloween:checkMarkers()
 				shape.Team = DeathmatchHalloween.Teams[2]
 				shape.Marker:setColor(unpack(DeathmatchHalloween.MarkerColor[DeathmatchHalloween.Teams[2]]))
 				self:refreshGUI()
-				self:sendShortMessage(string.format("Ein Marker wurde von den %s eingenommen!", DeathmatchHalloween.Teams[2]))
+				self:sendShortMessage(string.format("Bir işaret ele geçirildi, yeni sahibi: %s!", DeathmatchHalloween.Teams[2]))
 			end
 		end
 	end
 
 	if self:countMarkers("Zombies") == #self.m_Colshapes then
 		for key, player in pairs(self.m_Zombies) do
-			player:triggerEvent("showDmHalloweenFinishedGUI", "Gewonnen", "Ihr habt die Runde gewonnen! Du erhälst 25 Kürbisse!")
+			player:triggerEvent("showDmHalloweenFinishedGUI", "Kazandın", "Turu kazandınız! 25 balkabağı aldın!")
 			player:getInventory():giveItem("Kürbis", 25)
 		end
 		for key, player in pairs(self.m_Residents) do
-			player:triggerEvent("showDmHalloweenFinishedGUI", "Verloren", "Die Zombies haben eure Stadt erobert!")
+			player:triggerEvent("showDmHalloweenFinishedGUI", "Kaybettin", "Zombiler şehrinizi ele geçirdi!")
 		end
 		delete(self)
 	end
@@ -363,7 +363,7 @@ function DeathmatchHalloween:onWasted(player, killer, weapon)
 		self:checkAlivePlayers()
 	else
 		self:respawnPlayer(player, true, Randomizer:getRandomTableValue(DeathmatchHalloween.Spawns[self.m_Players[player].Team]))
-		player:sendShortMessage(_("Du wurdest getötet, du hast noch %d Leben", player, self.m_Players[player].Lives), "Halloween-Deathmatch")
+		player:sendShortMessage(_("Öldürüldün, %d canın kaldı", player, self.m_Players[player].Lives), "Halloween-Deathmatch")
 	end
 end
 
@@ -392,21 +392,21 @@ function DeathmatchHalloween:checkAlivePlayers()
 	if self.m_HasStarted then
 		if #self.m_Zombies <= 0 then
 			for key, player in pairs(self.m_Zombies) do
-				player:triggerEvent("showDmHalloweenFinishedGUI", "Verloren", "Die Bewohner haben alle Zombies getötet!")
+				player:triggerEvent("showDmHalloweenFinishedGUI", "Kaybettin", "Sakinler tüm zombileri öldürdü!")
 			end
 			for key, player in pairs(self.m_Residents) do
-				player:triggerEvent("showDmHalloweenFinishedGUI", "Gewonnen", "Ihr habt alle Zombies getötet! Du erhälst 25 Kürbisse!")
+				player:triggerEvent("showDmHalloweenFinishedGUI", "Kazandın", "Tüm zombileri öldürdünüz! 25 balkabağı aldın!")
 				player:getInventory():giveItem("Kürbis", 25)
 			end
 			delete(self)
 		end
 		if #self.m_Residents <= 0 then
 			for key, player in pairs(self.m_Zombies) do
-				player:triggerEvent("showDmHalloweenFinishedGUI", "Gewonnen", "Ihr habt alle Bewohner getötet! Du erhälst 25 Kürbisse!")
+				player:triggerEvent("showDmHalloweenFinishedGUI", "Kazandın", "Tüm sakinleri öldürdünüz! 25 balkabağı aldın!")
 				player:getInventory():giveItem("Kürbis", 25)
 			end
 			for key, player in pairs(self.m_Residents) do
-				player:triggerEvent("showDmHalloweenFinishedGUI", "Verloren", "Die Zombies haben alle Bewohner getötet!")
+				player:triggerEvent("showDmHalloweenFinishedGUI", "Kaybettin", "Zombiler tüm sakinleri öldürdü!")
 			end
 			delete(self)
 		end

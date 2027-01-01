@@ -42,7 +42,7 @@ function RadioCommunication:sendMessage(sender, message, channel)
                 if player == sender then
                     if channel == channelCount then
                          if message ~= "" then
-                            return self:broadcast(sender, frequency, ("%s sagt: %s"):format(sender:getName(), message))
+                            return self:broadcast(sender, frequency, ("%s: %s"):format(sender:getName(), message))
                         end
                     else 
                         channelCount = channelCount + 1
@@ -104,18 +104,18 @@ function RadioCommunication:Event_tuneFrequency(frequency)
         display = display:sub(1, #display-4)
         if tonumber(display) then 
             if tonumber(display) < 69 or tonumber(display) > 99.999 then 
-                return client:sendError(_("Ungültige Frequenz! Bitte stelle eine Frequenz zwischen 69.000 MHz und 99.999 MHz ein!", client))
+                return client:sendError(_("Geçersiz frekans! Lütfen 69.000 MHz ile 99.999 MHz arasında bir frekans ayarla!", client))
             end
         else 
-            return client:sendError(_("Ungültige Frequenz! Bitte stelle eine Frequenz zwischen 69.000 MHz und 99.999 MHz ein!", client))
+            return client:sendError(_("Geçersiz frekans! Lütfen 69.000 MHz ile 99.999 MHz arasında bir frekans ayarla!", client))
         end
     end
     self:disconnectFromAllChannels(client)
     if frequency ~= "" then
-        client:sendInfo(_("Das Funkgerät ist nun auf die Frequenz %s eingestellt!", client, self:format(frequency)))
+        client:sendInfo(_("Telsiz artık %s frekansında!", client, self:format(frequency)))
         self:joinChannel(frequency, client)
     else 
-        client:sendInfo(_("Das Funkgerät ist nun in keine Frequenz eingestellt!", client))
+        client:sendInfo(_("Telsizde artık frekans ayarlı değil!", client))
     end
 end
 

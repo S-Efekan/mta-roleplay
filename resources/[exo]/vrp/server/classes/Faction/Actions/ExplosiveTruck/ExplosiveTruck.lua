@@ -68,7 +68,7 @@ function ExplosiveTruck:dragBox(button, state, player)
 	end
 
 	if getDistanceBetweenPoints3D(player:getPosition(), source:getPosition()) > 3 then
-		player:sendError(_("Du bist zu weit von der Kiste entfernt!", player))
+		player:sendError(_("Kasadan çok uzaktasın!", player))
 
 		return
 	end
@@ -79,7 +79,7 @@ function ExplosiveTruck:dragBox(button, state, player)
 		not faction
 		or not faction:isStateFaction() and not faction:isEvilFaction()
 	then
-		player:sendError(_("Du kannst diese Kiste nicht aufheben!", player))
+		player:sendError(_("Bu kasayı alamazsın!", player))
 
 		return
 	end
@@ -114,7 +114,7 @@ function ExplosiveTruck:deliverBox(button, state, player)
 	self:removeBox(player)
 
 	faction:getDepot():addItem(player, ExplosiveTruck.Item, ExplosiveTruck.ItemAmount, true)
-	faction:sendSuccess("Es ist Sprengstoff ins Depot eingelagert worden!")
+	faction:sendSuccess("Depoya patlayıcı konuldu!")
 
 	delete(self)
 end

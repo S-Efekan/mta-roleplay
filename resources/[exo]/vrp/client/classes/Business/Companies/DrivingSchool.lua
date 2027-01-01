@@ -56,7 +56,7 @@ function DrivingSchool:createPed()
 	ped:setData("NPC:Immortal", true)
 	ped:setFrozen(true)
 	ped:setInterior(3)
-	ped.SpeakBubble = SpeakBubble3D:new(ped, "Fahrschule", "Theorietest und mehr!")
+	ped.SpeakBubble = SpeakBubble3D:new(ped, "Fahrschule", "Teori sınavı ve daha fazlası!")
 	setElementData(ped, "clickable", true)
 
 	ped:setData("onClickEvent",

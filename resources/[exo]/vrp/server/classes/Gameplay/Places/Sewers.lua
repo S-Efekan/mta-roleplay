@@ -114,7 +114,7 @@ function Sewers:teleportBack(player)
             player:setFrozen(true)
             player:setPosition(entrance:getPosition().x, entrance:getPosition().y, entrance:getPosition().z+0.2)
             setTimer(function() player:setFrozen(false) end, 400, 1)
-            player:sendInfo("Du wurdest zum nächstgelgenen Ort teleportiert, da du unter die Map gefallen bist!")
+            player:sendInfo("Haritanın altına düştüğün için en yakın yere ışınlandın!")
         end
     end
 end

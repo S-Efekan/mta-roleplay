@@ -74,14 +74,14 @@ function GangAreaManager:Event_gangAreaTagSprayed(Id)
 				end]]
 
 				if not gangArea:canBeTurfed() then
-					client:sendError(_("Dieses Gebiet kann derzeit nicht erobert werden. Versuche es in ein paar Stunden wieder!", client))
+					client:sendError(_("Bu bölge şu anda ele geçirilemez. Birkaç saat sonra tekrar dene!", client))
 					return
 				end
 
 				if gangArea:startTurfing(clientGroup) then
-					client:sendInfo(_("Der Gangwar wurde gestartet! Halte nun bis zur Neutralisierung im Gebiet durch!", client))
+					client:sendInfo(_("Çete savaşı başladı! Bölge etkisiz hâle gelene kadar dayan!", client))
 				else
-					client:sendError(_("Fehler beim Starten des Gangwars. Bitte kontaktiere einen Admin", client))
+					client:sendError(_("Çete savaşı başlatılamadı. Lütfen bir adminle iletişime geç", client))
 				end
 			else
 				-- Change turfing direction back to attacking

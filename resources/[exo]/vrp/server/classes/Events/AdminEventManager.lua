@@ -9,9 +9,9 @@ function AdminEventManager:constructor()
 
 	self.m_PlayerLeaveEventFunc = bind(self.leaveEvent, self)
 
-	addCommandHandler("teilnehmen", bind(self.joinEvent, self))
-	addCommandHandler("bieten", bind(self.bidEvent, self))
-	addCommandHandler("ergebnis", bind(self.showAuctionResults, self))
+	addCommandHandler("katil", bind(self.joinEvent, self))
+	addCommandHandler("teklif", bind(self.bidEvent, self))
+	addCommandHandler("sonuc", bind(self.showAuctionResults, self))
 
 	addRemoteEvents{"adminEventRequestData", "adminEventToggle", "adminEventTrigger", "adminEventAllVehiclesAction", "adminEventCreateVehicles"}
 	addEventHandler("adminEventRequestData", root, bind(self.requestData, self))
@@ -24,7 +24,7 @@ end
 function AdminEventManager:onEventTrigger(func, ...)
 	if client:getRank() < ADMIN_RANK_PERMISSION["event"] then return end
 	if not self.m_EventRunning or not self.m_CurrentEvent then
-		client:sendError(_("Es läuft aktuell kein Event!", client))
+		client:sendError(_("Şu anda etkinlik yok!", client))
 	end
 
 	if func == "setTeleportPoint" then
@@ -44,7 +44,7 @@ end
 function AdminEventManager:allVehiclesTrigger(func)
 	if client:getRank() < ADMIN_RANK_PERMISSION["event"] then return end
 	if not self.m_EventRunning or not self.m_CurrentEvent then
-		client:sendError(_("Es läuft aktuell kein Event!", client))
+		client:sendError(_("Şu anda etkinlik yok!", client))
 	end
 	if func == "delete" then
 		self.m_CurrentEvent:deleteEventVehicles(client)
@@ -59,7 +59,7 @@ end
 function AdminEventManager:createVehicles(amount, direction)
 	if client:getRank() < ADMIN_RANK_PERMISSION["event"] then return end
 	if not self.m_EventRunning or not self.m_CurrentEvent then
-		client:sendError(_("Es läuft aktuell kein Event!", client))
+		client:sendError(_("Şu anda etkinlik yok!", client))
 	end
 
 	self.m_CurrentEvent:createVehiclesInRow(client, amount, direction)
@@ -68,7 +68,7 @@ end
 
 function AdminEventManager:joinEvent(player)
 	if not self.m_EventRunning or not self.m_CurrentEvent then
-		player:sendError(_("Es läuft aktuell kein Event!", player))
+		player:sendError(_("Şu anda etkinlik yok!", player))
 		return
 	end
 
@@ -82,25 +82,25 @@ end
 
 function AdminEventManager:bidEvent(cmdPlayer, cmd, text)
 	if not self.m_EventRunning or not self.m_CurrentEvent then
-		cmdPlayer:sendError(_("Es läuft aktuell kein Event!", cmdPlayer))
+		cmdPlayer:sendError(_("Şu anda etkinlik yok!", cmdPlayer))
 		return
 	end
 	if self.m_CurrentEvent:isPlayerInEvent(cmdPlayer) then
 		if not tonumber(text) then
-			return cmdPlayer:sendError("Dein Gebot darf nur aus einer Zahl (ohne Trennzeichen oä.) bestehen.")
+			return cmdPlayer:sendError("Teklifin yalnızca bir sayı olmalı (ayırıcı vb. olmadan).")
 		end	
 		if tonumber(text) < 1 then
-			return cmdPlayer:sendError("Dein Gebot muss mindestens 1$ sein.")
+			return cmdPlayer:sendError("Teklifin en az 1$ olmalı.")
 		end	
 		return self.m_CurrentEvent:registerBid(cmdPlayer, tonumber(text))
 	else
-		cmdPlayer:sendError(_("Du musst zuerst dem Event teilnehmen (/teilnehmen)!", cmdPlayer))
+		cmdPlayer:sendError(_("Önce etkinliğe katılmalısın (/katil)!", cmdPlayer))
 	end
 end
 
 function AdminEventManager:showAuctionResults(cmdPlayer, cmd, text)
 	if not self.m_EventRunning or not self.m_CurrentEvent then
-		cmdPlayer:sendError(_("Es läuft aktuell kein Event!", cmdPlayer))
+		cmdPlayer:sendError(_("Şu anda etkinlik yok!", cmdPlayer))
 		return
 	end
 	self.m_CurrentEvent:outputAuctionDataToPlayer(cmdPlayer)
@@ -110,12 +110,12 @@ function AdminEventManager:toggle()
 	if self.m_EventRunning and self.m_CurrentEvent then
 		delete(self.m_CurrentEvent)
 		self.m_EventRunning = false
-		Admin:getSingleton():sendShortMessage(_("%s hat ein Adminevent beendet!", client, client:getName()))
+		Admin:getSingleton():sendShortMessage(_("%s bir admin etkinliğini bitirdi!", client, client:getName()))
 		PlayerManager:getSingleton():getQuitHook():unregister(self.m_PlayerLeaveEventFunc)
 	else
 		self.m_CurrentEvent = AdminEvent:new()
 		self.m_EventRunning = true
-		Admin:getSingleton():sendShortMessage(_("%s hat ein Adminevent gestartet!", client, client:getName()))
+		Admin:getSingleton():sendShortMessage(_("%s bir admin etkinliği başlattı!", client, client:getName()))
 		PlayerManager:getSingleton():getQuitHook():register(self.m_PlayerLeaveEventFunc)
 	end
 	self:sendData(client)

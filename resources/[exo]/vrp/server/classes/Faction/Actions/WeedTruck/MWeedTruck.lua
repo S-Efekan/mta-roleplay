@@ -51,20 +51,20 @@ function MWeedTruck:onStartPointHit(hitElement, matchingDimension)
 				if PermissionsManager:getSingleton():isPlayerAllowedToStart(hitElement, "faction", "WeedTruck") then
 					if ActionsCheck:getSingleton():isActionAllowed(hitElement) then
 						if FactionState:getSingleton():countPlayers() < WEEDTRUCK_MIN_MEMBERS then
-							hitElement:sendError(_("Es müssen mindestens %d Staatsfraktionisten online sein!",hitElement, WEEDTRUCK_MIN_MEMBERS))
+							hitElement:sendError(_("En az %d devlet birliği üyesi çevrimiçi olmalı!",hitElement, WEEDTRUCK_MIN_MEMBERS))
 							return false
 						end
-						QuestionBox:new(hitElement, _("Möchtest du einen Weed-Truck starten? Kosten: %s", hitElement, toMoneyString(MWeedTruck.Settings["costs"])), "weedTruckStart", false, source, 10)
+						QuestionBox:new(hitElement, _("Ot kamyonu başlatmak istiyor musun? Ücret: %s", hitElement, toMoneyString(MWeedTruck.Settings["costs"])), "weedTruckStart", false, source, 10)
 					end
 				else
-					hitElement:sendError(_("Du bist nicht berechtigt einen Weed-Truck zu starten!",hitElement))
+					hitElement:sendError(_("Ot kamyonu başlatma yetkin yok!",hitElement))
 				end
 
 			else
-				hitElement:sendError(_("Den Weed-Truck können nur Mitglieder böser Fraktionen starten!",hitElement))
+				hitElement:sendError(_("Ot kamyonunu yalnızca yasa dışı birlik üyeleri başlatabilir!",hitElement))
 			end
 		else
-			hitElement:sendError(_("Den Weed-Truck können nur Fraktions-Mitglieder starten!",hitElement))
+			hitElement:sendError(_("Ot kamyonunu yalnızca birlik üyeleri başlatabilir!",hitElement))
 		end
 	end
 end
@@ -82,10 +82,10 @@ function MWeedTruck:Event_weedTruckStart()
 						FactionState:getSingleton():sendMoveRequest(TSConnect.Channel.STATE)
 						StatisticsLogger:getSingleton():addActionLog("Weed-Truck", "start", source, faction, "faction")
 					else
-						source:sendError(_("Du hast nicht genug Geld in der Fraktionskasse! (%s)", source, toMoneyString(MWeedTruck.Settings["costs"])))
+						source:sendError(_("Birlik kasasında yeterli para yok! (%s)", source, toMoneyString(MWeedTruck.Settings["costs"])))
 					end
 				else
-					source:sendError(_("Du bist nicht berechtigt einen Weed-Truck zu starten!", source))
+					source:sendError(_("Ot kamyonu başlatma yetkin yok!", source))
 				end
 			end
 		end

@@ -12,7 +12,7 @@ addRemoteEvents{"showFactionWTLoadGUI", "updateFactionWeaponShopGUI"}
 
 function FactionWTLoadGUI:constructor()
 	GUIForm.constructor(self, screenWidth/2-945/2, screenHeight/2-230, 945, 460)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Waffentruck beladen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Silah kamyonunu yükle", true, true, self)
 	self.m_Window:deleteOnClose(true)
 
 	self.m_Cart = {}
@@ -40,15 +40,15 @@ function FactionWTLoadGUI:constructor()
 	self.m_CartGrid = GUIGridList:new(645, 35, 280, 350, self.m_Window)
 	self.m_CartGrid:addColumn(_"Ware", 0.6)
 	self.m_CartGrid:addColumn(_"Anz.", 0.1)
-	self.m_CartGrid:addColumn(_"Preis", 0.3)
-	self.m_del = GUIButton:new(645, 430, 135, 20,_"Entfernen", self.m_Window)
+	self.m_CartGrid:addColumn(_"Fiyat", 0.3)
+	self.m_del = GUIButton:new(645, 430, 135, 20,_"Kaldır", self.m_Window)
 	self.m_del:setBackgroundColor(Color.Red)
 	self.m_del:setEnabled(false)
 	self.m_del.onLeftClick = bind(self.deleteItemFromCart,self)
-	self.m_buy = GUIButton:new(795, 430, 135, 20,_"Beladen", self.m_Window)
+	self.m_buy = GUIButton:new(795, 430, 135, 20,_"Yükle", self.m_Window)
 	self.m_buy.onLeftClick = bind(self.factionWeaponTruckLoad,self)
-	self.m_ShiftNotice = GUILabel:new(25, 430, 500, 20, _("Info: Strg + Klick: Alles aufladen | Shift + Klick: 10 aufladen"), self.m_Window)
-	self.m_Sum = GUILabel:new(645, 395, 280, 28, _("Gesamtkosten: 0$/%d$", self.m_MaxLoad), self.m_Window)
+	self.m_ShiftNotice = GUILabel:new(25, 430, 500, 20, _("Bilgi: Ctrl + tıkla: hepsini yükle | Shift + tıkla: 10 yükle"), self.m_Window)
+	self.m_Sum = GUILabel:new(645, 395, 280, 28, _("Toplam maliyet: 0$/%d$", self.m_MaxLoad), self.m_Window)
 	self.m_Info = GUIButton:new(945-28-15, 395, 28, 28, FontAwesomeSymbols.Info, self.m_Window)
 	self.m_Info:setFont(FontAwesome(20)):setFontSize(1)
 	self.m_Info:setBarEnabled(false)
@@ -99,7 +99,7 @@ function FactionWTLoadGUI:addWeaponToGUI(weaponID,Waffen,Munition)
 	self.m_WeaponsBuyGun[weaponID].onLeftClick = bind(self.addItemToCart,self,"weapon",weaponID)
 
 	if weaponID >=22 and weaponID <= 43 then
-		self.m_WeaponsBuyMunition[weaponID] = GUIButton:new(25+self.m_WaffenRow*125, 195+self.m_WaffenColumn*200, 105, 20,"+Magazin ("..magazinePrice.."$)", self)
+		self.m_WeaponsBuyMunition[weaponID] = GUIButton:new(25+self.m_WaffenRow*125, 195+self.m_WaffenColumn*200, 105, 20,"+Şarjör ("..magazinePrice.."$)", self)
 		self.m_WeaponsBuyMunition[weaponID]:setBackgroundColor(Color.Blue):setFontSize(1)
 		self.m_WeaponsBuyMunition[weaponID].onLeftClick = bind(self.addItemToCart,self,"munition",weaponID)
 		self.m_WeaponsMunition[weaponID] = GUILabel:new(25+self.m_WaffenRow*125, 150+self.m_WaffenColumn*200, 105, 20, "Magazine: "..Munition.."/"..maxMagazine, self.m_Window):setFontSize(0.8)
@@ -165,7 +165,7 @@ function FactionWTLoadGUI:updateCart()
 					name = WEAPON_NAMES[weaponID]
 					price = amount*self.m_DepotWeaponsMax[weaponID]["WaffenPreis"]
 				elseif typ == "Munition" then
-					name = WEAPON_NAMES[weaponID].." Magazin"
+					name = WEAPON_NAMES[weaponID].." Şarjör"
 					price = amount*self.m_DepotWeaponsMax[weaponID]["MagazinPreis"]
 				end
 				totalCosts = totalCosts + price
@@ -179,11 +179,11 @@ function FactionWTLoadGUI:updateCart()
 
 	local boxTable = {}
 	for index, box in pairs(self.m_BoxContent) do
-		boxTable[index] = _("Kiste %d: %d$/%d$", index, self:calcBoxAmount(index), self.m_MaxLoadPerBox)
+		boxTable[index] = _("Kasa %d: %d$/%d$", index, self:calcBoxAmount(index), self.m_MaxLoadPerBox)
 	end
 
 	self.m_TotalCosts = totalCosts
-	self.m_Sum:setText(_("Gesamtkosten: %d$/%d$", totalCosts, self.m_MaxLoad))
+	self.m_Sum:setText(_("Toplam maliyet: %d$/%d$", totalCosts, self.m_MaxLoad))
 	self.m_Info:setTooltip(table.concat(boxTable, "\n"), "top", true)
 end
 
@@ -197,7 +197,7 @@ function FactionWTLoadGUI:deleteItemFromCart()
 		self:updateCart()
 		self:updateButtons()
 	else
-		ErrorBox:new(_"Kein Item ausgewählt!")
+		ErrorBox:new(_"Eşya seçilmedi!")
 	end
 end
 
@@ -259,7 +259,7 @@ function FactionWTLoadGUI:addItemToCart(typ, weapon)
 	end
 
 	if not success then
-		ErrorBox:new(_"Es haben nicht alle Waffen/Magazine in den Kisten Platz!")
+		ErrorBox:new(_"Silah ve şarjörlerin hepsi kasalara sığmıyor!")
 	end
 
 	self:updateCart()

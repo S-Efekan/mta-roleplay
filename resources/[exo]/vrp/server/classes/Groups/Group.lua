@@ -129,7 +129,7 @@ end
 
 function Group:onPlayerJoin(player)
 	self.m_IsActive = true
-	self:sendShortMessage(_("%s ist gejoint!", player, player:getName()))
+	self:sendShortMessage(_("%s katıldı!", player, player:getName()))
 	if self.m_MarkersAttached == true then
 		self.m_Markers[player] = createMarker(player:getPosition(),"arrow",0.4,255,0,0,125)
 		self.m_Markers[player]:setDimension(player:getDimension())
@@ -291,8 +291,8 @@ function Group:removePlayer(playerId)
 		player:setGroup(nil)
 		if isElement(player) then
 			player:reloadBlips()
-			player:sendShortMessage(_("Du wurdest aus deiner %s entlassen!", player, self:getType()))
-			self:sendShortMessage(_("%s hat deine %s verlassen!", player, player:getName(), self:getType()))
+			player:sendShortMessage(_("%s grubundan çıkarıldın!", player, self:getType()))
+			self:sendShortMessage(_("%s ayrıldı, grubun: %s!", player, player:getName(), self:getType()))
 		end
 		PermissionsManager:getSingleton():syncPermissions(player, "group", true)
 	end
@@ -302,7 +302,7 @@ function Group:removePlayer(playerId)
 end
 
 function Group:invitePlayer(player)
-	client:sendShortMessage(("Du hast %s erfolgreich in deine %s eingeladen."):format(getPlayerName(player), self:getType()))
+	client:sendShortMessage(("%s adlı oyuncuyu davet ettin, grubun: %s."):format(getPlayerName(player), self:getType()))
 
 	player:triggerEvent("groupInvitationRetrieve", self:getId(), self:getName())
 
@@ -406,7 +406,7 @@ function Group:setSetting(category, key, value, responsiblePlayer)
 	if allowed then
 		self.m_Settings:setSetting(category, key, value)
 	else
-		responsiblePlayer:sendError(_("Du bist nicht berechtigt die %s Einstellungen zu ändern!", responsiblePlayer, category))
+		responsiblePlayer:sendError(_("%s ayarlarını değiştirme yetkin yok!", responsiblePlayer, category))
 	end
 end
 
@@ -498,7 +498,7 @@ function Group:getOnlinePlayers()
 end
 
 function Group:sendChatMessage(sourcePlayer, message)
-	if not getElementData(sourcePlayer, "GroupChatEnabled") then return sourcePlayer:sendError(_("Du hast den Gruppenchat deaktiviert!", sourcePlayer)) end
+	if not getElementData(sourcePlayer, "GroupChatEnabled") then return sourcePlayer:sendError(_("Grup sohbetini kapattın!", sourcePlayer)) end
 	local lastMsg, msgTimeSent = sourcePlayer:getLastChatMessage()
 	if getTickCount()-msgTimeSent < (message == lastMsg and CHAT_SAME_MSG_REPEAT_COOLDOWN or CHAT_MSG_REPEAT_COOLDOWN) then -- prevent chat spam
 		cancelEvent()
@@ -647,12 +647,12 @@ function Group:phoneCall(caller)
 			if not player:getPhonePartner() then
 				if player ~= caller then
 					local color = self:getColor()
-					triggerClientEvent(player, "callIncomingSM", resourceRoot, caller, false, ("%s ruft euch an."):format(caller:getName()), ("eingehender Anruf - %s"):format(self:getName()), color, "group")
+					triggerClientEvent(player, "callIncomingSM", resourceRoot, caller, false, ("%s sizi arıyor."):format(caller:getName()), ("gelen arama - %s"):format(self:getName()), color, "group")
 				end
 			end
 		end
 	else
-		caller:sendShortMessage(_("Es ist aktuell kein Spieler der %s online!", caller, self:getType()))
+		caller:sendShortMessage(_("%s grubundan şu anda çevrimiçi oyuncu yok!", caller, self:getType()))
 		caller:triggerEvent("callBusy", caller)
 	end
 end
@@ -668,16 +668,16 @@ function Group:phoneTakeOff(player, caller, voiceCall)
 	if player and caller then
 		if instanceof(caller, Player) and instanceof(player, Player) then -- check if we can call methods from the Player-class
 			if player.m_PhoneOn == false then
-				player:sendError(_("Dein Telefon ist ausgeschaltet!", player))
+				player:sendError(_("Telefonun kapalı!", player))
 				return
 			end
 			if player:getPhonePartner() then
-				player:sendError(_("Du telefonierst bereits!", player))
+				player:sendError(_("Zaten telefonda konuşuyorsun!", player))
 				return
 			end
 			caller:triggerEvent("callAnswer", player, voiceCall)
 			player:triggerEvent("callAnswer", caller, voiceCall)
-			self:addLog(player, "Anrufe", ("hat ein Telefonat mit %s geführt!"):format(caller:getName()))
+			self:addLog(player, "Anrufe", ("%s ile telefonda konuştu!"):format(caller:getName()))
 			caller:setPhonePartner(player)
 			player:setPhonePartner(caller)
 			for k, groupPlayer in ipairs(self:getOnlinePlayers()) do
@@ -749,7 +749,7 @@ function Group:respawnVehicles(player)
 	local time = getRealTime().timestamp
 	if self.m_LastRespawn then
 		if time - self.m_LastRespawn <= 900 then --// 15min
-			return self:sendShortMessage("Fahrzeuge können nur alle 15 Minuten respawned werden!")
+			return self:sendShortMessage("Araçlar yalnızca 15 dakikada bir yenilenebilir!")
 		end
 	end
 	local groupVehicles = VehicleManager:getSingleton():getGroupVehicles(self.m_Id)
@@ -760,7 +760,7 @@ function Group:respawnVehicles(player)
 		vehicles = vehicles + 1
 		costs = costs + 100
 		if costs > self:getMoney() then
-			self:sendShortMessage(("Ihr habt nicht genügend Geld um alle Fahrzeuge zu respawnen"):format(vehicles-fails, vehicles))
+			self:sendShortMessage(("Tüm araçları yerine döndürmek için yeterli paranız yok"):format(vehicles-fails, vehicles))
 			break;
 		end
 		vehicle:removeAttachedPlayers()
@@ -770,8 +770,8 @@ function Group:respawnVehicles(player)
 	end
 	self.m_LastRespawn = getRealTime().timestamp
 	-- adapted from VehicleManager
-	self:transferMoney(VehicleManager:getSingleton():getServerBankAccount(), costs, "Fahrzeug-Respawn", "Vehicle", "Respawn")
-	self:sendShortMessage(("%s/%s Fahrzeuge wurden von %s respawned!"):format(vehicles-fails, vehicles, player:getName()))
+	self:transferMoney(VehicleManager:getSingleton():getServerBankAccount(), costs, "Aracı yerine döndürme", "Vehicle", "Respawn")
+	self:sendShortMessage(("%s/%s araç yerine döndürüldü, yapan: %s!"):format(vehicles-fails, vehicles, player:getName()))
 end
 
 function Group:calculateVehicleTax(data)
@@ -843,7 +843,7 @@ function Group:payDay()
 	end
 
 	sum = inc - out
-	table.insert(output, ("Gesamt: %d$"):format(sum))
+	table.insert(output, ("Toplam: %d$"):format(sum))
 
 	if sum > 0 then
 		self.m_BankAccountServer:transferMoney({self, nil, true}, sum, "Payday", "Group", "Payday")
@@ -852,7 +852,7 @@ function Group:payDay()
 	end
 
 	if outgoingSeperated["Abstellhof Gebühren"] then
-		self:transferMoney({"company", CompanyStaticId.MECHANIC, true, true}, outgoingSeperated["Abstellhof Gebühren"], "Stellkosten", "Group", "Payday", {allowNegative = true, silent = true})
+		self:transferMoney({"company", CompanyStaticId.MECHANIC, true, true}, outgoingSeperated["Abstellhof Gebühren"], "Park ücreti", "Group", "Payday", {allowNegative = true, silent = true})
 	end
 
 	self:sendShortMessage(table.concat(output, "\n"), 10000)
@@ -870,9 +870,9 @@ function Group:payDay()
 		else
 			sql:queryExec("UPDATE ??_group_vehicles SET `PositionType` = ? WHERE `Group` = ?", sql:getPrefix(), VehiclePositionType.Mechanic, self:getId())
 		end
-		self:sendShortMessage("Alle eure Fahrzeuge wurden abgeschleppt, da euer Kontostand im Minus ist!")
+		self:sendShortMessage("Hesabınız ekside olduğu için tüm araçlarınız çekildi!")
 	elseif self:getMoney() < (outgoingPermanently["Fahrzeugsteuern"] * 3) then
-		self:sendShortMessage("Bei den derzeitigen Finanzen kann die Fahrzeugsteuer bald nicht mehr bezahlt werden!")
+		self:sendShortMessage("Mevcut bütçeyle yakında araç vergisi ödenemeyecek!")
  	end
 end
 

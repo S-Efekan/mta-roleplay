@@ -123,7 +123,7 @@ function ColorCarsManager:refreshLobbyGUI()
     ColorCarsLobbyGUI:getSingleton().m_LobbyGridList:clear()
     for i = #self.m_LobbyInfos, 1, -1 do
         v = self.m_LobbyInfos[i]
-        local ColorCarsLobby = ColorCarsLobbyGUI:getSingleton().m_LobbyGridList:addItem(v["LobbyName"], ("%s / %s"):format(v["Players"], v["maxPlayers"]), v["hasPassword"] and "Ja" or "Nein")
+        local ColorCarsLobby = ColorCarsLobbyGUI:getSingleton().m_LobbyGridList:addItem(v["LobbyName"], ("%s / %s"):format(v["Players"], v["maxPlayers"]), v["hasPassword"] and "Evet" or "Hayır")
         ColorCarsLobby.m_Lobby = v["LobbyOwner"]
         ColorCarsLobby.m_HasPassword = v["hasPassword"]
     end
@@ -137,7 +137,7 @@ function ColorCarsManager:Event_receivePasswordResult(password)
     if password then
         self:requestMaxPlayersCheck(self.m_ClickedLobby)
     else
-        ErrorBox:new(_"Das eingegebene Passwort ist falsch.")
+        ErrorBox:new(_"Girilen şifre yanlış.")
     end
 end
 
@@ -150,7 +150,7 @@ function ColorCarsManager:Event_receiveMaxPlayersResult(isFull)
     if not isFull then 
         self:addPlayer(self.m_ClickedLobby)
     else
-        ErrorBox:new(_"Die Lobby ist voll.")
+        ErrorBox:new(_"Oda dolu.")
     end
 end
 

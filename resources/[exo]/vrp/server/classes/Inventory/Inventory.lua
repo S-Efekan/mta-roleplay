@@ -40,14 +40,14 @@ function Inventory:constructor(owner, inventorySlots, itemData, classItems)
 				if not row["Value"] or not tonumber(row["Value"]) or tonumber(row["Value"]) < getRealTime().timestamp then
 					self:removeAllItem("Mautpass")
 					if isElement(self.m_Owner) then
-						self.m_Owner:sendMessage(_("Dein Mautpass ist abgelaufen und wurde entfernt!", self.m_Owner), 255, 0, 0)
+						self.m_Owner:sendMessage(_("Otoyol geçiş kartının süresi doldu ve kartın silindi!", self.m_Owner), 255, 0, 0)
 					end
 				end
 			elseif row["Objekt"] == "Clubkarte" then 
 				if not row["Value"] or not tonumber(row["Value"]) or tonumber(row["Value"]) < getRealTime().timestamp then
 					self:removeAllItem("Clubkarte")
 					if isElement(self.m_Owner) then
-						self.m_Owner:sendMessage(_("Deine Spiel-Clubkarte ist abgelaufen und wurde entfernt!", self.m_Owner), 255, 0, 0)
+						self.m_Owner:sendMessage(_("Oyun kulübü kartının süresi doldu ve kartın silindi!", self.m_Owner), 255, 0, 0)
 					end
 				end
 			end
@@ -94,7 +94,7 @@ end
 
 function Inventory:useItem(itemId, bag, itemName, place)
 	if self:getItemAmount(itemName) <= 0 then
-		client:sendError(_("Inventar Fehler: Kein Item", client))
+		client:sendError(_("Envanter hatası: Eşya yok", client))
 		return
 	end
 
@@ -114,9 +114,9 @@ function Inventory:useItem(itemId, bag, itemName, place)
 	if itemName == "Mautpass" then
 		local id = self:getItemID(bag, place)
 		if self.m_Items[id] and self.m_Items[id]["Value"] then
-			client:sendShortMessage(_("Dein Mautpass ist noch bis %s gültig!", client, getOpticalTimestamp(tonumber(self.m_Items[id]["Value"]))), "San Andreas Government")
+			client:sendShortMessage(_("Otoyol geçiş kartın %s tarihine kadar geçerli!", client, getOpticalTimestamp(tonumber(self.m_Items[id]["Value"]))), "San Andreas Hükümeti")
 		else
-			client:sendShortMessage(_("Dein Mautpass ist abgelaufen!", client), "San Andreas Government")
+			client:sendShortMessage(_("Otoyol geçiş kartının süresi doldu!", client), "San Andreas Hükümeti")
 			self:removeItemFromPlace(bag, place, 1)
 		end
 	end
@@ -126,7 +126,7 @@ end
 
 function Inventory:useItemSecondary(itemId, bag, itemName, place)
 	if self:getItemAmount(itemName) <= 0 then
-		client:sendError(_("Inventar Fehler: Kein Item", client))
+		client:sendError(_("Envanter hatası: Eşya yok", client))
 		return
 	end
 
@@ -325,7 +325,7 @@ end
 
 function Inventory:removeItem(item, amount, value)
 	if self.m_Debug then
-		outputDebugString("INV-DEBUG-removeItem: Spieler: "..getPlayerName(self.m_Owner).." | Item: "..item.." | Anzahl: "..amount)
+		outputDebugString("INV-DEBUG-removeItem: Spieler: "..getPlayerName(self.m_Owner).." | Item: "..item.." | Adet: "..amount)
 	end
 
 	if self.m_ItemData[item] then
@@ -444,7 +444,7 @@ function Inventory:getItemAmount(item, inStack)
 end
 
 function Inventory:throwItem(item, bag, id, place, name)
-	self.m_Owner:sendInfo(_("Du hast das Item (%s) weggeworfen!", self.m_Owner,name))
+	self.m_Owner:sendInfo(_("Eşyayı (%s) attın!", self.m_Owner,name))
 	self.m_Owner:meChat(true, name.." yok ediyor!")
 	local value = self:getItemValueByBag(bag,place)
 	WearableManager:getSingleton():removeWearable( self.m_Owner, name, value )
@@ -456,7 +456,7 @@ end
 
 function Inventory:giveItem(item, amount, value)
 	if self.m_Debug then
-		outputDebugString("INV-DEBUG-giveItem: Spieler: "..self.m_Owner:getName().." | Item: "..item.." | Anzahl: "..amount)
+		outputDebugString("INV-DEBUG-giveItem: Spieler: "..self.m_Owner:getName().." | Item: "..item.." | Adet: "..amount)
 	end
 
 	if value == "" then value = false end
@@ -465,7 +465,7 @@ function Inventory:giveItem(item, amount, value)
 		local itemMax = self.m_ItemData[item]["Item_Max"]
 
 		if self:getItemAmount(item) + amount > itemMax  then
-			self.m_Owner:sendError(_("Du kannst maximal %d %s in dein Inventar legen!", self.m_Owner,itemMax, item))
+			self.m_Owner:sendError(_("Envanterine en fazla %d %s koyabilirsin!", self.m_Owner,itemMax, item))
 			return
 		end
 
@@ -494,10 +494,10 @@ function Inventory:giveItem(item, amount, value)
 				end
 			end
 		elseif not self.m_Owner.m_Disconnecting then
-			self.m_Owner:sendError(_("Nicht genug Platz für %d %s in deinem Inventar!", self.m_Owner,amount,item))
+			self.m_Owner:sendError(_("Envanterinde %d %s için yeterli yer yok!", self.m_Owner,amount,item))
 		end
 	elseif not self.m_Owner.m_Disconnecting then
-		self.m_Owner:sendError(_("Ungültiges Item! (%s)", self.m_Owner,item))
+		self.m_Owner:sendError(_("Geçersiz eşya! (%s)", self.m_Owner,item))
 	end
 end
 

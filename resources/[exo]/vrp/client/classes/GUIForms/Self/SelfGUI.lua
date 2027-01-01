@@ -12,27 +12,27 @@ SelfGUI.Stats = {
 	{
 		["Name"] = "Playtime",
 		["Timer"] = 65000,
-		["text"] = "Spielzeit",
+		["text"] = "Oyun süresi",
 		["value"] =
 			function()
 				local hours, minutes = math.floor(localPlayer:getPlayTime()/60), (localPlayer:getPlayTime() - math.floor(localPlayer:getPlayTime()/60)*60)
-				return ("%s Stunde%s, %s Minute%s"):format(hours, hours == 1 and "" or "n", minutes, minutes == 1 and "" or "n")
+				return ("%s sa %s dk"):format(hours, minutes)
 			end
 	},
 	{
 		["Name"] = "AFKTime",
 		["Timer"] = 65000,
-		["text"] = "Aktuelle AFK-Zeit",
-		["value"] = function() local minutes = math.floor((localPlayer.m_AFKTime + localPlayer.m_CurrentAFKTime)/60/1000) return ("%s Minute%s"):format(minutes, minutes == 1 and "" or "n") end
+		["text"] = "Şu anki AFK süresi",
+		["value"] = function() local minutes = math.floor((localPlayer.m_AFKTime + localPlayer.m_CurrentAFKTime)/60/1000) return ("%s dk"):format(minutes) end
 	},
 	{
 		["Name"] = "Driven",
-		["text"] = "Gefahrene Kilometer",
+		["text"] = "Gidilen kilometre",
 		["value"] = function(value) return math.floor(value/1000).." km" end
 	},
 	{
 		["Name"] = "Deaths",
-		["text"] = "Tode",
+		["text"] = "Ölüm",
 		["value"] = function(value) return value end
 	},
 	{
@@ -42,27 +42,27 @@ SelfGUI.Stats = {
 	},
 	{
 		["Name"] = "FishCaught",
-		["text"] = "Fische gefangen",
+		["text"] = "Tutulan balık",
 		["value"] = function(value) return value end
 	},
 	{
 		["Name"] = "LegendaryFishCaught",
-		["text"] = "  davon Legendäre",
+		["text"] = "  bunun efsanevi olanı",
 		["value"] = function(value) return value end
 	},
 	{
 		["Name"] = "FishLost",
-		["text"] = "Fische verloren",
+		["text"] = "Kaçan balık",
 		["value"] = function(value) return value end
 	},
 	{
 		["Name"] = "FishBadCatch",
-		["text"] = "Müll geangelt",
+		["text"] = "Tutulan çöp",
 		["value"] = function(value) return value end
 	},
 	{
 		["Name"] = "ThrownObject",
-		["text"] = "Sachen geworfen",
+		["text"] = "Atılan eşya",
 		["value"] = function(value) return value end
 	},
 }
@@ -84,23 +84,23 @@ function SelfGUI:constructor()
 
 
 	if localPlayer:getRank() > 0 then
-		self.m_AdminButton = GUIButton:new(self.m_Width-self.m_Width*0.29, self.m_Height*0.02, self.m_Width*0.27, self.m_Height*0.07, _"Adminmenü", tabGeneral):setBackgroundColor(Color.Red):setBarEnabled(true)
+		self.m_AdminButton = GUIButton:new(self.m_Width-self.m_Width*0.29, self.m_Height*0.02, self.m_Width*0.27, self.m_Height*0.07, _"Admin menüsü", tabGeneral):setBackgroundColor(Color.Red):setBarEnabled(true)
 		self.m_AdminButton.onLeftClick = bind(self.AdminButton_Click, self)
 	end
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.17, self.m_Width*0.25, self.m_Height*0.06, _"Aktueller Job:", tabGeneral)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.17, self.m_Width*0.25, self.m_Height*0.06, _"Şu anki meslek:", tabGeneral)
 	self.m_JobNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.17, self.m_Width*0.4, self.m_Height*0.06, "", tabGeneral)
-	self.m_JobQuitButton = GUILabel:new(self.m_Width*0.7, self.m_Height*0.17, self.m_Width*0.25, self.m_Height*0.06, _"(Job kündigen)", tabGeneral):setColor(Color.Red)
+	self.m_JobQuitButton = GUILabel:new(self.m_Width*0.7, self.m_Height*0.17, self.m_Width*0.25, self.m_Height*0.06, _"(istifa et)", tabGeneral):setColor(Color.Red)
 	self.m_JobQuitButton.onHover = function () self.m_JobQuitButton:setColor(Color.White) end
 	self.m_JobQuitButton.onUnhover = function () self.m_JobQuitButton:setColor(Color.Red) end
 	self.m_JobQuitButton.onLeftClick = bind(self.JobQuitButton_Click, self)
 
 	-- COMPANY
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.06, _"Unternehmen:", tabGeneral)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.06, _"Şirket:", tabGeneral)
 	self.m_CompanyNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.23, self.m_Width*0.4, self.m_Height*0.06, "", tabGeneral)
-	GUILabel:new(self.m_Width*0.05, self.m_Height*0.29, self.m_Width*0.4, self.m_Height*0.06, "Rang:", tabGeneral)
+	GUILabel:new(self.m_Width*0.05, self.m_Height*0.29, self.m_Width*0.4, self.m_Height*0.06, "Rütbe:", tabGeneral)
 	self.m_CompanyRankLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.29, self.m_Width*0.4, self.m_Height*0.06, "-", tabGeneral)
-	self.m_CompanyEditLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.23, self.m_Width*0.135, self.m_Height*0.06, _"(anzeigen)", tabGeneral):setColor(Color.Accent)
+	self.m_CompanyEditLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.23, self.m_Width*0.135, self.m_Height*0.06, _"(göster)", tabGeneral):setColor(Color.Accent)
 	self.m_CompanyEditLabel.onHover = function () self.m_CompanyEditLabel:setColor(Color.White) end
 	self.m_CompanyEditLabel.onUnhover = function () self.m_CompanyEditLabel:setColor(Color.Accent) end
 	self.m_CompanyEditLabel.onLeftClick = bind(self.CompanyMenuButton_Click, self)
@@ -108,11 +108,11 @@ function SelfGUI:constructor()
 	addEventHandler("companyInvitationRetrieve", root, bind(self.Event_CompanyInvitationRetrieve, self))
 
 	-- FACTION
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.25, self.m_Height*0.06, _"Aktuelle Fraktion:", tabGeneral)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.25, self.m_Height*0.06, _"Şu anki birlik:", tabGeneral)
 	self.m_FactionNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.37, self.m_Width*0.64, self.m_Height*0.06, "", tabGeneral)
-	GUILabel:new(self.m_Width*0.05, self.m_Height*0.43, self.m_Width*0.4, self.m_Height*0.06, "Rang:", tabGeneral)
+	GUILabel:new(self.m_Width*0.05, self.m_Height*0.43, self.m_Width*0.4, self.m_Height*0.06, "Rütbe:", tabGeneral)
 	self.m_FactionRankLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.43, self.m_Width*0.4, self.m_Height*0.06, "-", tabGeneral)
-	self.m_FactionMenuButton = GUILabel:new(self.m_Width*0.3, self.m_Height*0.37, self.m_Width*0.135, self.m_Height*0.06, _"(anzeigen)", tabGeneral):setColor(Color.Accent)
+	self.m_FactionMenuButton = GUILabel:new(self.m_Width*0.3, self.m_Height*0.37, self.m_Width*0.135, self.m_Height*0.06, _"(göster)", tabGeneral):setColor(Color.Accent)
 	self.m_FactionMenuButton.onHover = function () self.m_FactionMenuButton:setColor(Color.White) end
 	self.m_FactionMenuButton.onUnhover = function () self.m_FactionMenuButton:setColor(Color.Accent) end
 
@@ -123,11 +123,11 @@ function SelfGUI:constructor()
 	addEventHandler("factionInvitationRetrieve", root, bind(self.Event_factionInvitationRetrieve, self))
 
 	-- GROUP
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.50, self.m_Width*0.25, self.m_Height*0.06, _"Firma / Gang:", tabGeneral)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.50, self.m_Width*0.25, self.m_Height*0.06, _"Firma / çete:", tabGeneral)
 	self.m_GroupNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.50, self.m_Width*0.35, self.m_Height*0.06, "", tabGeneral)
-	GUILabel:new(self.m_Width*0.05, self.m_Height*0.56, self.m_Width*0.4, self.m_Height*0.06, "Rang:", tabGeneral)
+	GUILabel:new(self.m_Width*0.05, self.m_Height*0.56, self.m_Width*0.4, self.m_Height*0.06, "Rütbe:", tabGeneral)
 	self.m_GroupRankLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.56, self.m_Width*0.4, self.m_Height*0.06, "-", tabGeneral)
-	self.m_GroupMenuButton = GUILabel:new(self.m_Width*0.3, self.m_Height*0.50, self.m_Width*0.135, self.m_Height*0.06, _"(verwalten)", tabGeneral):setColor(Color.Accent)
+	self.m_GroupMenuButton = GUILabel:new(self.m_Width*0.3, self.m_Height*0.50, self.m_Width*0.135, self.m_Height*0.06, _"(yönet)", tabGeneral):setColor(Color.Accent)
 	self.m_GroupMenuButton.onHover = function () self.m_GroupMenuButton:setColor(Color.White) end
 	self.m_GroupMenuButton.onUnhover = function () self.m_GroupMenuButton:setColor(Color.Accent) end
 	self.m_GroupMenuButton.onLeftClick = bind(self.GroupMenuButton_Click, self)
@@ -135,23 +135,23 @@ function SelfGUI:constructor()
 	addRemoteEvents{"groupInvitationRetrieve"}
 	addEventHandler("groupInvitationRetrieve", root, bind(self.Event_groupInvitationRetrieve, self))
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.65, self.m_Width*0.3, self.m_Height*0.10, _"Funktionen", tabGeneral)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.65, self.m_Width*0.3, self.m_Height*0.10, _"İşlemler", tabGeneral)
 
 	self.m_TicketButton = GUIButton:new(self.m_Width*0.32, self.m_Height*0.75, self.m_Width*0.27, self.m_Height*0.07, _"Tickets", tabGeneral):setBarEnabled(true)
 	self.m_TicketButton.onLeftClick = bind(self.TicketButton_Click, self)
 
-	self.m_WarnButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.83, self.m_Width*0.27, self.m_Height*0.07, _"Warns anzeigen", tabGeneral):setBarEnabled(true)
+	self.m_WarnButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.83, self.m_Width*0.27, self.m_Height*0.07, _"Uyarıları göster", tabGeneral):setBarEnabled(true)
 	self.m_WarnButton.onLeftClick = function() self:close() WarnManagement:new(localPlayer:getName()) end
 
 	self.m_AchievementButton = GUIButton:new(self.m_Width*0.32, self.m_Height*0.83, self.m_Width*0.27, self.m_Height*0.07, _"Achievements", tabGeneral):setBarEnabled(true)
 	self.m_AchievementButton.onLeftClick = bind(self.AchievementButton_Click, self)
 
-	self.m_ObjectOverviewButton = GUIButton:new(self.m_Width*0.62, self.m_Height*0.75, self.m_Width*0.27, self.m_Height*0.07, _"platzierte Objekte", tabGeneral):setBarEnabled(true)
+	self.m_ObjectOverviewButton = GUIButton:new(self.m_Width*0.62, self.m_Height*0.75, self.m_Width*0.27, self.m_Height*0.07, _"yerleştirilen nesneler", tabGeneral):setBarEnabled(true)
 	self.m_ObjectOverviewButton.onLeftClick = function()
 		triggerServerEvent("requestWorldItemListOfOwner", localPlayer, localPlayer:getPrivateSync("Id"), "player")
 		self:close()
 	end
-	self.m_ShortMessageLog = GUIButton:new(self.m_Width*0.62, self.m_Height*0.83, self.m_Width*0.27, self.m_Height*0.07, _"ShortMessage-Log", tabGeneral):setBarEnabled(true)
+	self.m_ShortMessageLog = GUIButton:new(self.m_Width*0.62, self.m_Height*0.83, self.m_Width*0.27, self.m_Height*0.07, _"Bildirim kaydı", tabGeneral):setBarEnabled(true)
 	self.m_ShortMessageLog.onLeftClick = function()
 		ShortMessageLogGUI:getSingleton():open()
 		self:close()
@@ -166,10 +166,10 @@ function SelfGUI:constructor()
 	end
 
 	-- Tab: Statistics
-	local tabStatistics = self.m_TabPanel:addTab(_"Statistiken")
+	local tabStatistics = self.m_TabPanel:addTab(_"İstatistikler")
 	self.m_TabStatistics = tabStatistics
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.10, _"Statistiken", self.m_TabStatistics)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.10, _"İstatistikler", self.m_TabStatistics)
 	self.m_StatDescription = {}
 	self.m_StatValue = {}
 
@@ -178,26 +178,26 @@ function SelfGUI:constructor()
 	-- Tab: Vehicles
 	local tabVehicles = self.m_TabPanel:addTab(_"Fahrzeuge")
 	self.m_TabVehicles = tabVehicles
-	self.m_VehiclesLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _("Fahrzeuge: (%d/%d)", 0, 0), tabVehicles)
+	self.m_VehiclesLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _("Araçlar: (%d/%d)", 0, 0), tabVehicles)
 	self.m_VehiclesGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.65, self.m_Height*0.6, tabVehicles)
 	self.m_VehiclesGrid:addColumn(_"Name", 0.3)
-	self.m_VehiclesGrid:addColumn(_"Standort", 0.5)
-	self.m_VehiclesGrid:addColumn(_"Steuer", 0.2)
+	self.m_VehiclesGrid:addColumn(_"Konum", 0.5)
+	self.m_VehiclesGrid:addColumn(_"Vergi", 0.2)
 	self.m_VehicleGarages = GUILabel:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.5, self.m_Height*0.06, _"Garage:", tabVehicles)
-	self.m_VehicleGarageUpgradeButton = GUILabel:new(self.m_Width*0.02 + dxGetTextWidth(self.m_VehicleGarages:getText(), self.m_VehicleGarages:getFontSize(), self.m_VehicleGarages:getFont()) + 5, self.m_Height*0.75, self.m_Width*0.17, self.m_Height*0.06, _"(Kaufen: 0$)", tabVehicles):setColor(Color.Accent)
+	self.m_VehicleGarageUpgradeButton = GUILabel:new(self.m_Width*0.02 + dxGetTextWidth(self.m_VehicleGarages:getText(), self.m_VehicleGarages:getFontSize(), self.m_VehicleGarages:getFont()) + 5, self.m_Height*0.75, self.m_Width*0.17, self.m_Height*0.06, _"(Satın al: 0$)", tabVehicles):setColor(Color.Accent)
 	self.m_VehicleGarageUpgradeButton.onHover = function () self.m_VehicleGarageUpgradeButton:setColor(Color.White) end
 	self.m_VehicleGarageUpgradeButton.onUnhover = function () self.m_VehicleGarageUpgradeButton:setColor(Color.Accent) end
 	--self.m_VehicleHangar = GUILabel:new(self.m_Width*0.02, self.m_Height*0.81, self.m_Width*0.5, self.m_Height*0.06, _"Hangar:", tabVehicles)
 	--self.m_VehicleHangarButton = GUILabel:new(self.m_Width*0.02 + dxGetTextWidth(self.m_VehicleGarages:getText(), self.m_VehicleGarages:getFontSize(), self.m_VehicleGarages:getFont()) + 5, self.m_Height*0.81, self.m_Width*0.17, self.m_Height*0.06, _"(Kaufen: 0$)", tabVehicles):setColor(Color.Accent)
 	--self.m_VehicleHangarButton.onHover = function () self.m_VehicleHangarButton:setColor(Color.White) end
 	--self.m_VehicleHangarButton.onUnhover = function () self.m_VehicleHangarButton:setColor(Color.Accent) end
-	self.m_VehicleLocateButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.09, self.m_Width*0.28, self.m_Height*0.07, _"Orten", tabVehicles):setBarEnabled(true)
-	self.m_VehicleShowRentedButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.18, self.m_Width*0.28, self.m_Height*0.07, _"gemietete Fahrzeuge", tabVehicles):setBarEnabled(true)
-	self.m_VehicleShowKeysButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.27, self.m_Width*0.28, self.m_Height*0.07, _"Schlüssel", tabVehicles):setBarEnabled(true)
+	self.m_VehicleLocateButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.09, self.m_Width*0.28, self.m_Height*0.07, _"Konumunu bul", tabVehicles):setBarEnabled(true)
+	self.m_VehicleShowRentedButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.18, self.m_Width*0.28, self.m_Height*0.07, _"kiralık araçlar", tabVehicles):setBarEnabled(true)
+	self.m_VehicleShowKeysButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.27, self.m_Width*0.28, self.m_Height*0.07, _"Anahtar", tabVehicles):setBarEnabled(true)
  	--self.m_VehicleSellButton.onLeftClick = bind(self.VehicleSellButton_Click, self)
-	 GUILabel:new(self.m_Width*0.695, self.m_Height*0.39, self.m_Width*0.28, self.m_Height*0.06, _"Respawnen:", tabVehicles):setColor(Color.Accent)
+	 GUILabel:new(self.m_Width*0.695, self.m_Height*0.39, self.m_Width*0.28, self.m_Height*0.06, _"Yenile:", tabVehicles):setColor(Color.Accent)
  	self.m_VehicleRespawnButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.46, self.m_Width*0.28, self.m_Height*0.07, _"in Garage", tabVehicles):setBarEnabled(true)
- 	self.m_VehicleWorldRespawnButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.55, self.m_Width*0.28, self.m_Height*0.07, _"an Parkposition", tabVehicles):setBarEnabled(true)
+ 	self.m_VehicleWorldRespawnButton = GUIButton:new(self.m_Width*0.695, self.m_Height*0.55, self.m_Width*0.28, self.m_Height*0.07, _"park yerine", tabVehicles):setBarEnabled(true)
 
 	self.m_VehicleGarageUpgradeButton.onLeftClick = bind(self.VehicleGarageUpgradeButton_Click, self)
 	--self.m_VehicleHangarButton.onLeftClick = bind(self.VehicleHangarButton_Click, self)
@@ -211,59 +211,59 @@ function SelfGUI:constructor()
 	addEventHandler("vehicleRetrieveInfo", root, bind(self.Event_vehicleRetrieveInfo, self))
 
 	-- Tab: Points
-	local tabPoints = self.m_TabPanel:addTab(_"Punkte")
+	local tabPoints = self.m_TabPanel:addTab(_"Puan")
 	self.m_TabPoints = tabPoints
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Punkte:", tabPoints):setColor(Color.Yellow)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Puan:", tabPoints):setColor(Color.Yellow)
 	self.m_PointsLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.02, self.m_Width*0.4, self.m_Height*0.06, "0", tabPoints):setColor(Color.Yellow)
 	localPlayer:setPrivateSyncChangeHandler("Points", function(value) self.m_PointsLabel:setText(tostring(value)) end)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.18, self.m_Width*0.25, self.m_Height*0.06, _"Skinlevel:", tabPoints)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.18, self.m_Width*0.25, self.m_Height*0.06, _"Görünüm seviyesi:", tabPoints)
 	self.m_SkinLevelLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.18, self.m_Width*0.4, self.m_Height*0.06, localPlayer:getSkinLevel(), tabPoints)
 	self.m_SkinLevelButton = GUIButton:new(self.m_Width*0.45, self.m_Height*0.18, self.m_Width*0.3, self.m_Height*0.06, ("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getSkinLevel())), tabPoints):setBackgroundColor(Color.Accent)
 	self.m_SkinLevelButton.onLeftClick = function() triggerServerEvent("requestSkinLevelUp", resourceRoot) end
 	localPlayer:setPrivateSyncChangeHandler("SkinLevel", function(value)
 		self.m_SkinLevelLabel:setText(_("%d/%d", value, MAX_SKIN_LEVEL))
 		if value >= MAX_SKIN_LEVEL then
-			self.m_SkinLevelButton:setText("Max. Level"):setEnabled(false)
+			self.m_SkinLevelButton:setText("En yüksek seviye"):setEnabled(false)
 		else
 			self.m_SkinLevelButton:setText(("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getSkinLevel())))
 		end
 	end)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.25, self.m_Height*0.06, _"Fahrzeuglevel:", tabPoints)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.25, self.m_Height*0.06, _"Araç seviyesi:", tabPoints)
 	self.m_VehicleLevelLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.26, self.m_Width*0.4, self.m_Height*0.06, localPlayer:getVehicleLevel(), tabPoints)
 	self.m_VehicleLevelButton = GUIButton:new(self.m_Width*0.45, self.m_Height*0.26, self.m_Width*0.3, self.m_Height*0.06, ("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getVehicleLevel())), tabPoints):setBackgroundColor(Color.Accent)
 	self.m_VehicleLevelButton.onLeftClick = function() triggerServerEvent("requestVehicleLevelUp", resourceRoot) end
 	localPlayer:setPrivateSyncChangeHandler("VehicleLevel", function(value)
 		self.m_VehicleLevelLabel:setText(_("%d/%d", value, MAX_VEHICLE_LEVEL))
 		if value >= MAX_VEHICLE_LEVEL then
-			self.m_VehicleLevelButton:setText("Max. Level"):setEnabled(false)
+			self.m_VehicleLevelButton:setText("En yüksek seviye"):setEnabled(false)
 		else
 			self.m_VehicleLevelButton:setText(("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getVehicleLevel())))
 		end
 	end)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.34, self.m_Width*0.25, self.m_Height*0.06, _"Joblevel:", tabPoints)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.34, self.m_Width*0.25, self.m_Height*0.06, _"Meslek seviyesi:", tabPoints)
 	self.m_JobLevelLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.34, self.m_Width*0.4, self.m_Height*0.06, localPlayer:getJobLevel(), tabPoints)
 	self.m_JobLevelButton = GUIButton:new(self.m_Width*0.45, self.m_Height*0.34, self.m_Width*0.3, self.m_Height*0.06, ("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getJobLevel())), tabPoints):setBackgroundColor(Color.Accent)
 	self.m_JobLevelButton.onLeftClick = function() triggerServerEvent("requestJobLevelUp", resourceRoot) end
 	localPlayer:setPrivateSyncChangeHandler("JobLevel", function(value)
 		self.m_JobLevelLabel:setText(_("%d/%d", value, MAX_JOB_LEVEL))
 		if value >= MAX_JOB_LEVEL then
-			self.m_JobLevelButton:setText("Max. Level"):setEnabled(false)
+			self.m_JobLevelButton:setText("En yüksek seviye"):setEnabled(false)
 		else
 			self.m_JobLevelButton:setText(("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getJobLevel())))
 		end
 	end)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.42, self.m_Width*0.25, self.m_Height*0.06, _"Waffenlevel:", tabPoints)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.42, self.m_Width*0.25, self.m_Height*0.06, _"Silah seviyesi:", tabPoints)
 	self.m_WeaponLevelLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.42, self.m_Width*0.4, self.m_Height*0.06, localPlayer:getWeaponLevel(), tabPoints)
-	GUILabel:new(self.m_Width*0.45, self.m_Height*0.42, self.m_Width*0.6, self.m_Height*0.06, "Trainiere dein Waffenlevel im LSPD", tabPoints)
+	GUILabel:new(self.m_Width*0.45, self.m_Height*0.42, self.m_Width*0.6, self.m_Height*0.06, "Silah seviyeni LSPD'de geliştir", tabPoints)
 	localPlayer:setPrivateSyncChangeHandler("WeaponLevel", function(value)
 		self.m_WeaponLevelLabel:setText(_("%d/%d", value, MAX_WEAPON_LEVEL))
 	end)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.06, _"Fischerlevel:", tabPoints)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.06, _"Balıkçı seviyesi:", tabPoints)
 	self.m_FishingLevelLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.5, self.m_Width*0.4, self.m_Height*0.06, localPlayer:getFishingLevel(), tabPoints)
 	self.m_FishingLevelProgress = GUIProgressBar:new(self.m_Width*.45, self.m_Height*.5, self.m_Width*.3, self.m_Height*.06, tabPoints)
 	localPlayer:setPrivateSyncChangeHandler("FishingSkill", function(value)
@@ -278,11 +278,11 @@ function SelfGUI:constructor()
 	end)
 
 	-- Tab: Settings
-	local tabSettings = self.m_TabPanel:addTab(_"Einstellungen")
+	local tabSettings = self.m_TabPanel:addTab(_"Ayarlar")
 	self.m_TabSettings = tabSettings
 
 	self.m_SettingsGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.3, self.m_Height*0.9, tabSettings)
-	self.m_SettingsGrid:addColumn(_"Einstellungen", 1)
+	self.m_SettingsGrid:addColumn(_"Ayarlar", 1)
 	local SettingsTable = {"HUD", "Radar", "Chat", "Spawn", "Nametag/Reddot", "Texturen", "Fahrzeuge", "Waffen", "Sounds / Radio", "Shader", "Server-Tour", "Tastenzuordnung", "Sonstiges", "Event"}
 	local item
 	for index, setting in pairs(SettingsTable) do
@@ -300,17 +300,17 @@ function SelfGUI:onShow()
 
 	-- Initialize all the stuff
 	if localPlayer:getJobLevel() >= MAX_JOB_LEVEL then
-		self.m_JobLevelButton:setText("Max. Level"):setEnabled(false)
+		self.m_JobLevelButton:setText("En yüksek seviye"):setEnabled(false)
 	else
 		self.m_JobLevelButton:setText(("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getJobLevel())))
 	end
 	if localPlayer:getSkinLevel() >= MAX_SKIN_LEVEL then
-		self.m_SkinLevelButton:setText("Max. Level"):setEnabled(false)
+		self.m_SkinLevelButton:setText("En yüksek seviye"):setEnabled(false)
 	else
 		self.m_SkinLevelButton:setText(("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getSkinLevel())))
 	end
 	if localPlayer:getVehicleLevel() >= MAX_VEHICLE_LEVEL then
-		self.m_VehicleLevelButton:setText("Max. Level"):setEnabled(false)
+		self.m_VehicleLevelButton:setText("En yüksek seviye"):setEnabled(false)
 	else
 		self.m_VehicleLevelButton:setText(("+ (%sP)"):format(calculatePointsToNextLevel(localPlayer:getVehicleLevel())))
 	end
@@ -383,9 +383,9 @@ function SelfGUI:setCompanyInfo()
 			self.m_CompanyNameLabel:setText(company:getName())
 			self.m_CompanyRankLabel:setText(company.m_RankNames[rank])
 			if rank >= 5 then
-				self.m_CompanyEditLabel:setText(_"(verwalten)")
+				self.m_CompanyEditLabel:setText(_"(yönet)")
 			else
-				self.m_CompanyEditLabel:setText(_"(anzeigen)")
+				self.m_CompanyEditLabel:setText(_"(göster)")
 			end
 			local x, y = self.m_CompanyNameLabel:getPosition()
 			self.m_CompanyEditLabel:setPosition(x + dxGetTextWidth(self.m_CompanyNameLabel:getText(), self.m_CompanyNameLabel:getFontSize(), self.m_CompanyNameLabel:getFont()) + 10, y)
@@ -472,19 +472,19 @@ function SelfGUI:setFactionInfo(id, name, rank, __, __, __, rankNames)
 			self.m_InvationFactionId = 0
 
 			if rank >= 5 then
-				self.m_FactionMenuButton:setText(_"(verwalten)")
+				self.m_FactionMenuButton:setText(_"(yönet)")
 			else
-				self.m_FactionMenuButton:setText(_"(anzeigen)")
+				self.m_FactionMenuButton:setText(_"(göster)")
 			end
 			local x, y = self.m_FactionNameLabel:getPosition()
 			self.m_FactionMenuButton:setPosition(x + dxGetTextWidth(self.m_FactionNameLabel:getText(), self.m_FactionNameLabel:getFontSize(), self.m_FactionNameLabel:getFont()) + 10, y)
 		else
-			self.m_FactionNameLabel:setText(_"- keine Fraktion -")
+			self.m_FactionNameLabel:setText(_"- birlik yok -")
 			self.m_FactionRankLabel:setText("-")
 			self.m_FactionMenuButton:setVisible(false)
 		end
 	else
-		self.m_FactionNameLabel:setText(_"- keine Fraktion -")
+		self.m_FactionNameLabel:setText(_"- birlik yok -")
 		self.m_FactionRankLabel:setText("-")
 		self.m_FactionMenuButton:setVisible(false)
 	end
@@ -493,7 +493,7 @@ end
 function SelfGUI:Event_factionInvitationRetrieve(factionId, name)
 	if factionId > 0 then
 		--ShortMessage:new(_("Du wurdest in die Fraktion \"%s\" eingeladen. Einladung im Dashboard!", name))
-		Phone:getSingleton():getDashboard():addNotification(name, _("Du wurdest in die Fraktion \"%s\" eingeladen!", name), NOTIFICATION_TYPE_INVATION, bind(self.FactionInvitationsAcceptButton_Click, self, factionId), bind(self.FactionInvitationsDeclineButton_Click, self, factionId))
+		Phone:getSingleton():getDashboard():addNotification(name, _("\"%s\" birliğine davet edildin!", name), NOTIFICATION_TYPE_INVATION, bind(self.FactionInvitationsAcceptButton_Click, self, factionId), bind(self.FactionInvitationsDeclineButton_Click, self, factionId))
 	end
 end
 
@@ -512,7 +512,7 @@ end
 function SelfGUI:Event_CompanyInvitationRetrieve(companyId, name)
 	if companyId > 0 then
 		--ShortMessage:new(_("Du wurdest in das Unternehmen \"%s\" eingeladen. Einladung im Dashboard!", name))
-		Phone:getSingleton():getDashboard():addNotification(name, _("Du wurdest in das Unternehmen  \"%s\" eingeladen!", name), NOTIFICATION_TYPE_INVATION, bind(self.CompanyInvitationsAcceptButton_Click, self, companyId), bind(self.CompanyInvitationsDeclineButton_Click, self, companyId))
+		Phone:getSingleton():getDashboard():addNotification(name, _("\"%s\" şirketine davet edildin!", name), NOTIFICATION_TYPE_INVATION, bind(self.CompanyInvitationsAcceptButton_Click, self, companyId), bind(self.CompanyInvitationsDeclineButton_Click, self, companyId))
 	end
 end
 
@@ -530,7 +530,7 @@ end
 
 function SelfGUI:Event_groupInvitationRetrieve(groupId, name)
 	if groupId > 0 then
-		Phone:getSingleton():getDashboard():addNotification(name, _("Du wurdest in die Gruppe \"%s\" eingeladen!", name), NOTIFICATION_TYPE_INVATION, bind(self.GroupInvitationsAcceptButton_Click, self, groupId), bind(self.GroupInvitationsDeclineButton_Click, self, groupId))
+		Phone:getSingleton():getDashboard():addNotification(name, _("\"%s\" grubuna davet edildin!", name), NOTIFICATION_TYPE_INVATION, bind(self.GroupInvitationsAcceptButton_Click, self, groupId), bind(self.GroupInvitationsDeclineButton_Click, self, groupId))
 	end
 end
 
@@ -559,14 +559,14 @@ function SelfGUI:setGroupInfo()
 			self.m_HasGroupInvation = false
 
 			if rank >= 5 then
-				self.m_GroupMenuButton:setText(_"(verwalten)")
+				self.m_GroupMenuButton:setText(_"(yönet)")
 			else
-				self.m_GroupMenuButton:setText(_"(anzeigen)")
+				self.m_GroupMenuButton:setText(_"(göster)")
 			end
 			self.m_GroupMenuButton:setPosition(x + dxGetTextWidth(name, self.m_GroupNameLabel:getFontSize(), self.m_GroupNameLabel:getFont()) + 10, y)
 		end
 	else
-		self.m_GroupNameLabel:setText(_"- keine Firma/Gang -")
+		self.m_GroupNameLabel:setText(_"- firma/çete yok -")
 		self.m_GroupRankLabel:setText("-")
 		self.m_GroupMenuButton:setVisible(false)
 	end
@@ -603,7 +603,7 @@ function SelfGUI:Event_vehicleRetrieveInfo(vehiclesInfo, garageType, hangarType)
 	end
 
 	local max = math.floor(MAX_VEHICLES_PER_LEVEL * localPlayer:getVehicleLevel())
-	self.m_VehiclesLabel:setText(_("Fahrzeuge: (%d/%d)", #self.m_VehiclesGrid:getItems() or 0, max or 0))
+	self.m_VehiclesLabel:setText(_("Araçlar: (%d/%d)", #self.m_VehiclesGrid:getItems() or 0, max or 0))
 
 	if garageType then
 		localPlayer.m_GarageType = garageType
@@ -611,9 +611,9 @@ function SelfGUI:Event_vehicleRetrieveInfo(vehiclesInfo, garageType, hangarType)
 
 		local price = GARAGE_UPGRADES_COSTS[garageType + 1] or "-"
 		if localPlayer.m_GarageType == 0 then
-			self.m_VehicleGarageUpgradeButton:setText(_("(Kaufen: %s$)", price))
+			self.m_VehicleGarageUpgradeButton:setText(_("(Satın al: %s$)", price))
 		else
-			self.m_VehicleGarageUpgradeButton:setText(_("(Upgrade: %s$)", price))
+			self.m_VehicleGarageUpgradeButton:setText(_("(Yükselt: %s$)", price))
 		end
 		self.m_VehicleGarageUpgradeButton:setPosition(self.m_Width*0.02 + dxGetTextWidth(self.m_VehicleGarages:getText(), self.m_VehicleGarages:getFontSize(), self.m_VehicleGarages:getFont()) + 5, self.m_Height*0.75)
 		self.m_VehicleGarageUpgradeButton:setSize(dxGetTextWidth(self.m_VehicleGarageUpgradeButton:getText(), self.m_VehicleGarageUpgradeButton:getFontSize(), self.m_VehicleGarageUpgradeButton:getFont()), self.m_Height*0.06)
@@ -637,7 +637,7 @@ function SelfGUI:Event_vehicleRetrieveInfo(vehiclesInfo, garageType, hangarType)
 end
 
 function SelfGUI:VehicleGarageUpgradeButton_Click()
-	QuestionBox:new(_("Bitte bestätige %s deiner Garage. Das Geld wird von deinem Konto abgebucht.", localPlayer.m_GarageType == 0 and "den Kauf" or "das Upgrade"), function()
+	QuestionBox:new(_("Lütfen garajın için %s onayla. Para hesabından çekilir.", localPlayer.m_GarageType == 0 and "satın almayı" or "yükseltmeyi"), function()
 		triggerServerEvent("vehicleUpgradeGarage", root)
 	end)
 end
@@ -646,7 +646,7 @@ function SelfGUI:VehicleHangarButton_Click()
 	if localPlayer:getRank() >= RANK.Developer then
 		triggerServerEvent("vehicleUpgradeHangar", root)
 	else
-		outputChatBox("Not implemented!", 255, 0, 0)
+		outputChatBox("Henüz yok!", 255, 0, 0)
 	end
 end
 
@@ -662,7 +662,7 @@ end
 function SelfGUI:VehicleLocateButton_Click()
 	local item = self.m_VehiclesGrid:getSelectedItem()
 	if not item then
-		WarningBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		WarningBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 
@@ -673,7 +673,7 @@ function SelfGUI:VehicleLocateButton_Click()
 			local blip = Blip:new("Marker.png", x, y, 9999, {200, 0, 0})
 			blip:setZ(z)
 		--[[if localPlayer has Item:'Find.dat.Car+' then]] -- TODO: add this item!
-				ShortMessage:new(_("Dieses Fahrzeug befindet sich in %s!\n(Klicke hier um das Blip auf der Map zu löschen!)", getZoneName(x, y, z, false)), "Fahrzeugortung", Color.DarkLightBlue, -1, false, false, Vector2(x, y), {{path="Marker.png", pos=Vector2(x, y)}})
+				ShortMessage:new(_("Bu araç şurada: %s!\n(Haritadaki işareti silmek için buraya tıkla!)", getZoneName(x, y, z, false)), "Araç bulma", Color.DarkLightBlue, -1, false, false, Vector2(x, y), {{path="Marker.png", pos=Vector2(x, y)}})
 					.m_Callback = function (this)
 						if blip then
 							delete(blip)
@@ -684,25 +684,25 @@ function SelfGUI:VehicleLocateButton_Click()
 				--setTimer(function () delete(blip) end, 5000, 1)
 			--ShortMessage:new(_("Dieses Fahrzeug befindet sich in %s!\n(Siehe Blip auf der Karte)", getZoneName(x, y, z, false)), "Fahrzeugortung", Color.DarkLightBlue)
 		--end
-		else ShortMessage:new(_("Dieses Fahrzeug ist zerstört. Respawne es!"))
+		else ShortMessage:new(_("Bu araç hurda olmuş. Yenile!"))
 		end
 	elseif item.PositionType == VehiclePositionType.Garage then
- 		ShortMessage:new(_"Dieses Fahrzeug befindet sich in deiner Garage!", "Fahrzeugortung", Color.DarkLightBlue)
+ 		ShortMessage:new(_"Bu araç garajında!", "Araç bulma", Color.DarkLightBlue)
 	elseif item.PositionType == VehiclePositionType.Mechanic then
-		ShortMessage:new(_"Dieses Fahrzeug befindet sich im Autohof (Mechanic Base)!", "Fahrzeugortung", Color.DarkLightBlue)
+		ShortMessage:new(_"Bu araç çekici otoparkında (tamirci üssü)!", "Araç bulma", Color.DarkLightBlue)
 	elseif item.PositionType == VehiclePositionType.Hangar then
-		ShortMessage:new(_"Dieses Flugzeug befindet sich im Hangar!", "Fahrzeugortung", Color.DarkLightBlue)
+		ShortMessage:new(_"Bu uçak hangarda!", "Araç bulma", Color.DarkLightBlue)
 	elseif item.PositionType == VehiclePositionType.Harbor then
-		ShortMessage:new(_"Dieses Boot befindet sich im Industrie-Hafen (Logistik-Job)!", "Fahrzeugortung", Color.DarkLightBlue)
+		ShortMessage:new(_"Bu tekne sanayi limanında (lojistik işi)!", "Araç bulma", Color.DarkLightBlue)
 	else
-		ErrorBox:new(_"Es ist ein interner Fehler aufgetreten!")
+		ErrorBox:new(_"Bir iç hata oluştu!")
 	end
 end
 
 function SelfGUI:VehicleWorldRespawnButton_Click()
 	local item = self.m_VehiclesGrid:getSelectedItem()
 	if not item then
-		WarningBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		WarningBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 	triggerServerEvent("vehicleRespawnWorld", item.VehicleElement)
@@ -711,7 +711,7 @@ end
 function SelfGUI:VehicleRespawnButton_Click()
 	local item = self.m_VehiclesGrid:getSelectedItem()
 	if not item then
-		WarningBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		WarningBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 	triggerServerEvent("vehicleRespawn", item.VehicleElement, true)
@@ -720,7 +720,7 @@ end
 function SelfGUI:VehicleSellButton_Click()
 	local item = self.m_VehiclesGrid:getSelectedItem()
 	if not item then
-		WarningBox:new(_"Bitte wähle ein Fahrzeug aus!")
+		WarningBox:new(_"Lütfen bir araç seç!")
 		return
 	end
 
@@ -749,9 +749,9 @@ function SelfGUI:onSettingChange(setting)
 	self.m_SettingBG = GUIRectangle:new(self.m_Width*0.34, self.m_Height*0.02, self.m_Width*0.66, self.m_Height*0.96, tocolor(0, 0, 0, 0), self.m_TabSettings)
 
 	if setting == "HUD" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"HUD / UI", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Ekran / arayüz", self.m_SettingBG)
 
-		self.m_UICheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.04, _"UI aktivieren", self.m_SettingBG)
+		self.m_UICheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.04, _"Arayüzü aç", self.m_SettingBG)
 		self.m_UICheckBox:setFont(VRPFont(25))
 		self.m_UICheckBox:setFontSize(1)
 		self.m_UICheckBox:setChecked(core:get("HUD", "showUI", true))
@@ -760,13 +760,13 @@ function SelfGUI:onSettingChange(setting)
 			HUDUI:getSingleton():setEnabled(state)
 		end
 
-		self.m_ChatCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.15, self.m_Width*0.35, self.m_Height*0.04, _"Chat aktivieren", self.m_SettingBG)
+		self.m_ChatCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.15, self.m_Width*0.35, self.m_Height*0.04, _"Sohbeti aç", self.m_SettingBG)
 		self.m_ChatCheckBox:setFont(VRPFont(25))
 		self.m_ChatCheckBox:setFontSize(1)
 		self.m_ChatCheckBox:setChecked(isChatVisible())
 		self.m_ChatCheckBox.onChange = function (state) showChat(state) end
 
-		self.m_HelpBarCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.21, self.m_Width*0.35, self.m_Height*0.04, _"Hilfeleiste", self.m_SettingBG)
+		self.m_HelpBarCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.21, self.m_Width*0.35, self.m_Height*0.04, _"Yardım çubuğu", self.m_SettingBG)
 		self.m_HelpBarCheckBox:setFont(VRPFont(25))
 		self.m_HelpBarCheckBox:setFontSize(1)
 		self.m_HelpBarCheckBox:setChecked(core:get("HUD", "showHelpBar", true))
@@ -775,7 +775,7 @@ function SelfGUI:onSettingChange(setting)
 			HelpBar:getSingleton():toggle()
 		end
 
-		self.m_BNBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.27, self.m_Width*0.5, self.m_Height*0.04, _"Breaking News-Box (oben links)", self.m_SettingBG)
+		self.m_BNBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.27, self.m_Width*0.5, self.m_Height*0.04, _"Son dakika kutusu (sol üst)", self.m_SettingBG)
 		self.m_BNBox:setFont(VRPFont(25))
 		self.m_BNBox:setFontSize(1)
 		self.m_BNBox:setChecked(core:get("HUD", "breakingNewsBox", true))
@@ -783,7 +783,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "breakingNewsBox", state)
 		end
 
-		self.m_BNChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.5, self.m_Height*0.04, _"Breaking News im Chat anzeigen", self.m_SettingBG)
+		self.m_BNChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.5, self.m_Height*0.04, _"Son dakikayı sohbette göster", self.m_SettingBG)
 		self.m_BNChat:setFont(VRPFont(25))
 		self.m_BNChat:setFontSize(1)
 		self.m_BNChat:setChecked(core:get("HUD", "breakingNewsInChat", false))
@@ -791,7 +791,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "breakingNewsInChat", state)
 		end
 
-		self.m_ElementHelpBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.8, self.m_Height*0.04, _"Hilfetext über Objekten", self.m_SettingBG)
+		self.m_ElementHelpBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.8, self.m_Height*0.04, _"Nesnelerin üstünde yardım metni", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.m_ElementHelpBox:setChecked(core:get("HUD", "elementHelpCaption", true))
 		self.m_ElementHelpBox.onChange = function (state)
@@ -799,7 +799,7 @@ function SelfGUI:onSettingChange(setting)
 			ElementInfoManager:getSingleton():setState(state)
 		end
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.8, self.m_Height*0.07, _"HUD / Design", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.8, self.m_Height*0.07, _"Ekran / tasarım", self.m_SettingBG)
 
 		local function updateDesignOptions(index)
 			self.m_LifeArmor:setVisible(false)
@@ -842,7 +842,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 		self.m_UIChange:setIndex(core:get("HUD", "UIStyle", UIStyle.Chart), true)
 
-		self.m_LifeArmor = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Leben/Weste am HUD", self.m_SettingBG)
+		self.m_LifeArmor = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Ekranda can/yelek", self.m_SettingBG)
 		self.m_LifeArmor:setFont(VRPFont(25))
 		self.m_LifeArmor:setFontSize(1)
 		self.m_LifeArmor:setChecked(core:get("HUD", "defaultHealthArmor", true))
@@ -851,7 +851,7 @@ function SelfGUI:onSettingChange(setting)
 			HUDUI:getSingleton():toggleDefaultHealthArmor(state)
 		end
 
-		self.m_ChartMargin = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Abstand zwischen Balken", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartMargin = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Çubuklar arası boşluk", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartMargin:setChecked(core:get("HUD", "chartMargin", true))
 		self.m_ChartMargin.onChange = function (state) core:set("HUD", "chartMargin", state) end
 
@@ -859,36 +859,36 @@ function SelfGUI:onSettingChange(setting)
 		self.m_ChartZone:setChecked(core:get("HUD", "chartZoneVisible", true))
 		self.m_ChartZone.onChange = function (state) core:set("HUD", "chartZoneVisible", state) end
 
-		self.m_ChartSkin = GUICheckbox:new(self.m_Width*0.22, self.m_Height*0.73, self.m_Width*0.15, self.m_Height*0.04, _"Passbild", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartSkin = GUICheckbox:new(self.m_Width*0.22, self.m_Height*0.73, self.m_Width*0.15, self.m_Height*0.04, _"Vesikalık", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartSkin:setChecked(core:get("HUD", "chartSkinVisible", false))
 		self.m_ChartSkin.onChange = function (state) core:set("HUD", "chartSkinVisible", state) end
 
-		self.m_ChartBlue = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.79, self.m_Width*0.35, self.m_Height*0.04, _"blaues Farbschema", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartBlue = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.79, self.m_Width*0.35, self.m_Height*0.04, _"mavi renk düzeni", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartBlue:setChecked(core:get("HUD", "chartColorBlue", false))
 		self.m_ChartBlue.onChange = function (state) core:set("HUD", "chartColorBlue", state) end
 
-		self.m_ChartDate = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.85, self.m_Width*0.35, self.m_Height*0.04, _"Datum", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartDate = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.85, self.m_Width*0.35, self.m_Height*0.04, _"Tarih", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartDate:setChecked(core:get("HUD", "chartDateVisible", false))
 		self.m_ChartDate.onChange = function (state) core:set("HUD", "chartDateVisible", state) end
 
 
-		self.m_ChartLabels = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Beschriftungen", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartLabels = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Etiketler", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartLabels:setChecked(core:get("HUD", "chartLabels", true))
 		self.m_ChartLabels.onChange = function (state) core:set("HUD", "chartLabels", state) end
 
-		self.m_ChartPoints = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.73, self.m_Width*0.35, self.m_Height*0.04, _"Punkte / Level", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartPoints = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.73, self.m_Width*0.35, self.m_Height*0.04, _"Puan / seviye", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartPoints:setChecked(core:get("HUD", "chartPointLevelVisible", true))
 		self.m_ChartPoints.onChange = function (state) core:set("HUD", "chartPointLevelVisible", state) end
 
-		self.m_ChartHours = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.79, self.m_Width*0.35, self.m_Height*0.04, _"Spielstunden", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartHours = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.79, self.m_Width*0.35, self.m_Height*0.04, _"Oyun saati", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartHours:setChecked(core:get("HUD", "chartPlaytimeVisible", false))
 		self.m_ChartHours.onChange = function (state) core:set("HUD", "chartPlaytimeVisible", state) end
 
-		self.m_ChartFPS = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.85, self.m_Width*0.35, self.m_Height*0.04, _"FPS Anzeigen", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_ChartFPS = GUICheckbox:new(self.m_Width*0.4, self.m_Height*0.85, self.m_Width*0.35, self.m_Height*0.04, _"FPS göster", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_ChartFPS:setChecked(core:get("HUD", "chartFPSVisible", true))
 		self.m_ChartFPS.onChange = function (state) core:set("HUD", "chartFPSVisible", state) end
 
-		self.m_HUDScaleLabel = GUILabel:new(self.m_Width*0.4, self.m_Height*0.53, self.m_Width*0.25, self.m_Height*0.07, _"HUD-Skalierung" , self.m_SettingBG):setFontSize(0.75)
+		self.m_HUDScaleLabel = GUILabel:new(self.m_Width*0.4, self.m_Height*0.53, self.m_Width*0.25, self.m_Height*0.07, _"Ekran ölçeği" , self.m_SettingBG):setFontSize(0.75)
 		self.m_HUDScale = GUISlider:new(self.m_Width*0.4, self.m_Height*0.57, self.m_Width*0.25, self.m_Height*0.07, self.m_SettingBG)
 		self.m_HUDScale:setRange(0.01, 1)
 		self.m_HUDScale:setValue(core:get("HUD","scaleScroll",1))
@@ -911,7 +911,7 @@ function SelfGUI:onSettingChange(setting)
 			end
 		end
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"HUD / Radar, Übersichtskarte", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Ekran / radar, harita", self.m_SettingBG)
 		self.m_RadarChange = GUIChanger:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, self.m_SettingBG)
 		for i, v in ipairs(RadarDesign) do
 			self.m_RadarChange:addItem(v)
@@ -925,7 +925,7 @@ function SelfGUI:onSettingChange(setting)
 		--0.09
 		--0.06
 
-		self.m_RadarCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Radar aktivieren", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_RadarCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Radarı aç", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_RadarCheckBox:setChecked(core:get("HUD", "showRadar", true))
 		self.m_RadarCheckBox.onChange = function (state)
 			core:set("HUD", "showRadar", state)
@@ -933,7 +933,7 @@ function SelfGUI:onSettingChange(setting)
 			updateDesignOptions(true)
 		end
 
-		self.m_RadarGWCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.25, self.m_Width*0.5, self.m_Height*0.04, _"Standard-Radar (für Gangwar)", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_RadarGWCheckBox = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.25, self.m_Width*0.5, self.m_Height*0.04, _"Standart radar (çete savaşı için)", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 		self.m_RadarGWCheckBox:setChecked(core:get("HUD", "GWRadar", false))
 		self.m_RadarGWCheckBox.onChange = function (state)
 			core:set("HUD", "GWRadar", state)
@@ -943,7 +943,7 @@ function SelfGUI:onSettingChange(setting)
 
 
 
-		self.m_BarsEnabled = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.31, self.m_Width*0.5, self.m_Height*0.04, _"Statusleisten unter dem Radar", self.m_SettingBG)
+		self.m_BarsEnabled = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.31, self.m_Width*0.5, self.m_Height*0.04, _"Radarın altında durum çubukları", self.m_SettingBG)
 		self.m_BarsEnabled:setFont(VRPFont(25))
 		self.m_BarsEnabled:setFontSize(1)
 		self.m_BarsEnabled:setChecked(core:get("HUD", "drawStatusBars", false))
@@ -952,7 +952,7 @@ function SelfGUI:onSettingChange(setting)
 			HUDRadar:getSingleton():toggleStatusBars(state)
 		end
 
-		self.m_ZoneName = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.35, self.m_Height*0.04, _"Zone-Name im Radar", self.m_SettingBG)
+		self.m_ZoneName = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.35, self.m_Height*0.04, _"Radarda bölge adı", self.m_SettingBG)
 		self.m_ZoneName:setFont(VRPFont(25))
 		self.m_ZoneName:setFontSize(1)
 		self.m_ZoneName:setChecked(core:get("HUD", "drawZone", true))
@@ -960,7 +960,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "drawZone", state)
 		end
 
-		self.m_MapLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.43, self.m_Width*0.35, self.m_Height*0.07, _"Karten-Transparenz" , self.m_SettingBG):setFontSize(0.75)
+		self.m_MapLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.43, self.m_Width*0.35, self.m_Height*0.07, _"Harita saydamlığı" , self.m_SettingBG):setFontSize(0.75)
 		self.m_MapOpacity = GUISlider:new(self.m_Width*0.02, self.m_Height*0.47, self.m_Width*0.35, self.m_Height*0.07, self.m_SettingBG)
 		self.m_MapOpacity:setRange(0.1, 1)
 		self.m_MapOpacity:setValue(core:get("HUD","mapOpacity", 0.7))
@@ -972,7 +972,7 @@ function SelfGUI:onSettingChange(setting)
 		--Blips
 
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.58, self.m_Width*0.8, self.m_Height*0.07, _"Blips", self.m_SettingBG)
-		self.m_ColoredBlips = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.35, self.m_Height*0.04, _"bunte Blips", self.m_SettingBG)
+		self.m_ColoredBlips = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.35, self.m_Height*0.04, _"renkli işaretler", self.m_SettingBG)
 		self.m_ColoredBlips:setFont(VRPFont(25))
 		self.m_ColoredBlips:setFontSize(1)
 		self.m_ColoredBlips:setChecked(core:get("HUD", "coloredBlips", true))
@@ -980,7 +980,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "coloredBlips", state)
 		end
 
-		self.m_BlipScaleLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.74, self.m_Width*0.35, self.m_Height*0.07, _"Blip-Skalierung" , self.m_SettingBG):setFontSize(0.75)
+		self.m_BlipScaleLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.74, self.m_Width*0.35, self.m_Height*0.07, _"İşaret ölçeği" , self.m_SettingBG):setFontSize(0.75)
 		self.m_BlipScale = GUISlider:new(self.m_Width*0.02, self.m_Height*0.78, self.m_Width*0.35, self.m_Height*0.07, self.m_SettingBG)
 		self.m_BlipScale:setRange(0.2, 2)
 		self.m_BlipScale:setValue(core:get("HUD","blipScale", 1))
@@ -994,10 +994,10 @@ function SelfGUI:onSettingChange(setting)
 	elseif setting == "Chat" then
 
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Textkanäle aktivieren/deaktivieren!", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Yazı kanallarını aç/kapat!", self.m_SettingBG)
 
 
-		self.m_FactionChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.8, self.m_Height*0.04, _"Fraktionschat aktivieren", self.m_SettingBG)
+		self.m_FactionChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.8, self.m_Height*0.04, _"Birlik sohbetini aç", self.m_SettingBG)
 		self.m_FactionChat:setFont(VRPFont(25))
 		self.m_FactionChat:setFontSize(1)
 		self.m_FactionChat:setChecked(core:get("Chat", "enableFactionChat", true))
@@ -1006,7 +1006,7 @@ function SelfGUI:onSettingChange(setting)
 			setElementData(localPlayer, "FactionChatEnabled", state)
 		end
 
-		self.m_FactionChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.22, self.m_Width*0.8, self.m_Height*0.04, _"Unternehmenschat aktivieren", self.m_SettingBG)
+		self.m_FactionChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.22, self.m_Width*0.8, self.m_Height*0.04, _"Şirket sohbetini aç", self.m_SettingBG)
 		self.m_FactionChat:setFont(VRPFont(25))
 		self.m_FactionChat:setFontSize(1)
 		self.m_FactionChat:setChecked(core:get("Chat", "enableCompanyChat", true))
@@ -1016,7 +1016,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 
 
-		self.m_FactionChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.32, self.m_Width*0.8, self.m_Height*0.04, _"Firmen/Gangchat aktivieren", self.m_SettingBG)
+		self.m_FactionChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.32, self.m_Width*0.8, self.m_Height*0.04, _"Firma/çete sohbetini aç", self.m_SettingBG)
 		self.m_FactionChat:setFont(VRPFont(25))
 		self.m_FactionChat:setFontSize(1)
 		self.m_FactionChat:setChecked(core:get("Chat", "enableGroupChat", true))
@@ -1025,7 +1025,7 @@ function SelfGUI:onSettingChange(setting)
 			setElementData(localPlayer, "GroupChatEnabled", state)
 		end
 
-		self.m_AllianceChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.42, self.m_Width*0.8, self.m_Height*0.04, _"Bündnischat aktivieren", self.m_SettingBG)
+		self.m_AllianceChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.42, self.m_Width*0.8, self.m_Height*0.04, _"İttifak sohbetini aç", self.m_SettingBG)
 		self.m_AllianceChat:setFont(VRPFont(25))
 		self.m_AllianceChat:setFontSize(1)
 		self.m_AllianceChat:setChecked(core:get("Chat", "enableAllianceChat", true))
@@ -1034,7 +1034,7 @@ function SelfGUI:onSettingChange(setting)
 			setElementData(localPlayer, "AllianceChatEnabled", state)
 		end
 
-		self.m_StateChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.8, self.m_Height*0.04, _"Staatschat aktivieren", self.m_SettingBG)
+		self.m_StateChat = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.8, self.m_Height*0.04, _"Devlet sohbetini aç", self.m_SettingBG)
 		self.m_StateChat:setFont(VRPFont(25))
 		self.m_StateChat:setFontSize(1)
 		self.m_StateChat:setChecked(core:get("Chat", "enableStateChat", true))
@@ -1045,15 +1045,15 @@ function SelfGUI:onSettingChange(setting)
 
 
 	elseif setting == "Spawn" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Spawn nach Login", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Girişte doğma yeri", self.m_SettingBG)
 
-		self.m_Default = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.35, self.m_Height*0.04, _"Letzter Standort", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
-		self.m_Noobspawn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.17, self.m_Width*0.35, self.m_Height*0.04, _"Usertreff", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
-		self.m_FactionBase = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.24, self.m_Width*0.35, self.m_Height*0.04, _"Fraktionsbase", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
-		self.m_CompanyBase = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.31, self.m_Width*0.35, self.m_Height*0.04, _"Unternehmensbase", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
-		self.m_GroupBase = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.38, self.m_Width*0.35, self.m_Height*0.04, _"Firma/Gang", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
-		self.m_House = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.45, self.m_Width*0.35, self.m_Height*0.04, _"Haus", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
-		self.m_Vehicle = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.35, self.m_Height*0.04, _"Wohnwagen/Boot", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_Default = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.35, self.m_Height*0.04, _"Son konum", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_Noobspawn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.17, self.m_Width*0.35, self.m_Height*0.04, _"Buluşma noktası", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_FactionBase = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.24, self.m_Width*0.35, self.m_Height*0.04, _"Birlik üssü", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_CompanyBase = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.31, self.m_Width*0.35, self.m_Height*0.04, _"Şirket üssü", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_GroupBase = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.38, self.m_Width*0.35, self.m_Height*0.04, _"Firma/çete", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_House = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.45, self.m_Width*0.35, self.m_Height*0.04, _"Ev", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
+		self.m_Vehicle = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.35, self.m_Height*0.04, _"Karavan/tekne", self.m_SettingBG):setFont(VRPFont(25)):setFontSize(1)
 
 		self.m_FactionBase:setEnabled(localPlayer:getFaction() and true or false)
 		self.m_CompanyBase:setEnabled(localPlayer:getCompany() and true or false)
@@ -1082,9 +1082,9 @@ function SelfGUI:onSettingChange(setting)
 		self.m_GroupBase.onChange = function() uncheckAll() self.m_GroupBase:setChecked(true) triggerServerEvent("onPlayerUpdateSpawnLocation", localPlayer, SPAWN_LOCATIONS.GROUP_BASE) end
 
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.59, self.m_Width*0.8, self.m_Height*0.07, _"Spawn nach Tod (Fraktion)", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.59, self.m_Width*0.8, self.m_Height*0.07, _"Ölünce doğma yeri (birlik)", self.m_SettingBG)
 
-		self.m_RescueSpawn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Am Krankenhaus spawnen", self.m_SettingBG)
+		self.m_RescueSpawn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.67, self.m_Width*0.35, self.m_Height*0.04, _"Hastanede doğ", self.m_SettingBG)
 		self.m_RescueSpawn:setFont(VRPFont(25))
 		self.m_RescueSpawn:setFontSize(1)
 		self.m_RescueSpawn:setChecked(core:get("Other", "RescueSpawnAfterDeath", false))
@@ -1092,12 +1092,12 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Other", "RescueSpawnAfterDeath", state)
 		end
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.7, self.m_Height*0.055, _"Nutze das Klicksystem bzw. das Hausmenü um den Spawnpunkt für ein Fahrzeug oder Haus festzulegen!", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.7, self.m_Height*0.055, _"Araç veya evi doğma noktası yapmak için araca tıkla ya da ev menüsünü kullan!", self.m_SettingBG)
 	elseif setting == "Nametag/Reddot" then
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Nametag", self.m_SettingBG)
 		self.m_NametagChange = GUIChanger:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, self.m_SettingBG)
 		self.m_NametagChange:addItem("An")
-		self.m_NametagChange:addItem("Aus")
+		self.m_NametagChange:addItem("Kapalı")
 		self.m_NametagChange.onChange = function(text, index)
 			core:set("HUD", "NametagStyle", index)
 			if index == NametagStyle.Off then
@@ -1108,7 +1108,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 		self.m_NametagChange:setIndex(core:get("HUD", "NametagStyle", NametagStyle.On), true)
 
-		self.m_Reddot = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Rotpunkt aktivieren", self.m_SettingBG)
+		self.m_Reddot = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Kırmızı noktayı aç", self.m_SettingBG)
 		self.m_Reddot:setFont(VRPFont(25))
 		self.m_Reddot:setFontSize(1)
 		self.m_Reddot:setChecked(core:get("HUD", "reddot", false))
@@ -1117,7 +1117,7 @@ function SelfGUI:onSettingChange(setting)
 			HUDUI:getSingleton():toggleReddot(state)
 		end
 
-		self.m_HitMark = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.8, self.m_Height*0.04, _"Hitmarker", self.m_SettingBG)
+		self.m_HitMark = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.8, self.m_Height*0.04, _"İsabet işareti", self.m_SettingBG)
 		self.m_HitMark:setFont(VRPFont(25))
 		self.m_HitMark:setFontSize(1)
 		self.m_HitMark:setChecked(core:get("HUD", "Hitmark", false))
@@ -1145,7 +1145,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 
 
-		self.m_DisplayBadge = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.47, self.m_Width*0.8, self.m_Height*0.04, _"Dienstmarken anzeigen", self.m_SettingBG)
+		self.m_DisplayBadge = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.47, self.m_Width*0.8, self.m_Height*0.04, _"Rozetleri göster", self.m_SettingBG)
 		self.m_DisplayBadge:setFont(VRPFont(25))
 		self.m_DisplayBadge:setFontSize(1)
 		self.m_DisplayBadge:setChecked(core:get("HUD", "DisplayBadge", true))
@@ -1153,7 +1153,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "DisplayBadge", bool)
 		end
 
-		self.m_DisplayVehicleMark = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.54, self.m_Width*0.8, self.m_Height*0.04, _"Fahrzeugmarkierung anzeigen", self.m_SettingBG)
+		self.m_DisplayVehicleMark = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.54, self.m_Width*0.8, self.m_Height*0.04, _"Araç işaretini göster", self.m_SettingBG)
 		self.m_DisplayVehicleMark:setFont(VRPFont(25))
 		self.m_DisplayVehicleMark:setFontSize(1)
 		self.m_DisplayVehicleMark:setChecked(core:get("HUD", "DisplayVehicleMark", true))
@@ -1163,11 +1163,11 @@ function SelfGUI:onSettingChange(setting)
 
 
 	elseif setting == "Texturen" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.9, self.m_Height*0.07, _"Fahrzeug-Textur Modus", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.9, self.m_Height*0.07, _"Araç kaplama modu", self.m_SettingBG)
 		self.m_TextureModeChange = GUIChanger:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.55, self.m_Height*0.07, self.m_SettingBG)
-		self.m_TextureModeChange:addItem("In der Nähe laden")
-		self.m_TextureModeChange:addItem("Beim Joinen laden")
-		self.m_TextureModeChange:addItem("Deaktiviert")
+		self.m_TextureModeChange:addItem("Yakındakileri yükle")
+		self.m_TextureModeChange:addItem("Girişte yükle")
+		self.m_TextureModeChange:addItem("Kapalı")
 		self.m_TextureModeChange.onChange = function(text, index)
 			core:set("Other", "TextureMode", index)
 			self.m_InfoLabel:setText(_(TEXTURE_SYSTEM_HELP[index]))
@@ -1196,7 +1196,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Other", "FileTexturesEnabled", state)
 			TextureReplacer.forceReload()
 		end
-		self.m_TextureHTTPCheck = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.81, self.m_Width*0.5, self.m_Height*0.04, _"Spieler Texturen aktivieren", self.m_SettingBG)
+		self.m_TextureHTTPCheck = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.81, self.m_Width*0.5, self.m_Height*0.04, _"Oyuncu kaplamalarını aç", self.m_SettingBG)
 		self.m_TextureHTTPCheck:setFont(VRPFont(25))
 		self.m_TextureHTTPCheck:setFontSize(1)
 		self.m_TextureHTTPCheck:setChecked(core:get("Other", "HTTPTexturesEnabled", HTTP_TEXTURE_DEFAULT_STATE))
@@ -1205,7 +1205,7 @@ function SelfGUI:onSettingChange(setting)
 			TextureReplacer.forceReload()
 		end
 	elseif setting == "Sonstiges" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Cursor Modus", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"İmleç modu", self.m_SettingBG)
 		self.m_RadarChange = GUIChanger:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, self.m_SettingBG)
 		self.m_RadarChange:addItem("Normal")
 		self.m_RadarChange:addItem("Instant")
@@ -1217,7 +1217,7 @@ function SelfGUI:onSettingChange(setting)
 
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.8, self.m_Height*0.07, _"Sonstiges", self.m_SettingBG)
 
-		self.m_SkinSpawn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.25, self.m_Width*0.8, self.m_Height*0.04, _"Mit Fraktionsskin spawnen", self.m_SettingBG)
+		self.m_SkinSpawn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.25, self.m_Width*0.8, self.m_Height*0.04, _"Birlik görünümüyle doğ", self.m_SettingBG)
 		self.m_SkinSpawn:setFont(VRPFont(25))
 		self.m_SkinSpawn:setFontSize(1)
 		self.m_SkinSpawn:setChecked(core:get("HUD", "spawnFactionSkin", true))
@@ -1226,7 +1226,7 @@ function SelfGUI:onSettingChange(setting)
 			triggerServerEvent("switchSpawnWithFactionSkin",localPlayer, bool)
 		end
 
-		self.m_HeadLook = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.31, self.m_Width*0.8, self.m_Height*0.04, _"Kopf in Kamerarichtung bewegen", self.m_SettingBG)
+		self.m_HeadLook = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.31, self.m_Width*0.8, self.m_Height*0.04, _"Kafayı kamera yönüne çevir", self.m_SettingBG)
 		self.m_HeadLook:setFont(VRPFont(25))
 		self.m_HeadLook:setFontSize(1)
 		self.m_HeadLook:setChecked(core:get("Other", "Movehead", true))
@@ -1239,7 +1239,7 @@ function SelfGUI:onSettingChange(setting)
 			end
 		end
 
-		self.m_GangwarTabView = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.9, self.m_Height*0.04, _"Gangwar-Ansicht beim Spielerboard", self.m_SettingBG)
+		self.m_GangwarTabView = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.9, self.m_Height*0.04, _"Oyuncu listesinde çete savaşı görünümü", self.m_SettingBG)
 		self.m_GangwarTabView:setFont(VRPFont(25))
 		self.m_GangwarTabView:setFontSize(1)
 		self.m_GangwarTabView:setChecked(core:get("Other", "GangwarTabView", true))
@@ -1252,7 +1252,7 @@ function SelfGUI:onSettingChange(setting)
 			setFarClipDistance(992)
 		end
 
-		self.m_SmokeMode = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.43, self.m_Width*0.9, self.m_Height*0.04, _"Low-Modus für Rauch", self.m_SettingBG)
+		self.m_SmokeMode = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.43, self.m_Width*0.9, self.m_Height*0.04, _"Duman için düşük mod", self.m_SettingBG)
 		self.m_SmokeMode:setFont(VRPFont(25))
 		self.m_SmokeMode:setFontSize(1)
 		self.m_SmokeMode:setChecked(core:get("Other", "SmokeLowMode", false))
@@ -1265,23 +1265,23 @@ function SelfGUI:onSettingChange(setting)
 			end
 		end
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.8, self.m_Height*0.07, _"Sichtweite", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.8, self.m_Height*0.07, _"Görüş mesafesi", self.m_SettingBG)
 
 		self.m_RenderDistance = GUISlider:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.6, self.m_Height*0.04, self.m_SettingBG)
 		self.m_RenderDistance:setRange(250, 9000)
 		self.m_RenderDistance:setValue( getFarClipDistance())
-		self.m_RenderDistanceLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.64, self.m_Width*0.9, self.m_Height*0.06, _"Sichtweite:"..getFarClipDistance(), self.m_SettingBG)
-		self.m_RenderDistanceLabel:setText("Sichtweite: "..math.floor(getFarClipDistance()))
+		self.m_RenderDistanceLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.64, self.m_Width*0.9, self.m_Height*0.06, _"Görüş mesafesi:"..getFarClipDistance(), self.m_SettingBG)
+		self.m_RenderDistanceLabel:setText("Görüş mesafesi: "..math.floor(getFarClipDistance()))
 		self.m_RenderDistanceLabel:setAlignX("center")
 
 
 		self.m_RenderDistance.onUpdate = function( dist )
 			setFarClipDistance(dist)
-			self.m_RenderDistanceLabel:setText("Sichtweite:"..math.floor(getFarClipDistance()))
+			self.m_RenderDistanceLabel:setText("Görüş mesafesi:"..math.floor(getFarClipDistance()))
 			core:set("Other","RenderDistance", math.floor(dist))
 		end
-		self.m_RenderDistanceReset = GUIButton:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.6, self.m_Height*0.06, _"Sichtweite zurücksetzen!", self.m_SettingBG)
-		self.m_RenderDistanceReset.onLeftClick  = function() setFarClipDistance(992); core:set("Other","RenderDistance",992);self.m_RenderDistanceLabel:setText("Sichtweite:"..math.floor(getFarClipDistance()));self.m_RenderDistance:setValue( getFarClipDistance()) end
+		self.m_RenderDistanceReset = GUIButton:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.6, self.m_Height*0.06, _"Görüş mesafesini sıfırla!", self.m_SettingBG)
+		self.m_RenderDistanceReset.onLeftClick  = function() setFarClipDistance(992); core:set("Other","RenderDistance",992);self.m_RenderDistanceLabel:setText("Görüş mesafesi:"..math.floor(getFarClipDistance()));self.m_RenderDistance:setValue( getFarClipDistance()) end
 		--	self.m_StartIntro = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.47, self.m_Width*0.35, self.m_Height*0.04, _"Zeitbildschirm am Login", self.m_SettingBG)
 		--	self.m_StartIntro:setFont(VRPFont(25))
 		--	self.m_StartIntro:setFontSize(1)
@@ -1296,18 +1296,18 @@ function SelfGUI:onSettingChange(setting)
 
 		self.m_InfraredSensitivty.onUpdate = function( value )
 			core:set("Vehicles","InfraredSensitivity", math.floor(value*100)/100)
-			self.m_InfraredSensitivtyLabel:setText(_("Thermal-Maussensitivität: %.2f", core:get("Vehicles", "InfraredSensitivity", 2)))
+			self.m_InfraredSensitivtyLabel:setText(_("Termal fare hassasiyeti: %.2f", core:get("Vehicles", "InfraredSensitivity", 2)))
 			if VehicleInfrared:isInstantiated() then
 				VehicleInfrared:getSingleton():updateSensitivity()
 			end
 		end
-		self.m_InfraredSensitivtyLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.84, self.m_Width*0.9, self.m_Height*0.06, _("Thermal Maussensitivität: %s", core:get("Vehicles", "InfraredSensitivity", 2)), self.m_SettingBG)
+		self.m_InfraredSensitivtyLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.84, self.m_Width*0.9, self.m_Height*0.06, _("Termal fare hassasiyeti: %s", core:get("Vehicles", "InfraredSensitivity", 2)), self.m_SettingBG)
 		self.m_InfraredSensitivtyLabel:setAlignX("center")
 
 	elseif setting == "Waffen" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Welche Waffen sollen attached werden", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Hangi silahlar üstünde görünsün", self.m_SettingBG)
 
-		self.m_UIMelee = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.35, self.m_Height*0.04, _"Nahkampfwaffen", self.m_SettingBG)
+		self.m_UIMelee = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.35, self.m_Height*0.04, _"Yakın dövüş silahları", self.m_SettingBG)
 		self.m_UIMelee:setFont(VRPFont(25))
 		self.m_UIMelee:setFontSize(1)
 		self.m_UIMelee:setChecked(core:get("W_ATTACH", "weapon0", true))
@@ -1318,7 +1318,7 @@ function SelfGUI:onSettingChange(setting)
 			triggerEvent("Weapon_Attach:recheckWeapons", localPlayer, 1)
 		end
 
-		self.m_UIPistols = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Deagle/Pistole/Taser", self.m_SettingBG)
+		self.m_UIPistols = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Deagle/Tabanca/Taser", self.m_SettingBG)
 		self.m_UIPistols:setFont(VRPFont(25))
 		self.m_UIPistols:setFontSize(1)
 		self.m_UIPistols:setChecked(core:get("W_ATTACH", "weapon1", true))
@@ -1329,7 +1329,7 @@ function SelfGUI:onSettingChange(setting)
 			triggerEvent("Weapon_Attach:recheckWeapons", localPlayer, 2)
 		end
 
-		self.m_UIShotgun = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.35, self.m_Height*0.04, _"Schrotflinten", self.m_SettingBG)
+		self.m_UIShotgun = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.35, self.m_Height*0.04, _"Pompalılar", self.m_SettingBG)
 		self.m_UIShotgun:setFont(VRPFont(25))
 		self.m_UIShotgun:setFontSize(1)
 		self.m_UIShotgun:setChecked(core:get("W_ATTACH", "weapon2", true))
@@ -1385,7 +1385,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 
 
-		self.m_UIAltKarabiner = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.68, self.m_Width*0.35, self.m_Height*0.04, _"Ak-47/M4 im Holster", self.m_SettingBG)
+		self.m_UIAltKarabiner = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.68, self.m_Width*0.35, self.m_Height*0.04, _"AK-47/M4 kılıfta", self.m_SettingBG)
 		self.m_UIAltKarabiner:setFont(VRPFont(25))
 		self.m_UIAltKarabiner:setFontSize(1)
 		self.m_UIAltKarabiner:setChecked(core:get("W_ATTACH", "alt_w5holst", false))
@@ -1398,7 +1398,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 	elseif setting == "Sounds / Radio" then
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Sounds", self.m_SettingBG)
-		self.m_HallelujaSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.9, self.m_Height*0.04, _"Halleluja-Sound beim sterben", self.m_SettingBG)
+		self.m_HallelujaSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.9, self.m_Height*0.04, _"Ölünce Halleluja sesi", self.m_SettingBG)
 		self.m_HallelujaSound:setFont(VRPFont(25))
 		self.m_HallelujaSound:setFontSize(1)
 		self.m_HallelujaSound:setChecked(core:get("Sounds", "Halleluja", true))
@@ -1406,7 +1406,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Sounds", "Halleluja", state)
 		end
 
-		self.m_HitSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.15, self.m_Width*0.9, self.m_Height*0.04, _"Sound beim Treffen eines Spielers", self.m_SettingBG)
+		self.m_HitSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.15, self.m_Width*0.9, self.m_Height*0.04, _"Oyuncu vurunca ses", self.m_SettingBG)
 		self.m_HitSound:setFont(VRPFont(25))
 		self.m_HitSound:setFontSize(1)
 		self.m_HitSound:setChecked(core:get("Sounds", "HitBell", true))
@@ -1414,7 +1414,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Sounds", "HitBell", state)
 		end
 
-		self.m_FireworkSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.21, self.m_Width*0.9, self.m_Height*0.04, _"Feuerwerke anderer Spieler", self.m_SettingBG)
+		self.m_FireworkSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.21, self.m_Width*0.9, self.m_Height*0.04, _"Diğer oyuncuların havai fişekleri", self.m_SettingBG)
 		self.m_FireworkSound:setFont(VRPFont(25))
 		self.m_FireworkSound:setFontSize(1)
 		self.m_FireworkSound:setChecked(core:get("Sounds", "Fireworks", true))
@@ -1422,7 +1422,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Sounds", "Fireworks", state)
 		end
 
-		self.m_NaviSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.27, self.m_Width*0.9, self.m_Height*0.04, _"Navigations Sprachansagen", self.m_SettingBG)
+		self.m_NaviSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.27, self.m_Width*0.9, self.m_Height*0.04, _"Navigasyon sesli yönlendirme", self.m_SettingBG)
 		self.m_NaviSound:setFont(VRPFont(25))
 		self.m_NaviSound:setFontSize(1)
 		self.m_NaviSound:setChecked(core:get("Sounds", "Navi", true))
@@ -1440,7 +1440,7 @@ function SelfGUI:onSettingChange(setting)
 		end
 
 
-		self.m_StaticNoiseRadio = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.9, self.m_Height*0.04, _"Funkkanal Rauschen", self.m_SettingBG)
+		self.m_StaticNoiseRadio = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.9, self.m_Height*0.04, _"Telsiz cızırtısı", self.m_SettingBG)
 		self.m_StaticNoiseRadio:setFont(VRPFont(25))
 		self.m_StaticNoiseRadio:setFontSize(1)
 		self.m_StaticNoiseRadio:setChecked(core:get("Sounds", "StaticNoise", true))
@@ -1456,17 +1456,17 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Sounds", "RadioSound", state)
 		end
 
-		self.m_PoliceSoundsButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.70, self.m_Width*0.35, self.m_Height*0.07, _"Polizei-Sounds", self.m_SettingBG):setBarEnabled(true)
+		self.m_PoliceSoundsButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.70, self.m_Width*0.35, self.m_Height*0.07, _"Polis sesleri", self.m_SettingBG):setBarEnabled(true)
 		self.m_PoliceSoundsButton.onLeftClick = bind(self.PoliceSoundsButton_Click, self)
 
 		--GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.8, self.m_Height*0.07, _"Radio-Sender", self.m_SettingBG)
-		self.m_RadioStationButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.80, self.m_Width*0.35, self.m_Height*0.07, _"Radiostationen", self.m_SettingBG):setBarEnabled(true)
+		self.m_RadioStationButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.80, self.m_Width*0.35, self.m_Height*0.07, _"Radyo kanalları", self.m_SettingBG):setBarEnabled(true)
 		self.m_RadioStationButton.onLeftClick = bind(self.RadioStationButton_Click, self)
 
 	elseif setting == "Fahrzeuge" then
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Fahrzeuge", self.m_SettingBG)
 
-		self.m_Indicators = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.35, self.m_Height*0.04, _"Blinker", self.m_SettingBG)
+		self.m_Indicators = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.12, self.m_Width*0.35, self.m_Height*0.04, _"Sinyaller", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.m_Indicators:setChecked(core:get("Vehicles", "Indicators", true))
 		self.m_Indicators.onChange = function (bool)
@@ -1474,7 +1474,7 @@ function SelfGUI:onSettingChange(setting)
 			Indicator:getSingleton():toggle()
 		end
 
-		self.m_Neon = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Unterbodenbeleuchtung", self.m_SettingBG)
+		self.m_Neon = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Araç altı ışığı", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.m_Neon:setChecked(core:get("Vehicles", "Neon", true))
 		self.m_Neon.onChange = function (bool)
@@ -1482,14 +1482,14 @@ function SelfGUI:onSettingChange(setting)
 			Neon.toggle(bool)
 		end
 
-		self.m_ELS = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.35, self.m_Height*0.04, _"Rundumleuchten (ELS)", self.m_SettingBG)
+		self.m_ELS = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.26, self.m_Width*0.35, self.m_Height*0.04, _"Tepe lambası (ELS)", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.m_ELS:setChecked(core:get("Vehicles", "ELS", true))
 		self.m_ELS.onChange = function (bool)
 			VehicleELS:getSingleton():handleSettingChange(bool)
 		end
 
-		self.mCustomHorn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.35, self.m_Height*0.04, _"Spezialhupe", self.m_SettingBG)
+		self.mCustomHorn = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.35, self.m_Height*0.04, _"Özel korna", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.mCustomHorn:setChecked(core:get("Vehicles", "customHorn", true))
 		self.mCustomHorn.onChange = function (bool)
@@ -1509,13 +1509,13 @@ function SelfGUI:onSettingChange(setting)
 			end
 		end
 
-		self.m_SeatbeltWarning = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.40, self.m_Width*0.35, self.m_Height*0.04, _"Warnton bei offnem Gurt", self.m_SettingBG)
+		self.m_SeatbeltWarning = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.40, self.m_Width*0.35, self.m_Height*0.04, _"Kemer takılı değilken uyarı sesi", self.m_SettingBG)
 			:setFont(VRPFont(25)):setFontSize(1)
 		self.m_SeatbeltWarning:setChecked(core:get("Vehicles", "seatbeltWarning", true))
 		self.m_SeatbeltWarning.onChange = function (bool)
 			core:set("Vehicles", "seatbeltWarning", bool)
 		end
-		self.m_SpeedoAlphaLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.47, self.m_Width*0.35, self.m_Height*0.04, _"Tacho-Transparenz" , self.m_SettingBG)
+		self.m_SpeedoAlphaLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.47, self.m_Width*0.35, self.m_Height*0.04, _"Hız göstergesi saydamlığı" , self.m_SettingBG)
 		:setFont(VRPFont(25)):setFontSize(1)
 		self.m_SpeedoAlpha = GUISlider:new(self.m_Width*0.02, self.m_Height*0.52, self.m_Width*0.6, self.m_Height*0.07, self.m_SettingBG)
 		self.m_SpeedoAlpha:setRange(0, 1)
@@ -1526,7 +1526,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD","SpeedoAlpha", scale )
 		end
 
-		self.m_SpeedoOverlay = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.59, self.m_Width*0.6, self.m_Height*0.04, _"Tachobeleuchtung bei Licht", self.m_SettingBG)
+		self.m_SpeedoOverlay = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.59, self.m_Width*0.6, self.m_Height*0.04, _"Farlar açıkken gösterge aydınlatması", self.m_SettingBG)
 		:setFont(VRPFont(25)):setFontSize(1)
 		self.m_SpeedoOverlay:setChecked(core:get("HUD", "SpeedoLightOverlay", true))
 		self.m_SpeedoOverlay.onChange = function (bool)
@@ -1534,10 +1534,10 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "SpeedoLightOverlay", bool)
 		end
 
-		self.m_AviationLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.35, self.m_Height*0.04, _"Flugzeug-Display" , self.m_SettingBG)
+		self.m_AviationLabel = GUILabel:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.35, self.m_Height*0.04, _"Uçak göstergesi" , self.m_SettingBG)
 		:setFont(VRPFont(25)):setFontSize(1)
 
-		self.m_AviationPFD = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.71, self.m_Width*0.6, self.m_Height*0.04, _"Primäre Fluganzeige (An/Aus)", self.m_SettingBG)
+		self.m_AviationPFD = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.71, self.m_Width*0.6, self.m_Height*0.04, _"Birincil uçuş göstergesi (Aç/Kapat)", self.m_SettingBG)
 		:setFont(VRPFont(25)):setFontSize(1)
 		self.m_AviationPFD:setChecked(core:get("HUD", "AviationPFDOverlay", true))
 		self.m_AviationPFD.onChange = function (bool)
@@ -1545,7 +1545,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "AviationPFDOverlay", bool)
 		end
 
-		self.m_AviationSFD = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.78, self.m_Width*0.6, self.m_Height*0.04, _"Sekundäre Fluganzeige (An/Aus)", self.m_SettingBG)
+		self.m_AviationSFD = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.78, self.m_Width*0.6, self.m_Height*0.04, _"İkincil uçuş göstergesi (Aç/Kapat)", self.m_SettingBG)
 		:setFont(VRPFont(25)):setFontSize(1)
 		self.m_AviationSFD:setChecked(core:get("HUD", "AviationSFDOverlay", true))
 		self.m_AviationSFD.onChange = function (bool)
@@ -1553,7 +1553,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "AviationSFDOverlay", bool)
 		end
 
-		self.m_AviationECAS = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.85, self.m_Width*0.6, self.m_Height*0.04, _"Tertiäre Fluganzeige (An/Aus)", self.m_SettingBG)
+		self.m_AviationECAS = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.85, self.m_Width*0.6, self.m_Height*0.04, _"Üçüncül uçuş göstergesi (Aç/Kapat)", self.m_SettingBG)
 		:setFont(VRPFont(25)):setFontSize(1)
 		self.m_AviationECAS:setChecked(core:get("HUD", "AviationECASOverlay", true))
 		self.m_AviationECAS.onChange = function (bool)
@@ -1561,11 +1561,11 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "AviationECASOverlay", bool)
 		end
 	elseif setting == "Shader" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Shader-Einstellungen", self.m_SettingBG)
-		self.m_ShaderButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, _"Shadereinstellungen", self.m_SettingBG):setBarEnabled(true)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Görsel efekt ayarları", self.m_SettingBG)
+		self.m_ShaderButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, _"Görsel efekt ayarları", self.m_SettingBG):setBarEnabled(true)
 		self.m_ShaderButton.onLeftClick = bind(self.ShaderButton_Click, self)
 
-		self.m_BlurLevel = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Blur bei Geschwindigkeit", self.m_SettingBG)
+		self.m_BlurLevel = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.04, _"Hızda bulanıklık", self.m_SettingBG)
 		self.m_BlurLevel:setFont(VRPFont(25))
 		self.m_BlurLevel:setFontSize(1)
 		self.m_BlurLevel:setChecked(core:get("Shaders", "BlurLevel", true))
@@ -1575,13 +1575,13 @@ function SelfGUI:onSettingChange(setting)
 		end
 	elseif setting == "Tastenzuordnung" then
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Tastenzuordnung", self.m_SettingBG)
-		self.m_KeyBindingsButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, _"Tastenzuordnungen", self.m_SettingBG):setBarEnabled(true)
+		self.m_KeyBindingsButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, _"Tuş atamaları", self.m_SettingBG):setBarEnabled(true)
 		self.m_KeyBindingsButton.onLeftClick = function()
 			localPlayer.m_KeyBindType = "general"
 			self:KeyBindsButton_Click()
 		end
 		if localPlayer:getFaction() and localPlayer:getFaction():isRescueFaction() then
-			self.m_FMSKeyBindingsButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.07, _"Tastenzuordnungen (Funk)", self.m_SettingBG):setBarEnabled(true)
+			self.m_FMSKeyBindingsButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.19, self.m_Width*0.35, self.m_Height*0.07, _"Tuş atamaları (telsiz)", self.m_SettingBG):setBarEnabled(true)
 			self.m_FMSKeyBindingsButton.onLeftClick = function()
 				localPlayer.m_KeyBindType = "FMS"
 				self:KeyBindsButton_Click()
@@ -1589,23 +1589,23 @@ function SelfGUI:onSettingChange(setting)
 		end
 	elseif setting == "Server-Tour" then
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Server-Tour", self.m_SettingBG)
-		local tourText = Tour:getSingleton():isActive() and _"Servertour beenden" or _"Servertour starten"
+		local tourText = Tour:getSingleton():isActive() and _"Sunucu turunu bitir" or _"Sunucu turunu başlat"
 		self.m_ServerTour = GUIButton:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.35, self.m_Height*0.07, tourText, self.m_SettingBG):setBarEnabled(true)
 		self.m_ServerTour.onLeftClick = function()
 			if not Tour:getSingleton():isActive() then
 			QuestionBox:new(
-				_("Möchtest du eine Servertour starten? Nach Abschluss erhältst du Erfahrung und eine kleine Belohnung! (Wenn der Mauszeiger nicht aktiv ist, drücke 'B')"),
+				_("Sunucu turuna başlamak ister misin? Bitirince deneyim ve küçük bir ödül alırsın! (İmleç görünmüyorsa 'B' tuşuna bas)"),
 				function() triggerServerEvent("tourStart", localPlayer, true) end)
 				self:close()
 			else
 				triggerServerEvent("tourStop", localPlayer)
 			end
 		end
-		self.m_ServerTour:setText(Tour:getSingleton():isActive() and _"Servertour beenden" or _"Servertour starten")
+		self.m_ServerTour:setText(Tour:getSingleton():isActive() and _"Sunucu turunu bitir" or _"Sunucu turunu başlat")
 	elseif setting == "Event" then
 		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.8, self.m_Height*0.07, _"Halloween", self.m_SettingBG)
 
-		self.m_HalloweenDarkness = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.9, self.m_Height*0.04, _"Umgebungs-Ambiente", self.m_SettingBG)
+		self.m_HalloweenDarkness = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.9, self.m_Height*0.04, _"Ortam havası", self.m_SettingBG)
 		self.m_HalloweenDarkness:setFont(VRPFont(25))
 		self.m_HalloweenDarkness:setFontSize(1)
 		self.m_HalloweenDarkness:setChecked(core:get("Event", "HalloweenDarkness", true))
@@ -1614,7 +1614,7 @@ function SelfGUI:onSettingChange(setting)
 			Halloween:getSingleton():setDarkness()
 		end
 
-		self.m_HalloweenSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.9, self.m_Height*0.04, _"Hintergrundgeräusche am Friedhof", self.m_SettingBG)
+		self.m_HalloweenSound = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.16, self.m_Width*0.9, self.m_Height*0.04, _"Mezarlıkta arka plan sesleri", self.m_SettingBG)
 		self.m_HalloweenSound:setFont(VRPFont(25))
 		self.m_HalloweenSound:setFontSize(1)
 		self.m_HalloweenSound:setChecked(core:get("Event", "HalloweenSound", true))
@@ -1623,7 +1623,7 @@ function SelfGUI:onSettingChange(setting)
 			Halloween:getSingleton():setAmbientSoundEnabled(state)
 		end
 
-		self.m_HalloweenBlood = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.9, self.m_Height*0.04, _"Blut-Hintergrund bei Buttons (Erst nach Reconnect)", self.m_SettingBG)
+		self.m_HalloweenBlood = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.9, self.m_Height*0.04, _"Düğmelerde kanlı arka plan (yeniden bağlanınca)", self.m_SettingBG)
 		self.m_HalloweenBlood:setFont(VRPFont(25))
 		self.m_HalloweenBlood:setFontSize(1)
 		self.m_HalloweenBlood:setChecked(core:get("Event", "HalloweenBlood", true))
@@ -1631,7 +1631,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("Event", "HalloweenBlood", state)
 		end
 
-		self.m_HalloweenClickBlood = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.30, self.m_Width*0.9, self.m_Height*0.04, _"Blutspritzer bei Klick", self.m_SettingBG)
+		self.m_HalloweenClickBlood = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.30, self.m_Width*0.9, self.m_Height*0.04, _"Tıklayınca kan sıçraması", self.m_SettingBG)
 		self.m_HalloweenClickBlood:setFont(VRPFont(25))
 		self.m_HalloweenClickBlood:setFontSize(1)
 		self.m_HalloweenClickBlood:setChecked(core:get("Event", "HalloweenBloodClick", true))
@@ -1646,9 +1646,9 @@ function SelfGUI:onSettingChange(setting)
 			self.m_HalloweenSound:setEnabled(false)
 		end
 
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.8, self.m_Height*0.07, _"Winterzeit", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.37, self.m_Width*0.8, self.m_Height*0.07, _"Kış mevsimi", self.m_SettingBG)
 
-		self.m_ChristmasMarketMusic = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.44, self.m_Width*0.9, self.m_Height*0.04, _"Weihnachtsmarkt Musik", self.m_SettingBG)
+		self.m_ChristmasMarketMusic = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.44, self.m_Width*0.9, self.m_Height*0.04, _"Yılbaşı pazarı müziği", self.m_SettingBG)
 		self.m_ChristmasMarketMusic:setFont(VRPFont(25))
 		self.m_ChristmasMarketMusic:setFontSize(1)
 		self.m_ChristmasMarketMusic:setChecked(core:get("Event", "ChristmasMarketMusic", EVENT_CHRISTMAS_MARKET)) --only force enable them during christmas
@@ -1661,7 +1661,7 @@ function SelfGUI:onSettingChange(setting)
 			end
 		end
 
-		self.m_SnowFlakes = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.51, self.m_Width*0.9, self.m_Height*0.04, _"Schneeflocken", self.m_SettingBG)
+		self.m_SnowFlakes = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.51, self.m_Width*0.9, self.m_Height*0.04, _"Kar taneleri", self.m_SettingBG)
 		self.m_SnowFlakes:setFont(VRPFont(25))
 		self.m_SnowFlakes:setFontSize(1)
 		self.m_SnowFlakes:setChecked(core:get("Event", "SnowFlakes", EVENT_CHRISTMAS)) --only force enable them during christmas
@@ -1670,7 +1670,7 @@ function SelfGUI:onSettingChange(setting)
 			triggerEvent("switchSnowFlakes", root, state)
 		end
 
-		self.m_SnowGround = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.58, self.m_Width*0.9, self.m_Height*0.04, _"Schneedecke", self.m_SettingBG)
+		self.m_SnowGround = GUICheckbox:new(self.m_Width*0.02, self.m_Height*0.58, self.m_Width*0.9, self.m_Height*0.04, _"Kar örtüsü", self.m_SettingBG)
 		self.m_SnowGround:setFont(VRPFont(25))
 		self.m_SnowGround:setFontSize(1)
 		self.m_SnowGround:setChecked(core:get("Event", "SnowGround", EVENT_CHRISTMAS)) --only force enable them during christmas
@@ -1680,7 +1680,7 @@ function SelfGUI:onSettingChange(setting)
 			self.m_SnowGroundExtra:setEnabled(state)
 		end
 
-		self.m_SnowGroundExtra = GUICheckbox:new(self.m_Width*0.04, self.m_Height*0.65, self.m_Width*0.9, self.m_Height*0.04, _"dynamische Textur (schön, aber FPS-lastig!)", self.m_SettingBG)
+		self.m_SnowGroundExtra = GUICheckbox:new(self.m_Width*0.04, self.m_Height*0.65, self.m_Width*0.9, self.m_Height*0.04, _"dinamik kaplama (güzel ama FPS düşürür!)", self.m_SettingBG)
 		self.m_SnowGroundExtra:setFont(VRPFont(25))
 		self.m_SnowGroundExtra:setFontSize(1)
 		self.m_SnowGroundExtra:setChecked(core:get("Event", "SnowGround_Extra", EVENT_CHRISTMAS)) --only force enable them during christmas
@@ -1703,7 +1703,7 @@ function SelfGUI:onSettingChange(setting)
 			self.m_ChristmasMarketMusic:setEnabled(false)
 		end
 	elseif setting == "Sprache" then
-		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.9, self.m_Height*0.07, _"Sprache (Experimentelles Feature)", self.m_SettingBG)
+		GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.9, self.m_Height*0.07, _"Dil (deneysel)", self.m_SettingBG)
 		self.m_LanguageChange = GUIChanger:new(self.m_Width*0.02, self.m_Height*0.09, self.m_Width*0.55, self.m_Height*0.07, self.m_SettingBG)
 		self.m_LanguageChange:addItem("Deutsch/German")
 		self.m_LanguageChange:addItem("Englisch/English")
@@ -1711,7 +1711,7 @@ function SelfGUI:onSettingChange(setting)
 			core:set("HUD", "locale", index == 1 and "de" or "en")
 			localPlayer:setLocale(core:get("HUD", "locale"))
 			triggerServerEvent("playerLocale", localPlayer, localPlayer:getLocale())
-			ShortMessage:new(_"Bitte reconnecten damit die Änderung ihre Wirkung zeigt!", "Sprache", Color.DarkLightBlue)
+			ShortMessage:new(_"Değişikliğin geçerli olması için lütfen yeniden bağlan!", "Sprache", Color.DarkLightBlue)
 		end
 
 		self.m_LanguageChange:setIndex(localPlayer:getLocale() == "de" and 1 or 2, true)

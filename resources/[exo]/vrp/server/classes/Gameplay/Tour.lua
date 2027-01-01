@@ -4,7 +4,7 @@ Tour = inherit(Singleton)
 
 -- arrive: işarete varınca çalışır, true dönerse adım biter. check: birkaç saniyede bir bakılır.
 Tour.Steps = {
-	{title = "Hoş geldin", text = "Oku izle, belediyenin önündeki işarete gel. Beş kısa soruyla şehrin kurallarını öğreneceksin.", arrived = "Beş sorunun dördünü bil. Geçemezsen on dakika sonra işarete yeniden gel.",
+	{title = "Hoş geldin", text = "M tuşu haritayı açar. Oku izle, belediyenin önündeki işarete gel. Beş kısa soruyla şehrin kurallarını öğreneceksin.", arrived = "Beş sorunun dördünü bil. Geçemezsen on dakika sonra işarete yeniden gel.",
 		x = 1481.09, y = -1770.12, z = 17.9, money = 150,
 		arrive = function(tour, player) Exam.start(player, "kural", "Şehir kuralları", function(player, passed) if passed then tour:finishStep(player, 1) end end) end, again = true},
 	{title = "Telefon ve taksi", text = "U tuşu telefonu açar: 112, taksi, ilan ve mesaj orada. Taksi çağır ya da yürü, sürücü kursuna git.", arrived = "Sürücü kursuna vardın.",

@@ -22,7 +22,7 @@ function ItemFishing:canBuy(player, itemName)
 		return true
 	end
 
-	return false, _("Du brauchst mind. Fischer Level %s um dieses Item zu kaufen!", player, FISHING_EQUIPMENT[itemName].level)
+	return false, _("Bu eşyayı almak için en az %s. balıkçı seviyesi gerekli!", player, FISHING_EQUIPMENT[itemName].level)
 end
 
 function ItemFishing:isFishingRod(itemName)
@@ -126,7 +126,7 @@ function ItemFishing:useSecondary(player, itemId, bag, place, itemName)
 			player:triggerEvent("showFishingRodGUI", itemName, {fishingRodEquipments["bait"], fishingRodEquipments["accessories"]})
 			return
 		else
-			player:sendError(_("Diese Angel bietet keine Interaktion!", player))
+			player:sendError(_("Bu oltayla etkileşim yok!", player))
 		end
 
 		return

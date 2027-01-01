@@ -90,12 +90,12 @@ function DMRaceEvent:onPlayerWasted(player)
 	-- Output the winner if he was the last player
 	if leftPlayers == 1 then
 		local winningPlayer = self:getPlayers()[1]
-		winningPlayer:sendSuccess(_("Du hast gewonnen und %d$ bekommen!", winningPlayer, money))
+		winningPlayer:sendSuccess(_("Kazandın ve %d$ aldın!", winningPlayer, money))
 
 		-- Stop event
 		delete(self)
 	else
-		player:sendInfo(_("Du hast den %d. Platz erreicht und %d$ bekommen!", player, leftPlayers+1, money))
+		player:sendInfo(_("%d. oldun ve %d$ aldın!", player, leftPlayers+1, money))
 	end
 end
 
@@ -140,7 +140,7 @@ function DMRaceEvent:EndTimer_Expired()
 	while #self:getPlayers() ~= 0 do
 		local player = self:getPlayers()[1]
 		killPed(player)
-		player:sendShortMessage(_("Zeit abgelaufen!", player))
+		player:sendShortMessage(_("Süre doldu!", player))
 	end
 end
 
@@ -174,9 +174,9 @@ function DMRaceEvent:getName()
 end
 
 function DMRaceEvent:getDescription(player)
-	return _([[Der von Race Servern bekannte Gamemode mit DM Maps.
+	return _([[Yarış sunucularından bilinen, engelli haritalı oyun modu.
 
-		Ziel ist es, das Ziel vor allen anderen zu erreichen während sich auf dem Weg viele Hindernisse befinden.
-		Einmal ein kaputtes Auto führt und du hast verloren.
+		Amaç, yolda birçok engel varken hedefe herkesten önce ulaşmak.
+		Aracın bir kez bozulursa kaybedersin.
 	]], player)
 end

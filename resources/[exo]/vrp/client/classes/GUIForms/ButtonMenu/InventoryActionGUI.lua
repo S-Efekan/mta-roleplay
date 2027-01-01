@@ -8,15 +8,15 @@
 InventoryActionGUI = inherit(GUIButtonMenu)
 
 function InventoryActionGUI:constructor(action)
-	GUIButtonMenu.constructor(self, "Inventar - Item "..action, nil, nil, nil, screenHeight*0.2)
+	GUIButtonMenu.constructor(self, "Envanter - Eşya "..action, nil, nil, nil, screenHeight*0.2)
 
 	-- Add the Items
 	self:addItems()
 end
 
 function InventoryActionGUI:addItems()
-	self:addItem(_"Ja", Color.Green, bind(self.itemCallback, self, 1))
-	self:addItem(_"Nein", Color.Green, bind(self.itemCallback, self, 2))
+	self:addItem(_"Evet", Color.Green, bind(self.itemCallback, self, 1))
+	self:addItem(_"Hayır", Color.Green, bind(self.itemCallback, self, 2))
 end
 
 function InventoryActionGUI:itemCallback(type)

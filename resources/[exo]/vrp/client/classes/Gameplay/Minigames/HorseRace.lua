@@ -30,7 +30,7 @@ function HorseRace:startRace()
 end
 
 function HorseRace:stopRace()
-	outputChatBox(_"Die Live-Übertragung wird in 5 Sekunden beendet!",255,0,0)
+	outputChatBox(_"Canlı yayın 5 saniye içinde bitecek!",255,0,0)
 
 	setTimer(function()
 		removeEventHandler("onClientRender", root, self.m_renderRaceBind)
@@ -53,7 +53,7 @@ function HorseRace:startCountdown()
 
 	if self.m_Countdown == 0 then
 
-		self.m_RightText = "Rennen läuft!"
+		self.m_RightText = "Yarış sürüyor!"
 		r_sCount = getTickCount()
 		r_eCount = r_sCount + 60000
 		self.m_MoveX = 0

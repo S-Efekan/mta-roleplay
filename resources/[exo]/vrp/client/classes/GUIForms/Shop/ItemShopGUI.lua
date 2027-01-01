@@ -20,14 +20,14 @@ function ItemShopGUI:constructor(callback, shopName, rangeElement)
 
 	self.m_Grid = GUIGridList:new(self.m_Width*0.5, self.m_Height*0.12, self.m_Width*0.48, self.m_Height*0.7, self.m_Window)
 	self.m_Grid:addColumn(_"Name", 0.7)
-	self.m_Grid:addColumn(_"Preis", 0.3)
+	self.m_Grid:addColumn(_"Fiyat", 0.3)
 
-	GUILabel:new(self.m_Width*0.08, self.m_Height*0.8, self.m_Width*0.2, self.m_Height*0.1, "Anzahl:", self.m_Window)
+	GUILabel:new(self.m_Width*0.08, self.m_Height*0.8, self.m_Width*0.2, self.m_Height*0.1, "Adet:", self.m_Window)
 	self.m_EditAmount = GUIEdit:new(self.m_Width*0.26, self.m_Height*0.8, self.m_Width*0.1, self.m_Height*0.1, self.m_Window)
 	self.m_EditAmount:setNumeric(true, true)
 	self.m_EditAmount:setText("1")
 
-	self.m_ButtonBuy = GUIButton:new(self.m_Width*0.65, self.m_Height*0.85, self.m_Width*0.33, self.m_Height*0.12, _"Kaufen", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_ButtonBuy = GUIButton:new(self.m_Width*0.65, self.m_Height*0.85, self.m_Width*0.33, self.m_Height*0.12, _"Satın al", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 	self.m_ButtonBuy.onLeftClick = bind(self.ButtonBuy_Click, self)
 
 	addEventHandler("refreshItemShopGUI", root, bind(self.refreshItemShopGUI, self))
@@ -73,7 +73,7 @@ end
 
 function ItemShopGUI:ButtonBuy_Click()
 	if not self.m_Grid:getSelectedItem() then
-		ErrorBox:new(_"Bitte wähle zuerst ein Item aus")
+		ErrorBox:new(_"Lütfen önce bir eşya seç")
 		return
 	end
 
@@ -84,7 +84,7 @@ function ItemShopGUI:ButtonBuy_Click()
 	end
 	local amount = tonumber(self.m_EditAmount:getText())
 	if not amount then
-		ErrorBox:new(_"Bitte gebe eine gültige Anzahl ein!")
+		ErrorBox:new(_"Lütfen geçerli bir adet gir!")
 		return
 	end
 

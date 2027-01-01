@@ -59,8 +59,8 @@ function FoodShopGUI:constructor(ped)
 
 	self.m_FoodList = GUIGridList:new(5, 35, self.m_Width-10, 270, self)
 	self.m_FoodList:addColumn(_"Name", 0.75)
-	self.m_FoodList:addColumn(_"Preis", 0.25)
-	self.m_Buy = GUIButton:new(5, 315, self.m_Width-10, 30, "Kaufen", self):setBackgroundColor(Color.Green)
+	self.m_FoodList:addColumn(_"Fiyat", 0.25)
+	self.m_Buy = GUIButton:new(5, 315, self.m_Width-10, 30, "Satın al", self):setBackgroundColor(Color.Green)
 	self.m_Buy.onLeftClick = function() self:buy() end
 	self.m_RefreshBind = bind(self.refreshFoodShopMenu, self)
 	addEventHandler("refreshFoodShopMenu", root, self.m_RefreshBind)
@@ -85,14 +85,14 @@ function FoodShopGUI:refreshFoodShopMenu(shopId, type, menues, items)
 	self:playSFX("enter")
 	local item
 	self.m_FoodList:clear()
-	self.m_FoodList:addItemNoClick("zum hier essen", "")
+	self.m_FoodList:addItemNoClick("burada ye", "")
 	for index, menu in pairs(menues) do
 		item = self.m_FoodList:addItem(menu["Name"], tostring(menu["Price"]).."$")
 		item.Id = index
 		item.Type = "Menu"
 		item.onLeftClick = function() self:onSelectMenu(index, type) end
 	end
-	self.m_FoodList:addItemNoClick("zum mitnehmen", "")
+	self.m_FoodList:addItemNoClick("paket yap", "")
 	for name, price in pairs(items) do
 		item = self.m_FoodList:addItem(name, tostring(price.."$"))
 		item.Id = name

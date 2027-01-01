@@ -57,7 +57,7 @@ function HalloweenEasterEggs:createGhostShip()
     self.m_ShipColShape = createColSphere(x, y, z, 300)
     addEventHandler("onColShapeHit", self.m_ShipColShape, bind(self.onShipColShapeHit, self))
 
-    PlayerManager:getSingleton():breakingNews(("Ein merkwürdiges Schiff ist an der Küste von %s aufgetaucht!"):format(zone))
+    PlayerManager:getSingleton():breakingNews(("%s kıyısında tuhaf bir gemi belirdi!"):format(zone))
 end
 
 function HalloweenEasterEggs:onShipColShapeHit(hitElement)
@@ -80,7 +80,7 @@ function HalloweenEasterEggs:giveReward(id)
             client:getInventory():giveItem("Kürbis", self.m_Rewards.pumpkins)
             client:getInventory():giveItem("Suessigkeiten", self.m_Rewards.sweets)
 
-            client:sendSuccess(_("Du hast %s Kürbisse und und %s Süßigkeiten erhalten!", client, self.m_Rewards.pumpkins, self.m_Rewards.sweets))
+            client:sendSuccess(_("%s balkabağı ve %s şeker aldın!", client, self.m_Rewards.pumpkins, self.m_Rewards.sweets))
         end
     end
 end

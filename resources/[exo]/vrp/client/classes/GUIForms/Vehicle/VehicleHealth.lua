@@ -35,7 +35,7 @@ function VehicleHealth:refresh()
 	if not localPlayer:isInVehicle() then self:stopVehicleHealth() return end
 
 	self.m_Health = localPlayer.vehicle:getHealthInPercent()
-	self.m_VehicleHealthLabel:setText("Zustand: "..self.m_Health.."%")
+	self.m_VehicleHealthLabel:setText("Durumu: "..self.m_Health.."%")
 	self.m_Progress:setProgress(self.m_Health)
 end
 

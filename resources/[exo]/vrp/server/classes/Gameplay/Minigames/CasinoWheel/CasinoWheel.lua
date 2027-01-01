@@ -165,24 +165,24 @@ function CasinoWheel:stopPlayer(player)
 end
 
 function CasinoWheel:submitBet(player, bet)
-	if self.m_Spin then return player:sendError(_("Warte bis der aktuelle Dreh beendet ist!", player)) end
+	if self.m_Spin then return player:sendError(_("Şu anki çevirme bitene kadar bekle!", player)) end
 	if not self.m_Bets[player] then
 		self.m_Bets[player] = bet
 		local amount = self:calcBet(player)
 		if amount > self.m_MaximumBet then 
 			self.m_Bets[player] = nil
-			return player:sendError(_("Du kannst an diesem Rad maximal $%s einsetzen!", player, convertNumber(self.m_MaximumBet)))
+			return player:sendError(_("Bu çarkta en fazla $%s yatırabilirsin!", player, convertNumber(self.m_MaximumBet)))
 		end
-		if player:transferMoney(self.m_BankAccountServer, amount, "Glücksrad-Einsatz", "Gameplay", "Glücksrad-WOF") then
+		if player:transferMoney(self.m_BankAccountServer, amount, "Şans çarkı bahsi", "Gameplay", "Şans çarkı") then
 			PlayHouse:getSingleton():onPlayerMoney(player, -amount)
 			self.m_Bets[player] = bet
 			player:triggerEvent("CasinoWheel:acceptBet")
 		else 
 			self.m_Bets[player] = nil
-			player:sendError(_("Du hast nicht so viel Geld!", player))
+			player:sendError(_("O kadar paran yok!", player))
 		end
 	else 
-		player:sendError(_("Ziehe erst deinen Einsatz zurück!", player))
+		player:sendError(_("Önce bahsini geri çek!", player))
 	end
 end
 
@@ -191,9 +191,9 @@ function CasinoWheel:pay()
 		if isValidElement(player, "player") then 
 			local win = self:calcBetWinOnField(player, tostring(self.m_WinValue == 0 and "40" or self.m_WinValue))
 			if win > 0 then 
-				if self.m_BankAccountServer:transferMoney(player, win, ("Glücksrad-Gewinn (Zahl %s)"):format(self.m_WinValue), "Gameplay", "Glücksrad-WOF") then
+				if self.m_BankAccountServer:transferMoney(player, win, ("Şans çarkı kazancı (sayı %s)"):format(self.m_WinValue), "Gameplay", "Şans çarkı") then
 					PlayHouse:getSingleton():onPlayerMoney(player, win)
-					player:sendInfo(_("Glückwunsch! Du hast gewonnen!", player))
+					player:sendInfo(_("Tebrikler! Kazandın!", player))
 				end
 			end
 			self.m_Bets[player] = nil
@@ -213,7 +213,7 @@ end
 function CasinoWheel:redrawBet(player, isStop) 
 	if self.m_Players[player] and not self.m_Spin then 
 		local betAmount = self:calcBet(player)
-		if self.m_BankAccountServer:transferMoney(player, betAmount, "Glücksrad-Rückerstattung", "Gameplay", "Glücksrad-WOF") then
+		if self.m_BankAccountServer:transferMoney(player, betAmount, "Şans çarkı iadesi", "Gameplay", "Şans çarkı") then
 			PlayHouse:getSingleton():onPlayerMoney(player, betAmount)
 			self.m_Bets[player] = nil
 			if not isStop then
@@ -240,9 +240,9 @@ end
 function CasinoWheel:pulse() 
 	self.m_Step = self.m_Step + 1
 	local timePerStep = self.m_SpinTime / 6
-	self.m_Object:setData("CasinoWheel:WheelInfo", ("Nächster Dreh in %s Sekunden!"):format(math.floor((self.m_SpinTime - timePerStep*self.m_Step)/1000)), true)
+	self.m_Object:setData("CasinoWheel:WheelInfo", ("Sonraki çevirme %s saniye içinde!"):format(math.floor((self.m_SpinTime - timePerStep*self.m_Step)/1000)), true)
 	if self.m_Step == 6 then 
-		self.m_Object:setData("CasinoWheel:WheelInfo", ("Nächster Dreh in %s Sekunden!"):format(math.floor(self.m_SpinTime/1000)), true)
+		self.m_Object:setData("CasinoWheel:WheelInfo", ("Sonraki çevirme %s saniye içinde!"):format(math.floor(self.m_SpinTime/1000)), true)
 		self.m_Step = 0
 		self:spin()
 	end

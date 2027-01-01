@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareMath = inherit(Object)
-WareMath.modeDesc = "Wieviel ist x + x?"
+WareMath.modeDesc = "x + x kaç eder?"
 WareMath.timeScale = 0.5
 WareMath.Operators =
 {
@@ -21,7 +21,7 @@ function WareMath:constructor( super )
 	self.m_Int2 = math.random(1,30)
 	local randomOperator= math.random(1,3)
 	local operatorString = WareMath.Operators[randomOperator]
-	WareMath.modeDesc = ("Wieviel ist %d %s %d?"):format(self.m_Int1, operatorString, self.m_Int2)
+	WareMath.modeDesc = ("%d %s %d kaç eder?"):format(self.m_Int1, operatorString, self.m_Int2)
 	if randomOperator == 1 then
 		self.m_RightAnswer = self.m_Int1 + self.m_Int2
 	elseif randomOperator == 2 then
@@ -30,7 +30,7 @@ function WareMath:constructor( super )
 		self.m_Int1 = math.random(1, 14)
 		self.m_Int2 = math.random(1, 10)
 		self.m_RightAnswer = self.m_Int1 * self.m_Int2
-		WareMath.modeDesc = ("Wieviel ist %d %s %d?"):format(self.m_Int1, operatorString, self.m_Int2)
+		WareMath.modeDesc = ("%d %s %d kaç eder?"):format(self.m_Int1, operatorString, self.m_Int2)
 	end
 
 	self.m_WrongPlayers = {}
@@ -42,7 +42,7 @@ function WareMath:onChat(player, text, type)
 		if not self.m_WrongPlayers[player] then
 			self.m_Super:addPlayerToWinners(player)
 			self.m_Winners[player] = true
-			outputChatBox("#ffffffCevabın: "..tonumber(text).." #00ff00Richtig!", player, 0, 255, 0, true)
+			outputChatBox("#ffffffCevabın: "..tonumber(text).." #00ff00Doğru!", player, 0, 255, 0, true)
 		end
 	else
 		if not self.m_Winners[player] then

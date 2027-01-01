@@ -15,10 +15,10 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 		local color = faction:getColor()
 		self:addItem(("Name: %s (%s)"):format(element:getName(), faction:getShortName())):setTextColor(rgb(color.r, color.g, color.b))
 	else
-		self:addItem(("Name: %s"):format(element:getName())):setTextColor(Color.Red)
+		self:addItem(("Ad: %s"):format(element:getName())):setTextColor(Color.Red)
 	end
 
-	self:addItem(_"Geld geben",
+	self:addItem(_"Para ver",
 		function()
 			if self:getElement() then
 				if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -28,7 +28,7 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 		end
 	):setIcon(FontAwesomeSymbols.Money)
 
-	self:addItem(_"Handel starten",
+	self:addItem(_"Takas başlat",
 		function()
 			if self:getElement() then
 				TradeGUI:new(self:getElement())
@@ -36,7 +36,7 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 		end
 	):setIcon(FontAwesomeSymbols.Handshake)
 
-	self:addItem(_"Spielen >>>",
+	self:addItem(_"Oyun >>>",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -47,7 +47,7 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 
 	if localPlayer:getFaction() then
 		if localPlayer:getFaction():isStateFaction() and localPlayer:getPublicSync("Faction:Duty") == true  then
-			self:addItem(_"Fraktion >>>",
+			self:addItem(_"Birlik >>>",
 				function()
 					if self:getElement() then
 						delete(self)
@@ -56,7 +56,7 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 				end
 			):setIcon(FontAwesomeSymbols.Group)
 		elseif localPlayer:getFaction() and localPlayer:getFaction():isEvilFaction() and element:getFaction() ~= localPlayer:getFaction() and not (element.vehicle and localPlayer:isSurfOnCar(element.vehicle)) then
-			self:addItem(_"Fraktion: Spieler überfallen",
+			self:addItem(_"Birlik: Oyuncuyu soy",
 				function()
 					if self:getElement() then
 						if Vector3(localPlayer:getPosition() - element:getPosition()):getLength() < 10 then
@@ -69,7 +69,7 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 	end
 
 	if (localPlayer:getCompanyId() == 1 or localPlayer:getCompanyId() == 3) and localPlayer:getPublicSync("Company:Duty") == true then
-		self:addItem(_"Unternehmen >>>",
+		self:addItem(_"Şirket >>>",
 			function()
 				if self:getElement() then
 					delete(self)
@@ -80,29 +80,29 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 	end
 
 	if localPlayer:getRank() >= RANK.Supporter then
-		self:addItem(_"Admin: kicken",
+		self:addItem(_"Admin: at",
 			function()
 				if self:getElement() then
-					InputBox:new(_("Spieler %s kicken", self:getElement():getName()),
-						_("Aus welchem Grund möchtest du den Spieler %s vom Server kicken?", self:getElement():getName()),
+					InputBox:new(_("%s adlı oyuncuyu at", self:getElement():getName()),
+						_("%s adlı oyuncuyu sunucudan hangi nedenle atmak istiyorsun?", self:getElement():getName()),
 						function (reason)
 							if reason then
 								triggerServerEvent("adminPlayerFunction", localPlayer, "rkick", self:getElement(), reason)
 							else
-								ErrorBox:new(_"Kein Grund angegeben!")
+								ErrorBox:new(_"Neden girilmedi!")
 							end
 						end)
 				end
 			end
 		):setIcon(FontAwesomeSymbols.Star)
-		self:addItem(_"Admin: ent/freezen",
+		self:addItem(_"Admin: dondur/çöz",
 			function()
 				if self:getElement() then
 					triggerServerEvent("adminPlayerFunction", localPlayer, "freeze", self:getElement())
 				end
 			end
 		):setIcon(FontAwesomeSymbols.Star)
-		self:addItem(_"Admin: specten",
+		self:addItem(_"Admin: izle",
 			function()
 				if self:getElement() then
 					triggerServerEvent("adminPlayerFunction", localPlayer, "spect", self:getElement())
@@ -112,7 +112,7 @@ function PlayerMouseMenu:constructor(posX, posY, element)
 	end
 
 	if localPlayer:getRank() >= RANK.Moderator then
-		self:addItem(_"Admin: Wegschmeißen",
+		self:addItem(_"Admin: fırlat",
 		function()
 			if self:getElement() then
 				triggerServerEvent("adminPlayerFunction", localPlayer, "throwaway", self:getElement())

@@ -53,9 +53,9 @@ function Ban.addBan(who, author, reason, duration, adminName)
 			author, authorOffline = DatabasePlayer.get(author)
 		end
 		if duration > 0 then
-			reasonstr = ("+Timeban: %s von %s (Grund: %s)"):format( string.duration(duration), authorName, reason)
+			reasonstr = ("+Süreli yasak: %s, veren: %s (Sebep: %s)"):format( string.duration(duration), authorName, reason)
 		else
-			reasonstr = ("+Permanenter Bann von %s (Grund: %s)"):format(authorName, reason)
+			reasonstr = ("+Kalıcı yasak, veren: %s (Sebep: %s)"):format(authorName, reason)
 		end
 		if authorOffline then
 			kickPlayer(player, reasonstr)
@@ -82,12 +82,12 @@ function Ban.checkSerial(serial, player, id, cancel, doNotSave)
 	if row then
 		local duration = row.expires
 		if duration == 0 then
-			reasonstr = ("Du wurdest permanent gebannt (Grund: %s)"):format(row.reason)
+			reasonstr = ("Kalıcı olarak yasaklandın (Sebep: %s)"):format(row.reason)
 		elseif duration - getRealTime().timestamp < 0 then
 			sql:queryExec("DELETE FROM ??_bans WHERE expires > 0 AND (serial = ? OR player_id = ?);", sql:getPrefix(), serial, id)
 			return true
 		elseif duration > 0 then
-			reasonstr = ("Du bist noch %s gebannt! (Grund: %s)"):format(string.duration(duration - getRealTime().timestamp), row.reason)
+			reasonstr = ("%s daha yasaklısın! (Sebep: %s)"):format(string.duration(duration - getRealTime().timestamp), row.reason)
 		end
 		if doNotSave then player.m_DoNotSave = true end
 		if cancel then

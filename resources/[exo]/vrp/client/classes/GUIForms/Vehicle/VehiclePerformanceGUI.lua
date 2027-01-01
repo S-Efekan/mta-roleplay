@@ -16,7 +16,7 @@ VehiclePerformanceGUI.DriveTypeValues =
 	["fwd"] = 2,
 }
 VehiclePerformanceGUI.TabNames = {
-	"Alles",
+	"Hepsi",
 	"Motor",
 	"Reifen",
 	"Fahrwerk",
@@ -31,7 +31,7 @@ function VehiclePerformanceGUI:constructor( vehicle, modify )
 	self.m_Width = grid("x", 16) 	-- width of the window
 	self.m_Height = grid("y", 12) 	-- height of the window
 	GUIForm.constructor(self, screenWidth-self.m_Width, screenHeight-self.m_Height, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeug-Performance", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Araç performansı", true, true, self)
 	self.m_Window:deleteOnClose( true )
 	self.m_UpdateHandlingBind = bind(VehiclePerformanceGUI.Event_UpdateHandling, self)
 	self.m_UpdateGUIBind = bind(VehiclePerformanceGUI.Event_UpdateGUI, self)
@@ -77,7 +77,7 @@ function VehiclePerformanceGUI:fillAllTabs(  )
 			end
 			if self.m_Modify then
 				GUIGridRectangle:new(0, self.m_Offset, 15, 2, tocolor(0, 0, 0, 150), self.m_ScrollAreas[i])
-				local submitButton = GUIGridButton:new(1, self.m_Offset+0.5, 4, 1, "Speichern", self.m_ScrollAreas[i])
+				local submitButton = GUIGridButton:new(1, self.m_Offset+0.5, 4, 1, "Kaydet", self.m_ScrollAreas[i])
 				submitButton.onLeftClick = function() self:submit( i ) end
 				local resetButton = GUIGridButton:new(10, self.m_Offset+0.5, 4, 1, "Reset", self.m_ScrollAreas[i])
 				resetButton.onLeftClick = function() self:reset( i ) end
@@ -89,7 +89,7 @@ function VehiclePerformanceGUI:fillAllTabs(  )
 			self:fillTab(VEHICLE_TUNINGKIT_CATEGORIES[VehiclePerformanceGUI.TabNames[i]], self.m_ScrollAreas[i], i)
 			if self.m_Modify then
 				GUIGridRectangle:new(0, self.m_Offset, 15, 2, tocolor(0, 0, 0, 150), self.m_ScrollAreas[i])
-				local submitButton = GUIGridButton:new(1, self.m_Offset+0.5, 4, 1, "Speichern", self.m_ScrollAreas[i])
+				local submitButton = GUIGridButton:new(1, self.m_Offset+0.5, 4, 1, "Kaydet", self.m_ScrollAreas[i])
 				submitButton.onLeftClick = function() self:submit( i ) end
 				local resetButton = GUIGridButton:new(10, self.m_Offset+0.5, 4, 1, "Reset", self.m_ScrollAreas[i])
 				resetButton.onLeftClick = function() self:reset( i ) end
@@ -143,9 +143,9 @@ function VehiclePerformanceGUI:fillTab(handling, scroll, tabId)
 				table.insert( self.m_LabelDescription[propName], GUIGridLabel:new(13, self.m_Offset+1, 2, 1, "100%", scroll))
 				self.m_SliderBars[propName][#self.m_SliderBars[propName]]:setRange(0, 100):setEnabled(self.m_Modify)
 			elseif propName == "driveType" then
-				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(1, self.m_Offset+1, 16, 1, "Hinter", scroll))
+				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(1, self.m_Offset+1, 16, 1, "Arka", scroll))
 				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(8, self.m_Offset+1, 2, 1, "All", scroll))
-				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(13, self.m_Offset+1, 2, 1, "Vorder", scroll))
+				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(13, self.m_Offset+1, 2, 1, "Ön", scroll))
 				self.m_SliderBars[propName][#self.m_SliderBars[propName]]:setRange(0, 100):setEnabled(self.m_Modify)
 			elseif propUnit then
 				local min, max  = self:transformRange(propRange)
@@ -153,8 +153,8 @@ function VehiclePerformanceGUI:fillTab(handling, scroll, tabId)
 				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(13 , self.m_Offset+1, 2, 1, ("%i %s"):format(max, propUnit), scroll))
 				self.m_SliderBars[propName][#self.m_SliderBars[propName]]:setRange(0, 100):setEnabled(self.m_Modify)
 			else
-				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(1, self.m_Offset+1, 2, 1, "Hinten", scroll))
-				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(13 , self.m_Offset+1, 2, 1, "Vorne", scroll))
+				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(1, self.m_Offset+1, 2, 1, "Arka", scroll))
+				table.insert(self.m_LabelDescription[propName], GUIGridLabel:new(13 , self.m_Offset+1, 2, 1, "Ön", scroll))
 				self.m_SliderBars[propName][#self.m_SliderBars[propName]]:setRange(0, 100):setEnabled(self.m_Modify)
 			end
 		end
@@ -302,10 +302,10 @@ function VehiclePerformanceGUI:Event_UpdateGUI( vehicle, handling, reset )
 	if vehicle == self.m_Vehicle then
 		self:updateValues(vehicle, handling)
 		if not reset then
-			InfoBox:new(_"Handling wurde gespeichert!")
+			InfoBox:new(_"Sürüş ayarı kaydedildi!")
 			playSoundFrontEnd(46)
 		else
-			InfoBox:new(_"Handling wurde zurückgesetzt!")
+			InfoBox:new(_"Sürüş ayarı sıfırlandı!")
 		end
 	end
 end
@@ -315,6 +315,6 @@ function VehiclePerformanceGUI:Event_UpdateHandling( vehicle, handling )
 		self.m_Handling = handling or self.m_Vehicle:getHandling()
 		self:setupPanels()
 		self:updateValues(self.m_Vehicle, handling)
-		InfoBox:new(_"Handling wurde aktualisiert!")
+		InfoBox:new(_"Sürüş ayarı güncellendi!")
 	end
 end

@@ -44,12 +44,12 @@ function Account.login(player, username, password, pwhash, enableAutologin)
 		if player then
 			kickPlayer(player)
 		end
-		player:triggerEvent("loginfailed", "Interner Fehler")
+		player:triggerEvent("loginfailed", "İç hata")
 		return false
 	end
 
 	if not username:match("^[a-zA-Z0-9_.%[%]]*$") then
-		player:triggerEvent("loginfailed", "Ungültiger Nickname. Dein Name darf nur alphanumerische Zeichen verwenden.")
+		player:triggerEvent("loginfailed", "Geçersiz kullanıcı adı. Adında yalnızca harf ve rakam olabilir.")
 		return false
 	end
 
@@ -70,7 +70,7 @@ function Account.login(player, username, password, pwhash, enableAutologin)
 	if not Account.FORUM_LOGIN then
 		local row = sql:queryFetchSingle("SELECT Id, ForumId, Name, Password, Salt, RegisterDate, TeamspeakId, AutologinToken FROM ??_account WHERE LCASE(Name) = ?", sql:getPrefix(), username)
 		if not row then
-			player:triggerEvent("loginfailed", "Dieser Account existiert nicht")
+			player:triggerEvent("loginfailed", "Bu hesap yok")
 			return
 		end
 
@@ -101,7 +101,7 @@ function Account.login(player, username, password, pwhash, enableAutologin)
 				failed.lockedUntil = getTickCount() + Account.LOGIN_LOCK_TIME
 			end
 			Account.FailedLogins[serial] = failed
-			player:triggerEvent("loginfailed", "Falsches Passwort")
+			player:triggerEvent("loginfailed", "Şifre yanlış")
 			return
 		end
 		Account.FailedLogins[serial] = nil
@@ -150,7 +150,7 @@ function Account.login(player, username, password, pwhash, enableAutologin)
 			return
 		end
 	elseif resData and resData.status and (resData.status == 400 or resData.status == 412) then
-		player:triggerEvent("loginfailed", "Falscher Name oder Passwort") -- Error: Invalid username or password2
+		player:triggerEvent("loginfailed", "Ad ya da şifre yanlış") -- Error: Invalid username or password2
 		return false
 	else
 		player:triggerEvent("loginInformationUpdate", nil, true)
@@ -162,7 +162,7 @@ addEventHandler("accountlogin", root, function(...) Async.create(Account.login)(
 
 function Account.loginSuccess(player, Id, Username, ForumId, RegisterDate, TeamspeakId, pwhash)
 	if DatabasePlayer.getFromId(Id) then
-		player:triggerEvent("loginfailed", "Dieser Account ist schon in Benutzung")
+		player:triggerEvent("loginfailed", "Bu hesap şu anda kullanılıyor")
 		return false
 	end
 
@@ -172,7 +172,7 @@ function Account.loginSuccess(player, Id, Username, ForumId, RegisterDate, Teams
 		if #MultiAccount.getAccountsBySerial(player:getSerial()) > 1 then
 			if not MultiAccount.isAccountLinkedToSerial(Id, player:getSerial()) then
 				if not MultiAccount.allowedToCreateAnMultiAccount(player:getSerial()) then
-					player:triggerEvent("loginfailed", "Deine Serial wird für mehrere Accounts benutzt. Dies kann passieren, wenn sich jemand auf deinem PC mit anderen Accountdaten einloggt. Bitte melde dich im Forum unter 'administrative Anfragen', um das Problem zu beseitigen.")
+					player:triggerEvent("loginfailed", "Serial numaran birden fazla hesapta kullanılıyor. Bilgisayarında biri başka bir hesapla giriş yaparsa bu olabilir. Sorunu çözmek için lütfen yönetimle iletişime geç.")
 					return false
 				else
 					MultiAccount.linkAccountToSerial(Id, player:getSerial())
@@ -183,13 +183,13 @@ function Account.loginSuccess(player, Id, Username, ForumId, RegisterDate, Teams
 
 	if not Warn.checkWarn(player, Id, true) then
 		-- Todo Maybe it´s more beautiful not kicking player directly only display a more information error
-		if player and isElement(player) then player:triggerEvent("loginfailed", "Du wurdest aufgrund von 3 Warns gebannt!") end
+		if player and isElement(player) then player:triggerEvent("loginfailed", "3 uyarı aldığın için yasaklandın!") end
 		return false
 	end
 
 	if not Ban.checkBan(player, Id, true) then
 		-- Todo Maybe it´s more beautiful not kicking player directly only display a more information error
-		if player and isElement(player) then player:triggerEvent("loginfailed", "Du wurdest gebannt!") end
+		if player and isElement(player) then player:triggerEvent("loginfailed", "Yasaklandın!") end
 		return false
 	end
 
@@ -217,7 +217,7 @@ function Account.loginSuccess(player, Id, Username, ForumId, RegisterDate, Teams
 
 	if not player.loadCharacter then
 		outputDebugString( ("Account.loginSuccess: Player-Element %s, inherited by Player-class: %s"):format(inspect(player), tostring(instanceof(player, Player))) )
-		player:kick("Fehler beim Einloggen, melde Dich bitte im Support!")
+		player:kick("Giriş yapılırken hata oldu, lütfen destekle iletişime geç!")
 		return
 	end
 
@@ -264,25 +264,25 @@ function Account.register(player, username, password, email)
 	if not username or not password then return false end
 
 	if not Account.REGISTRATION_ACTIVATED then
-		player:triggerEvent("registerfailed", _("Registration ist vorübergehend deaktiviert. Bitte versuchen es später erneut.", player))
+		player:triggerEvent("registerfailed", _("Kayıt geçici olarak kapalı. Lütfen daha sonra tekrar dene.", player))
 		return false
 	end
 
 	-- Some sanity checks on the username
 	-- Require at least 1 letter and a length of 3
 	if not username:match("^[a-zA-Z0-9_.]*$") or #username < 3 or #username > 22 then
-		player:triggerEvent("registerfailed", _("Ungültiger Nickname. Dein Name darf nur alphanumerische Zeichen und den Unterstrich (_) verwenden.", player))
+		player:triggerEvent("registerfailed", _("Geçersiz kullanıcı adı. Adında yalnızca harf, rakam ve alt çizgi (_) olabilir.", player))
 		return false
 	end
 
 	if #password < 5 then
-		player:triggerEvent("registerfailed", _("Passwort zu kurz! Min. 5 Zeichen!", player))
+		player:triggerEvent("registerfailed", _("Parola çok kısa! En az 5 karakter!", player))
 		return false
 	end
 
 	-- Validate email
 	if not email:match("^[%w._-]+@[%w._-]+%.%w+$") or #email > 50 then
-		player:triggerEvent("registerfailed", _("Ungültige eMail", player))
+		player:triggerEvent("registerfailed", _("Geçersiz e-posta", player))
 		return false
 	end
 
@@ -290,7 +290,7 @@ function Account.register(player, username, password, email)
 	if MULTIACCOUNT_CHECK then
 		if MultiAccount.isSerialUsed(player:getSerial()) then
 			if not MultiAccount.allowedToCreateAnMultiAccount(player:getSerial()) then
-				player:triggerEvent("registerfailed", _("Du besitzt bereits ein Account!", player))
+				player:triggerEvent("registerfailed", _("Zaten bir hesabın var!", player))
 				return false
 			end
 		end
@@ -299,12 +299,12 @@ function Account.register(player, username, password, email)
 	-- Login via Database
 	if not Account.FORUM_LOGIN then
 		if sql:queryFetchSingle("SELECT Name FROM ??_account WHERE Name = ?", sql:getPrefix(), username) then
-			player:triggerEvent("registerfailed", _("Benutzername wird bereits verwendet!", player))
+			player:triggerEvent("registerfailed", _("Bu kullanıcı adı alınmış!", player))
 			return false
 		end
 
 		if sql:queryFetchSingle("SELECT Name FROM ??_account WHERE EMail = ?", sql:getPrefix(), email) then
-			player:triggerEvent("registerfailed", _("E-Mail wird bereits verwendet!", player))
+			player:triggerEvent("registerfailed", _("Bu e-posta zaten kullanılıyor!", player))
 			return false
 		end
 
@@ -315,12 +315,12 @@ function Account.register(player, username, password, email)
 		if not isElement(player) then return end
 		player.m_PasswordCheckRunning = false
 		if not hash then
-			player:triggerEvent("registerfailed", _("Interner Fehler", player))
+			player:triggerEvent("registerfailed", _("İç hata", player))
 			return false
 		end
 		-- Şifre hesaplanırken başka biri aynı adı almış olabilir
 		if sql:queryFetchSingle("SELECT Name FROM ??_account WHERE Name = ? OR EMail = ?", sql:getPrefix(), username, email) then
-			player:triggerEvent("registerfailed", _("Benutzername wird bereits verwendet!", player))
+			player:triggerEvent("registerfailed", _("Bu kullanıcı adı alınmış!", player))
 			return false
 		end
 
@@ -338,18 +338,18 @@ function Account.register(player, username, password, email)
 	else
 		if data and data.message then
 			if data.message == "username is not notUnique" then
-				player:triggerEvent("registerfailed", _("Benutzername wird bereits verwendet", player))
+				player:triggerEvent("registerfailed", _("Bu kullanıcı adı alınmış", player))
 			elseif data.message == "username is not invalid" then
-				player:triggerEvent("registerfailed", _("Benutzername enthält nicht erlaubte Zeichen", player))
+				player:triggerEvent("registerfailed", _("Kullanıcı adında izin verilmeyen karakterler var", player))
 			elseif data.message == "email is not notUnique" then
-				player:triggerEvent("registerfailed", _("Diese E-Mail wird bereits verwendet", player))
+				player:triggerEvent("registerfailed", _("Bu e-posta zaten kullanılıyor", player))
 			elseif data.message == "email is not invalid" then
-				player:triggerEvent("registerfailed", _("Diese E-Mail ist nicht gültig", player))
+				player:triggerEvent("registerfailed", _("Bu e-posta geçerli değil", player))
 			else
-				player:triggerEvent("loginfailed", "Fehler: Forum-Acc konnte nicht angelegt werden")
+				player:triggerEvent("loginfailed", "Hata: Forum hesabı oluşturulamadı")
 			end
 		else
-			player:triggerEvent("loginfailed", "Fehler: Forum-Acc konnte nicht angelegt werden")
+			player:triggerEvent("loginfailed", "Hata: Forum hesabı oluşturulamadı")
 		end
 	end
 end
@@ -365,7 +365,7 @@ function Account.createAccount(player, boardId, username, email, hash)
 	if result then
 		Account.loginSuccess(player, Id, username, boardId, RegisterDate, 0, nil, false)
 	else
-		player:triggerEvent("loginfailed", "Fehler: Unable to create Ingame-Acc.")
+		player:triggerEvent("loginfailed", "Hata: hesap oluşturulamadı.")
 	end
 end
 
@@ -403,7 +403,7 @@ function Account:constructor(id, username, player, guest, ForumId, TeamspeakId, 
 	else
 		self.m_Rank = RANK.Guest
         player:loadCharacter()
-		self.m_RegisterDate = "Gast"
+		self.m_RegisterDate = "Misafir"
 	end
 end
 

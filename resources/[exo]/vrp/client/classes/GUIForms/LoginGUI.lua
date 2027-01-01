@@ -134,11 +134,11 @@ function LoginGUI:loadLoginElements()
 		:setIcon(FontAwesomeSymbols.Player)
 		:setText(self.m_SavedName or "")
 	self.m_Elements.editPW = GUIGridEdit:new(1, 5, 9, 1, self.m_Window)
-		:setCaption(_"Passwort")
+		:setCaption(_"Şifre")
 		:setText(self.m_SavedPW or "")
 		:setMasked()
 		:setIcon(FontAwesomeSymbols.Lock)
-	self.m_Elements.lbl2 = GUIGridLabel:new(1, 6, 6, 1, _"Passwort speichern", self.m_Window)
+	self.m_Elements.lbl2 = GUIGridLabel:new(1, 6, 6, 1, _"Şifreyi kaydet", self.m_Window)
 	self.m_Elements.swSavePW = GUIGridSwitch:new(7, 6, 3, 1, self.m_Window):setState(self.m_SavedPW and self.m_SavedPW ~= "")
 
 	self.m_Elements.BtnLogin = GUIGridButton:new(1, 7, 9, 1, "Giriş yap", self.m_Window)
@@ -198,23 +198,23 @@ function LoginGUI:loadRegisterElements()
 		:setCaption(_"Username")
 		:setIcon(FontAwesomeSymbols.Player)
 	self.m_Elements.editPW = GUIGridEdit:new(1, 6, 9, 1, self.m_Window)
-		:setCaption(_"Passwort")
+		:setCaption(_"Şifre")
 		:setMasked()
 		:setIcon(FontAwesomeSymbols.Lock)
 	self.m_Elements.editPW2 = GUIGridEdit:new(1, 7, 9, 1, self.m_Window)
-		:setCaption(_"Passwort wiederholen")
+		:setCaption(_"Şifre (tekrar)")
 		:setMasked()
 		:setIcon(FontAwesomeSymbols.Lock)
 	self.m_Elements.editEmail = GUIGridEdit:new(1, 8, 9, 1, self.m_Window)
-		:setCaption(_"Email-Adresse")
+		:setCaption(_"E-posta adresi")
 		:setIcon(FontAwesomeSymbols.Mail)
 
-	self.m_Elements.checkAcceptRules = GUIGridCheckbox:new(1, 9, 7, 1, _"Ich akzeptiere die Serverregeln.", self.m_Window)
+	self.m_Elements.checkAcceptRules = GUIGridCheckbox:new(1, 9, 7, 1, _"Sunucu kurallarını kabul ediyorum.", self.m_Window)
 	self.m_Elements.cLblRules = GUIGridLabel:new(8, 9, 2, 1, "Oku", self.m_Window)
 		:setClickable(true)
 		:setAlignX("right")
 
-	self.m_Elements.BtnRegister = GUIGridButton:new(1, 10, 9, 1, _"Registrieren", self.m_Window)
+	self.m_Elements.BtnRegister = GUIGridButton:new(1, 10, 9, 1, _"Kayıt ol", self.m_Window)
 		:setBarEnabled(false):setBackgroundColor(Color.Secili):setColor(Color.SeciliYazi)
 
 	self.m_Elements.Label = GUIGridLabel:new(1, 11, 9, 1, "Hesabın var mı? Giriş yap", self.m_Window)
@@ -240,10 +240,10 @@ function LoginGUI:loadRegisterElements()
 					triggerServerEvent("accountregister", root, self.m_Elements.editName:getText(), self.m_Elements.editPW:getText(), self.m_Elements.editEmail:getText())
 					self.m_Elements.BtnRegister:setEnabled(false)
 				else
-					triggerEvent("registerfailed",localPlayer, _"Du musst den Serverregeln zustimmen!")
+					triggerEvent("registerfailed",localPlayer, _"Sunucu kurallarını kabul etmelisin!")
 				end
 			else
-				triggerEvent("registerfailed",localPlayer, _"Passwörter stimmen nicht überein!")
+				triggerEvent("registerfailed",localPlayer, _"Şifreler uyuşmuyor!")
 			end
 		end
 	end, self)
@@ -275,9 +275,9 @@ function LoginGUI:showRegisterMultiaccountError(name)
 	self.m_Elements.checkAcceptRules:setVisible(false)
 	self.m_Elements.cLblRules:setVisible(false)
 
-	local text = _("Für deine Serial existiert bereits ein Account. Wenn du mit anderen Spielern im gleichen Netzwerk spielen möchtest, musst du einen Multiaccount-Antrag im Forum verfassen.")
+	local text = _("Seri numaran için zaten bir hesap var. Aynı ağdan başka oyuncularla oynamak istiyorsan yönetimden çoklu hesap izni istemelisin.")
 	if name then
-		text = _("Deine Serial wurde zuletzt vom Spieler '%s' benutzt! Wenn du mit anderen Spielern im gleichen Netzwerk spielen möchtest, musst du einen Multiaccount-Antrag im Forum verfassen.", name)
+		text = _("Seri numaranı en son '%s' adlı oyuncu kullandı! Aynı ağdan başka oyuncularla oynamak istiyorsan yönetimden çoklu hesap izni istemelisin.", name)
 	end
 	self.m_Elements.ErrorLbl:setVisible(true)
 	self.m_Elements.ErrorLbl:setText(text)
@@ -298,7 +298,7 @@ function LoginGUI:setLoggingIn(state)
 		self.m_Dots = "."
 		self.m_UpdateTimer = setTimer(bind(self.updateTexts, self), 250, 0)
 	else
-		button:setText(self.m_LoginMode and _"Einloggen" or _"Registrieren")
+		button:setText(self.m_LoginMode and _"Giriş yap" or _"Kayıt ol")
 		button:setEnabled(true)
 		label:setClickable(true)
 		if isTimer(self.m_UpdateTimer) then killTimer(self.m_UpdateTimer) end
@@ -311,7 +311,7 @@ end
 
 function LoginGUI:updateTexts()
 	local button = self.m_LoginMode and self.m_Elements.BtnLogin or self.m_Elements.BtnRegister
-	local buttonText = _(self.m_LoginMode and "Einloggen%s" or "Registrieren%s", self.m_Dots)
+	local buttonText = _(self.m_LoginMode and "Giriş yap%s" or "Kayıt ol%s", self.m_Dots)
 	local text = ""
 
 	if #self.m_Dots >= 3 then
@@ -321,9 +321,9 @@ function LoginGUI:updateTexts()
 	end
 
 	if self.m_QueuePosition and self.m_QueuePosition > 1 then
-		text = _("Position in Warteschlange: %d", self.m_QueuePosition)
+		text = _("Kuyruktaki sıran: %d", self.m_QueuePosition)
 	elseif self.m_ConnectionAttempt and self.m_ConnectionAttempt > 0 then
-		text = _("Verbindung zum Forum fehlgeschlagen! (%d/%d)\nVersuche erneut%s", self.m_ConnectionAttempt-1, FORUM_MAX_CONNECTION_ATTEMPTS-1, self.m_Dots)
+		text = _("Foruma bağlanılamadı! (%d/%d)\nYeniden deneniyor%s", self.m_ConnectionAttempt-1, FORUM_MAX_CONNECTION_ATTEMPTS-1, self.m_Dots)
 	end
 
 	button:setText(buttonText)
@@ -374,7 +374,7 @@ addEventHandler("loginInformationUpdate", root,
 		if LoginGUI:isInstantiated() then
 			if connectionAttempt == true then
 				LoginGUI:getSingleton():setLoggingIn(false)
-				ErrorBox:new(_"Verbindung zum Forum nicht möglich!")
+				ErrorBox:new(_"Foruma bağlanılamıyor!")
 				return
 			end
 			LoginGUI:getSingleton().m_QueuePosition = queuePosition
@@ -471,7 +471,7 @@ function LoginRuleGUI:constructor()
 	self.m_Width, self.m_Height = 620, 50 + #SUNUCU_KURALLARI * 54
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Regelwerk", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kurallar", true, true, self)
 
 	for i, kural in ipairs(SUNUCU_KURALLARI) do
 		GUILabel:new(14, 44 + (i - 1) * 54, 592, 24, i .. ". " .. kural[1], self.m_Window):setFont(VRPFont(26, Fonts.Barlow_Bold))

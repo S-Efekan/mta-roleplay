@@ -53,7 +53,7 @@ function SanNews:Event_news(player, cmd, ...)
 		if player:isCompanyDuty() then
 			local argTable = { ... }
 			local text = table.concat ( argTable , " " )
-			outputChatBox(_("#FE8D14Reporter %s:#FEDD42 %s", player, player.name, text), root, 255, 200, 20, true)
+			outputChatBox(_("#FE8D14Muhabir %s:#FEDD42 %s", player, player.name, text), root, 255, 200, 20, true)
 
     		local receivedPlayers = {}
 			for k, targetPlayer in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
@@ -65,7 +65,7 @@ function SanNews:Event_news(player, cmd, ...)
 			end
 			StatisticsLogger:getSingleton():addChatLog(player, "news", text, receivedPlayers)
 		else
-			player:sendError(_("Du bist nicht im Dienst!", player))
+			player:sendError(_("Görevde değilsin!", player))
 		end
 	end
 end
@@ -78,16 +78,16 @@ function SanNews:Event_startInterview(target)
 				self.m_InterviewColshape = createColSphere(client.position, 4)
 				self.m_InterviewColshape:attach(client)
 
-				client:sendInfo(_("Du hast ein Interview mit %s gestartet!", client, target.name))
-				target:sendInfo(_("Reporter %s hat ein Interview mit dir gestartet!", target, client.name))
-				target:sendShortMessage(_("Interview: Alles was du im Chat schreibst ist nun öffentlich! (Außnahme: @l [text])", target))
+				client:sendInfo(_("%s ile röportaj başlattın!", client, target.name))
+				target:sendInfo(_("Muhabir %s seninle röportaj başlattı!", target, client.name))
+				target:sendShortMessage(_("Röportaj: Sohbete yazdığın her şey artık herkese açık! (İstisna: @l [metin])", target))
 				self:addInterviewPlayer(client)
 				self:addInterviewPlayer(target)
 			else
-				client:sendError(_("Es findet bereits ein Interview statt!", client))
+				client:sendError(_("Zaten bir röportaj sürüyor!", client))
 			end
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -100,11 +100,11 @@ end
 function SanNews:Event_stopInterview(target)
 	if client:getCompany() == self then
 		if client:isCompanyDuty() then
-			client:sendInfo(_("Du hast das Interview mit %s beendet!", client, target.name))
-			target:sendInfo(_("Reporter %s hat das Interview mit dir beendet!", target, client.name))
+			client:sendInfo(_("%s ile röportajı bitirdin!", client, target.name))
+			target:sendInfo(_("Muhabir %s seninle röportajı bitirdi!", target, client.name))
 			self:stopInterview()
 		else
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end
@@ -112,7 +112,7 @@ end
 function SanNews:Event_onPlayerQuit()
 	if table.find(self.m_InterviewPlayer, source) then
 		for index, player in pairs(self.m_InterviewPlayer) do
-			player:sendInfo(_("Interview beendet! Ein Spieler ist offline gegangen!", player))
+			player:sendInfo(_("Röportaj bitti! Bir oyuncu çevrimdışı oldu!", player))
 		end
 		self:stopInterview()
 	end
@@ -121,7 +121,7 @@ end
 function SanNews:onInterviewColshapeLeave(leaveElement)
 	if table.find(self.m_InterviewPlayer, leaveElement) then
 		for index, player in pairs(self.m_InterviewPlayer) do
-			player:sendInfo(_("Interview beendet! Ihr habt euch zu weit entfernt!", player))
+			player:sendInfo(_("Röportaj bitti! Birbirinizden çok uzaklaştınız!", player))
 		end
 		self:stopInterview()
 	end
@@ -141,9 +141,9 @@ function SanNews:Event_onPlayerChat(player, text, type)
 		if table.find(self.m_InterviewPlayer, player) then
 			if text:sub(1, 2):lower() ~= "@l" then
 				if player:getCompany() == self and player:isCompanyDuty() then
-					outputChatBox(_("#FE8D14Reporter %s:#FEDD42 %s", player, player.name, text), root, 255, 200, 20, true)
+					outputChatBox(_("#FE8D14Muhabir %s:#FEDD42 %s", player, player.name, text), root, 255, 200, 20, true)
 				else
-					outputChatBox(_("#FE8D14[Interview] %s:#FEDD42 %s", player, player.name, text), root, 255, 200, 20, true)
+					outputChatBox(_("#FE8D14[Röportaj] %s:#FEDD42 %s", player, player.name, text), root, 255, 200, 20, true)
 				end
 
 				local receivedPlayers = {}
@@ -190,10 +190,10 @@ function SanNews:Event_advertisement(senderIndex, text, color, duration)
 				triggerClientEvent("showAd", client, sender, text, color, duration)
 			else
 				local next = self.m_NextAd - getRealTime().timestamp
-				client:sendError(_("Die nächste Werbung kann erst in %d Sekunden gesendet werden!", client, next))
+				client:sendError(_("Sonraki ilan ancak %d saniye sonra verilebilir!", client, next))
 			end
 		else
-			client:sendError(_("Du hast zu wenig Geld dabei! (%s$)", client, costs))
+			client:sendError(_("Üstünde çok az para var! (%s$)", client, costs))
 		end
 	end
 end
@@ -201,10 +201,10 @@ end
 function SanNews:Event_toggleMessage()
 	if self.m_SanNewsMessageEnabled then
 		self.m_SanNewsMessageEnabled = false
-		self:sendShortMessage(("%s hat /sannews deaktiviert!"):format(client:getName()))
+		self:sendShortMessage(("%s /sannews kanalını kapattı!"):format(client:getName()))
 	else
 		self.m_SanNewsMessageEnabled = true
-		self:sendShortMessage(("%s hat /sannews aktiviert!"):format(client:getName()))
+		self:sendShortMessage(("%s /sannews kanalını açtı!"):format(client:getName()))
 	end
 end
 
@@ -212,18 +212,18 @@ function SanNews:Event_startStreetrace()
 	if PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "startStreetRace") then
 		if not EventManager:getSingleton():isEvent(self.m_RunningEvent) then
 			self.m_RunningEvent = EventManager:getSingleton():openRandomEvent()
-			self:addLog(client, "Events", "hat ein Straßenrennen gestartet!")
+			self:addLog(client, "Events", "bir sokak yarışı başlattı!")
 		else
-			client:sendError("Es läuft bereits ein Event!")
+			client:sendError("Zaten bir etkinlik sürüyor!")
 		end
 	else
-		client:sendError(_("Du bist nicht berechtigt ein Straßenrennen zu starten!", client))
+		client:sendError(_("Sokak yarışı başlatma yetkin yok!", client))
 	end
 end
 
 function SanNews:Event_addBlip(posX, posY, text)
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "addBlip") then
-		client:sendError("Du bist nicht berechtigt Marker zu erstellen!")
+		client:sendError("İşaret oluşturma yetkin yok!")
 		return
 	end
 
@@ -234,13 +234,13 @@ function SanNews:Event_addBlip(posX, posY, text)
 	blip:setDisplayText(blipName, BLIP_CATEGORY.Default)
 	table.insert(self.m_Blips, blip)
 
-	self:addLog(client, "Marker", ("hat einen Marker erstellt: %s"):format(blipName))
+	self:addLog(client, "Marker", ("bir işaret oluşturdu: %s"):format(blipName))
 	--PlayerManager:getSingleton():sendShortMessage("Die San News hat einen Ort auf der Karte markiert!", ("San News - %s"):format(text or "Marker"), color, 15000)
 end
 
 function SanNews:Event_deleteBlips()
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "addBlip") then
-		client:sendError("Du bist nicht berechtigt Marker zu entfernen!")
+		client:sendError("İşaret kaldırma yetkin yok!")
 		return
 	end
 
@@ -249,7 +249,7 @@ function SanNews:Event_deleteBlips()
 	end
 	self.m_Blips = {}
 
-	client:sendInfo("Alle Blips entfernt!")
+	client:sendInfo("Bütün işaretler kaldırıldı!")
 end
 
 function SanNews:Event_sanNewsMessage(player, cmd, ...)
@@ -257,9 +257,9 @@ function SanNews:Event_sanNewsMessage(player, cmd, ...)
 		local argTable = {...}
 		local msg = table.concat(argTable, " ")
 		StatisticsLogger:getSingleton():addChatLog(player, "sannews", msg, self:getOnlinePlayers())
-		self:sendMessage(("#9cff00[SanNews-Nachricht] %s: #FFFFFF%s"):format(player:getName(), msg), 255, 255 ,0, true)
-		player:sendMessage(("#9cff00[Msg an Sannews]: #FFFFFF%s"):format(msg), 255, 255 ,0, true)
+		self:sendMessage(("#9cff00[SanNews mesajı] %s: #FFFFFF%s"):format(player:getName(), msg), 255, 255 ,0, true)
+		player:sendMessage(("#9cff00[SanNews'e mesaj]: #FFFFFF%s"):format(msg), 255, 255 ,0, true)
 	else
-		player:sendError(_("Die SanNews hat /sannews derzeit deaktiviert!", player))
+		player:sendError(_("San News şu anda /sannews kanalını kapattı!", player))
 	end
 end

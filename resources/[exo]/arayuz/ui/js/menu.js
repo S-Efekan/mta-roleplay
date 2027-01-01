@@ -16,7 +16,7 @@
   const ayarlar = () => AY.concat(M.v.secenekler || []);
   function degistir(d) { const a = ayarlar()[M.a]; if (!a) return; if (a.is) { if (a.tur !== 'dugme') a.deger = !a.deger; else if (d < 0) return; A.gonder('menu', 'eylem', { sayfa: 'ayarlar', is: a.is, deger: !!a.deger }); return; } A.ayarla({ [a.k]: a.d ? a.d[A.dongu(a.d.indexOf(A.ayarlar[a.k]) + d, a.d.length)] : !A.ayarlar[a.k] }); A.gonder('menu', 'ayar', A.ayarlar); }
 
-  const TUS = [['Her yerde', [['F1', 'Ana menü'], ['Tab', 'Envanter'], ['F2', 'Cüzdan'], ['U', 'Telefon'], ['F11', 'Harita'], ['T', 'Sohbet'], ['Y', 'Sesli konuşma']]], ['Araçta', [['X', 'Motor'], ['L', 'Far'], ['M', 'Kemer'], ['G', 'El freni']]]];
+  const TUS = [['Her yerde', [['F1', 'Ana menü'], ['Tab', 'Envanter'], ['F2', 'Cüzdan'], ['U', 'Telefon'], ['M', 'Harita'], ['T', 'Sohbet'], ['Y', 'Sesli konuşma']]], ['Araçta', [['X', 'Motor'], ['L', 'Far'], ['J', 'Kemer'], ['G', 'El freni']]]];
   const isaret = (m, it) => '<i class="mis" style="left:' + ((m.x + 3000) / 60) + '%;top:' + ((3000 - m.y) / 60) + '%;--r:' + ({ ev: 'var(--yesil)', arac: 'var(--mavi)', ben: '#fff' }[m.tur] || 'var(--sari)') + '">' + (m.ad ? '<span style="margin-top:' + it * .73 + 'rem">' + e(m.ad) + '</span>' : '') + '</i>';
   /* Yakın duran adlar birbirinin üstüne binmesin diye aşağı itilir */
   function isaretler(l) { const k = []; return l.slice().sort((a, b) => b.y - a.y).map(m => { const x = (m.x + 3000) / 60, y = (3000 - m.y) / 60; let z = y; k.forEach(q => { if (Math.abs(q[0] - x) < 26 && z < q[1] + 3.6) z = q[1] + 3.6; }); k.push([x, z]); return isaret(m, z - y); }).join(''); }

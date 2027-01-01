@@ -54,7 +54,7 @@ function BankRobbery:destroyRob()
 	if tooLatePlayers then
 		for key, player in pairs( tooLatePlayers) do
 			killPed(player)
-			player:sendInfo("Du bist im abgeschlossenen Raum verendet!")
+			player:sendInfo("Kilitli odada can verdin!")
 		end
 	end
 	triggerClientEvent("bankAlarmStop", root)
@@ -106,7 +106,7 @@ function BankRobbery:destroyRob()
 	local onlinePlayers = self:getEvilPeople()
 	if onlinePlayers then
 		for index, playeritem in pairs(onlinePlayers) do
-			playeritem:triggerEvent("CountdownStop", "Bank-Überfall")
+			playeritem:triggerEvent("CountdownStop", "Banka soygunu")
 			playeritem:triggerEvent("forceCircuitBreakerClose")
 		end
 	end
@@ -153,7 +153,7 @@ end
 
 function BankRobbery:startRobGeneral(player) --ped got targeted
 	BankRobberyManager:getSingleton():startRob(self)
-	ActionsCheck:getSingleton():setAction("Banküberfall")
+	ActionsCheck:getSingleton():setAction("Banka soygunu")
 
 	local faction = player:getFaction()
 	local pos = self.m_BankDoor:getPosition()
@@ -170,18 +170,18 @@ function BankRobbery:startRobGeneral(player) --ped got targeted
 	--if we dont want to inform the cops just yet
 	if not self.startAlarm then -- this is a function ;)
 		self:loadDestinationsAndInformState()
-		faction:sendShortMessage(_("%s hat einen Raubüberfall gestartet!", player, player.name))
+		faction:sendShortMessage(_("%s bir soygun başlattı!", player, player.name))
 		if faction:getAllianceFaction() then
-			faction:getAllianceFaction():sendWarning(_("Euer Bündnispartner %s hat einen Raubüberfall gestartet! Schaut nach, wie ihr sie unterstützen könnt!", player, faction:getShortName()), "neue Aktion", true, self.m_MarkedPosition)
+			faction:getAllianceFaction():sendWarning(_("Müttefikiniz %s bir soygun başlattı! Nasıl destek olabileceğinize bakın!", player, faction:getShortName()), "yeni eylem", true, self.m_MarkedPosition)
 		end
 	else --add a timer to stop the bank rob if the players didn't hack it in time
 		self.m_Timer = setTimer(bind(self.timeUp, self), 5*60*1000, 1)
 		for index, playeritem in pairs(self:getEvilPeople()) do
-			playeritem:triggerEvent("Countdown", 5*60, "Hack-Zeitfenster")
+			playeritem:triggerEvent("Countdown", 5*60, "Kırma süresi")
 		end
-		faction:sendShortMessage(_("%s hat einen Raubüberfall gestartet! Ihr habt 5 Minuten Zeit, bevor das SAPD alarmiert wird!", player, player.name))
+		faction:sendShortMessage(_("%s bir soygun başlattı! SAPD alarma geçmeden önce 5 dakikanız var!", player, player.name))
 		if faction:getAllianceFaction() then
-			faction:getAllianceFaction():sendWarning(_("Euer Bündnispartner %s hat einen Raubüberfall gestartet! Schaut nach, wie ihr sie unterstützen könnt!", player, faction:getShortName()), "neue Aktion", true, self.m_MarkedPosition)
+			faction:getAllianceFaction():sendWarning(_("Müttefikiniz %s bir soygun başlattı! Nasıl destek olabileceğinize bakın!", player, faction:getShortName()), "yeni eylem", true, self.m_MarkedPosition)
 		end
 	end
 end
@@ -191,7 +191,7 @@ function BankRobbery:loadDestinationsAndInformState()
 		for markerIndex, destination in pairs(self.ms_FinishMarker) do
 			if #self.m_Blip <= self:getDifficulty() then
 				self.m_Blip[#self.m_Blip+1] = Blip:new("Marker.png", destination.x, destination.y, self:getBlipVisibleTo(), 9999, BLIP_COLOR_CONSTANTS.Red)
-				self.m_Blip[#self.m_Blip]:setDisplayText("Bankraub-Abgabe")
+				self.m_Blip[#self.m_Blip]:setDisplayText("Soygun teslim noktası")
 				self.m_Blip[#self.m_Blip]:setZ(destination.z)
 				self.m_DestinationMarker[markerIndex] = createMarker(destination, "cylinder", 8, 200, 0, 0, 100)
 				addEventHandler("onMarkerHit", self.m_DestinationMarker[markerIndex], bind(self.Event_onDestinationMarkerHit, self))
@@ -199,7 +199,7 @@ function BankRobbery:loadDestinationsAndInformState()
 		end
 		--state finish
 		self.m_Blip[#self.m_Blip+1] = Blip:new("Marker.png", self.ms_StateFinishMarker.x, self.ms_StateFinishMarker.y, self:getBlipVisibleTo(), 9999, BLIP_COLOR_CONSTANTS.Blue)
-		self.m_Blip[#self.m_Blip]:setDisplayText("Bankraub-Sicherstellung")
+		self.m_Blip[#self.m_Blip]:setDisplayText("El koyma noktası")
 		self.m_Blip[#self.m_Blip]:setZ(self.ms_StateFinishMarker.z)
 		self.m_StateDestinationMarker = createMarker(self.ms_StateFinishMarker, "cylinder", 8, 0, 50, 200, 100)
 		addEventHandler("onMarkerHit", self.m_StateDestinationMarker, bind(self.Event_onStateDestinationMarkerHit, self))
@@ -207,8 +207,8 @@ function BankRobbery:loadDestinationsAndInformState()
 		if isTimer(self.m_Timer) then killTimer(self.m_Timer) end
 		self.m_Timer = setTimer(bind(self.timeUp, self), self.ms_BankRobGeneralTime, 1)
 		for index, playeritem in pairs(self:getEvilPeople()) do
-			playeritem:triggerEvent("CountdownStop", "Hack-Zeitfenster")
-			playeritem:triggerEvent("Countdown", math.floor(self.ms_BankRobGeneralTime/1000), "Bank-Überfall")
+			playeritem:triggerEvent("CountdownStop", "Kırma süresi")
+			playeritem:triggerEvent("Countdown", math.floor(self.ms_BankRobGeneralTime/1000), "Banka soygunu")
 		end
 		self.m_UpdateBreakingNewsTimer = setTimer(bind(self.updateBreakingNews, self), 20000, 0)
 		FactionState:getSingleton():sendMoveRequest(TSConnect.Channel.STATE)
@@ -226,68 +226,68 @@ function BankRobbery:Ped_Targetted(ped, attacker)
 				return false
 			end
 			if FactionState:getSingleton():countPlayers() < self.ms_MinBankrobStateMembers and not DEBUG then
-				attacker:sendError(_("Es müssen mindestens %d Staatsfraktionisten online sein!",attacker, self.ms_MinBankrobStateMembers))
+				attacker:sendError(_("En az %d devlet birliği üyesi çevrimiçi olmalı!",attacker, self.ms_MinBankrobStateMembers))
 				return false
 			end
 			if not PermissionsManager:getSingleton():isPlayerAllowedToStart(attacker, "faction", "BankRobbery") then
-				attacker:sendError(_("Du bist nicht berechtigt einen Banküberfall zu starten!",attacker))
+				attacker:sendError(_("Banka soygunu başlatma yetkin yok!",attacker))
 				return false
 			end
 			if self:getDifficulty() < 1 then
-				attacker:sendError(_("Es ist noch nicht genug Geld in den Tresoren!",attacker))
+				attacker:sendError(_("Kasalarda henüz yeterli para yok!",attacker))
 				return false
 			end
 			self:startRob(attacker)
-			outputChatBox(_("Bankangestellter sagt: Hilfe! Ich öffne Ihnen die Tür zum Tresorraum!", attacker), attacker, 255, 255, 255)
-			outputChatBox(_("Bankangestellter sagt: Bitte tun sie mir nichts!", attacker), attacker, 255, 255, 255)
+			outputChatBox(_("Banka görevlisi: İmdat! Size kasa dairesinin kapısını açıyorum!", attacker), attacker, 255, 255, 255)
+			outputChatBox(_("Banka görevlisi: Lütfen bana bir şey yapmayın!", attacker), attacker, 255, 255, 255)
 		else
-			attacker:sendError(_("Nur Mitglieder im Fraktionsdienst können die Bank ausrauben!", attacker))
+			attacker:sendError(_("Bankayı yalnızca görevdeki birlik üyeleri soyabilir!", attacker))
 		end
 	else
-		attacker:sendError(_("Nur Mitglieder einer bösen Fraktion können die Bank ausrauben!", attacker))
+		attacker:sendError(_("Bankayı yalnızca yasa dışı birlik üyeleri soyabilir!", attacker))
 	end
 end
 
 function BankRobbery:timeUp()
-	PlayerManager:getSingleton():breakingNews("Der Banküberfall ist beendet! Die Täter haben sich zu viel Zeit gelassen!")
-	Discord:getSingleton():outputBreakingNews("Der Banküberfall ist beendet! Die Täter haben sich zu viel Zeit gelassen!")
+	PlayerManager:getSingleton():breakingNews("Banka soygunu bitti! Soyguncular çok oyalandı!")
+	Discord:getSingleton():outputBreakingNews("Banka soygunu bitti! Soyguncular çok oyalandı!")
 	self:destroyRob()
 end
 
 function BankRobbery:updateBreakingNews()
 	local msg = ""
 	local rnd = math.random(1,4)
-	local type = self.m_Name == "Casino" and "am Casino" or "an der Bank"
+	local type = self.m_Name == "Casino" and "kumarhanede" or "bankada"
 	if rnd == 1 then
-		msg =  ("Der %s ist immer noch im Gange!"):format(self.m_Name == "Casino" and "Casinoüberfall" or "Banküberfall")
+		msg =  ("%s hâlâ sürüyor!"):format(self.m_Name == "Casino" and "Kumarhane soygunu" or "Banka soygunu")
 	elseif rnd == 2 then
 		if not self.m_BrNe_EvilPeople then self.m_BrNe_EvilPeople = 0 end
 		local nowEvilPeople = self:countEvilPeople()
 		if self.m_BrNe_EvilPeople > nowEvilPeople then
-			msg = ("Den neuesten Informationen zufolge befinden sich nur noch %d Räuber am Gelände!"):format(nowEvilPeople)
+			msg = ("Son bilgilere göre bölgede yalnızca %d soyguncu kaldı!"):format(nowEvilPeople)
 			self.m_BrNe_EvilPeople = nowEvilPeople
 		elseif self.m_BrNe_EvilPeople < nowEvilPeople then
-			msg = ("Das SAPD geht nun von %d beteiligten Räubern aus!"):format(nowEvilPeople)
+			msg = ("SAPD artık %d soyguncu olduğunu düşünüyor!"):format(nowEvilPeople)
 			self.m_BrNe_EvilPeople = nowEvilPeople
 		elseif self.m_BrNe_EvilPeople == nowEvilPeople then
-			msg = ("Die Lage %s ist unverändert. %d Räuber befinden sich am Gelände!"):format(type, nowEvilPeople)
+			msg = ("Durum değişmedi: %s. Bölgede %d soyguncu var!"):format(type, nowEvilPeople)
 			self.m_BrNe_EvilPeople = nowEvilPeople
 		end
 	elseif rnd == 3 then
 		if not self.m_BrNe_StatePeople then self.m_BrNe_StatePeople = 0 end
 		local nowStatePeople = self:countStatePeople()
 		if self.m_BrNe_StatePeople > nowStatePeople then
-			msg = ("Das SAPD ist nur noch mit %d Beamten am Gelände!"):format(nowStatePeople)
+			msg = ("SAPD'nin bölgede yalnızca %d memuru kaldı!"):format(nowStatePeople)
 			self.m_BrNe_StatePeople = nowStatePeople
 		elseif self.m_BrNe_StatePeople < nowStatePeople then
-			msg = ("Das SAPD hat zusätzliche Einheiten hinzugezogen. Es befinden sich %d Beamten vor Ort!"):format(nowStatePeople)
+			msg = ("SAPD takviye çağırdı. Olay yerinde %d memur var!"):format(nowStatePeople)
 			self.m_BrNe_StatePeople = nowStatePeople
 		elseif self.m_BrNe_StatePeople == nowStatePeople then
-			msg = ("Die Lage %s ist unverändert. %d Beamte befinden sich am Gelände!"):format(type, nowStatePeople)
+			msg = ("Durum değişmedi: %s. Bölgede %d memur var!"):format(type, nowStatePeople)
 			self.m_BrNe_StatePeople = nowStatePeople
 		end
 	elseif rnd == 4 then
-		msg = ("Neuesten Informationen zur Folge handelt es sich bei den Tätern um Mitglieder der %s!"):format(self.m_RobFaction:getName())
+		msg = ("Son bilgilere göre soyguncular %s üyesi!"):format(self.m_RobFaction:getName())
 	end
 	PlayerManager:getSingleton():breakingNews(msg)
 end
@@ -368,7 +368,7 @@ function BankRobbery:Event_onSafeClicked(button, state, player)
 					end
 				end
 			else
-				player:sendError(_("Derzeit läuft kein Bankraub!", player))
+				player:sendError(_("Şu anda banka soygunu yok!", player))
 			end
 		end
 	end
@@ -380,10 +380,10 @@ function BankRobbery:Event_onBagClick(button, state, player)
 			if self:isPlayerParticipant(player) then
 				player:attachPlayerObject(source)
 			else
-				player:sendError(_("Du bist nicht an diesem Raub beteiligt!", player))
+				player:sendError(_("Bu soyguna katılmıyorsun!", player))
 			end
 		else
-			player:sendError(_("Du bist zu weit von dem Geldsack entfernt!", player))
+			player:sendError(_("Para çuvalından çok uzaktasın!", player))
 		end
 	end
 end
@@ -392,12 +392,12 @@ function BankRobbery:addMoneyToBag(player, money)
 	for i, bag in pairs(self.m_MoneyBags) do
 		if bag:getData("Money") + money < self.ms_MoneyPerBag then
 			bag:setData("Money", bag:getData("Money") + money, true)
-			player:sendShortMessage(_("%d$ in den Geldsack %d gepackt!", player, money, i))
+			player:sendShortMessage(_("%d$, %d. para çuvalına kondu!", player, money, i))
 			return true
 		end
 	end
 	if not self.ms_BagSpawns[#self.m_MoneyBags+1] then
-		player:sendError(_("Ihr habt bereits die maximale Anzahl an Geldsäcken!", player))
+		player:sendError(_("En fazla sayıda para çuvalına zaten sahipsiniz!", player))
 		return false
 	end
 	local pos = self.ms_BagSpawns[#self.m_MoneyBags+1]
@@ -410,7 +410,7 @@ function BankRobbery:addMoneyToBag(player, money)
 	newBag:setData("Money", money, true)
 	newBag:setData("MoneyBag", true, true)
 	addEventHandler("onElementClicked", newBag, self.m_Event_onBagClickFunc)
-	player:sendShortMessage(_("%d$ in den Geldsack %d gepackt!", player, money, #self.m_MoneyBags))
+	player:sendShortMessage(_("%d$, %d. para çuvalına kondu!", player, money, #self.m_MoneyBags))
 	self.m_MoneyBagCount = #self.m_MoneyBags
 	return true
 end
@@ -455,7 +455,7 @@ end
 
 function BankRobbery:Event_OnTruckStartEnter(player, seat)
 	if seat == 0 and not self:isPlayerParticipant(player) then
-		player:sendError(_("Den Bank-Überfall Truck können nur Fraktionisten fahren!", player))
+		player:sendError(_("Banka soygunu kamyonunu yalnızca birlik üyeleri sürebilir!", player))
 		cancelEvent()
 	end
 end
@@ -506,15 +506,15 @@ end
 function BankRobbery:handleBagDelivery(faction, player)
 	local bag = player:getPlayerAttachedObject()
 	if not bag then return end
-	if player.vehicle then return player:sendInfo(_("Du musst die Geldsäcke per Hand abgeben!", player)) end
+	if player.vehicle then return player:sendInfo(_("Para çuvallarını elden teslim etmelisin!", player)) end
 
 	local money = bag:getData("Money")
 	if bag:getModel() == 1550 and money and money > 0 then
-		self.m_BankAccountServer:transferMoney({"faction", faction:getId(), true}, money, "Bankrob-Geldsack", "Action", "BankRobbery", {silent = true})
+		self.m_BankAccountServer:transferMoney({"faction", faction:getId(), true}, money, "Banka soygunu para çuvalı", "Action", "BankRobbery", {silent = true})
 		if faction:isStateFaction() then
-			FactionState:getSingleton():sendShortMessage(_("%s hat %s Beute sichergestellt!", player, player:getName(), toMoneyString(money)))
+			FactionState:getSingleton():sendShortMessage(_("%s, %s ganimete el koydu!", player, player:getName(), toMoneyString(money)))
 		else
-			local text = _("%s hat %s in Sicherheit gebracht!", player, player:getName(), toMoneyString(money))
+			local text = _("%s, %s kaçırmayı başardı!", player, player:getName(), toMoneyString(money))
 			faction:sendShortMessage(text)
 			if faction:getAllianceFaction() then
 				faction:getAllianceFaction():sendShortMessage(text)
@@ -526,7 +526,7 @@ function BankRobbery:handleBagDelivery(faction, player)
 
 	if self.m_SafeDoor.m_Open then
 		if self:getRemainingBagAmount() == 0 then
-			local text = ("Der Raub wurde erfolgreich abgeschlossen! %s"):format(faction:isStateFaction() and "Das Geld konnte sichergestellt werden!" or "Die Täter sind mit der Beute entkommen!")
+			local text = ("Soygun tamamlandı! %s"):format(faction:isStateFaction() and "Paraya el konuldu!" or "Soyguncular ganimetle kaçtı!")
 
 			PlayerManager:getSingleton():breakingNews(text)
 			Discord:getSingleton():outputBreakingNews(text)

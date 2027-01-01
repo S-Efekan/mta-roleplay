@@ -19,7 +19,7 @@ end
 
 function DrugsWeed:use( player )
   if player:getPublicSync("gangwarParticipant") then
-    player:sendError(_("Du darfst im Gangwar kein Weed rauchen!", player))
+    player:sendError(_("Çete savaşında ot içemezsin!", player))
     return
   end
 	ItemDrugs.use(self, player)

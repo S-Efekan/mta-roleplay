@@ -7,7 +7,7 @@
 -- ****************************************************************************
 ShopManageGUI = inherit(GUIButtonMenu)
 inherit(Singleton, ShopManageGUI)
-ShopManageGUI.Texts = {["Bar"] = "diese Bar", ["Shop"] = "diesen Shop"}
+ShopManageGUI.Texts = {["Bar"] = "bu barı", ["Shop"] = "bu dükkânı"}
 
 
 addRemoteEvents{"shopOpenManageGUI", "shopCloseManageGUI", "updateShopManageGUI"}
@@ -36,20 +36,20 @@ function ShopManageGUI:addItems()
 	self:addItemNoClick("Sahibi: "..self.m_OwnerName, Color.Accent)
 	self:addItemNoClick("Değeri: "..self.m_Price.."$", Color.White)
 	if self.m_OwnerId == 0 then
-		self:addItem(_("%s kaufen", self.m_Type), Color.Blue, bind(self.itemCallback, self, 2))
+		self:addItem(_("%s satın al", self.m_Type), Color.Blue, bind(self.itemCallback, self, 2))
 	else
 		if self.m_OwnerId == localPlayer:getGroupId() then
-			self:addItem(_("%s verkaufen", self.m_Type), Color.Red, bind(self.itemCallback, self, 3))
-			self:addItem(_"Kasse verwalten", Color.Blue, bind(self.itemCallback, self, 4))
+			self:addItem(_("%s sat", self.m_Type), Color.Red, bind(self.itemCallback, self, 3))
+			self:addItem(_"Kasayı yönet", Color.Blue, bind(self.itemCallback, self, 4))
 
 			if self.m_Type == "Bar" then
 
-				self:addItem(_"Musik verwalten", Color.Green, bind(self.itemCallback, self, 1))
+				self:addItem(_"Müziği yönet", Color.Green, bind(self.itemCallback, self, 1))
 
 				if self.m_Stripper then
-					self:addItem(_"Stripperinnen entlassen", Color.Red, bind(self.itemCallback, self, 6))
+					self:addItem(_"Dansçıların işine son ver", Color.Red, bind(self.itemCallback, self, 6))
 				else
-					self:addItem(_"Stripperinnen engagieren", Color.Red, bind(self.itemCallback, self, 5))
+					self:addItem(_"Dansçı tut", Color.Red, bind(self.itemCallback, self, 5))
 				end
 			end
 		end
@@ -58,7 +58,7 @@ end
 
 function ShopManageGUI:itemCallback(type)
 	if type == 1 then
-		self.m_StreamGUI = StreamGUI:new("Bar Musik ändern",
+		self.m_StreamGUI = StreamGUI:new("Bar müziğini değiştir",
 		function(url)
 			triggerServerEvent("barShopMusicChange", localPlayer, self.m_ShopId , url)
 		end,
@@ -68,17 +68,17 @@ function ShopManageGUI:itemCallback(type)
 		self.m_Stream
 		)
 	elseif type == 2 then
-		QuestionBox:new(_("Möchtest du wirklich %s für deine Firma um %d$ kaufen?", ShopManageGUI.Texts[self.m_Type], self.m_Price),
+		QuestionBox:new(_("%s işletmesini firman için %d$ karşılığında almak istediğine emin misin?", ShopManageGUI.Texts[self.m_Type], self.m_Price),
 		function() 	triggerServerEvent("shopBuy", localPlayer, self.m_ShopId) end
 		)
 	elseif type == 3 then
-		QuestionBox:new(_("Möchtest du wirklich %s deiner Firma um %d$ verkaufen?", ShopManageGUI.Texts[self.m_Type], math.floor(self.m_Price*0.75)),
+		QuestionBox:new(_("%s işletmesini firman adına %d$ karşılığında satmak istediğine emin misin?", ShopManageGUI.Texts[self.m_Type], math.floor(self.m_Price*0.75)),
 		function() 	triggerServerEvent("shopSell", localPlayer, self.m_ShopId) end
 		)
 	elseif type == 4 then
 		triggerServerEvent("shopOpenBankGUI", localPlayer, self.m_ShopId)
 	elseif type == 5 then
-		QuestionBox:new(_("Möchtest du wirklich Stripperinnen engagieren? (Kosten 15$ pro 15 Minuten!)"),
+		QuestionBox:new(_("Dansçı tutmak istediğine emin misin? (15 dakikası 15$!)"),
 		function() 	triggerServerEvent("barShopStartStripper", localPlayer, self.m_ShopId) end
 		)
 	elseif type == 6 then

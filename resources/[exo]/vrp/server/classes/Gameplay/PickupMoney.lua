@@ -18,7 +18,7 @@ function PickupMoney:pickup(player)
 			self.m_Money = self.m_Money - player:giveBlackMoney(self.m_Money, "Yerden alındı")
 			if self.m_Money > 0 then return end
 		elseif self.m_Money and self.m_Money > 0 then
-			Guns:getSingleton().m_BankAccountServerCorpse:transferMoney(player, self.m_Money, "bei Leiche gefunden", "Player", "Corpse")
+			Guns:getSingleton().m_BankAccountServerCorpse:transferMoney(player, self.m_Money, "cesette bulundu", "Player", "Corpse")
 			self.m_Money = 0
 		end
 		delete(self)

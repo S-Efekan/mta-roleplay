@@ -61,14 +61,14 @@ function PermissionsManager:Event_requestRankPermissionsList(permissionsType, ty
 	
 	if permissionsType == "permission" and type then
 		if not self:hasPlayerPermissionsTo(client, type, "changePermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Rechte zu verändern!", client))
+			client:sendError(_("Yetkileri değiştirme iznin yok!", client))
 			return 
 		end
 		
 		temp = instance.m_RankPermissions
 	elseif permissionsType == "action" and type then
 		if not self:hasPlayerPermissionsTo(client, type, "editActionPermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Aktionsrechte zu verändern!", client))
+			client:sendError(_("Eylem yetkilerini değiştirme iznin yok!", client))
 			return 
 		end
 
@@ -88,7 +88,7 @@ function PermissionsManager:Event_requestPlayerPermissionsList(permissionsType, 
 
 	if permissionsType == "permission" and type and rank then
 		if not self:hasPlayerPermissionsTo(client, type, "changePermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Rechte zu verändern!", client))
+			client:sendError(_("Yetkileri değiştirme iznin yok!", client))
 			return 
 		end
 		if not instance:isPlayerMember(playerId) then return end
@@ -103,7 +103,7 @@ function PermissionsManager:Event_requestPlayerPermissionsList(permissionsType, 
 		end
 	elseif permissionsType == "action" and type and rank then
 		if not self:hasPlayerPermissionsTo(client, type, "editActionPermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Aktionsrechte zu verändern!", client))
+			client:sendError(_("Eylem yetkilerini değiştirme iznin yok!", client))
 			return 
 		end
 		if not instance:isPlayerMember(playerId) then return end
@@ -118,7 +118,7 @@ function PermissionsManager:Event_requestPlayerPermissionsList(permissionsType, 
 		end
 	elseif permissionsType == "weapon" and type and rank then
 		if not self:hasPlayerPermissionsTo(client, type, "editWeaponPermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Waffenrechte zu verändern!", client))
+			client:sendError(_("Silah yetkilerini değiştirme iznin yok!", client))
 			return 
 		end
 		if not instance:isPlayerMember(playerId) then return end
@@ -151,13 +151,13 @@ function PermissionsManager:Event_changeRankPermissions(permissionsType, tbl, ty
 
 	if permissionsType == "permission" then
 		if not self:hasPlayerPermissionsTo(client, type, "changePermissions") then
-			client:sendError(_("Du bist nicht berechtigt die Rechte zu verändern!", client))
+			client:sendError(_("Yetkileri değiştirme iznin yok!", client))
 			return 
 		end
 
 		for rank, info in pairs(tbl) do
 			if rank == self.m_LeaderRank[type] or rank > instance:getPlayerRank(client) then 
-				client:sendError(_("Du kannst die Rechte von Rang %s nicht verändern.", client, rank))
+				client:sendError(_("%s. rütbenin yetkilerini değiştiremezsin.", client, rank))
 				error = true
 			else
 				for name, state in pairs(info) do
@@ -175,13 +175,13 @@ function PermissionsManager:Event_changeRankPermissions(permissionsType, tbl, ty
 		end
 	elseif permissionsType == "action" then
 		if not self:hasPlayerPermissionsTo(client, type, "editActionPermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Aktionsrechte zu verändern!", client)) 
+			client:sendError(_("Eylem yetkilerini değiştirme iznin yok!", client)) 
 			return 
 		end
 
 		for rank, info in pairs(tbl) do
 			if rank == self.m_LeaderRank[type] or rank > instance:getPlayerRank(client) then 
-				client:sendError(_("Du kannst die Aktionsrechte von Rang %s nicht verändern.", client, rank))
+				client:sendError(_("%s. rütbenin eylem yetkilerini değiştiremezsin.", client, rank))
 				error = true
 			else
 				for name, state in pairs(info) do
@@ -199,7 +199,7 @@ function PermissionsManager:Event_changeRankPermissions(permissionsType, tbl, ty
 		self:syncPermissions(player, type)
 	end
 
-	local text = error and "Einige Rechte konnten nicht geändert werden." or "Rechte erfolgreich geändert."
+	local text = error and "Bazı yetkiler değiştirilemedi." or "Yetkiler değiştirildi."
 	client:sendInfo(_("%s", client, text))
 	self:addLog(instance, client, permissionsType)
 
@@ -215,11 +215,11 @@ function PermissionsManager:Event_changePlayerPermissions(permissionsType, tbl, 
 
 	if permissionsType == "permission" then
 		if not self:hasPlayerPermissionsTo(client, type, "changePermissions") then
-			client:sendError(_("Du bist nicht berechtigt die Rechte zu verändern!", client))
+			client:sendError(_("Yetkileri değiştirme iznin yok!", client))
 			return 
 		end
 		if rank == self.m_LeaderRank[type] or rank > instance:getPlayerRank(client) then 
-			client:sendError(_("Du kannst die Rechte von dem Spieler nicht verändern.", client))
+			client:sendError(_("Bu oyuncunun yetkilerini değiştiremezsin.", client))
 			return 
 		end
 
@@ -235,11 +235,11 @@ function PermissionsManager:Event_changePlayerPermissions(permissionsType, tbl, 
 		end
 	elseif permissionsType == "action" then
 		if not self:hasPlayerPermissionsTo(client, type, "editActionPermissions") then 
-			client:sendError(_("Du bist nicht berechtigt die Aktionsrechte zu verändern!", client)) 
+			client:sendError(_("Eylem yetkilerini değiştirme iznin yok!", client)) 
 			return 
 		end
 		if rank == self.m_LeaderRank[type] or rank > instance:getPlayerRank(client) then 
-			client:sendError(_("Du kannst die Aktionsrechte von dem Spieler nicht verändern.", client))
+			client:sendError(_("Bu oyuncunun eylem yetkilerini değiştiremezsin.", client))
 			return
 		end
 		if not instance:isPlayerMember(playerId) then return end
@@ -256,11 +256,11 @@ function PermissionsManager:Event_changePlayerPermissions(permissionsType, tbl, 
 		end
 	elseif permissionsType == "weapon" then
 		if not self:hasPlayerPermissionsTo(client, type, "editWeaponPermissions") then
-			client:sendError(_("Du bist nicht berechtigt die Waffenrechte zu verändern!", client))
+			client:sendError(_("Silah yetkilerini değiştirme iznin yok!", client))
 			return
 		end
 		if rank == self.m_LeaderRank[type] or rank > instance:getPlayerRank(client) then
-			client:sendError(_("Du kannst die Waffenberechtigung von dem Spieler nicht verändern.", client))
+			client:sendError(_("Bu oyuncunun silah yetkilerini değiştiremezsin.", client))
 			return
 		end
 		if not instance:isPlayerMember(playerId) then return end
@@ -280,7 +280,7 @@ function PermissionsManager:Event_changePlayerPermissions(permissionsType, tbl, 
 		self:syncPermissions(DatabasePlayer.getFromId(playerId), type)
 	end
 
-	local text = error and "Einige Rechte konnten nicht geändert werden." or "Rechte erfolgreich geändert."
+	local text = error and "Bazı yetkiler değiştirilemedi." or "Yetkiler değiştirildi."
 	client:sendInfo(_("%s", client, text))
 	self:addLog(instance, client, permissionsType, playerId)
 
@@ -459,16 +459,16 @@ function PermissionsManager:getInstance(player, type)
 end
 
 function PermissionsManager:addLog(instance, player, type, target)
-	local permType = "Rechte"
+	local permType = "Yetkiler"
 	if type == "action" then
-		permType = "Aktionsrechte"
+		permType = "Eylem yetkileri"
 	elseif type == "weapon" then
-		permType = "Waffenrechte"
+		permType = "Silah yetkileri"
 	end
 
 	if target then
-		instance:addLog(player, "Rechte", ("hat die %s von %s geändert"):format(permType, Account.getNameFromId(tonumber(target))))
+		instance:addLog(player, "Yetkiler", ("değiştirdi: %s, oyuncu: %s"):format(permType, Account.getNameFromId(tonumber(target))))
 	else
-		instance:addLog(player, "Rechte", ("hat die %s geändert"):format(permType))
+		instance:addLog(player, "Yetkiler", ("değiştirdi: %s"):format(permType))
 	end
 end

@@ -459,12 +459,12 @@ addEventHandler("onClientVehicleStartEnter", root, function(player, seat)
 	if player == localPlayer then
 		if localPlayer:getData("PreventVehicles") then
 			cancelEvent()
-			ErrorBox:new(_("Du kannst derzeit nicht in Fahrzeuge einsteigen!"))
+			ErrorBox:new(_("Şu anda araçlara binemezsin!"))
 			return
 		end
 		if localPlayer:getData("PreventFlyingVehicles") and source:isAirVehicle() then
 			cancelEvent()
-			ErrorBox:new(_("Du kannst derzeit nicht in Fluggeräte einsteigen!"))
+			ErrorBox:new(_("Şu anda hava araçlarına binemezsin!"))
 			return
 		end
 	end

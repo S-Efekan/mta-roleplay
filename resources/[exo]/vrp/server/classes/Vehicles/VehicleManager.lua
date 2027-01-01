@@ -130,7 +130,7 @@ function VehicleManager:constructor()
 					client:getRank() >= ADMIN_RANK_PERMISSION["looseVehicleHandbrake"]  then
 				client.vehicle:toggleHandBrake(client)
 			else
-				client:sendError(_("Du hast kein Schlüssel für das Fahrzeug!", client))
+				client:sendError(_("Aracın anahtarı sende yok!", client))
 			end
 		end
 	)
@@ -165,9 +165,9 @@ function VehicleManager:constructor()
 					if (vehicleType == VehicleType.Plane or vehicleType == VehicleType.Helicopter) and not player:hasPilotsLicense() and not player:getPublicSync("inDrivingLession") == true then
 						player:removeFromVehicle(source)
 						player:setPosition(source.matrix:transformPosition(-1.5, 5, 0))
-						player:sendShortMessage(_("Du hast keinen Flugschein!", player))
+						player:sendShortMessage(_("Pilot lisansın yok!", player))
 					elseif vehicleType == Vehicle.Automobile and not player:hasDrivingLicense() then
-						player:sendShortMessage(_("Du hast keinen Führerschein! Lass dich nicht erwischen!", player))
+						player:sendShortMessage(_("Ehliyetin yok! Sakın yakalanma!", player))
 					end
 				end
 				
@@ -216,7 +216,7 @@ function VehicleManager:constructor()
 						client:triggerEvent("VehicleInfrared:start", client.vehicle)
 					else
 						if client.vehicle.m_InfraredUsedBy ~= client then
-							client:sendError(_("Die Kamera wird zurzeit von %s bedient!", client, client.vehicle.m_InfraredUsedBy:getName()))
+							client:sendError(_("Kamerayı şu anda %s kullanıyor!", client, client.vehicle.m_InfraredUsedBy:getName()))
 						end
 					end
 				end
@@ -409,7 +409,7 @@ function VehicleManager:Event_AdminEdit(vehicle, changes)
 	local hasToBeSaved = false
 
 	if changes.Model then
-		if client:getRank() < ADMIN_RANK_PERMISSION["editVehicleModel"] then client:sendError(_("Du hast nicht genügend Rechte!", client)) return false end
+		if client:getRank() < ADMIN_RANK_PERMISSION["editVehicleModel"] then client:sendError(_("Yeterli yetkin yok!", client)) return false end
 		local oldModel = vehicle:getModel()
 		vehicle:setModel(changes.Model)
 		vehicle.m_BuyPrice = OLD_VEHICLE_PRICES[changes.Model] or -1
@@ -418,13 +418,13 @@ function VehicleManager:Event_AdminEdit(vehicle, changes)
 	end
 
 	if changes.ELS then
-		if client:getRank() < ADMIN_RANK_PERMISSION["editVehicleModel"] then client:sendError(_("Du hast nicht genügend Rechte!", client)) return false end
+		if client:getRank() < ADMIN_RANK_PERMISSION["editVehicleModel"] then client:sendError(_("Yeterli yetkin yok!", client)) return false end
 		vehicle:removeELS()
 		if changes.ELS ~= "__REMOVE" then
 			vehicle:setELSPreset(changes.ELS)
 		end
 		StatisticsLogger:getSingleton():addAdminVehicleAction(client, "changeELS", vehicle, changes.ELS)
-		client:sendSuccess(_("ELS aktualisiert", client))
+		client:sendSuccess(_("ELS güncellendi", client))
 		hasToBeSaved = true
 	end
 
@@ -452,7 +452,7 @@ function VehicleManager:Event_AdminEdit(vehicle, changes)
 end
 
 function VehicleManager:Event_AdminStartTuningSession(vehicle)
-	if client:getRank() < ADMIN_RANK_PERMISSION["editVehicleTunings"] then client:sendError(_("Du hast nicht genügend Rechte!", client)) return false end
+	if client:getRank() < ADMIN_RANK_PERMISSION["editVehicleTunings"] then client:sendError(_("Yeterli yetkin yok!", client)) return false end
 	if vehicle:getOccupantsCount() > 0 then
 		for i,v in pairs(vehicle:getOccupants()) do
 			v:removeFromVehicle()
@@ -472,7 +472,7 @@ function VehicleManager:Event_AdminOverrideTextures(vehicle, texture)
 			vehicle.m_Tunings:overrideTextures(texture)
 			vehicle.m_Tunings:applyTuning()
 		else
-			client:sendError(_("Dieses Fahrzeug hat kein Tuning!", client))
+			client:sendError(_("Bu araçta modifiye yok!", client))
 		end
 	end
 end
@@ -490,7 +490,7 @@ function VehicleManager:Event_ResetVehicleHandling( )
 	if vehicle and isElement(vehicle) and getElementType(vehicle) == "vehicle" then
 		if vehicle.m_Tunings then
 			vehicle.m_Tunings:removeAllTuningKits()
-			client:sendInfo(_("Fahrzeug wurde zurückgesetzt!", client, name))
+			client:sendInfo(_("Araç sıfırlandı!", client, name))
 		end
 	end
 end
@@ -617,7 +617,7 @@ function VehicleManager:createVehiclesForPlayer(player)
 				if not skip then
 					local veh, specialcase = self:createVehicle(row)
 					if veh and specialcase then
-						player:sendShortMessage(_("Dein Fahrzeug %s wurde nicht gespawnt, da es sich im Pershing Square befindet, melde dich bei einem Administrator und parke es um!", player, getVehicleNameFromModel(veh:getModel())),  "Information", nil, 30000)
+						player:sendShortMessage(_("%s aracın Pershing Meydanı'nda olduğu için oluşturulmadı, bir yöneticiyle iletişime geçip yerini değiştir!", player, getVehicleNameFromModel(veh:getModel())),  "Information", nil, 30000)
 					end
 				end
 				skip = false
@@ -797,7 +797,7 @@ function VehicleManager:removeUnusedVehicles()
 					vehicle:setDimension(PRIVATE_DIMENSION_SERVER)
 					respawnVehicle(vehicle)
 
-					CompanyManager:getSingleton():getFromId(2):addLog(nil, "Respawn-Log", ("%s von %s wurde zerstört und respawnt!"):format(vehicle:getName(), Account.getNameFromId(vehicle:getOwner()) or "-"))
+					CompanyManager:getSingleton():getFromId(2):addLog(nil, "Respawn-Log", ("%s (sahibi %s) yok edildi ve yerine döndürüldü!"):format(vehicle:getName(), Account.getNameFromId(vehicle:getOwner()) or "-"))
 				else
 					vehicle:respawn()
 				end
@@ -937,48 +937,48 @@ function VehicleManager:Event_vehiclePark()
 	if source:isPermanent() or instanceof(source, GroupVehicle) then
 		if source:hasKey(client) or client:getRank() >= ADMIN_RANK_PERMISSION["parkVehicle"] then
 			if source:isBroken() then
-				client:sendError(_("Dein Fahrzeug ist kaputt und kann nicht geparkt werden!", client))
+				client:sendError(_("Aracın bozuk, park edilemez!", client))
 				return
 			end
 
 			if (instanceof(source, GroupVehicle) and not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "vehiclePark")) then
-				client:sendError(_("Du bist nicht berechtigt Gruppen-Fahrzeuge zu parken.", client))
+				client:sendError(_("Grup araçlarını park etme yetkin yok.", client))
 				return
 			end
 			
 			if not source:isOnGround() then
-				client:sendError(_("Das Fahrzeug muss zum Parken stillstehen!", client))
+				client:sendError(_("Park için araç duruyor olmalı!", client))
 				return
 			end
 
 			if source:isInGarage() then
 				source:setCurrentPositionAsSpawn(VehiclePositionType.Garage)
-				client:sendInfo(_("Du hast das Fahrzeug erfolgreich in der Garage geparkt!", client))
+				client:sendInfo(_("Aracı garaja park ettin!", client))
 				return
 			end
 
 			-- enable parking in interiors for team members only (e.g. auction interior)
 			if source:getInterior() == 0 or source.m_InParkGarage or client:getRank() >= ADMIN_RANK_PERMISSION["parkVehicle"] then
 				source:setCurrentPositionAsSpawn(VehiclePositionType.World)
-				client:sendInfo(_("Du hast das Fahrzeug erfolgreich geparkt!", client))
+				client:sendInfo(_("Aracı park ettin!", client))
 				
 				if  instanceof(source, GroupVehicle) and (source:getGroup() and client:getGroup()) and (source:getGroup() == client:getGroup()) then
-					client:getGroup():addLog(client, "Fahrzeuge", ("hat das Fahrzeug %s (%d) umgeparkt!"):format(source:getName(), source:getId()))
+					client:getGroup():addLog(client, "Fahrzeuge", ("aracın park yerini değiştirdi: %s (%d)!"):format(source:getName(), source:getId()))
 				end
 
 			else
-				client:sendError(_("Du kannst dein Fahrzeug hier nicht parken!", client))
+				client:sendError(_("Aracını buraya park edemezsin!", client))
 			end
 		else
-			client:sendError(_("Du hast keinen Schlüssel für dieses Fahrzeug", client))
+			client:sendError(_("Bu aracın anahtarı sende yok", client))
 		end
 	else
-		client:sendError(_("Dieses Fahrzeug kann nicht geparkt werden!", client))
+		client:sendError(_("Bu araç park edilemez!", client))
 	end
  end
 
 function VehicleManager:Event_toggleHandBrake()
-	if not source.m_HandBrake then return client:sendError(_("Die Handbremse ist nicht angezogen!", client)) end
+	if not source.m_HandBrake then return client:sendError(_("El freni çekili değil!", client)) end
 	
 	if client:getCompany() and client:getCompany():getId() == CompanyStaticId.MECHANIC and client:isCompanyDuty() then
 		if getElementData(source, "forSale") then
@@ -987,16 +987,16 @@ function VehicleManager:Event_toggleHandBrake()
 		if getElementData(source, "forRent") then
 			source:setForRent(false, 0)
 		end
-		client:getCompany():addLog(client, "Handbremsen-Logs", ("hat eine Handbremse gelöst. %s von %s"):format(source:getName(), getElementData(source, "OwnerName") or "Unbekannt"))
+		client:getCompany():addLog(client, "Handbremsen-Logs", ("bir el frenini indirdi. Araç: %s, sahibi: %s"):format(source:getName(), getElementData(source, "OwnerName") or "Unbekannt"))
 	elseif client:getRank() >= ADMIN_RANK_PERMISSION["looseVehicleHandbrake"] then
 		StatisticsLogger:getSingleton():addAdminVehicleAction(client, "looseHandbrake", source)
 	else
-		client:sendError(_("Du bist nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
 	source:toggleHandBrake(client)
-	client:sendSuccess(_("Die Handbremse wurde gelöst!", client))
+	client:sendSuccess(_("El freni indirildi!", client))
 end
 
 function VehicleManager:setSpeedLimits()
@@ -1038,17 +1038,17 @@ function VehicleManager:Event_OnVehicleCrash(loss)
 					end
 					if sForce < 0.85 then
 						if not player.m_lastInjuryMe then
-							player:meChat(true, "wird im Fahrzeug umhergeschleudert!")
+							player:meChat(true, "aracın içinde savruluyor!")
 							player.m_lastInjuryMe = tickCount
 						elseif player.m_lastInjuryMe + 5000 <= tickCount then
-							player:meChat(true, "wird im Fahrzeug umhergeschleudert!")
+							player:meChat(true, "aracın içinde savruluyor!")
 							player.m_lastInjuryMe = tickCount
 						end
 						setPedAnimation(player, "ped", "hit_walk",700,true,false,false)
 						setTimer(setPedAnimation, 700,2, player, nil)
 					elseif sForce >= 0.85 then
 						if not player.m_SeatBelt then
-							player:meChat(true, "erleidet innere Blutungen durch den Aufprall!")
+							player:meChat(true, "çarpışmada iç kanama geçiriyor!")
 							if  source:getVehicleType() ~= VehicleType.Bike and not VEHICLE_BIKES[source] then
 								removePedFromVehicle(player) -- causes network trouble for the client
 								setPedAnimation(player, "crack", "crckdeth2", 5000, false, false, false)
@@ -1056,10 +1056,10 @@ function VehicleManager:Event_OnVehicleCrash(loss)
 							end
 						elseif player.m_SeatBelt == source then
 							if not player.m_lastInjuryMe then
-								player:meChat(true, "wird im Fahrzeug umhergeschleudert!")
+								player:meChat(true, "aracın içinde savruluyor!")
 								player.m_lastInjuryMe = tickCount
 							elseif player.m_lastInjuryMe + 5000 <= tickCount then
-								player:meChat(true, "wird im Fahrzeug umhergeschleudert!")
+								player:meChat(true, "aracın içinde savruluyor!")
 								player.m_lastInjuryMe = tickCount
 							end
 						end
@@ -1089,7 +1089,7 @@ function VehicleManager:Event_vehicleLock()
 		return
 	end
 
-	client:sendError(_("Du hast keinen Schlüssel für dieses Fahrzeug", client))
+	client:sendError(_("Bu aracın anahtarı sende yok", client))
 end
 
 function VehicleManager:Event_vehicleRequestKeys()
@@ -1108,17 +1108,17 @@ function VehicleManager:Event_vehicleAddKey(player)
 	if not instanceof(source, PermanentVehicle, true) then return end
 
 	if not source:isPermanent() then
-		client:sendError(_("Nur permanente Fahrzeuge können Schlüssel haben!", client))
+		client:sendError(_("Yalnızca kalıcı araçların anahtarı olabilir!", client))
 		return
 	end
 
 	if source:getOwner() ~= client:getId() then
-		client:sendError(_("Du bist nicht der Besitzer dieses Fahrzeugs!", client))
+		client:sendError(_("Bu aracın sahibi değilsin!", client))
 		return
 	end
 
 	if source:hasKey(player:getId()) then
-		client:sendWarning(_("Dieser Spieler besitzt bereits einen Schlüssel!", client))
+		client:sendWarning(_("Bu oyuncuda zaten anahtar var!", client))
 		return
 	end
 
@@ -1131,8 +1131,8 @@ function VehicleManager:Event_vehicleAddKey(player)
 	-- Tell the client that we added a new key
 	triggerClientEvent(client, "vehicleKeysRetrieve", source, source:getKeyNameList())
 
-	player:sendShortMessage(_("Du hast einen Fahrzeugschlüssel von %s erhalten! (%s)", player, client:getName(), source:getName()))
-	client:sendShortMessage(_("Du hast %s einen Fahrzeugschlüssel gegeben! (%s)", client, player:getName(), source:getName()))
+	player:sendShortMessage(_("Araç anahtarı aldın, veren: %s! (%s)", player, client:getName(), source:getName()))
+	client:sendShortMessage(_("Araç anahtarı verdin, alan: %s! (%s)", client, player:getName(), source:getName()))
 end
 
 function VehicleManager:Event_vehicleRemoveKey(characterId)
@@ -1142,7 +1142,7 @@ function VehicleManager:Event_vehicleRemoveKey(characterId)
 	end
 
 	if source:getOwner() ~= client:getId() then
-		client:sendError(_("Du bist nicht der Besitzer dieses Fahrzeugs!", client))
+		client:sendError(_("Bu aracın sahibi değilsin!", client))
 		return
 	end
 
@@ -1152,7 +1152,7 @@ function VehicleManager:Event_vehicleRemoveKey(characterId)
 	-- Tell the client that we removed the key
 	triggerClientEvent(client, "vehicleKeysRetrieve", source, source:getKeyNameList())
 
-	client:sendShortMessage(_("Du hast dem Spieler einen Fahrzeugschlüssel abgenommen! (%s)", client, source:getName()))
+	client:sendShortMessage(_("Oyuncudan araç anahtarını aldın! (%s)", client, source:getName()))
 end
 
 function VehicleManager:Event_vehicleRepair()
@@ -1163,7 +1163,7 @@ function VehicleManager:Event_vehicleRepair()
 
 	source:fix()
 
-	Admin:getSingleton():sendShortMessage(_("%s hat das Fahrzeug %s von %s repariert.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
+	Admin:getSingleton():sendShortMessage(_("%s aracı onardı: %s, sahibi: %s.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
 	StatisticsLogger:getSingleton():addAdminVehicleAction(client, "repair", source)
 end
 
@@ -1172,32 +1172,32 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 	source:removeAttachedPlayers()
 
 	if not source:isRespawnAllowed() then
-		client:sendError(_("Dieses Fahrzeug kann nicht respawnt werden!", client))
+		client:sendError(_("Bu araç yerine döndürülemez!", client))
 		return
 	end
 
 	if source:getOccupantsCount() > 0 then
-		client:sendError(_("Das Fahrzeug ist nicht leer!", client))
+		client:sendError(_("Araç boş değil!", client))
 		return
 	end
 
 	if not instanceof(source, PermanentVehicle) then
-		client:sendError(_("Das ist kein permanentes Server Fahrzeug!", client))
+		client:sendError(_("Bu kalıcı bir sunucu aracı değil!", client))
 		return
 	end
 
 	if source:getPositionType() == VehiclePositionType.Mechanic then
-			client:sendError(_("Das Fahrzeug wurde abgeschleppt oder zerstört! Hole es an der Mech&Tow Base ab!", client))
+			client:sendError(_("Araç çekildi veya yok oldu! Tamirci üssünden al!", client))
 			return
 	end
 
 	if source:getPositionType() == VehiclePositionType.Unregistered then
-		client:sendError(_("Dieses Fahrzeug ist abgemeldet und kann nicht respawnt werden!", client))
+		client:sendError(_("Bu aracın kaydı silinmiş, yerine döndürülemez!", client))
 		return
 	end
 
 	if source:isBroken() and client:getRank() < ADMIN_RANK_PERMISSION["respawnVehicle"] then
-		client:sendError(_("Dieses Fahrzeug ist kaputt und kann nicht respawnt werden!", client))
+		client:sendError(_("Bu araç bozuk, yerine döndürülemez!", client))
 		return
 	end
 
@@ -1205,17 +1205,17 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 		if client:getRank() >= ADMIN_RANK_PERMISSION["respawnVehicle"] then
 			source:respawn(true, true)
 			StatisticsLogger:getSingleton():addAdminVehicleAction(client, "respawn", source)
-			Admin:getSingleton():sendShortMessage(_("%s hat das Fahrzeug %s von %s respawnt.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
+			Admin:getSingleton():sendShortMessage(_("%s aracı yerine döndürdü: %s, sahibi: %s.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
 			return
 		else
 			if (not client:getFaction()) or source:getFaction():getId() ~= client:getFaction():getId() then
-				client:sendError(_("Dieses Fahrzeug ist nicht von deiner Fraktion!", client))
+				client:sendError(_("Bu araç birliğine ait değil!", client))
 				return
 			end
 			if client:getFaction():getPlayerRank(client) >= 4 then
 				source:respawn()
 			else
-				client:sendError(_("Du bist nicht berechtigt!", client))
+				client:sendError(_("Bunun için yetkin yok!", client))
 			end
 			return
 		end
@@ -1225,17 +1225,17 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 		if client:getRank() >= ADMIN_RANK_PERMISSION["respawnVehicle"] then
 			source:respawn(true, true)
 			StatisticsLogger:getSingleton():addAdminVehicleAction(client, "respawn", source)
-			Admin:getSingleton():sendShortMessage(_("%s hat das Fahrzeug %s von %s respawnt.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
+			Admin:getSingleton():sendShortMessage(_("%s aracı yerine döndürdü: %s, sahibi: %s.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
 			return
 		else
 			if (not client:getCompany()) or source:getCompany():getId() ~= client:getCompany():getId() then
-				client:sendError(_("Diese Fahrzeug ist nicht von deinen Unternehmen!", client))
+				client:sendError(_("Bu araç şirketine ait değil!", client))
 				return
 			end
 			if client:getCompany():getPlayerRank(client) >= 3 then
 				source:respawn()
 			else
-				client:sendError(_("Du bist nicht berechtigt!", client))
+				client:sendError(_("Bunun için yetkin yok!", client))
 			end
 			return
 		end
@@ -1245,25 +1245,25 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 		if (client:getRank() >= ADMIN_RANK_PERMISSION["respawnVehicle"]) then
 			source:respawn(true)
 			StatisticsLogger:getSingleton():addAdminVehicleAction(client, "respawn", source)
-			Admin:getSingleton():sendShortMessage(_("%s hat das Fahrzeug %s von %s respawnt.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
+			Admin:getSingleton():sendShortMessage(_("%s aracı yerine döndürdü: %s, sahibi: %s.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
 			return
 		else
 			if (not client:getGroup()) or source:getGroup():getId() ~= client:getGroup():getId() then
-				client:sendError(_("Diese Fahrzeug ist nicht von deiner Gruppe!", client))
+				client:sendError(_("Bu araç grubuna ait değil!", client))
 				return
 			end
 
 			if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "vehicleRespawn") then
-				client:sendError(_("Du bist nicht berechtigt Gruppen-Fahrzeuge zu respawnen!", client))
+				client:sendError(_("Grup araçlarını yerine döndürme yetkin yok!", client))
 				return
 			end
 
 			local group = client:getGroup()
 			if group:getMoney() >= 100 then
-				group:transferMoney(self.m_BankAccountServer, 100, "Fahrzeug-Respawn", "Vehicle", "Respawn")
-				group:sendShortMessage(_("%s hat ein Fahrzeug deiner %s respawnt! (%s)", client, client:getName(), group:getType(), source:getName()))
+				group:transferMoney(self.m_BankAccountServer, 100, "Aracı yerine döndürme", "Vehicle", "Respawn")
+				group:sendShortMessage(_("%s bir aracınızı yerine döndürdü, grubun: %s! (%s)", client, client:getName(), group:getType(), source:getName()))
 			else
-				client:sendError(_("In eurer %s-Kasse befindet sich nicht genug Geld! (100$)", client, group:getType()))
+				client:sendError(_("%s kasanızda yeterli para yok! (100$)", client, group:getType()))
 				return
 			end
 
@@ -1273,12 +1273,12 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 	end
 
 	if source:getOwner() ~= client:getId() and client:getRank() < ADMIN_RANK_PERMISSION["respawnVehicle"] then
-		client:sendError(_("Du bist nicht der Besitzer dieses Fahrzeugs!", client))
+		client:sendError(_("Bu aracın sahibi değilsin!", client))
 		return
 	end
 
 	if client:getBankMoney() < 100 and source:getOwner() == client:getId() then
-		client:sendError(_("Du hast nicht genügend Geld auf deinem Bankkonto (100$)!", client))
+		client:sendError(_("Banka hesabında yeterli para yok (100$)!", client))
 		return
 	end
 
@@ -1289,9 +1289,9 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 		source.m_EngineState = false
 		source:setSirensOn(false)
 		if source:getOwner() == client:getId() then
-			client:transferBankMoney(self.m_BankAccountServer, 100, "Fahrzeug-Respawn", "Vehicle", "Respawn")
+			client:transferBankMoney(self.m_BankAccountServer, 100, "Aracı yerine döndürme", "Vehicle", "Respawn")
 		end
-		client:sendShortMessage(_("Fahrzeug repariert!", client))
+		client:sendShortMessage(_("Araç onarıldı!", client))
 		return
 	end
 
@@ -1302,7 +1302,7 @@ function VehicleManager:Event_vehicleRespawn(garageOnly)
 
 	if source:respawn(garageOnly) then
 		if source:getOwner() == client:getId() then
-			client:transferBankMoney(self.m_BankAccountServer, 100, "Fahrzeug-Respawn", "Vehicle", "Respawn")
+			client:transferBankMoney(self.m_BankAccountServer, 100, "Aracı yerine döndürme", "Vehicle", "Respawn")
 		end
 		source:fix()
 		setVehicleOverrideLights(source, 1)
@@ -1318,55 +1318,55 @@ function VehicleManager:Event_vehicleRespawnWorld()
 	self:checkVehicle(source)
 	source:removeAttachedPlayers()
 	if not source:isRespawnAllowed() then
-		client:sendError(_("Dieses Fahrzeug kann nicht respawnt werden!", client))
+		client:sendError(_("Bu araç yerine döndürülemez!", client))
 		return
 	end
 
 	if source:getOccupantsCount() > 0 then
-		client:sendError(_("Das Fahrzeug ist nicht leer!", client))
+		client:sendError(_("Araç boş değil!", client))
 		return
 	end
 
  	if not instanceof(source, PermanentVehicle, true) and not instanceof(source, GroupVehicle) then
- 		client:sendError(_("Das ist kein permanentes Server Fahrzeug!", client))
+ 		client:sendError(_("Bu kalıcı bir sunucu aracı değil!", client))
  		return
  	end
 
  	if source:getPositionType() == VehiclePositionType.Mechanic then
- 		client:sendError(_("Das Fahrzeug wurde abgeschleppt oder zerstört! Hole es an der Mech&Tow Base ab!", client))
+ 		client:sendError(_("Araç çekildi veya yok oldu! Tamirci üssünden al!", client))
  		return
  	end
 
  	if source:getPositionType() == VehiclePositionType.Harbor then
-		client:sendError(_("Das Fahrzeug wurde abgeschleppt oder zerstört! Hole es am Hafen in Los Santos ab!", client))
+		client:sendError(_("Araç çekildi veya yok oldu! Los Santos limanından al!", client))
 		return
 	end
 
  	if source:getOwner() ~= client:getId() and not source:hasKey(client) and client:getRank() < ADMIN_RANK_PERMISSION["respawnVehicle"] then
- 		client:sendError(_("Du bist nicht der Besitzer dieses Fahrzeugs!", client))
+ 		client:sendError(_("Bu aracın sahibi değilsin!", client))
  		return
 	end
 
 	if source:isBroken() and client:getRank() < ADMIN_RANK_PERMISSION["respawnVehicle"] then
-		client:sendError(_("Dein Fahrzeug ist kaputt und kann nicht respawnt werden!", client))
+		client:sendError(_("Aracın bozuk, yerine döndürülemez!", client))
 		return
 	end
 
  	if (source:getOwner() == client:getId() or source:hasKey(client)) and client:getBankMoney() < 100 then
- 		client:sendError(_("Du hast nicht genügend Geld auf deinem Bankkonto (100$)!", client))
+ 		client:sendError(_("Banka hesabında yeterli para yok (100$)!", client))
  		return
 	end
 
  	if source:getPositionType() == VehiclePositionType.World then
 		 if source:getOwner() == client:getId() or source:hasKey(client) then
-			client:transferBankMoney(self.m_BankAccountServer, 100, "Fahrzeug-Respawn", "Vehicle", "Respawn")
+			client:transferBankMoney(self.m_BankAccountServer, 100, "Aracı yerine döndürme", "Vehicle", "Respawn")
 		elseif client:getRank() >= ADMIN_RANK_PERMISSION["respawnVehicle"] then
 			StatisticsLogger:getSingleton():addAdminVehicleAction(client, "respawn", source)
-			Admin:getSingleton():sendShortMessage(_("%s hat das Fahrzeug %s von %s respawnt.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
+			Admin:getSingleton():sendShortMessage(_("%s aracı yerine döndürdü: %s, sahibi: %s.", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown"))
 		end
 		source:respawnOnSpawnPosition()
  	else
- 		client:sendError(_("Das Fahrzeug hat keine Park-Position!", client))
+ 		client:sendError(_("Aracın park yeri yok!", client))
  	end
  end
 
@@ -1374,7 +1374,7 @@ function VehicleManager:Event_vehicleDelete(reason)
 	self:checkVehicle(source)
 
 	if not source:isRespawnAllowed() then
-		client:sendError(_("Dieses Fahrzeug kann nicht gelöscht werden!", client))
+		client:sendError(_("Bu araç silinemez!", client))
 		return
 	end
 
@@ -1384,7 +1384,7 @@ function VehicleManager:Event_vehicleDelete(reason)
 	end
 
 	if source:isPermanent() then
-		client:sendInfo(_("%s von Besitzer %s wurde von Admin %s gelöscht! Grund: %s", client, source:getName(), getElementData(source, "OwnerName") or "Unknown", client:getName(), reason))
+		client:sendInfo(_("%s (sahibi %s) silindi, admin: %s! Sebep: %s", client, source:getName(), getElementData(source, "OwnerName") or "Unknown", client:getName(), reason))
 
 		if getElementData(source, "OwnerName") then
 			local targetId = Account.getIdFromName(getElementData(source, "OwnerName"))
@@ -1397,7 +1397,7 @@ function VehicleManager:Event_vehicleDelete(reason)
 						delTarget.m_DoNotSave = true
 						delete(delTarget)
 					else
-						delTarget:sendInfo(_("%s von Besitzer %s wurde von Admin %s gelöscht! Grund: %s", client, source:getName(), getElementData(source, "OwnerName") or "Unknown", client:getName(), reason))
+						delTarget:sendInfo(_("%s (sahibi %s) silindi, admin: %s! Sebep: %s", client, source:getName(), getElementData(source, "OwnerName") or "Unknown", client:getName(), reason))
 					end
 				end
 			end
@@ -1405,7 +1405,7 @@ function VehicleManager:Event_vehicleDelete(reason)
 
 		-- Todo Add Log
 		StatisticsLogger:getSingleton():addVehicleDeleteLog(source:getOwner(), client, source:getModel(), reason)
-		Admin:getSingleton():sendShortMessage(_("%s hat das Fahrzeug %s von %s gelöscht (Grund: %s).", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown", reason))
+		Admin:getSingleton():sendShortMessage(_("%s aracı sildi: %s, sahibi: %s (Sebep: %s).", client, client:getName(), source:getName(), getElementData(source, "OwnerName") or "Unknown", reason))
 		source:purge()
 	else
 		destroyElement(source)
@@ -1416,16 +1416,16 @@ function VehicleManager:Event_vehicleSell()
 	if not instanceof(source, PermanentVehicle, true) then return end
 	if source:getOwner() ~= client:getId() then	return end
 	if source.m_Premium then
-		client:sendError(_("Dieses Fahrzeug ist ein Premium Fahrzeug und darf nicht verkauft werden!", client))
+		client:sendError(_("Bu bir Premium araç, satılamaz!", client))
 		return
 	end
 
 	local price = source:getBuyPrice()
 	if price > 0 then
-		QuestionBox:new(client, _("Möchtest du das Fahrzeug wirklich für %d$ verkaufen?", client, math.floor(price * 0.75)), "vehicleSellAccept", nil, false, false, source)
+		QuestionBox:new(client, _("Aracı gerçekten %d$ karşılığında satmak istiyor musun?", client, math.floor(price * 0.75)), "vehicleSellAccept", nil, false, false, source)
 	else
-		client:sendError(_("Das Fahrzeug ist in keinem Shop erhätlich und kann nicht an den Server verkauft werden!", client))
-		QuestionBox:new(client, _("Möchtest du dieses Fahrzeug entfernen?", client, math.floor(price * 0.75)), "vehicleSellAccept", nil, false, false, source)
+		client:sendError(_("Bu araç hiçbir galeride yok, sunucuya satılamaz!", client))
+		QuestionBox:new(client, _("Bu aracı kaldırmak istiyor musun?", client, math.floor(price * 0.75)), "vehicleSellAccept", nil, false, false, source)
 	end
 end
 
@@ -1433,19 +1433,19 @@ function VehicleManager:Event_acceptVehicleSell(veh)
 	if not instanceof(veh, PermanentVehicle, true) then return end
 	if veh:getOwner() ~= source:getId() then return end
 	if veh.m_Premium then
-		source:sendError(_("Dieses Fahrzeug ist ein Premium Fahrzeug und darf nicht verkauft werden!", source))
+		source:sendError(_("Bu bir Premium araç, satılamaz!", source))
 		return
 	end
 	local price = veh:getBuyPrice()
 	StatisticsLogger:getSingleton():addVehicleTradeLog(veh, source, 0, price, "server")
 	if price then
 		veh:purge()
-		self.m_BankAccountServer:transferMoney(source, math.floor(price * 0.75), "Fahrzeug-Verkauf", "Vehicle", "SellToServer")
+		self.m_BankAccountServer:transferMoney(source, math.floor(price * 0.75), "Araç satışı", "Vehicle", "SellToServer")
 
 		self:Event_vehicleRequestInfo(source)
 
 	else
-		source:sendError(_("Beim verkauf dieses Fahrzeuges ist ein Fehler aufgetreten!", source))
+		source:sendError(_("Araç satılırken bir hata oluştu!", source))
 	end
 end
 
@@ -1461,18 +1461,18 @@ function VehicleManager:Event_vehicleUpgradeGarage()
 		if price then
 			if client:getBankMoney() >= price then
 
-				client:transferBankMoney(self.m_BankAccountServer, price, "Garagen-Upgrade", "Vehicle", "GarageUpgrade")
+				client:transferBankMoney(self.m_BankAccountServer, price, "Garaj geliştirme", "Vehicle", "GarageUpgrade")
 				client:setGarageType(currentGarage + 1)
 
 				client:triggerEvent("vehicleRetrieveInfo", false, client:getGarageType(), client:getHangarType())
 			else
-				client:sendError(_("Du hast nicht genügend Geld auf deinem Bankkonto, um die Garage zu kaufen oder upzugraden", client))
+				client:sendError(_("Banka hesabında garajı almaya veya yükseltmeye yetecek para yok", client))
 			end
 		else
-			client:sendError(_("Deine Garage ist bereits auf dem höchsten Level", client))
+			client:sendError(_("Garajın zaten en yüksek seviyede", client))
 		end
 	else
-		client:sendError(_("Du besitzt keine gültige Garage!", client))
+		client:sendError(_("Geçerli bir garajın yok!", client))
 	end
 end
 
@@ -1487,13 +1487,13 @@ function VehicleManager:Event_vehicleUpgradeHangar()
 
 				client:triggerEvent("vehicleRetrieveInfo", false, client:getGarageType(), client:getHangarType())
 			else
-				client:sendError(_("Du hast nicht genügend Geld, um dein Hangar zu upgraden", client))
+				client:sendError(_("Hangarını yükseltmeye yetecek paran yok", client))
 			end
 		else
-			client:sendError(_("Deine Hangar ist bereits auf dem höchsten Level", client))
+			client:sendError(_("Hangarın zaten en yüksek seviyede", client))
 		end
 	else
-		client:sendError(_("Du besitzt keinen gültigen Hangar!", client))
+		client:sendError(_("Geçerli bir hangarın yok!", client))
 	end
 end
 
@@ -1517,7 +1517,7 @@ function VehicleManager:Event_vehicleEmpty()
 					fadeCamera(client,false,0.5)
 					setTimer(setElementPosition,1000,1,client,1759.05, -1690.22, 13.37)
 					setTimer(fadeCamera,1500,1, client,true,0.5)
-					outputChatBox(_("Du hast den Fahrlehrer rausgeworfen und die Prüfung beendet!", client), client, 200,0,0)
+					outputChatBox(_("Sürüş eğitmenini attın ve sınavı bitirdin!", client), client, 200,0,0)
 				end
 			end
 		end
@@ -1537,9 +1537,9 @@ function VehicleManager:Event_vehicleEmpty()
 			end
 		end
 
-		client:sendShortMessage(_("Mitfahrer wurden herausgeworfen!", client))
+		client:sendShortMessage(_("Yolcular araçtan atıldı!", client))
 	else
-		client:sendError(_("Hierzu hast du keine Berechtigungen!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 	end
 end
 
@@ -1573,7 +1573,7 @@ function VehicleManager:Event_vehicleBreak(weapon)
 		if not VEHICLE_BIKES[source:getModel()] then
 			outputDebug("Vehicle has been broken by "..client:getName())
 			if source.controller then
-				source.controller:sendWarning(_("Dein Fahrzeug ist kaputt und muss repariert werden!", source.controller))
+				source.controller:sendWarning(_("Aracın bozuk, onarılması gerekiyor!", source.controller))
 			end
 			local maxRnd = (weapon and weapon >= 22 and weapon <= 38) and 10 or 20
 			if math.random(1, maxRnd) == 1 then
@@ -1627,10 +1627,10 @@ function VehicleManager:Event_LoadObject(veh, type)
 	vehicleObjects = VEHICLE_BAG_LOAD
 	if type == "moneyBag" then
 		model = 1550
-		name = "keinen Geldsack"
+		name = "para çuvalı yok"
 	elseif type == "weaponBox" then
 		model = 2912
-		name = "keine Waffenbox"
+		name = "silah kutusu yok"
 
 		if veh:getData("WeaponTruck") then
 			MWeaponTruck:getSingleton().m_CurrentWT:Event_LoadBox(veh)
@@ -1639,11 +1639,11 @@ function VehicleManager:Event_LoadObject(veh, type)
 		
 	elseif type == "drugPackage" then
 		model = 1575
-		name = "kein Drogenpaket"
+		name = "uyuşturucu paketi yok"
 
 	elseif type == "christmasPresent" then
 		model = 2912
-		name = "kein Geschenk"
+		name = "hediye yok"
 	
 		if veh:getData("ChristmasTruck:Truck") then
 			ChristmasTruckManager:getSingleton().m_Current:Event_LoadPresent(veh)
@@ -1668,23 +1668,23 @@ function VehicleManager:Event_LoadObject(veh, type)
 									object.LoadHook(client, veh, object)
 								end
 							else
-								client:sendError(_("Du hast %s dabei!", client, name))
+								client:sendError(_("Üstünde %s!", client, name))
 							end
 						else
-							client:sendError(_("Das Fahrzeug ist bereits voll beladen!", client))
+							client:sendError(_("Araç zaten dolu!", client))
 						end
 					else
-						client:sendError(_("Du darfst in keinem Fahrzeug sitzen!", client))
+						client:sendError(_("Bir araçta oturmamalısın!", client))
 					end
 				end
 			else
-				client:sendError(_("Du bist zu weit vom Truck entfernt!", client))
+				client:sendError(_("Kamyondan çok uzaktasın!", client))
 			end
 		else
-			client:sendError(_("Dieses Fahrzeug kann nicht beladen werden!", client))
+			client:sendError(_("Bu araç yüklenemez!", client))
 		end
 	else
-		client:sendError(_("Nur Fraktionisten können dieses Objekt abladen!", client))
+		client:sendError(_("Bu nesneyi yalnızca birlik üyeleri indirebilir!", client))
 	end
 end
 
@@ -1693,10 +1693,10 @@ function VehicleManager:Event_DeLoadObject(veh, type)
 	vehicleObjects = VEHICLE_BAG_LOAD
 	if type == "moneyBag" then
 		model = 1550
-		name = "kein Geldsack"
+		name = "para çuvalı yok"
 	elseif type == "weaponBox" then
 		model = 2912
-		name = "keine Waffenbox"
+		name = "silah kutusu yok"
 
 		if veh:getData("WeaponTruck") then
 			MWeaponTruck:getSingleton().m_CurrentWT:Event_DeloadBox(veh)
@@ -1705,11 +1705,11 @@ function VehicleManager:Event_DeLoadObject(veh, type)
 		
 	elseif type == "drugPackage" then
 		model = 1575
-		name = "kein Drogenpaket"
+		name = "uyuşturucu paketi yok"
 	
 	elseif type == "christmasPresent" then
 		model = 2912
-		name = "kein Geschenk"
+		name = "hediye yok"
 
 		if veh:getData("ChristmasTruck:Truck") then
 			ChristmasTruckManager:getSingleton().m_Current:Event_DeloadPresent(veh)
@@ -1734,20 +1734,20 @@ function VehicleManager:Event_DeLoadObject(veh, type)
 								return
 							end
 						end
-						client:sendError(_("Es befindet sich %s im Truck!", client, name))
+						client:sendError(_("Kamyonda %s!", client, name))
 						return
 					else
-						client:sendError(_("Du darfst in keinem Fahrzeug sitzen!", client))
+						client:sendError(_("Bir araçta oturmamalısın!", client))
 					end
 				end
 			else
-				client:sendError(_("Du bist zu weit vom Truck entfernt!", client))
+				client:sendError(_("Kamyondan çok uzaktasın!", client))
 			end
 		else
-			client:sendError(_("Dieses Fahrzeug kann nicht entladen werden!", client))
+			client:sendError(_("Bu araç boşaltılamaz!", client))
 		end
 	else
-		client:sendError(_("Nur Fraktionisten können dieses Objekt abladen!", client))
+		client:sendError(_("Bu nesneyi yalnızca birlik üyeleri indirebilir!", client))
 	end
 end
 
@@ -1985,8 +1985,8 @@ function VehicleManager:migrate()
 end
 
 function VehicleManager:Event_ToggleLoadingRamp()
-	if getDistanceBetweenPoints3D(client.position, source.position) > 10 then client:sendError(_("Du bist zu weit entfernt!", client)) return end
-	if not source:isInVehicleLoadingMode() and (source:isFrozen() or source.m_HandBrake) then client:sendError(_("Bitte löse zuerst die Handbremse!", client)) return end
+	if getDistanceBetweenPoints3D(client.position, source.position) > 10 then client:sendError(_("Çok uzaktasın!", client)) return end
+	if not source:isInVehicleLoadingMode() and (source:isFrozen() or source.m_HandBrake) then client:sendError(_("Lütfen önce el frenini indir!", client)) return end
 	if client:getCompany() and client:getCompany():getId() == 4 and client:isCompanyDuty() then
 		source:toggleVehicleLoadingMode()
 	end
@@ -2031,24 +2031,24 @@ end
 
 function VehicleManager:Event_toggleVehicleRegister(type)
 	if not source or not isElement(source) or source.type ~= "vehicle" then return end
-	if not source:isEmpty() then return client:sendError(_("Das Fahrzeug ist nicht leer.", client)) end
-	if source:getOwner() ~= client:getId() then return client:sendError(_("Das Fahrzeug gehört nicht dir.", client)) end 
+	if not source:isEmpty() then return client:sendError(_("Araç boş değil.", client)) end
+	if source:getOwner() ~= client:getId() then return client:sendError(_("Araç sana ait değil.", client)) end 
 	
 	if type == "register" then
 		if source.m_Unregistered <= getRealTime().timestamp - VEHICLE_MIN_DAYS_TO_REGISTER_AGAIN then
-			if client:transferBankMoney(self.m_BankAccountServer, 500 + source:getTax()*10, "Fahrzeug-Anmeldung", "Vehicle", "Register") then
+			if client:transferBankMoney(self.m_BankAccountServer, 500 + source:getTax()*10, "Araç kaydı", "Vehicle", "Register") then
 				source:toggleRegister(client)
 			else
-				client:sendError(_("Du hast nicht genügend Geld auf deinem Konto. (%s$)", client, 500 + source:getTax()*10))
+				client:sendError(_("Hesabında yeterli para yok. (%s$)", client, 500 + source:getTax()*10))
 			end
 		else
-			client:sendError(_("Du kannst dein Fahrzeug noch nicht wieder anmelden.", client))
+			client:sendError(_("Aracını henüz yeniden kaydettiremezsin.", client))
 		end
 	elseif type == "unregister" then
-		if source:getPositionType() ~= VehiclePositionType.World then return client:sendError(_("Das Fahrzeug darf nicht auf dem Autohof oder in der Garage stehen.", client)) end
+		if source:getPositionType() ~= VehiclePositionType.World then return client:sendError(_("Araç çekici otoparkında veya garajda olmamalı.", client)) end
 		source:toggleRegister()
 	else
-		client:sendError(_("Fehler: Ungültiger Typ.", client))
+		client:sendError(_("Hata: Geçersiz tür.", client))
 	end
 end
 
@@ -2075,9 +2075,9 @@ function VehicleManager:Event_vehicleToggleRC(vehicleId, state)
 		if not source.m_RcVehicle[vehicleId] then
 			source:toggleRC(client, vehicleId, state)
 		else
-			client:sendError(_("Der %s wird derzeit verwendet.", client, getVehicleNameFromModel(vehicleId)))
+			client:sendError(_("%s şu anda kullanılıyor.", client, getVehicleNameFromModel(vehicleId)))
 		end
 	else
-		client:sendError(_("Mit diesem Fahrzeug nicht möglich.", client))
+		client:sendError(_("Bu araçla mümkün değil.", client))
 	end
 end

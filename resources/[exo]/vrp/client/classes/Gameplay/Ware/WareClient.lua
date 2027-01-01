@@ -158,8 +158,8 @@ function WareClient:RenderBestList(rot)
 			end
 		end
 		if showWinner then
-			dxDrawText("Game Over!", 0, 0, w, h+1, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_Font) or "default-bold","center","center",false,false,false,false,false,rot)
-			dxDrawText("Game Over!", 0, 0, w, h, tocolor(200, 0, 0, 255), 1, getVRPFont(self.m_Font) or "default-bold","center","center",false,false,false,false,false,rot)
+			dxDrawText("Oyun bitti!", 0, 0, w, h+1, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_Font) or "default-bold","center","center",false,false,false,false,false,rot)
+			dxDrawText("Oyun bitti!", 0, 0, w, h, tocolor(200, 0, 0, 255), 1, getVRPFont(self.m_Font) or "default-bold","center","center",false,false,false,false,false,rot)
 		end
 	end
 end

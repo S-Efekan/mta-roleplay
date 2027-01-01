@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareCode = inherit(Object)
-WareCode.modeDesc = "Tippe folgendes: x"
+WareCode.modeDesc = "Şunu yaz: x"
 WareCode.timeScale = 0.5
 
 WareCode.Max = {
@@ -21,7 +21,7 @@ function WareCode:constructor( super )
 	self.m_RightAnswer = self:generate()
 	self.m_Winners = {}
 	self.m_WrongPlayers = {}
-	WareCode.modeDesc = ("Tippe folgendes: %s"):format(self.m_RightAnswer)
+	WareCode.modeDesc = ("Şunu yaz: %s"):format(self.m_RightAnswer)
 end
 
 function WareCode:onChat(player, text)
@@ -29,13 +29,13 @@ function WareCode:onChat(player, text)
 		if not self.m_WrongPlayers[player] then
 			self.m_Super:addPlayerToWinners(player)
 			self.m_Winners[player] = true
-			outputChatBox(_("Richtig", player), player, 0, 255, 0)
+			outputChatBox(_("Doğru", player), player, 0, 255, 0)
 		end
 	else
 		if not self.m_Winners[player] then
 			self.m_WrongPlayers[player] = true
 			player:triggerEvent("onClientWareFail")
-			outputChatBox(_("Falsch! (Richtig wäre: %s)", player, self.m_RightAnswer), player, 255, 0, 0)
+			outputChatBox(_("Yanlış! (Doğrusu: %s)", player, self.m_RightAnswer), player, 255, 0, 0)
 		end
 	end
 	return true

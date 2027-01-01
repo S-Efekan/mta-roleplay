@@ -77,12 +77,12 @@ function ChessGraphics:drawEndReason( )
 	dxDrawRectangle(CHESS_CONSTANT.START_X+CHESS_CONSTANT.MARGIN+1,10,CHESS_CONSTANT.WIDTH,CHESS_CONSTANT.FONT_CHAPAZA_HEIGHT,tocolor(100,100,100,255))
 	local text
 	if self.m_Loser == localPlayer then
-		text = "Gewonnen: "..self.m_EndReason
+		text = "Kazandın: "..self.m_EndReason
 		local width = dxGetTextWidth(text,1,CHESS_CONSTANT.FONT_CHAPAZA)
 		dxDrawImage(CHESS_CONSTANT.START_X+CHESS_CONSTANT.WIDTH-CHESS_CONSTANT.TILE_SIZE*0.25, CHESS_CONSTANT.START_Y-CHESS_CONSTANT.TILE_SIZE, CHESS_CONSTANT.TILE_SIZE, CHESS_CONSTANT.TILE_SIZE, CHESS_CONSTANT.PATH.."crown.png",20,0,0)
 		dxDrawText(text,CHESS_CONSTANT.START_X+CHESS_CONSTANT.MARGIN,  10, CHESS_CONSTANT.START_X+CHESS_CONSTANT.WIDTH,10+CHESS_CONSTANT.FONT_CHAPAZA_HEIGHT, tocolor(0, 0, 0,255),CHESS_CONSTANT.FONT_INFO_SCALE,CHESS_CONSTANT.FONT_INFO,"center","center")
 	else
-		text = "Verloren: "..self.m_EndReason
+		text = "Kaybettin: "..self.m_EndReason
 		local width = dxGetTextWidth(text,1,CHESS_CONSTANT.FONT_CHAPAZA)
 		dxDrawText(text, CHESS_CONSTANT.START_X+CHESS_CONSTANT.MARGIN,  10, CHESS_CONSTANT.START_X+CHESS_CONSTANT.WIDTH,10+CHESS_CONSTANT.FONT_CHAPAZA_HEIGHT,tocolor(124, 10, 2,255),CHESS_CONSTANT.FONT_INFO_SCALE,CHESS_CONSTANT.FONT_INFO,"center","center")
 	end
@@ -133,8 +133,8 @@ function ChessGraphics:drawPawnSelection()
 		dxDrawImage(centerX+imageWidth*0.05, centerY-imageWidth*0.5,  imageWidth, imageWidth, CHESS_CONSTANT.PATH.."tile.png", 0, 0, 0, tocolor(244, 125, 66, 255))
 		dxDrawImage(centerX+imageWidth*0.05, centerY-imageWidth*0.5,  imageWidth, imageWidth, CHESS_CONSTANT.PATH..CHESS_CONSTANT.CHESS_URL[5]..".png")
 
-		dxDrawText("Tausche die Figur aus! (Autom. Dame)", centerX-imageWidth*1.1, centerY-imageWidth*0.7+1, centerX*2, centerY-imageWidth*0.6+1, tocolor(0, 0, 0, 255), 1, "default-bold", "left", "top")
-		dxDrawText("Tausche die Figur aus! (Autom. Dame)", centerX-imageWidth*1.1, centerY-imageWidth*0.7, centerX*2, centerY-imageWidth*0.6, tocolor(255, 255, 255, 255), 1, "default-bold", "left", "top")
+		dxDrawText("Taşı değiştir! (otomatik: vezir)", centerX-imageWidth*1.1, centerY-imageWidth*0.7+1, centerX*2, centerY-imageWidth*0.6+1, tocolor(0, 0, 0, 255), 1, "default-bold", "left", "top")
+		dxDrawText("Taşı değiştir! (otomatik: vezir)", centerX-imageWidth*1.1, centerY-imageWidth*0.7, centerX*2, centerY-imageWidth*0.6, tocolor(255, 255, 255, 255), 1, "default-bold", "left", "top")
 
 	end
 end

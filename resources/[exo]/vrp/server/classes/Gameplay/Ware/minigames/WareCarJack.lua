@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareCarJack = inherit(Object)
-WareCarJack.modeDesc = "Schnapp dir ein Fahrzeug!"
+WareCarJack.modeDesc = "Bir araç kap!"
 WareCarJack.timeScale = 1
 local allowedCars =
 {

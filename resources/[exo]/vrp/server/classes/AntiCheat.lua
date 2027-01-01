@@ -59,9 +59,9 @@ AntiCheat.Check = {
 	[33] = true,
 }
 AntiCheat.KickMessage = {
-	[14] = "Der Server erlaubt keine virtuellen Maschinen",
-	[28] = "Der Server erlaubt kein Wine",
-	[33] = "Der Server erlaubt keine Net Limiter",
+	[14] = "Sunucu sanal makinelere izin vermiyor",
+	[28] = "Sunucu Wine kullanımına izin vermiyor",
+	[33] = "Sunucu ağ sınırlayıcılara izin vermiyor",
 }
 
 function AntiCheat:constructor()
@@ -139,7 +139,7 @@ function AntiCheat:reloadWhitelist(player)
 			for __, info in pairs(result) do
 				self.m_AntiCheatWhitelist[info.Serial] = info.Bypass ~= "" and fromJSON(info.Bypass) or {}
 			end
-			player:sendSuccess("AntiCheat Whitelist aktualisiert!")
+			player:sendSuccess("AntiCheat izin listesi güncellendi!")
 		end
 	end
 end
@@ -148,27 +148,27 @@ function AntiCheat:addPlayerToWhitelist(player, cmd, name, acCode, serial)
 	if player:getRank() >= RANK.Developer then
 		acCode = tonumber(acCode)
 		if not AntiCheat.Check[acCode] then
-			return player:sendError(_("Man kann Spieler für den Anticheat Code #%s nicht whitelisten.", player, acCode))
+			return player:sendError(_("Oyuncular #%s hile koruma kodu için beyaz listeye alınamaz.", player, acCode))
 		end
 
 		if serial then
 			if not self.m_AntiCheatWhitelist[serial] then
 				self.m_AntiCheatWhitelist[serial] = {acCode}
-				player:sendSuccess(_("Die Serial wurde bis Server Restart erfolgreich für den Anticheat Code #%s gewhitelistet.", player, acCode))
+				player:sendSuccess(_("Seri numarası sunucu yeniden başlayana kadar #%s hile koruma kodu için beyaz listeye alındı.", player, acCode))
 				return
 			end
 			if table.find(self.m_AntiCheatWhitelist[serial], acCode) then
-				return player:sendError(_("Die Serial ist bereits für den Anticheat Code #%s gewhitelistet.", player, acCode))
+				return player:sendError(_("Seri numarası #%s hile koruma kodu için zaten beyaz listede.", player, acCode))
 			end
 			if not table.find(self.m_AntiCheatWhitelist[serial], acCode) then
 				table.insert(self.m_AntiCheatWhitelist[serial], acCode)
-				player:sendSuccess(_("Die Serial wurde bis Server Restart erfolgreich für den Anticheat Code #%s gewhitelistet.", player, acCode))
+				player:sendSuccess(_("Seri numarası sunucu yeniden başlayana kadar #%s hile koruma kodu için beyaz listeye alındı.", player, acCode))
 				return
 			end
 		end
 		if name and name ~= "false" and #name > 2 then
 			if not Account.getIdFromName(name) then
-				return player:sendError(_("Fehler: Spieler nicht gefunden!", player))
+				return player:sendError(_("Hata: Oyuncu bulunamadı!", player))
 			end
 
 			local userId = Account.getIdFromName(name)
@@ -191,9 +191,9 @@ function AntiCheat:addPlayerToWhitelist(player, cmd, name, acCode, serial)
 				end
 
 				if count == errorCount then
-					return player:sendError(_("Der Spieler %s (Id: %d) ist für den Anticheat Code #%s bereits gewhitelistet", player, userName, userId, acCode))
+					return player:sendError(_("%s adlı oyuncu (Id: %d) #%s hile koruma kodu için zaten beyaz listede", player, userName, userId, acCode))
 				elseif errorCount > 0 then
-					player:sendWarning(_("Eine oder mehrere Serials von dem Spieler %s (Id: %d) waren bereits für den Anticheat Code #%s gewhitelistet", player, userName, userId, acCode))
+					player:sendWarning(_("%s adlı oyuncunun (Id: %d) bir veya daha fazla seri numarası #%s hile koruma kodu için zaten beyaz listedeydi", player, userName, userId, acCode))
 				end
 			end
 
@@ -208,7 +208,7 @@ function AntiCheat:addPlayerToWhitelist(player, cmd, name, acCode, serial)
 			end
 
 			sql:queryExec("INSERT INTO ??_account_anticheat_whitelist (PlayerId, Bypass) VALUES (?, ?) ON DUPLICATE KEY UPDATE Bypass = ?", sql:getPrefix(), userId, toJSON(bypassTbl), toJSON(bypassTbl))
-			player:sendSuccess(_("Der Spieler %s (Id: %d) wurde erfolgreich für den Anticheat Code #%s gewhitelistet.", player, userName, userId, acCode))
+			player:sendSuccess(_("%s adlı oyuncu (Id: %d) #%s hile koruma kodu için beyaz listeye alındı.", player, userName, userId, acCode))
 		end
 	end
 end
@@ -217,24 +217,24 @@ function AntiCheat:removePlayerFromWhitelist(player, cmd, name, acCode, serial)
 	if player:getRank() >= RANK.Developer then
 		acCode = tonumber(acCode)
 		if not AntiCheat.Check[acCode] then
-			return player:sendError(_("Man kann Spieler für den Anticheat Code #%s nicht whitelisten.", player, acCode))
+			return player:sendError(_("Oyuncular #%s hile koruma kodu için beyaz listeye alınamaz.", player, acCode))
 		end
 
 		if serial then
 			if not self.m_AntiCheatWhitelist[serial] then
-				return player:sendError(_("Die Serial ist nicht für den Anticheat Code #%s gewhitelistet.", player, acCode))
+				return player:sendError(_("Seri numarası #%s hile koruma kodu için beyaz listede değil.", player, acCode))
 			end
 			if not table.find(self.m_AntiCheatWhitelist[serial], acCode) then
-				return player:sendError(_("Die Serial ist nicht für den Anticheat Code #%s gewhitelistet", player, acCode))
+				return player:sendError(_("Seri numarası #%s hile koruma kodu için beyaz listede değil", player, acCode))
 			end
 				
 			table.removevalue(self.m_AntiCheatWhitelist[serial], acCode)
-			player:sendSuccess(_("Die Serial wurde bis zum Server Restart erfolgreich aus der Whitelist für den Anticheat Code #%s entfernt.", player, acCode))
+			player:sendSuccess(_("Seri numarası sunucu yeniden başlayana kadar #%s hile koruma kodunun beyaz listesinden çıkarıldı.", player, acCode))
 		end
 
 		if name and name ~= "false" and #name > 2 then
 			if not Account.getIdFromName(name) then
-				return player:sendError(_("Fehler: Spieler nicht gefunden!", player))
+				return player:sendError(_("Hata: Oyuncu bulunamadı!", player))
 			end
 				
 			local userId = Account.getIdFromName(name)
@@ -261,9 +261,9 @@ function AntiCheat:removePlayerFromWhitelist(player, cmd, name, acCode, serial)
 				end
 
 				if count == errorCount then
-					return player:sendError(_("Der Spieler %s (Id: %d) ist für den Anticheat Code #%s nicht gewhitelistet", player, userName, userId, acCode))
+					return player:sendError(_("%s adlı oyuncu (Id: %d) #%s hile koruma kodu için beyaz listede değil", player, userName, userId, acCode))
 				elseif errorCount > 0 then
-					player:sendWarning(_("Eine oder mehrere Serials von dem Spieler %s (Id: %d) waren bereits für den Anticheat Code #%s von der Whitelist entfernt oder nie gewhitelistet.", player, userName, userId, acCode))
+					player:sendWarning(_("%s adlı oyuncunun (Id: %d) bir veya daha fazla seri numarası #%s hile koruma kodunun beyaz listesinden zaten çıkarılmış ya da hiç eklenmemiş.", player, userName, userId, acCode))
 				end
 			end
 
@@ -278,7 +278,7 @@ function AntiCheat:removePlayerFromWhitelist(player, cmd, name, acCode, serial)
 				end
 			end
 
-			player:sendSuccess(_("Der Spieler %s (Id: %d) wurde erfolgreich aus der Whitelist für den Anticheat Code #%s entfernt.", player, userName, userId, acCode))
+			player:sendSuccess(_("%s adlı oyuncu (Id: %d) #%s hile koruma kodunun beyaz listesinden çıkarıldı.", player, userName, userId, acCode))
 		end
 	end
 end

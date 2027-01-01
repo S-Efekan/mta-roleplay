@@ -40,16 +40,16 @@ function WheelOfFortune:onClicked()
     if not self.m_InUse then
         if not client.m_IsUsingWheel then
             if not client:getInventory():removeItem("Zuckerstange", 1) then
-                return client:sendError(_("Du benötigst eine Zuckerstange um am Glücksrad zu drehen!", client))
+                return client:sendError(_("Şans çarkını çevirmek için bir baston şekere ihtiyacın var!", client))
             end
 
             self.m_InUse = client
             self:start(client)
         else
-            client:sendError(_("Du drehst bereits an einem Glücksrad.", client))
+            client:sendError(_("Zaten bir şans çarkı çeviriyorsun.", client))
         end
     else
-        client:sendWarning(_("Das Glücksrad wird gerade von %s verwendet.", client, self.m_InUse:getName()))
+        client:sendWarning(_("Şans çarkını şu anda %s kullanıyor.", client, self.m_InUse:getName()))
     end
 end
 
@@ -77,19 +77,19 @@ end
 function WheelOfFortune:givePrice(player, type)
     if type == "Zuckerstange" then
         player:getInventory():giveItem("Zuckerstange", 2)
-        player:sendSuccess(_("Du hast 2 Zuckerstangen gewonnen!", player))
+        player:sendSuccess(_("2 baston şeker kazandın!", player))
     elseif type == "Gluehwein" then
         player:getInventory():giveItem("Gluehwein", 2)
-        player:sendSuccess(_("Du hast 2 Tassen Glühwein gewonnen!", player))
+        player:sendSuccess(_("2 bardak sıcak şarap kazandın!", player))
     elseif type == "500$" then
-        self.m_BankAccountServer:transferMoney(player, 500, "Glücksrad-Gewinn", "Gameplay", "WheelOfFortune")
+        self.m_BankAccountServer:transferMoney(player, 500, "Şans çarkı kazancı", "Gameplay", "WheelOfFortune")
     elseif type == "1000$" then
-        self.m_BankAccountServer:transferMoney(player, 1000, "Glücksrad-Gewinn", "Gameplay", "WheelOfFortune")
+        self.m_BankAccountServer:transferMoney(player, 1000, "Şans çarkı kazancı", "Gameplay", "WheelOfFortune")
     elseif type == "10000$" then
-        self.m_BankAccountServer:transferMoney(player, 10000, "Glücksrad-Gewinn", "Gameplay", "WheelOfFortune")
+        self.m_BankAccountServer:transferMoney(player, 10000, "Şans çarkı kazancı", "Gameplay", "WheelOfFortune")
     elseif type == "Muetze" then
         player:getInventory():giveItem("Weihnachtsmütze", 1)
-        player:sendSuccess(_("Du hast eine Weihnachtsmütze gewonnen! Ho ho ho!", player))
+        player:sendSuccess(_("Bir Noel şapkası kazandın! Ho ho ho!", player))
     end
 end
 

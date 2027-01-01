@@ -112,7 +112,7 @@ end
 
 function ShamalExtension:Event_seOnSkydivingMarkerHit(hitElement, dim)
 	if hitElement.type == "player" and dim then
-		QuestionBox:new(hitElement, _("Möchtest du Fallschirm springen?", hitElement),
+		QuestionBox:new(hitElement, _("Paraşütle atlamak ister misin?", hitElement),
         function()
             self:seEnterExitInterior(hitElement, false)
             self:vseEnterExit(hitElement, false)

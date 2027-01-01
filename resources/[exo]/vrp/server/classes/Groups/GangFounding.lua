@@ -118,6 +118,6 @@ function GangFounding.finish(leader, request)
 		manager:sendInfosToClient(founder)
 	end
 	leader:giveAchievement(60)
-	group:addLog(leader, "Gang/Firma", ("hat die Gang %s erstellt!"):format(request.name))
+	group:addLog(leader, "Çete/firma", ("%s çetesini kurdu!"):format(request.name))
 	manager:addActiveGroup(group)
 end

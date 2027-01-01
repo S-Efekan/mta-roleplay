@@ -14,7 +14,7 @@ function TargetableNPC:constructor(skinId, x, y, z, rotation)
 	self.m_IsTargetAble = true
 	self.m_TargettedBy = {}
 	self.m_RefreshAttackersFunc = bind(self.refreshAttackers, self)
-	self.m_Warning = "Du überfällst den Verkäufer in 5 Sekunden, wenn du weiter auf ihn zielst!"
+	self.m_Warning = "Satıcıya nişan almaya devam edersen 5 saniye içinde onu soyacaksın!"
 	self:toggleWanteds(true)
 end
 

@@ -257,31 +257,31 @@ end
 function EasterSlotmachine:giveWin(player, name, x, y, z)
 	if name == "Trostpreis" then
 		local rnd = math.random(500, 5000)
-		player:sendInfo(_("Du hast %d$ gewonnen!", player, rnd))
+		player:sendInfo(_("%d$ kazandın!", player, rnd))
 		self.m_BankAccountServer:transferMoney(player, rnd, "EasterSlotmaschine", "Event", "Easter")
 
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_stuff")
 		StatisticsLogger:addCasino(player, name, rnd)
 	elseif name == "Money" then
 		local rnd = math.random(15000, 25000)
-		player:sendInfo(_("Du hast %d$ gewonnen!", player, rnd))
+		player:sendInfo(_("%d$ kazandın!", player, rnd))
 		self.m_BankAccountServer:transferMoney(player, rnd, "EasterSlotmaschine", "Event", "Easter")
 
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_stuff")
 		StatisticsLogger:addCasino(player, name, rnd)
 	elseif name == "Ostereier5" then
-		player:sendInfo("Du hast 5 Ostereier gewonnen!")
+		player:sendInfo("5 Paskalya yumurtası kazandın!")
 		player:getInventory():giveItem("Osterei", 5)
 
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_stuff")
 	elseif name == "Ostereier20" then
-		player:sendInfo("Du hast 20 Ostereier gewonnen!")
+		player:sendInfo("20 Paskalya yumurtası kazandın!")
 		player:getInventory():giveItem("Osterei", 20)
 
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_stuff")
 		StatisticsLogger:addCasino(player, name, 20)
 	elseif name == "Premium" then
-		player:sendInfo("Du hast einen Monat Premium gewonnen! Gratulation!")
+		player:sendInfo("Bir ay Premium kazandın! Tebrikler!")
 		player.m_Premium:giveEventMonth()
 
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_jackpot")
@@ -304,13 +304,13 @@ function EasterSlotmachine:giveWin(player, name, x, y, z)
 			warpPedIntoVehicle(player, vehicle)
 			player:triggerEvent("vehicleBought")
 		else
-			player:sendMessage(_("Fehler beim Erstellen des Fahrzeugs. Bitte benachrichtige einen Admin!", player), 255, 0, 0)
+			player:sendMessage(_("Araç oluşturulurken hata oldu. Lütfen bir admine haber ver!", player), 255, 0, 0)
 		end
 
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_jackpot")
 		StatisticsLogger:addCasino(player, name, 1)
 	else
-		player:sendError(_("Unknown Win! %s", player, name))
+		player:sendError(_("Bilinmeyen ödül! %s", player, name))
 	end
 end
 
@@ -341,7 +341,7 @@ function EasterSlotmachine:doResult(ergebnis, player)
 	elseif result["VIP"] == 2 or result["Easter_Egg"] == 2 or result["Vehicle"] == 2 or result["Money"] == 2 or result["Easter_Eggs"] == 2 or result["Bunny_Ears"] == 2 then
 		self:giveWin(player, "Trostpreis", x, y, z)
 	else
-		player:sendInfo(_("Du hast leider nichts gewonnen!", player))
+		player:sendInfo(_("Ne yazık ki bir şey kazanamadın!", player))
 		triggerClientEvent(root, "onSlotmachineSoundPlay", root, x, y, z, "win_nothing")
 	end
 
@@ -354,6 +354,6 @@ function EasterSlotmachine:startPlayer(player)
 	if player:getInventory():removeItem("Osterei", 2) then
 		self:start(player)
 	else
-		player:sendWarning(_("Du brauchst mind. 2 Ostereier, um spielen zu können", player))
+		player:sendWarning(_("Oynamak için en az 2 Paskalya yumurtası gerekli", player))
 	end
 end

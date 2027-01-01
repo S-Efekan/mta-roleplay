@@ -56,11 +56,11 @@ function GangAreaManager:Event_gangAreaTurfStop(Id, reason, turfingGroupName)
 	gangArea:setIsTurfingInProgress(false)
 
 	if reason == TURFING_STOPREASON_LEAVEAREA then
-		ShortMessage:new(_"Du bist durch das Verlassen des Gebiets aus dem Gangwar ausgetreten. Du kannst jedoch jederzeit wieder eintreten!")
+		ShortMessage:new(_"Bölgeden çıktığın için çete savaşından ayrıldın. İstediğin zaman geri girebilirsin!")
 	elseif reason == TURFING_STOPREASON_NEWOWNER then
-		ShortMessage:new(_("Gangwar beendet! Das Gebiet gehört nun %s", turfingGroupName))
+		ShortMessage:new(_("Çete savaşı bitti! Bölge artık %s çetesinin", turfingGroupName))
 	elseif reason == TURFING_STOPREASON_DEFENDED then
-		ShortMessage:new(_("Gangwar beendet! Das Gebiet wurde erfolgreich vor %s verteidigt", turfingGroupName))
+		ShortMessage:new(_("Çete savaşı bitti! Bölge %s çetesine karşı savunuldu", turfingGroupName))
 		gangArea:resetTag(true) -- Reset the gang tag and restore the old one
 	end
 end

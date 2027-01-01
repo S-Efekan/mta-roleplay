@@ -21,10 +21,10 @@ function ItemDoor:constructor( id, pos )
 	self.m_Height = grid("y", 5) 
 	GUIForm.constructor(self, screenWidth/2-(350/2)/2, 300, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Tor", true, false, self)
-	self.m_CoordLabel = GUIGridLabel:new(1, 1, 12, 1, "Koordinate: "..pos[1].." , "..pos[2].." , "..pos[3], self.m_Window):setFont(VRPFont(18, Fonts.EkMukta))
+	self.m_CoordLabel = GUIGridLabel:new(1, 1, 12, 1, "Koordinat: "..pos[1].." , "..pos[2].." , "..pos[3], self.m_Window):setFont(VRPFont(18, Fonts.EkMukta))
 	self.m_DoorPosX = GUIGridEdit:new(1, 3, 3, 1, self.m_Window):setColorRGB(0, 60, 0, 255):setFont(VRPFont(18, Fonts.EkMukta)):setCaption("X-Position")
 	self.m_DoorPosY = GUIGridEdit:new(4, 3, 3, 1, self.m_Window):setColorRGB(0, 60, 0, 255):setFont(VRPFont(20, Fonts.EkMukta)):setCaption("Y-Position")
-	self.m_DoorPosZ = GUIGridEdit:new(7, 3, 3, 1, self.m_Window):setColorRGB(0, 60, 0, 255):setFont(VRPFont(20, Fonts.EkMukta)):setCaption("Z-Position")
+	self.m_DoorPosZ = GUIGridEdit:new(7, 3, 3, 1, self.m_Window):setColorRGB(0, 60, 0, 255):setFont(VRPFont(20, Fonts.EkMukta)):setCaption("Z konumu")
 	self.m_EditKeyPadLink = GUIGridEdit:new(1, 2, 3, 1, self.m_Window):setNumeric(true, true):setFont(VRPFont(20, Fonts.EkMukta)):setCaption("+Keypad ID")
 	self.m_RemoveKeyPadLink = GUIGridEdit:new(4, 2, 3, 1, self.m_Window):setNumeric(true, true):setFont(VRPFont(20, Fonts.EkMukta)):setCaption("-Keypad ID")
 	self.m_EditModel = GUIGridEdit:new(7, 2, 3, 1, self.m_Window):setNumeric(true, true):setFont(VRPFont(20, Fonts.EkMukta)):setCaption("Model")
@@ -44,7 +44,7 @@ end
 
 function ItemDoor:setPosLabel( pos ) 
 	if self.m_Window then 
-		instance.m_CoordLabel:setText ("Koordinate: "..pos[1].." , "..pos[2].." , "..pos[3])
+		instance.m_CoordLabel:setText ("Koordinat: "..pos[1].." , "..pos[2].." , "..pos[3])
 	end
 end
 

@@ -23,7 +23,7 @@ function CustomAnimationManager:startAnimation(players, animation)
 	if client:getData("isInDeathMatch") then return end
 	if not isControlEnabled(client, "forwards") then return end
 	if client.lastAnimation and getTickCount() - client.lastAnimation < 1000 then return end
-	if client:isInGangwar() then client:sendError(_("Du kannst im Gangwar keine Animationen ausführen!", client)) return end
+	if client:isInGangwar() then client:sendError(_("Çete savaşında animasyon yapamazsın!", client)) return end
 
     if CUSTOM_ANIMATIONS[animation] then
         local animation = CUSTOM_ANIMATIONS[animation]
@@ -33,7 +33,7 @@ function CustomAnimationManager:startAnimation(players, animation)
         client.lastAnimation = getTickCount()
         bindKey(client, "space", "down", self.m_CustomAnimationStopBind)
     else
-        client:sendError(_("Diese Animation existiert nicht!", client))
+        client:sendError(_("Bu animasyon yok!", client))
     end
 end
 

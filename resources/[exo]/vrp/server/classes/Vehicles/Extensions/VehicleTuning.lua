@@ -334,10 +334,10 @@ function VehicleTuning:getList()
 	if table.size(tuning) == 0 then tuning["(keine)"] = "" end
 
 	local neon = self.m_Tuning["Neon"] == 1 and self.m_Tuning["NeonColor"] or nil
-	local horn = (self.m_Tuning["CustomHorn"] and self.m_Tuning["CustomHorn"] > 0) and "Ja (ID: "..self.m_Tuning["CustomHorn"]..")" or nil
+	local horn = (self.m_Tuning["CustomHorn"] and self.m_Tuning["CustomHorn"] > 0) and "Evet (no: "..self.m_Tuning["CustomHorn"]..")" or nil
 	local textureName = VEHICLE_SPECIAL_TEXTURE[self.m_Vehicle:getModel()] or textureName ~= nil and textureName or "vehiclegrunge256"
 	local texture = self.m_Tuning["Texture"] and self.m_Tuning["Texture"][textureName] and self.m_Tuning["Texture"][textureName]:gsub("files/images/Textures", "")
-	local radarDetector = self.m_Tuning["RadarDetector"] == 1 and "Eingebaut" or nil
+	local radarDetector = self.m_Tuning["RadarDetector"] == 1 and "Takılı" or nil
 	specialTuning["Neon"] = neon
 	specialTuning["Spezial-Hupe"] = horn
 	specialTuning["Textur"] = texture

@@ -12,17 +12,17 @@ BusRouteInformationGUI = inherit(GUIForm)
 function BusRouteInformationGUI:constructor(element)
 	--main
     if not element:getData("EPT_bus_duty") and not element:getData("EPT_bus_station") and not element then -- close if element has no route
-        ErrorBox:new(_"An dieser Bushaltestelle halten leider keine Busse")
+        ErrorBox:new(_"Bu durakta ne yazık ki otobüs durmuyor")
         return
     end
 
-    local header = "Busfahrplan"
+    local header = "Otobüs tarifesi"
 
     if element:getType() == "vehicle" and element:getData("EPT_bus_duty") then
         self.m_CurrentBus = element
         self.m_Line = element:getData("EPT_bus_duty")
         self.m_Lines = {self.m_Line}
-        header = header .. " Linie "..self.m_Line
+        header = header .. " Hat "..self.m_Line
     elseif element:getType() == "object" and element:getData("EPT_bus_station") then
         self.m_Station  = element
         self.m_StationName  = element:getData("EPT_bus_station")
@@ -37,12 +37,12 @@ function BusRouteInformationGUI:constructor(element)
     self.m_Window:deleteOnClose(true)
     local baseHeight = 31 -- header  + line
     if #self.m_Lines > 1 then
-        self.m_Line1Btn = GUIButton:new(5, baseHeight + 5, self.m_Width/2-7.5, 30, "Linie 1", self)
+        self.m_Line1Btn = GUIButton:new(5, baseHeight + 5, self.m_Width/2-7.5, 30, "1. hat", self)
             :setBackgroundColor(tocolor(unpack(EPTBusData.lineData.lineDisplayData[1].color)))
         self.m_Line1Btn.onLeftClick = function()
             self.m_BusRoute:setLine(1)
         end
-        self.m_Line2Btn = GUIButton:new(self.m_Width/2 + 2.5, baseHeight + 5, self.m_Width/2-7.5, 30, "Linie 2", self)
+        self.m_Line2Btn = GUIButton:new(self.m_Width/2 + 2.5, baseHeight + 5, self.m_Width/2-7.5, 30, "2. hat", self)
             :setBackgroundColor(tocolor(unpack(EPTBusData.lineData.lineDisplayData[2].color)))
         self.m_Line2Btn.onLeftClick = function()
             self.m_BusRoute:setLine(2)

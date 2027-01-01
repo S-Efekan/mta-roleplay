@@ -51,7 +51,7 @@ function PublicTransport:constructor()
 	blip:setDisplayText(self:getName(), BLIP_CATEGORY.Company)
 
 	self.m_VehicleImportBlip = Blip:new("CarShop.png", -1687.93, 14.47, {company = self.m_Id, duty = true}, nil, {companyColors[self.m_Id].r, companyColors[self.m_Id].g, companyColors[self.m_Id].b})
-	self.m_VehicleImportBlip:setDisplayText("Fahrzeug-Import")
+	self.m_VehicleImportBlip:setDisplayText("Araç ithalatı")
 end
 
 function PublicTransport:start(player) -- on start duty
@@ -61,7 +61,7 @@ function PublicTransport:start(player) -- on start duty
 			shopsToSend = shopsToSend.."\n"..shop:getName()
 		end
 	end
-	player:sendInfo(("Folgende Autohäuser benötigen dringend Fahrzeuge:%s"):format(shopsToSend))
+	player:sendInfo(("Şu galerilerin acilen araca ihtiyacı var:%s"):format(shopsToSend))
 end
 
 function PublicTransport:destuctor()
@@ -169,7 +169,7 @@ function PublicTransport:onVehicleEnter(veh, player, seat)
 				if self:isBusOnTour(veh) then
 					self:startBusTour_Driver(player, veh.Bus_NextStop, veh.Bus_Line)
 				else
-					triggerClientEvent("busReachNextStop", root, veh, "Ausser Dienst", false)
+					triggerClientEvent("busReachNextStop", root, veh, "Servis dışı", false)
 				end
 			end
 		end
@@ -194,14 +194,14 @@ function PublicTransport:onVehicleStartEnter(veh, player, seat)
 	if seat > 0 and not veh:getOccupant(0) then
 		if veh:getModel() ~= 437 and veh:getModel() ~= 409 and veh:getModel() ~= 578  then -- as EPT gets more taxi models, it is easier to just exclude Buses, Stretch Limos and DFTs
 			cancelEvent()
-			player:sendError(_("Es sitzt kein %s.", player, veh:getModel() == 487 and "Pilot im Helikopter" or "Fahrer im Taxi"))
+			player:sendError(_("Koltuk boş: %s.", player, veh:getModel() == 487 and "helikopter pilotu" or "taksi şoförü"))
 		elseif veh:getModel() == 437 then
 			cancelEvent()
-			player:sendError(_("Es sitzt kein Fahrer im Bus.", player))
+			player:sendError(_("Otobüste şoför yok.", player))
 		end
 	elseif veh:getModel() == 437 and not veh.Bus_OnDuty then
 		cancelEvent()
-		player:sendError(_("Dieser Bus ist nicht im Dienst.", player))
+		player:sendError(_("Bu otobüs görevde değil.", player))
 	end
 end
 
@@ -248,17 +248,17 @@ function PublicTransport:endTaxiDrive(customer)
 		if price > 0 then
 			customer:transferBankMoney(self.m_BankAccountServer, price, "Public Transport Taxi", "Company", "Taxi")
 		end
-		customer:sendInfo(_("Du bist aus dem Taxi ausgestiegen! Die Fahrt hat dich %d$ gekostet!", customer, price))
+		customer:sendInfo(_("Taksiden indin! Yolculuk sana %d$ tuttu!", customer, price))
 		local priceForEPT = price*2
 		if priceForEPT > 0 then
 			if not customer:getCompany() or customer:getCompany():getId() ~= CompanyStaticId.EPT then
-				self.m_BankAccountServer:transferMoney({self, nil, true}, priceForEPT, ("Taxifahrt von %s mit %s"):format(driverName, customer:getName()), "Company", "Taxi")
+				self.m_BankAccountServer:transferMoney({self, nil, true}, priceForEPT, ("Taksi yolculuğu: %s, şoför: %s"):format(driverName, customer:getName()), "Company", "Taxi")
 			end
 		end
-		self:addLog(driver, "Taxi", (" hat %s gefahren (+%s)"):format(customer:getName(), toMoneyString(priceForEPT)))
+		self:addLog(driver, "Taxi", (" - taşıdığı yolcu: %s (+%s)"):format(customer:getName(), toMoneyString(priceForEPT)))
 
 		if isElement(driver) then
-			driver:sendInfo(_("Der Spieler %s ist ausgestiegen! Die Fahrt hat dir %d$ eingebracht!", driver, customer:getName(), price))
+			driver:sendInfo(_("%s adlı oyuncu indi! Yolculuktan %d$ kazandın!", driver, customer:getName(), price))
 			if price > 0 then
 				self.m_BankAccountServer:transferMoney(driver, price, "Public Transport Taxi", "Company", "Taxi")
 			end
@@ -284,8 +284,8 @@ function PublicTransport:updateTaxometer(customer)
 
 		if customer:getBankMoney() < self.m_TaxiCustomer[customer]["price"] and not self.m_TaxiCustomer[customer]["moneyWarningSent"] then
 			self.m_TaxiCustomer[customer]["moneyWarningSent"] = true
-			customer:sendWarning(_("Du hast nicht mehr genügend Geld dabei!", customer))
-			self.m_TaxiCustomer[customer]["driver"]:sendWarning(_("Der Spieler hat nicht mehr genügend Geld dabei!", customer))
+			customer:sendWarning(_("Üstünde yeterli para kalmadı!", customer))
+			self.m_TaxiCustomer[customer]["driver"]:sendWarning(_("Oyuncunun üstünde yeterli para kalmadı!", customer))
 		end
 		self:updateDriverTaxometer(self.m_TaxiCustomer[customer]["vehicle"], self.m_TaxiCustomer[customer]["driver"])
 	else
@@ -312,22 +312,22 @@ end
 function PublicTransport:Event_onPlayerQuit()
 	if self.m_TaxiCustomer[source] then
 		local driver = self.m_TaxiCustomer[source]["driver"]
-		driver:sendError(_("Der Kunde %s ist offline gegangen!", driver, source:getName()))
+		driver:sendError(_("Müşteri %s çevrimdışı oldu!", driver, source:getName()))
 		self:endTaxiDrive(source)
 	end
 end
 
 function PublicTransport:Event_OnTaxiDriverModeChange(customer, withTaxometer)
-	if not client.m_TaxiData or client.m_TaxiData ~= client.vehicle then return client:sendError(_("Du musst im Taxi sitzen!", client)) end
-	if not customer.vehicle or customer.vehicle ~= client.m_TaxiData then return client:sendError(_("Der Spieler sitzt nicht mehr im Taxi!", client)) end
+	if not client.m_TaxiData or client.m_TaxiData ~= client.vehicle then return client:sendError(_("Taksinin içinde olmalısın!", client)) end
+	if not customer.vehicle or customer.vehicle ~= client.m_TaxiData then return client:sendError(_("Oyuncu artık takside değil!", client)) end
 	self:startTaxiDrive(client.m_TaxiData, customer, not withTaxometer)
 end
 
 function PublicTransport:Event_setTargetFromMap(posX, posY)
 	if self.m_TaxiCustomer[client] and self.m_TaxiCustomer[client]["driver"] then
 		local driver = self.m_TaxiCustomer[client]["driver"]
-		driver:sendInfo(_("Der Kunde %s hat sein Ziel auf der Karte markiert! Ziel: %s/%s", driver, client:getName(), getZoneName(posX, posY, 0), getZoneName(posX, posY, 0, true)))
-		client:sendInfo(_("Du hast dein Ziel auf der Karte markiert! Ziel: %s/%s", client, getZoneName(posX, posY, 0), getZoneName(posX, posY, 0, true)))
+		driver:sendInfo(_("Müşteri %s hedefini haritada işaretledi! Hedef: %s/%s", driver, client:getName(), getZoneName(posX, posY, 0), getZoneName(posX, posY, 0, true)))
+		client:sendInfo(_("Hedefini haritada işaretledin! Hedef: %s/%s", client, getZoneName(posX, posY, 0), getZoneName(posX, posY, 0, true)))
 		driver:startNavigationTo(Vector3(posX, posY, 0))
 
 		self.m_TaxiCustomer[client]["blip"] = Blip:new("Marker.png", posX, posY, driver, 10000, {50,200, 50})
@@ -337,8 +337,8 @@ end
 function PublicTransport:Event_sendTargetTellMessage(posX, posY)
 	local driver = self.m_TaxiCustomer[client]["driver"]
 	if driver then
-		driver:sendInfo(_("Der Kunde %s wird dir sein Ziel mitteilen!", driver, source:getName()))
-		client:sendInfo(_("Bitte nenne dem Fahrer %s dein Ziel", client, driver:getName()))
+		driver:sendInfo(_("Müşteri %s sana hedefini söyleyecek!", driver, source:getName()))
+		client:sendInfo(_("Lütfen şoför %s adlı oyuncuya hedefini söyle", client, driver:getName()))
 	end
 end
 
@@ -350,7 +350,7 @@ end
 function PublicTransport:Event_changeBusDutyState(state, arg, arg2) -- from clientside mouse menu
 	if not client.vehicle then return end
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "company", "startBusTour") then 
-		client:sendError(_("Du bist nicht berechtigt eine Buslinie zu bedienen!", client)) 
+		client:sendError(_("Otobüs hattında çalışma yetkin yok!", client)) 
 		return 
 	end
 	if state == "dutyLine" then
@@ -373,7 +373,7 @@ function PublicTransport:stopBusTour_Driver(player) --also gets triggered when p
 		player.Bus_Blip = nil
 	end
 	if player.Bus_Statistics then
-		self:addLog(player, "Bus", (" hat Linie %d bedient (%s Stationen, +%s$)!"):format(player.Bus_Statistics.line, player.Bus_Statistics.stations, player.Bus_Statistics.money))
+		self:addLog(player, "Bus", (" %d. hatta çalıştı (%s durak, +%s$)!"):format(player.Bus_Statistics.line, player.Bus_Statistics.stations, player.Bus_Statistics.money))
 		player.Bus_Statistics = nil
 	end
 	player:setPublicSync("EPT:BusDuty", false)
@@ -384,12 +384,12 @@ function PublicTransport:startBusTour_Driver(player, nextStation, line)
 		delete(player.Bus_Blip)
 	end
 	if not nextStation or not self.m_BusStops[nextStation] then
-		player:sendShortMessage(_("Dieser Bus hat keine Linie mehr - Wenn du weißt, was zuvor mit dem Bus passiert ist (z.B. wenn der Busfahrer Offline oder Offduty gegangen ist), dann melde dies bitte im Bugtracker", player))
+		player:sendShortMessage(_("Bu otobüsün artık hattı yok. Otobüse ne olduğunu biliyorsan (örn. şoför çıktı ya da görevi bıraktı) lütfen hata olarak bildir", player))
 	else
 		local x, y, z = getElementPosition(self.m_BusStops[self.m_Lines[line][nextStation]].object)
 		player.Bus_Blip = Blip:new("Marker.png", x, y, player, 9999, PublicTransport.ms_BusLineData[line].color)
 		player.Bus_Blip:setZ(z)
-		player.Bus_Blip:setDisplayText("Bushaltestelle")
+		player.Bus_Blip:setDisplayText("Otobüs durağı")
 		player:setPublicSync("EPT:BusDuty", true)
 		player.Bus_Statistics = {
 			line = line,
@@ -421,7 +421,7 @@ function PublicTransport:stopBusTour(vehicle, player)
 	for i,v in pairs(vehicle:getOccupants()) do
 		if v.vehicleSeat ~= 0 then
 			v:removeFromVehicle()
-			v:sendWarning(_("Dieser Bus ist nicht mehr auf dieser Route im Dienst.", v))
+			v:sendWarning(_("Bu otobüs artık bu hatta çalışmıyor.", v))
 		end
 	end
 	vehicle.Bus_OnDuty = nil
@@ -432,7 +432,7 @@ function PublicTransport:stopBusTour(vehicle, player)
 	self.m_ActiveBusVehicles[vehicle] = nil
 	vehicle:setColor(companyColors[4].r, companyColors[4].g, companyColors[4].b, companyColors[4].r, companyColors[4].g, companyColors[4].b)
 
-	triggerClientEvent("busReachNextStop", root, vehicle, "Ausser Dienst", false)
+	triggerClientEvent("busReachNextStop", root, vehicle, "Servis dışı", false)
 end
 
 function PublicTransport:startBusTour(vehicle, player, line, backwards)
@@ -468,7 +468,7 @@ function PublicTransport:startBusTour(vehicle, player, line, backwards)
 		self.m_ActiveBusVehicles[vehicle] = line
 	else
 		vehicle.Bus_OnDuty = true
-		triggerClientEvent("busReachNextStop", root, client.vehicle, "Sonderfahrt", false)
+		triggerClientEvent("busReachNextStop", root, client.vehicle, "Özel sefer", false)
 	end
 end
 
@@ -495,7 +495,7 @@ function PublicTransport:BusStop_Hit(player, matchingDimension)
 		end
 
 		if vehicle:getSpeed() > 30 then
-			player:sendError(_("Du fährst zu schnell!", player))
+			player:sendError(_("Çok hızlı gidiyorsun!", player))
 			return false
 		end
 
@@ -503,7 +503,7 @@ function PublicTransport:BusStop_Hit(player, matchingDimension)
 		if lastId then
 			local dist = math.round(getDistanceBetweenPoints3D(self.m_BusStops[lastId].object.position, self.m_BusStops[stopId].object.position) * (math.random(998, 1002)/1000))
 
-			player:giveCombinedReward("Busfahrer-Gehalt", {
+			player:giveCombinedReward("Otobüs şoförü kazancı", {
 				money = {
 					mode = "give",
 					bank = true,
@@ -514,7 +514,7 @@ function PublicTransport:BusStop_Hit(player, matchingDimension)
 				},
 				points = math.round(5 * (dist/1000)),--5 / km
 			})
-			self.m_BankAccountServer:transferMoney({self, nil, true}, math.round(490 * (dist/1000)), ("Busfahrt Linie %d von %s"):format(line, player:getName()), "Company", "Bus")
+			self.m_BankAccountServer:transferMoney({self, nil, true}, math.round(490 * (dist/1000)), ("%d. hat otobüs yolculuğu, şoför: %s"):format(line, player:getName()), "Company", "Bus")
 			player.Bus_Statistics.money = player.Bus_Statistics.money + math.round(490 * (dist/1000))
 			player.Bus_Statistics.stations = player.Bus_Statistics.stations + 1
 		end
@@ -526,7 +526,7 @@ function PublicTransport:BusStop_Hit(player, matchingDimension)
 		delete(player.Bus_Blip)
 		player.Bus_Blip = Blip:new("Marker.png", x, y, player, 9999, PublicTransport.ms_BusLineData[line].color)
 		player.Bus_Blip:setZ(z)
-		player.Bus_Blip:setDisplayText("Bushaltestelle")
+		player.Bus_Blip:setDisplayText("Otobüs durağı")
 
 		if isElement(self.m_BusStops[stopId].marker[vehicle]) then
 			destroyElement(self.m_BusStops[stopId].marker[vehicle])
@@ -535,7 +535,7 @@ function PublicTransport:BusStop_Hit(player, matchingDimension)
 			addEventHandler("onColShapeHit", marker, self.m_FuncStopHit)
 			self.m_BusStops[nextStopId].marker[vehicle] = marker
 		else
-			player:sendError(_("Interner Fehler: Bitte Linie neu starten", player))
+			player:sendError(_("İç hata: Lütfen hattı yeniden başlat", player))
 		end
 
 		-- Tell other players that we reached a bus stop (to adjust the bus display labels)

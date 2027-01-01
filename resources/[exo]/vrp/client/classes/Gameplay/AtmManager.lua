@@ -54,9 +54,9 @@ end
 
 function AtmManager.onAtmClick(atm)
     if atm:getModel() == ATM_BROKEN_MODEL or atm:getData("isExploded") then
-        ErrorBox:new(_"Dieser Bankautomat ist kaputt! Komm bitte später wieder!")
+        ErrorBox:new(_"Bu bankamatik bozuk! Lütfen sonra yine gel!")
     elseif atm:getData("isHacked") then
-        ErrorBox:new(_"Aus diesem Automaten sprühen Funken, er scheint wohl nicht richtig zu funktionieren!")
+        ErrorBox:new(_"Bu makineden kıvılcım çıkıyor, düzgün çalışmıyor gibi!")
     else
         BankGUI:getSingleton(atm):show()
     end
@@ -67,6 +67,6 @@ function AtmManager.startHacking(atm)
         triggerServerEvent("onAtmStartHacking", localPlayer, atm)
         delete(BankGUI:getSingleton())
     else
-        ErrorBox:new(_"Du kannst hier keine Bankautomaten sabotieren!")
+        ErrorBox:new(_"Burada bankamatik sabote edemezsin!")
     end
 end

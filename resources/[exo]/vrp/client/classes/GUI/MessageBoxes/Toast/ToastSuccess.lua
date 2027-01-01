@@ -21,7 +21,7 @@ function ToastSuccess:getColor()
 end
 
 function ToastSuccess:getDefaultTitle()
-	return _"Erfolgreich"
+	return _"Başarılı"
 end
 
 addEvent("toast:successBox", true)

@@ -119,7 +119,7 @@ end
 
 function Shop:onEnter(player)
 	if self.m_BuyAble then
-		player:sendInfo(_("Drücke 'F6' um das %s-Menü zu öffnen!", player, self.m_TypeName))
+		player:sendInfo(_("%s menüsünü açmak için 'F6' tuşuna bas!", player, self.m_TypeName))
 		bindKey(player, "f6", "down", self.m_ShopGUIBind)
 	end
 	if self.onShopEnter then self:onShopEnter(player) end
@@ -207,26 +207,26 @@ function Shop:buy(player)
 				local group = player:getGroup()
 				if PermissionsManager:getSingleton():hasPlayerPermissionsTo(player, "group", "buyBIZ") then
 					if group:getMoney() >= self.m_Price then
-						group:transferMoney(self.m_BankAccountServer, self.m_Price, "Shop-Kauf", "Shop", "Buy")
-						group:sendMessage(_("[FIRMA] %s hat den Shop '%s' für %d$ gekauft!", player, player:getName(), self.m_Name, self.m_Price), 0, 255, 0)
-						group:addLog(player, "Immobilien", _("hat den Shop '%s' für %d$ gekauft!", player, self.m_Name, self.m_Price))
+						group:transferMoney(self.m_BankAccountServer, self.m_Price, "Dükkân alımı", "Shop", "Buy")
+						group:sendMessage(_("[FİRMA] %s '%s' dükkânını %d$ karşılığında satın aldı!", player, player:getName(), self.m_Name, self.m_Price), 0, 255, 0)
+						group:addLog(player, "Immobilien", _("'%s' dükkânını %d$ karşılığında satın aldı!", player, self.m_Name, self.m_Price))
 						self.m_OwnerId = group:getId()
 						self:loadOwner()
 						self:save()
 					else
-						player:sendError(_("In der Firmenkasse ist nicht genug Geld! (%d$)", player, self.m_Price))
+						player:sendError(_("Firma kasasında yeterli para yok! (%d$)", player, self.m_Price))
 					end
 				else
-					player:sendError(_("Du bist nicht berechtigt einen Shop zu kaufen!", player))
+					player:sendError(_("Dükkân satın alma yetkin yok!", player))
 				end
 			else
-				player:sendError(_("Du bist in keiner privaten Firma!", player))
+				player:sendError(_("Özel bir firmada değilsin!", player))
 			end
 		else
-			player:sendError(_("Dieser Shop kann nur von privaten Firmen gekauft werden!", player))
+			player:sendError(_("Bu dükkânı yalnızca özel firmalar satın alabilir!", player))
 		end
 	else
-		player:sendError(_("Dieser Shop kann nicht gekauft werden!", player))
+		player:sendError(_("Bu dükkân satın alınamaz!", player))
 	end
 end
 
@@ -236,17 +236,17 @@ function Shop:sell(player)
 			local group = player:getGroup()
 			if PermissionsManager:getSingleton():hasPlayerPermissionsTo(player, "group", "sellBIZ") then
 				local money = math.floor((self.m_Price*0.75))
-				self.m_BankAccountServer:transferMoney(group, money, "Shop-Verkauf", "Shop", "Sell")
-				group:sendMessage(_("[FIRMA] %s hat den Shop '%s' für %d$ verkauft!", player, player:getName(), self.m_Name, money), 255, 0, 0)
-				group:addLog(player, "Immobilien", _("hat den Shop '%s' für %d$ verkauft!", player, self.m_Name, money))
+				self.m_BankAccountServer:transferMoney(group, money, "Dükkân satışı", "Shop", "Sell")
+				group:sendMessage(_("[FİRMA] %s '%s' dükkânını %d$ karşılığında sattı!", player, player:getName(), self.m_Name, money), 255, 0, 0)
+				group:addLog(player, "Immobilien", _("'%s' dükkânını %d$ karşılığında sattı!", player, self.m_Name, money))
 				self.m_OwnerId = 0
 				self:loadOwner()
 				self:save()
 			else
-				player:sendError(_("Du bist nicht berechtigt einen Shop zu verkaufen!", player))
+				player:sendError(_("Dükkân satma yetkin yok!", player))
 			end
 		else
-			player:sendError(_("Dieser Shop gehört nicht deiner Firma!", player))
+			player:sendError(_("Bu dükkân firmana ait değil!", player))
 		end
 	end
 end
@@ -255,7 +255,7 @@ function Shop:getOwnerName()
 	if self.m_Owner then
 		return self.m_Owner:getName()
 	end
-	return "Keiner"
+	return "Hiç kimse"
 end
 
 

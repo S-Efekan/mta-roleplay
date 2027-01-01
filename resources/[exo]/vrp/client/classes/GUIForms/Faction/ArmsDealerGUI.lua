@@ -15,28 +15,28 @@ function ArmsDealerGUI:constructor(ped)
 	self.m_Height = grid("y", 10)
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, ped)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Waffenhandel", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Silah ticareti", true, true, self)
 	self.m_WeaponCategories = GUIGridChanger:new(1, 2, 8, 1, self.m_Window)
 	self.m_WeaponCategories.onChange = function(name) self:updateGridList(name)  end
 
 	GUIGridRectangle:new(10, 2, 5, 1, Color.Grey, self.m_Window)
-	self.m_ShopInfoLabel = GUIGridLabel:new(10, 2, 5, 1, ("%s"):format("Aktiv"), self.m_Window):setAlignX("center")
+	self.m_ShopInfoLabel = GUIGridLabel:new(10, 2, 5, 1, ("%s"):format("Açık"), self.m_Window):setAlignX("center")
 	
 	
 	self.m_Grid = GUIGridGridList:new(1, 3, 14, 6, self.m_Window)
 	self.m_Grid:addColumn(_"Waffen", 0.5)
-	self.m_Grid:addColumn(_"Stück", 0.2)	
-	self.m_Grid:addColumn(_"Preis", 0.2)
+	self.m_Grid:addColumn(_"Adet", 0.2)	
+	self.m_Grid:addColumn(_"Fiyat", 0.2)
 	self.m_Grid:addColumn(_"✘", 0.1)
 
-	self.m_SelectButton = GUIGridButton:new(1, 9, 4, 1, "Auswählen", self.m_Window)
+	self.m_SelectButton = GUIGridButton:new(1, 9, 4, 1, "Seç", self.m_Window)
 	self.m_SelectButton.onLeftClick = function() self:addCart() end
-	self.m_EmptyButton = GUIGridButton:new(5, 9, 3, 1, "Leeren", self.m_Window):setBackgroundColor(Color.Orange)
+	self.m_EmptyButton = GUIGridButton:new(5, 9, 3, 1, "Temizle", self.m_Window):setBackgroundColor(Color.Orange)
 	self.m_EmptyButton.onLeftClick = function() self:clearCart() end
 
 	GUIGridRectangle:new(8, 9, 6, 1, Color.Grey, self.m_Window)
-	self.m_PriceLabel = GUIGridLabel:new(8, 9, 6, 1, ("Preis: %s$"):format(0), self.m_Window):setAlignX("center")
-	self.m_IconButton = GUIGridIconButton:new(14, 9, FontAwesomeSymbols.Cart, self.m_Window):setTooltip("Waren kaufen", "bottom"):setBackgroundColor(Color.Green)
+	self.m_PriceLabel = GUIGridLabel:new(8, 9, 6, 1, ("Fiyat: %s$"):format(0), self.m_Window):setAlignX("center")
+	self.m_IconButton = GUIGridIconButton:new(14, 9, FontAwesomeSymbols.Cart, self.m_Window):setTooltip("Mal satın al", "bottom"):setBackgroundColor(Color.Green)
 	self.m_IconButton.onLeftClick = function() self:checkoutCart() end
 	GUIGridRectangle:new(1, 10, 11, 1, Color.Grey, self.m_Window)
 	
@@ -80,7 +80,7 @@ function ArmsDealerGUI:updateGridList(category)
 					--//WEAPON
 					maxAmount = self.m_WeaponsMax[tonumber(product)]["Waffe"] or 0
 					maxPrice = maxAmount * self.m_WeaponsMax[tonumber(product)]["WaffenPreis"]
-					item = self.m_Grid:addItem(("Waffenpaket: %s"):format(WEAPON_NAMES[product]), ("Max. %s"):format(maxAmount), ("Max. %s"):format(maxPrice), self.m_Cart[category][product] and "✘" or "")
+					item = self.m_Grid:addItem(("Silah paketi: %s"):format(WEAPON_NAMES[product]), ("En çok %s"):format(maxAmount), ("En çok %s"):format(maxPrice), self.m_Cart[category][product] and "✘" or "")
 					item.m_Category = category
 					item.m_Name = product
 					item.m_Type = "weapon"
@@ -91,9 +91,9 @@ function ArmsDealerGUI:updateGridList(category)
 					maxAmount = self.m_WeaponsMax[tonumber(product)]["Magazine"] or 0
 					maxPrice = maxAmount * self.m_WeaponsMax[tonumber(product)]["MagazinPreis"]
 					if maxPrice > 0 then
-						item = self.m_Grid:addItem(("Munitionspaket: %s"):format(WEAPON_NAMES[product]), ("Max. %s"):format(maxAmount), ("Max. %s"):format(maxPrice), self.m_Cart[category][("%s-[Magazin]"):format(product)] and "✘" or "")
+						item = self.m_Grid:addItem(("Mermi paketi: %s"):format(WEAPON_NAMES[product]), ("En çok %s"):format(maxAmount), ("En çok %s"):format(maxPrice), self.m_Cart[category][("%s-[Şarjör]"):format(product)] and "✘" or "")
 						item.m_Category = category
-						item.m_Name = ("%s-[Magazin]"):format(product)
+						item.m_Name = ("%s-[Şarjör]"):format(product)
 						item.m_Data = {1, maxPrice, "ammo"}
 						item.onLeftClick = function(itm) self.m_SelectedItem = itm end
 					end
@@ -130,13 +130,13 @@ function ArmsDealerGUI:updateCart()
 		end
 	end
 	self.m_Price = price
-	self.m_PriceLabel:setText(("Preis: %s$"):format(price))
+	self.m_PriceLabel:setText(("Fiyat: %s$"):format(price))
 end
 
 function ArmsDealerGUI:checkoutCart() 
 	if self.m_Price and self.m_Price > 0 then
 		QuestionBox:new(
-			_("Bist du sicher, dass du die folgende Summe zahlen willst: $%s ?", self.m_Price),
+			_("Şu tutarı ödemek istediğine emin misin: $%s ?", self.m_Price),
 			function() triggerServerEvent("checkoutArmsDealerCart", localPlayer, self.m_Cart) end,
 			nil,
 			localPlayer.position

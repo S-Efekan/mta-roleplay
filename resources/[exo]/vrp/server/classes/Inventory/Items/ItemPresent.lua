@@ -50,9 +50,9 @@ function ItemPresent:onPresentClick(button, state, player)
                 source.Present:destroy()
                 source:destroy()
                 player:getInventory():giveItem("Päckchen", 1)
-                player:sendInfo(_("Du hast einen Päckchen gesammelt!", player))
+                player:sendInfo(_("Bir paket topladın!", player))
             else
-                player:sendError(_("Du kannst nicht soviele Päckchen tragen! Maximal %d Stk.!", player, player:getInventory():getMaxItemAmount("Päckchen")))
+                player:sendError(_("Bu kadar paket taşıyamazsın! En fazla %d adet!", player, player:getInventory():getMaxItemAmount("Päckchen")))
             end
         end
     end

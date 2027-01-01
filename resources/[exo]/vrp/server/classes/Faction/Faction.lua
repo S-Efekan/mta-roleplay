@@ -193,7 +193,7 @@ function Faction:setSetting(category, key, value, responsiblePlayer)
 	if allowed then
 		self.m_Settings:setSetting(category, key, value)
 	else
-		responsiblePlayer:sendError(_("Du bist nicht berechtigt die %s Einstellungen zu ändern!", responsiblePlayer, category))
+		responsiblePlayer:sendError(_("%s ayarlarını değiştirme yetkin yok!", responsiblePlayer, category))
 	end
 end
 
@@ -281,7 +281,7 @@ function Faction:changeSkin(player, skinId)
 				player:setModel(skinId)
 				player.m_tblClientSettings["LastFactionSkin"] = skinId
 			else
-				player:sendWarning(_("Deine ausgewählte Kleidung ist erst ab Rang %s verfügbar, dir wurde eine andere gegeben.", player, minRank))
+				player:sendWarning(_("Seçtiğin kıyafet ancak %s rütbesinden sonra kullanılabilir, sana başka bir kıyafet verildi.", player, minRank))
 				player:setModel(self:getSkinsForRank(playerRank)[1])
 			end
 		else
@@ -305,7 +305,7 @@ function Faction:changeSkin(player, skinId)
 			end
 		end
 	else
-		player:sendError(_("Du bist nicht im Dienst deiner Fraktion aktiv!", player))
+		player:sendError(_("Birliğinin görevinde değilsin!", player))
 	end
 end
 
@@ -338,7 +338,7 @@ function Faction:addPlayer(playerId, rank)
 		if self.m_Name_Short == "Rescue" then
 			player:setPublicSync("RadioStatus", 6)
 		end
-		bindKey(player, "y", "down", "chatbox", "Fraktion")
+		bindKey(player, "y", "down", "chatbox", "Teskilat")
 		PermissionsManager:getSingleton():syncPermissions(player, "faction")
 	end
 	sql:queryExec("UPDATE ??_character SET FactionId = ?, FactionRank = ?, FactionLoanEnabled = 1, FactionWeaponEnabled = 1, FactionPermissions = ?, FactionWeaponPermissions = ?, FactionActionPermissions = ?, FactionTraining = 0 WHERE Id = ?", sql:getPrefix(), self.m_Id, rank, toJSON({}), toJSON({}), toJSON({}), playerId)
@@ -384,10 +384,10 @@ function Faction:removePlayer(playerId)
 		WearableManager:getSingleton():removeWearable(player, "Kevlar")
 		player.m_KevlarShotsCount = nil
 		player:setData("Faction:InSpecialDuty", nil, true)
-		player:sendShortMessage(_("Du wurdest aus deiner Fraktion entlassen!", player))
-		self:sendShortMessage(_("%s hat deine Fraktion verlassen!", player, player:getName()))
+		player:sendShortMessage(_("Birliğinden çıkarıldın!", player))
+		self:sendShortMessage(_("%s birliğinden ayrıldı!", player, player:getName()))
 		player:reloadBlips()
-		unbindKey(player, "y", "down", "chatbox", "Fraktion")
+		unbindKey(player, "y", "down", "chatbox", "Teskilat")
 		PermissionsManager:getSingleton():syncPermissions(player, "faction", true)
 	end
 	sql:queryExec("UPDATE ??_character SET FactionId = 0, FactionRank = 0, FactionLoanEnabled = 0, FactionWeaponEnabled = 0, FactionPermissions = ?, FactionWeaponPermissions = ?, FactionActionPermissions = ?, FactionTraining = 0 WHERE Id = ?", sql:getPrefix(), toJSON({}), toJSON({}), toJSON({}), playerId)
@@ -395,7 +395,7 @@ function Faction:removePlayer(playerId)
 end
 
 function Faction:invitePlayer(player)
-  client:sendShortMessage(("Du hast %s erfolgreich in die Fraktion eingeladen."):format(getPlayerName(player)))
+  client:sendShortMessage(("%s adlı oyuncuyu birliğe davet ettin."):format(getPlayerName(player)))
 	player:triggerEvent("factionInvitationRetrieve", self:getId(), self:getName())
 
 	self.m_Invitations[player] = client.m_Id
@@ -654,7 +654,7 @@ function Faction:sendSuccess(text)
 end
 
 function Faction:sendChatMessage(sourcePlayer, message)
-	if not getElementData(sourcePlayer, "FactionChatEnabled") then return sourcePlayer:sendError(_("Du hast den Fraktionschat deaktiviert!", sourcePlayer)) end
+	if not getElementData(sourcePlayer, "FactionChatEnabled") then return sourcePlayer:sendError(_("Birlik sohbetini kapattın!", sourcePlayer)) end
 	--if self:isEvilFaction() or (self:isStateFaction() or self:isRescueFaction() and sourcePlayer:isFactionDuty()) then
 		local lastMsg, msgTimeSent = sourcePlayer:getLastChatMessage()
 		if getTickCount()-msgTimeSent < (message == lastMsg and CHAT_SAME_MSG_REPEAT_COOLDOWN or CHAT_MSG_REPEAT_COOLDOWN) then -- prevent chat spam
@@ -685,11 +685,11 @@ function Faction:sendChatMessage(sourcePlayer, message)
 end
 
 function Faction:sendBndChatMessage(sourcePlayer, message, alliance)
-	if not getElementData(sourcePlayer, "AllianceChatEnabled") then return sourcePlayer:sendError(_("Du hast den Bündnischat deaktiviert!", sourcePlayer)) end
+	if not getElementData(sourcePlayer, "AllianceChatEnabled") then return sourcePlayer:sendError(_("İttifak sohbetini kapattın!", sourcePlayer)) end
 	local playerId = sourcePlayer:getId()
 	local receivedPlayers = {}
 	local r,g,b = 20, 140, 0
-	local text = ("[Bündnis] %s: %s"):format(getPlayerName(sourcePlayer), message)
+	local text = ("[İttifak] %s: %s"):format(getPlayerName(sourcePlayer), message)
 	for k, player in ipairs(self:getOnlinePlayers()) do
 		if getElementData(player, "AllianceChatEnabled") then
 			player:sendMessage(text, r, g, b)
@@ -704,12 +704,12 @@ end
 function Faction:respawnVehicles(player)
 	local isAdmin = player and player:getRank() >= RANK.Supporter
 	if not self:isRespawnPossible() and not isAdmin then
-		return self:sendShortMessage("Fahrzeuge können nur alle 15 Minuten respawned werden!")
+		return self:sendShortMessage("Araçlar yalnızca 15 dakikada bir yenilenebilir!")
 	end
 
 	if isAdmin then
-		self:sendShortMessage("Ein Admin hat eure Fraktionsfahrzeuge respawned!")
-		player:sendShortMessage("Du hast die Fraktionsfahrzeuge respawned!")
+		self:sendShortMessage("Bir admin birlik araçlarınızı yeniledi!")
+		player:sendShortMessage("Birlik araçlarını yeniledin!")
 	end
 	local factionVehicles = VehicleManager:getSingleton():getFactionVehicles(self.m_Id)
 	local fails = 0
@@ -728,7 +728,7 @@ function Faction:respawnVehicles(player)
 		end
 	end
 
-	self:sendShortMessage(("%s/%s Fahrzeuge wurden respawned!"):format(vehicles-fails, vehicles))
+	self:sendShortMessage(("%s/%s araç yenilendi!"):format(vehicles-fails, vehicles))
 end
 
 function Faction:isRespawnPossible()
@@ -746,7 +746,7 @@ function Faction:phoneCall(caller)
 		if not player:getPhonePartner() then
 			if player ~= caller then
 				local color = {factionColors[self.m_Id].r, factionColors[self.m_Id].g, factionColors[self.m_Id].b}
-				triggerClientEvent(player, "callIncomingSM", resourceRoot, caller, false, ("%s ruft euch an."):format(caller:getName()), ("eingehender Anruf - %s"):format(self:getShortName()), color, "faction")
+				triggerClientEvent(player, "callIncomingSM", resourceRoot, caller, false, ("%s sizi arıyor."):format(caller:getName()), ("gelen arama - %s"):format(self:getShortName()), color, "faction")
 			end
 		end
 	end
@@ -762,16 +762,16 @@ function Faction:phoneTakeOff(player, caller, voiceCall)
 	if player and caller then
 		if instanceof(caller, Player) and instanceof(player, Player) then -- check if we can call methods from the Player-class
 			if player.m_PhoneOn == false then
-				player:sendError(_("Dein Telefon ist ausgeschaltet!", player))
+				player:sendError(_("Telefonun kapalı!", player))
 				return
 			end
 			if player:getPhonePartner() then
-				player:sendError(_("Du telefonierst bereits!", player))
+				player:sendError(_("Zaten telefonda konuşuyorsun!", player))
 				return
 			end
 			caller:triggerEvent("callAnswer", player, voiceCall)
 			player:triggerEvent("callAnswer", caller, voiceCall)
-			self:addLog(player, "Anrufe", ("hat ein Telefonat mit %s geführt!"):format(caller:getName()))
+			self:addLog(player, "Anrufe", ("%s ile telefonda konuştu!"):format(caller:getName()))
 			caller:setPhonePartner(player)
 			player:setPhonePartner(caller)
 			for k, factionPlayer in ipairs(self:getOnlinePlayers()) do
@@ -798,11 +798,11 @@ function Faction:setSafe(obj)
 				player:triggerEvent("bankAccountGUIShow", self:getName(), "factionDeposit", "factionWithdraw")
 				self:refreshBankAccountGUI(player)
 			else
-				player:sendError(_("Du bist nicht in der richtigen Fraktion", player))
+				player:sendError(_("Doğru birlikte değilsin", player))
 			end
 		end
 	end)
-	ElementInfo:new(obj, "Fraktionskasse")
+	ElementInfo:new(obj, "Birlik kasası")
 end
 
 
@@ -875,7 +875,7 @@ function Faction:changeDiplomacy(targetFaction, diplomacy, player)
 		if factionId == targetFaction:getId() then
 			self.m_Diplomacy[index] = {factionId, diplomacy}
 			if player then
-				self:sendShortMessage(("%s hat den Diplomatiestatus mit den %s zu '%s' geändert!"):format(player:getName(), targetFaction:getName(), FACTION_DIPLOMACY[diplomacy]))
+				self:sendShortMessage(("%s diplomatik durumu değiştirdi, karşı taraf: %s, yeni durum: '%s'!"):format(player:getName(), targetFaction:getName(), FACTION_DIPLOMACY[diplomacy]))
 			end
 
 			for index, player in pairs(self:getOnlinePlayers()) do
@@ -907,9 +907,9 @@ function Faction:createDiplomacyRequest(sourceFaction, targetFaction, diplomacy,
 	}
 	table.insert(self.m_DiplomacyRequests, request)
 	if player and sourceFaction == self then
-		self:sendShortMessage(("%s hat der Fraktion %s eine %s-Anfrage gesendet!"):format(player:getName(), targetFaction:getName(), FACTION_DIPLOMACY[diplomacy]))
+		self:sendShortMessage(("%s, %s birliğine %s isteği gönderdi!"):format(player:getName(), targetFaction:getName(), FACTION_DIPLOMACY[diplomacy]))
 	elseif player and targetFaction == self then
-		targetFaction:sendShortMessage(("Die Fraktion %s hat euch eine %s-Anfrage gesendet!"):format(sourceFaction:getName(), FACTION_DIPLOMACY[diplomacy]))
+		targetFaction:sendShortMessage(("%s birliği size %s isteği gönderdi!"):format(sourceFaction:getName(), FACTION_DIPLOMACY[diplomacy]))
 	end
 end
 
@@ -988,8 +988,8 @@ function Faction:updateEquipmentPermissions(player, update)
 	end
 	self:setSetting("Equipment", "metadata_author", player:getName())
 	self:setSetting("Equipment", "metadata_time", getOpticalTimestamp(getRealTime().timestamp))
-	self:sendShortMessage(("Die Equipment-Ränge wurden von %s aktualisiert!"):format(player:getName()))
-	self:addLog(player, "Equipment", "hat die Zugriffe aktualisiert!")
+	self:sendShortMessage(("Ekipman rütbeleri %s tarafından güncellendi!"):format(player:getName()))
+	self:addLog(player, "Equipment", "erişimleri güncelledi!")
 end
 
 function Faction:takeEquipment(player)
@@ -1048,9 +1048,9 @@ function Faction:storageWeapons(player, weapons)
 								setWeaponAmmo(player, weaponId, getPedTotalAmmo(player, i) - weaponsToMax)
 							
 								logData[WEAPON_NAMES[weaponId]] = weaponsToMax
-								player:sendError(_("Im Depot ist nicht Platz für %s %s! Es wurden nur %s eingelagert.", player, magazines, WEAPON_NAMES[weaponId], weaponsToMax))
+								player:sendError(_("Depoda %s %s için yer yok! Yalnızca %s konuldu.", player, magazines, WEAPON_NAMES[weaponId], weaponsToMax))
 							else
-								player:sendError(_("Im Depot ist nicht Platz für eine/n %s!", player, WEAPON_NAMES[weaponId]))
+								player:sendError(_("Depoda yer yok: %s!", player, WEAPON_NAMES[weaponId]))
 							end
 						end
 					else
@@ -1067,27 +1067,27 @@ function Faction:storageWeapons(player, weapons)
 									depot:addMagazineD(weaponId, magsToMax)
 									setWeaponAmmo(player, weaponId, getPedTotalAmmo(player, i) - magsToMax*clipAmmo)
 									logData[WEAPON_NAMES[weaponId]] = magsToMax
-									player:sendError(_("Im Depot ist nicht Platz für %s %s Magazin/e! Es wurden nur %s Magazine eingelagert.", player, magazines, WEAPON_NAMES[weaponId], magsToMax))
+									player:sendError(_("Depoda %s %s şarjörü için yer yok! Yalnızca %s şarjör konuldu.", player, magazines, WEAPON_NAMES[weaponId], magsToMax))
 								end
 							end
 						else
-							player:sendError(_("Im Depot ist nicht Platz für eine/n %s!", player, WEAPON_NAMES[weaponId]))
+							player:sendError(_("Depoda yer yok: %s!", player, WEAPON_NAMES[weaponId]))
 						end
 					end
 				end
 			end
 		end
 	end
-	local textForPlayer = "Du hast folgende Waffen in das Lager gelegt:"
+	local textForPlayer = "Depoya şu silahları koydun:"
 	local wepaponsPut = false
 	for i,v in pairs(logData) do
 		wepaponsPut = true
 		textForPlayer = textForPlayer.."\n"..i
 		if v > 0 then
 			textForPlayer = textForPlayer.. " ve ".. v .. " şarjör"
-			self:addLog(player, "Waffenlager", ("hat ein/e(n) %s mit %s Magazin(en) in das Lager gelegt!"):format(i, v))
+			self:addLog(player, "Silah deposu", ("depoya bir %s ve %s şarjör koydu!"):format(i, v))
 		else
-			self:addLog(player, "Waffenlager", ("hat ein/e(n) %s in das Lager gelegt!"):format(i))
+			self:addLog(player, "Silah deposu", ("depoya bir %s koydu!"):format(i))
 		end
 	end
 	if wepaponsPut then player:sendInfo(textForPlayer) end
@@ -1095,7 +1095,7 @@ end
 
 function Faction:startRespawnAnnouncement(announcer)
 	if not self:isRespawnPossible() then
-		return self:sendShortMessage("Fahrzeuge können nur alle 15 Minuten respawned werden!")
+		return self:sendShortMessage("Araçlar yalnızca 15 dakikada bir yenilenebilir!")
 	end
 
 	for __, fPlayer in pairs(self:getOnlinePlayers()) do

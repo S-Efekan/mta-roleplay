@@ -54,7 +54,7 @@ function Casino:constructor()
 
 	addRemoteEvents{"openChessGui"}
 	addEventHandler("openChessGui", root, function(col)
-		MultiPlayerGameGUI:new("Multiplayer Schach", col,
+		MultiPlayerGameGUI:new("İki kişilik satranç", col,
 			function(player)
 				triggerServerEvent("casinoStartMultiplayerGame", localPlayer, "chess", player)
 			end

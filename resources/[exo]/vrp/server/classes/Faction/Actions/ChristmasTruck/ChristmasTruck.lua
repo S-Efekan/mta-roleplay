@@ -77,7 +77,7 @@ function ChristmasTruck:constructor(driver)
 			end
 
 			self.m_DestinationBlips[faction:getId()] = Blip:new("Marker.png", pos.x, pos.y, {factionType = {"State", "Evil", duty = true}}, 9999, color)
-			self.m_DestinationBlips[faction:getId()]:setDisplayText(("Weihnachtsbaum (%s)"):format(faction:getShortName()))
+			self.m_DestinationBlips[faction:getId()]:setDisplayText(("Noel ağacı (%s)"):format(faction:getShortName()))
 			self.m_DestinationBlips[faction:getId()]:setZ(pos.z)
 		end
 	end
@@ -147,21 +147,21 @@ function ChristmasTruck:Event_OnChristmasTruckDestroy()
 	if self and not self.m_Destroyed then
 		self.m_Destroyed = true
 		self:Event_OnChristmasTruckExit(self.m_Driver,0)
-		PlayerManager:getSingleton():breakingNews("Der Weihnachtstruck wurde zerstört!")
-		Discord:getSingleton():outputBreakingNews("Der Weihnachtstruck wurde zerstört!")
+		PlayerManager:getSingleton():breakingNews("Noel kamyonu yok edildi!")
+		Discord:getSingleton():outputBreakingNews("Noel kamyonu yok edildi!")
 		delete(self)
 	end
 end
 
 function ChristmasTruck:timeUp()
 	delete(self)
-	PlayerManager:getSingleton():breakingNews("Die Geschenke konnten nicht rechtzeitig unter den Baum gelegt werden! (Zeit abgelaufen)")
-	Discord:getSingleton():outputBreakingNews("Die Geschenke konnten nicht rechtzeitig unter den Baum gelegt werden! (Zeit abgelaufen)")
+	PlayerManager:getSingleton():breakingNews("Hediyeler zamanında ağacın altına konamadı! (Süre doldu)")
+	Discord:getSingleton():outputBreakingNews("Hediyeler zamanında ağacın altına konamadı! (Süre doldu)")
 end
 
 function ChristmasTruck:Event_OnChristmasTruckStartEnter(player,seat)
 	if seat == 0 and not player:getFaction() then
-		player:sendError(_("Den Weihnachtstruck können nur Fraktionisten fahren!",player))
+		player:sendError(_("Noel kamyonunu yalnızca birlik üyeleri sürebilir!",player))
 		cancelEvent()
 	end
 end
@@ -212,10 +212,10 @@ function ChristmasTruck:Event_onPresentClick(button, state, player)
 				player:setAnimation("carry", "crry_prtial", 1, true, true, false, true)
 				player:attachPlayerObject(source)
 			else
-				player:sendError(_("Du bist zu weit von Geschenk entfernt!", player))
+				player:sendError(_("Hediyeden çok uzaktasın!", player))
 			end
 		else
-			player:sendError(_("Nur Fraktionisten können Geschenke aufheben!",player))
+			player:sendError(_("Hediyeleri yalnızca birlik üyeleri alabilir!",player))
 		end
 	end
 end
@@ -233,7 +233,7 @@ function ChristmasTruck:Event_onLoadMarkerHit(hitElement, matchingDimension)
 			if box then
 				self:loadBoxOnChristmasTruck(hitElement,box)
 			else
-				hitElement:sendError(_("Du hast kein Geschenk dabei!",hitElement))
+				hitElement:sendError(_("Yanında hediye yok!",hitElement))
 			end
 		end
 	end
@@ -248,12 +248,12 @@ function ChristmasTruck:loadBoxOnChristmasTruck(player,box)
 	removeEventHandler("onElementClicked", box, self.m_OnPresentCickFunc)
 
 	if presentsOnTruck >= 8 then
-		player:sendInfo(_("Alle Geschenke aufgeladen! Der Truck ist bereit!",player))
+		player:sendInfo(_("Tüm hediyeler yüklendi! Kamyon hazır!",player))
 		self.m_Truck:setFrozen(false)
 		self.m_Truck:setLocked(false)
 		if isElement(self.m_LoadMarker) then self.m_LoadMarker:destroy() end
 	else
-		player:sendInfo(_("%d/%d Geschenke aufgeladen!", player, presentsOnTruck, 8))
+		player:sendInfo(_("%d/%d hediye yüklendi!", player, presentsOnTruck, 8))
 	end
 end
 
@@ -286,7 +286,7 @@ function ChristmasTruck:isChristmasTruckInWater()
 			self:forcePresentsToDrop()
 			self.m_WaterNotificationTimer = setTimer(
 				function()
-					PlayerManager:getSingleton():breakingNews("Neueste Quellen berichten, dass die Geschenke durch ein Unfall mit dem Transportfahrzeug im Wasser gelandet sind!")
+					PlayerManager:getSingleton():breakingNews("Son haberlere göre hediyeler taşıma aracının kazası yüzünden suya düştü!")
 				end
 			, 180000, 1)
 			self.m_IsSubmerged = true
@@ -325,22 +325,22 @@ function ChristmasTruck:Event_LoadPresent(veh)
 							box:attach(veh, VEHICLE_BOX_LOAD[veh.model][count+1])
 							removeEventHandler("onElementClicked", box, self.m_OnPresentCickFunc)
 						else
-							client:sendError(_("Du hast keine Kiste dabei!",client))
+							client:sendError(_("Yanında sandık yok!",client))
 						end
 					else
-						client:sendError(_("Das Fahrzeug ist bereits voll beladen!",client))
+						client:sendError(_("Araç zaten dolu!",client))
 					end
 				else
-					client:sendError(_("Du darfst in keinem Fahrzeug sitzen!",client))
+					client:sendError(_("Bir araçta oturmamalısın!",client))
 				end
 			else
-				client:sendError(_("Du bist zu weit vom Truck entfernt!",client))
+				client:sendError(_("Kamyondan çok uzaktasın!",client))
 			end
 		else
-			client:sendError(_("Dieses Fahrzeug kann nicht beladen werden!",client))
+			client:sendError(_("Bu araç yüklenemez!",client))
 		end
 	else
-		client:sendError(_("Nur Fraktionisten können Kisten abladen!",client))
+		client:sendError(_("Sandıkları yalnızca birlik üyeleri indirebilir!",client))
 	end
 end
 
@@ -361,40 +361,40 @@ function ChristmasTruck:Event_DeloadPresent(veh)
 								return
 							end
 						end
-						client:sendError(_("Es befinden sich keine Geschenke auf dem Truck!",client))
+						client:sendError(_("Kamyonda hediye yok!",client))
 						return
 					else
-						client:sendError(_("Du darfst in keinem Fahrzeug sitzen!",client))
+						client:sendError(_("Bir araçta oturmamalısın!",client))
 					end
 				else
-					client:sendError(_("Du hast bereits ein Geschenk dabei!",client))
+					client:sendError(_("Yanında zaten bir hediye var!",client))
 				end
 			else
-				client:sendError(_("Du bist zu weit vom Truck entfernt!",client))
+				client:sendError(_("Kamyondan çok uzaktasın!",client))
 			end
 		else
-			client:sendError(_("Von diesem Fahrzeug können keine Geschenke entladen werden!",client))
+			client:sendError(_("Bu araçtan hediye indirilemez!",client))
 		end
 	else
-		client:sendError(_("Nur Fraktionisten können Geschenke abladen!",client))
+		client:sendError(_("Hediyeleri yalnızca birlik üyeleri indirebilir!",client))
 	end
 end
 
 function ChristmasTruck:onPresentDeliver(player, tree)
 	local faction = FactionManager:getSingleton():getFromId(tree.FactionId)
 	if isPedInVehicle(player) then
-		player:sendInfo(_("Bitte steig aus um die Geschenke abzugeben!", player))
+		player:sendInfo(_("Hediyeleri teslim etmek için lütfen araçtan in!", player))
 		return
 	end
 	if not faction then
-		player:sendInfo(_("Nur Fraktionisten können Geschenke unter den Baum legen!", player))
+		player:sendInfo(_("Hediyeleri ağacın altına yalnızca birlik üyeleri koyabilir!", player))
 		return
 	end
 	if player:getPlayerAttachedObject() and player:getPlayerAttachedObject():getData("ChristmasTruck:Present") then
 		if self:getAttachedPresents(player) > 0 then
 			local box = player:getPlayerAttachedObject()
-			PlayerManager:getSingleton():breakingNews("Geschenk %d von %d wurde bei der/den %s unter den Weihnachtsbaum gelegt!", self.m_PresentCount-self:getRemainingPresentAmount()+1, self.m_PresentCount, faction:getShortName())
-			player:sendInfo(_("Du hast ein Geschenk unter den Weihnachtsbaum gelegt!",player))
+			PlayerManager:getSingleton():breakingNews("Hediye %d/%d Noel ağacının altına kondu, yer: %s!", self.m_PresentCount-self:getRemainingPresentAmount()+1, self.m_PresentCount, faction:getShortName())
+			player:sendInfo(_("Noel ağacının altına bir hediye koydun!",player))
 			player:detachPlayerObject(box)
 			box.Present:destroy()
 			box:destroy()
@@ -403,7 +403,7 @@ function ChristmasTruck:onPresentDeliver(player, tree)
 				local presentCount = table.size(ChristmasTruckManager:getSingleton().m_FactionPresents[player:getFaction():getId()])
 				ChristmasTruckManager:getSingleton().m_FactionPresents[player:getFaction():getId()][presentCount + 1] = getRealTime().timestamp
 			else
-				player:sendError(_("Unter eurem Weihnachtsbaum ist kein Platz mehr für Geschenke", player))
+				player:sendError(_("Noel ağacınızın altında hediyeye yer kalmadı", player))
 			end
 		end
 	end

@@ -27,30 +27,30 @@ function FactionGUI:constructor()
 	-- Tab: Allgemein
 	local tabAllgemein = self.m_TabPanel:addTab(_"Allgemein")
 	self.m_tabAllgemein = tabAllgemein
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Fraktion:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.06, _"Birlik:", tabAllgemein)
 	self.m_FactionNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.02, self.m_Width*0.4, self.m_Height*0.06, "", tabAllgemein)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.25, self.m_Height*0.06, _"Rang:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.1, self.m_Width*0.25, self.m_Height*0.06, _"Rütbe:", tabAllgemein)
 	self.m_FactionRankLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.1, self.m_Width*0.4, self.m_Height*0.06, "", tabAllgemein)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.18, self.m_Width*0.25, self.m_Height*0.06, _"Aktions-Status:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.18, self.m_Width*0.25, self.m_Height*0.06, _"Eylem durumu:", tabAllgemein)
 	self.m_FactionNextActionLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.18, self.m_Width*0.7, self.m_Height*0.06, "", tabAllgemein)
 
 --	self.m_FactionQuitButton = GUIButton:new(self.m_Width*0.74, self.m_Height*0.02, self.m_Width*0.25, self.m_Height*0.07, _"Fraktion verlassen", tabAllgemein):setBackgroundColor(Color.Red):setBarEnabled(true)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.1, _"Kasse:", tabAllgemein)
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, _"Inhalt:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.23, self.m_Width*0.25, self.m_Height*0.1, _"Kasa:", tabAllgemein)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, _"İçerik:", tabAllgemein)
 	self.m_FactionMoneyLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.33, self.m_Width*0.25, self.m_Height*0.06, "", tabAllgemein)
 	--self.m_FactionMoneyAmountEdit = GUIEdit:new(self.m_Width*0.02, self.m_Height*0.39, self.m_Width*0.27, self.m_Height*0.07, tabAllgemein):setCaption(_"Betrag")
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.1, _"Funktionen:", tabAllgemein)
-	self.m_FactionRespawnVehicleButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Fahrzeuge respawnen", tabAllgemein):setBarEnabled(true):setTooltip("Linksklick für sofortigen Respawn \nRechtsklick für angekündigten Respawn", "button", true)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.1, _"İşlemler:", tabAllgemein)
+	self.m_FactionRespawnVehicleButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Araçları yenile", tabAllgemein):setBarEnabled(true):setTooltip("Hemen yenilemek için sol tık \nDuyurulu yenileme için sağ tık", "button", true)
 	self.m_FactionRespawnVehicleButton.onLeftClick = bind(self.FactionRespawnVehicles, self, true)
 	self.m_FactionRespawnVehicleButton.onRightClick = bind(self.FactionRespawnVehicles, self, false)
 
-	self.m_LogButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.3, self.m_Height*0.07, _"Fraktions-Logs", tabAllgemein):setBarEnabled(true)
+	self.m_LogButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.7, self.m_Width*0.3, self.m_Height*0.07, _"Birlik kayıtları", tabAllgemein):setBarEnabled(true)
 	self.m_LogButton.onLeftClick = bind(self.ShowLogs, self)
-	self.m_ObjectListButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.8, self.m_Width*0.3, self.m_Height*0.07, _"platzierte Objekte", tabAllgemein):setBarEnabled(true)
+	self.m_ObjectListButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.8, self.m_Width*0.3, self.m_Height*0.07, _"yerleştirilen nesneler", tabAllgemein):setBarEnabled(true)
 	self.m_ObjectListButton.onLeftClick = bind(self.ShowObjectList, self)
-	self.m_BindButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Binds verwalten", tabAllgemein):setBarEnabled(true)
+	self.m_BindButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.6, self.m_Width*0.3, self.m_Height*0.07, _"Kısayolları yönet", tabAllgemein):setBarEnabled(true)
 	self.m_BindButton.onLeftClick = function()
 		if self.m_BindManageGUI then delete(self.m_BindManageGUI) end
 		self:close()
@@ -58,7 +58,7 @@ function FactionGUI:constructor()
 		self.m_BindManageGUI:addBackButton(function() FactionGUI:getSingleton():show() end)
 	end
 
-	self.m_EquipmentPermButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.7, self.m_Width*0.3, self.m_Height*0.07, _"Equipment-Rechte", tabAllgemein):setBarEnabled(true)
+	self.m_EquipmentPermButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.7, self.m_Width*0.3, self.m_Height*0.07, _"Ekipman izinleri", tabAllgemein):setBarEnabled(true)
 	self.m_EquipmentPermButton.onLeftClick = function()
 		if self.m_EquipmentPermGUI then delete(self.m_EquipmentPermGUI) end
 		self:close()
@@ -66,39 +66,39 @@ function FactionGUI:constructor()
 		self.m_EquipmentPermGUI:addBackButton(function() FactionGUI:getSingleton():show() end)
 	end
 
-	self.m_AreaAlarmButton = GUIButton:new(self.m_Width*0.7, self.m_Height*0.6, self.m_Width*0.28, self.m_Height*0.07, _"Alarm (de-)aktivieren", tabAllgemein):setBarEnabled(true)
+	self.m_AreaAlarmButton = GUIButton:new(self.m_Width*0.7, self.m_Height*0.6, self.m_Width*0.28, self.m_Height*0.07, _"Alarmı aç/kapat", tabAllgemein):setBarEnabled(true)
 	self.m_AreaAlarmButton:setVisible(false)
 	self.m_AreaAlarmButton:setEnabled(false)
 	self.m_AreaAlarmButton.onLeftClick = function()
 		triggerServerEvent("factionStateDeactivateAreaAlarm", localPlayer)
 	end
 
-	self.m_SkinChangeButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.8, self.m_Width*0.3, self.m_Height*0.07, _"Kleidung wechseln", tabAllgemein):setBarEnabled(true)
+	self.m_SkinChangeButton = GUIButton:new(self.m_Width*0.36, self.m_Height*0.8, self.m_Width*0.3, self.m_Height*0.07, _"Kıyafet değiştir", tabAllgemein):setBarEnabled(true)
 	self.m_SkinChangeButton.onLeftClick = function()
 		self:close()
 		triggerServerEvent("factionRequestSkinSelection", localPlayer)
 	end
 
-	local tabMitglieder = self.m_TabPanel:addTab(_"Mitglieder")
+	local tabMitglieder = self.m_TabPanel:addTab(_"Üyeler")
 	self.m_tabMitglieder = tabMitglieder
 	self.m_FactionPlayersGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.6, self.m_Height*0.8, tabMitglieder)
 	self.m_FactionPlayersGrid:addColumn(_"", 0.06)
 	self.m_FactionPlayersGrid:addColumn(_"", 0.06)
 	self.m_FactionPlayersGrid:addColumn(_"Spieler", 0.4)
-	self.m_FactionPlayersGrid:addColumn(_"Rang", 0.18)
-	self.m_FactionPlayersGrid:addColumn(_"Aktivität", 0.27)
-	self.m_FactionPlayersGrid:setSortable{"Spieler", "Rang", "Aktivität"}
-	self.m_FactionPlayersGrid:setSortColumn(_"Rang", "down")
+	self.m_FactionPlayersGrid:addColumn(_"Rütbe", 0.18)
+	self.m_FactionPlayersGrid:addColumn(_"Etkinlik", 0.27)
+	self.m_FactionPlayersGrid:setSortable{"Spieler", "Rütbe", "Etkinlik"}
+	self.m_FactionPlayersGrid:setSortColumn(_"Rütbe", "down")
 
-	self.m_FactionAddPlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.07, _"Spieler hinzufügen", tabMitglieder):setBackgroundColor(Color.Green):setBarEnabled(true)
-	self.m_FactionRemovePlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.15, self.m_Width*0.3, self.m_Height*0.07, _"Spieler rauswerfen", tabMitglieder):setBackgroundColor(Color.Red):setBarEnabled(true)
-	self.m_FactionRankUpButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.25, self.m_Width*0.3, self.m_Height*0.07, _"Rang hoch", tabMitglieder):setBarEnabled(true)
-	self.m_FactionRankDownButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.35, self.m_Width*0.3, self.m_Height*0.07, _"Rang runter", tabMitglieder):setBarEnabled(true)
-	self.m_FactionToggleLoanButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.45, self.m_Width*0.3, self.m_Height*0.07, _"Gehalt deaktivieren", tabMitglieder):setBarEnabled(true)
-	self.m_FactionToggleWeaponButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.55, self.m_Width*0.3, self.m_Height*0.07, _"Waffen deaktivieren", tabMitglieder):setBarEnabled(true)
-	self.m_FactionPlayerFileButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.65, self.m_Width*0.3, self.m_Height*0.07, _"Spielerakten", self.m_tabMitglieder)
-	self.m_FactionForumSyncButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"Foren-Gruppen", self.m_tabMitglieder):setBarEnabled(true)
-	self.m_FactionPlayerPermissionsButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"Rechte bearbeiten", self.m_tabMitglieder):setBarEnabled(true)
+	self.m_FactionAddPlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncu ekle", tabMitglieder):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_FactionRemovePlayerButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.15, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncuyu çıkar", tabMitglieder):setBackgroundColor(Color.Red):setBarEnabled(true)
+	self.m_FactionRankUpButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.25, self.m_Width*0.3, self.m_Height*0.07, _"Rütbe yükselt", tabMitglieder):setBarEnabled(true)
+	self.m_FactionRankDownButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.35, self.m_Width*0.3, self.m_Height*0.07, _"Rütbe düşür", tabMitglieder):setBarEnabled(true)
+	self.m_FactionToggleLoanButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.45, self.m_Width*0.3, self.m_Height*0.07, _"Maaşı kapat", tabMitglieder):setBarEnabled(true)
+	self.m_FactionToggleWeaponButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.55, self.m_Width*0.3, self.m_Height*0.07, _"Silahları kapat", tabMitglieder):setBarEnabled(true)
+	self.m_FactionPlayerFileButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.65, self.m_Width*0.3, self.m_Height*0.07, _"Oyuncu dosyaları", self.m_tabMitglieder)
+	self.m_FactionForumSyncButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"Forum grupları", self.m_tabMitglieder):setBarEnabled(true)
+	self.m_FactionPlayerPermissionsButton = GUIButton:new(self.m_Width*0.64, self.m_Height*0.75, self.m_Width*0.3, self.m_Height*0.07, _"İzinleri düzenle", self.m_tabMitglieder):setBarEnabled(true)
 	self.m_FactionAddPlayerButton:setEnabled(false)
 	self.m_FactionRemovePlayerButton:setEnabled(false)
 	self.m_FactionRankUpButton:setEnabled(false)
@@ -127,7 +127,7 @@ function FactionGUI:constructor()
 	self.m_WeaponsImage = {}
 	self.m_WeaponsCheck = {}
 
-	self.m_TabDiplomacy = self.m_TabPanel:addTab(_"Diplomatie")
+	self.m_TabDiplomacy = self.m_TabPanel:addTab(_"Diplomasi")
 
 	addRemoteEvents{"factionRetrieveInfo", "gangwarLoadArea", "factionRetrieveDiplomacy", "gangwarLoadAttackLog", "gangwarLoadTopList"}
 	addEventHandler("factionRetrieveInfo", root, bind(self.Event_factionRetrieveInfo, self))
@@ -164,32 +164,32 @@ function FactionGUI:addLeaderTab()
 	if self.m_Leader == false then
 		self.m_TabLeader = self.m_TabPanel:addTab(_"Leader")
 		self.m_FactionRangGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.6, self.m_TabLeader)
-		self.m_FactionRangGrid:addColumn(_"Rang", 0.2)
+		self.m_FactionRangGrid:addColumn(_"Rütbe", 0.2)
 		self.m_FactionRangGrid:addColumn(_"Name", 0.8)
 
 		self.m_WeaponArea = GUIScrollableArea:new(250, 200, 340, 200, 340, 0, true, false, self.m_TabLeader, 200)
 		self.m_WeaponArea:setVisible(false)
 
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.06, _"Ausgewählter Rang:", self.m_TabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.06, _"Seçilen rütbe:", self.m_TabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 		self.m_LeaderRankName = GUILabel:new(self.m_Width*0.45, self.m_Height*0.12, self.m_Width*0.4, self.m_Height*0.06, "", self.m_TabLeader)
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.2, self.m_Width*0.4, self.m_Height*0.06, _"Gehalt: (in $)", self.m_TabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.2, self.m_Width*0.4, self.m_Height*0.06, _"Maaş: ($)", self.m_TabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 		self.m_LeaderLoan = GUIEdit:new(self.m_Width*0.45, self.m_Height*0.28, self.m_Width*0.2, self.m_Height*0.06, self.m_TabLeader)
 		self.m_LeaderLoan:setNumeric(true, true)
 		self.m_LeaderLoan:setVisible(false)
 
-		self.m_SaveRank = GUIButton:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.4, self.m_Height*0.07, _"Rang speichern", self.m_TabLeader):setBarEnabled(true)
+		self.m_SaveRank = GUIButton:new(self.m_Width*0.02, self.m_Height*0.66, self.m_Width*0.4, self.m_Height*0.07, _"Rütbeyi kaydet", self.m_TabLeader):setBarEnabled(true)
 		self.m_SaveRank.onLeftClick = bind(self.saveRank, self)
 		self.m_SaveRank:setEnabled(false)
 
-		self.m_ChangePermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.4, self.m_Height*0.07, _"Rechteverwaltung", self.m_TabLeader):setBarEnabled(true)
+		self.m_ChangePermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.75, self.m_Width*0.4, self.m_Height*0.07, _"İzin yönetimi", self.m_TabLeader):setBarEnabled(true)
 		self.m_ChangePermissions.onLeftClick = bind(self.openPermissionsGUI, self, "permission")
 		self.m_ChangePermissions:setEnabled(false)
 
-		self.m_ChangeActionPermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.845, self.m_Width*0.4, self.m_Height*0.07, _"Aktionsstartberechtigungen", self.m_TabLeader):setBarEnabled(true)
+		self.m_ChangeActionPermissions = GUIButton:new(self.m_Width*0.02, self.m_Height*0.845, self.m_Width*0.4, self.m_Height*0.07, _"Eylem başlatma izinleri", self.m_TabLeader):setBarEnabled(true)
 		self.m_ChangeActionPermissions.onLeftClick = bind(self.openPermissionsGUI, self, "action")
 		self.m_ChangeActionPermissions:setEnabled(false)
 
-		GUILabel:new(self.m_Width*0.45, self.m_Height*0.35, self.m_Width*0.4, self.m_Height*0.06, _"Waffen:", self.m_TabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
+		GUILabel:new(self.m_Width*0.45, self.m_Height*0.35, self.m_Width*0.4, self.m_Height*0.06, _"Silahlar:", self.m_TabLeader):setFont(VRPFont(30)):setColor(Color.Accent)
 
 		self:refreshLeaderTab()
 
@@ -223,7 +223,7 @@ function FactionGUI:refreshLeaderTab()
 			self.m_WeaponsName[weaponID] = GUILabel:new(self.m_Width*0.0+self.m_WaffenRow*self.m_Width*0.14, self.m_Height*0+self.m_WaffenColumn*self.m_Height*0.16, self.m_Width*0.16, self.m_Height*0.04, WEAPON_NAMES[weaponID], self.m_WeaponArea)
 			self.m_WeaponsName[weaponID]:setAlignX("center")
 			self.m_WeaponsImage[weaponID] = GUIImage:new(self.m_Width*0.03+self.m_WaffenRow*self.m_Width*0.14, self.m_Height*0.03+self.m_WaffenColumn*self.m_Height*0.16, self.m_Width*0.06, self.m_Width*0.06, FileModdingHelper:getSingleton():getWeaponImage(weaponID), self.m_WeaponArea)
-			self.m_WeaponsCheck[weaponID] = GUICheckbox:new(self.m_Width*0.02+self.m_WaffenRow*self.m_Width*0.14, self.m_Height*0.13+self.m_WaffenColumn*self.m_Height*0.16, self.m_Width*0.12, self.m_Height*0.02, "aktiviert", self.m_WeaponArea)
+			self.m_WeaponsCheck[weaponID] = GUICheckbox:new(self.m_Width*0.02+self.m_WaffenRow*self.m_Width*0.14, self.m_Height*0.13+self.m_WaffenColumn*self.m_Height*0.16, self.m_Width*0.12, self.m_Height*0.02, "açık", self.m_WeaponArea)
 			self.m_WeaponsCheck[weaponID]:setFontSize(1)
 			self.m_WaffenAnzahl = self.m_WaffenAnzahl+1
 			if self.m_WaffenAnzahl % 4 == 0 then
@@ -286,14 +286,14 @@ end
 function FactionGUI:loadGangwarTab()
 	if self.m_GangAreasGrid then delete(self.m_GangAreasGrid) end
 	self.m_GangAreasGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.85, self.m_tabGangwar)
-	self.m_GangAreasGrid:addColumn(_"Gangwar-Info", 0.7)
-	self.m_GangAreasOverviewItem = self.m_GangAreasGrid:addItem(_"Übersicht")
+	self.m_GangAreasGrid:addColumn(_"Çete savaşı bilgisi", 0.7)
+	self.m_GangAreasOverviewItem = self.m_GangAreasGrid:addItem(_"Özet")
 	self.m_GangAreasOverviewItem.onLeftClick = function() self:onGangwarItemSelect(self.m_GangAreasOverviewItem) end
 	self.m_GangAttackLogItem = self.m_GangAreasGrid:addItem(_"Attack-Log")
 	self.m_GangAttackLogItem.onLeftClick = function() self:onGangwarItemSelect(self.m_GangAttackLogItem) end
-	self.m_GangAttackBestLog = self.m_GangAreasGrid:addItem(_"Bestenliste")
+	self.m_GangAttackBestLog = self.m_GangAreasGrid:addItem(_"Sıralama")
 	self.m_GangAttackBestLog.onLeftClick = function() self:onGangwarItemSelect(self.m_GangAttackBestLog) end
-	self.m_GangAreasGrid:addItemNoClick(_"Gebiete")
+	self.m_GangAreasGrid:addItemNoClick(_"Bölgeler")
 	self.m_GangwarAreas = {}
 	triggerServerEvent("gangwarGetAreas", localPlayer)
 	self.m_GangAreasGrid:onInternalSelectItem(self.m_GangAreasOverviewItem)
@@ -306,7 +306,7 @@ function FactionGUI:loadDiplomacyTab()
 		self.m_DiplomacyGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.05, self.m_Width*0.3, self.m_Height*0.43, self.m_TabDiplomacy)
 		self.m_DiplomacyGrid:addColumn(_"Fraktion", 1)
 
-		self.m_DiplomacyOutHead = GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.46, self.m_Height*0.08, _"Diplomatische Anfragen:", self.m_TabDiplomacy)
+		self.m_DiplomacyOutHead = GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.46, self.m_Height*0.08, _"Diplomatik istekler:", self.m_TabDiplomacy)
 		self.m_DiplomacyRequestGrid = GUIGridList:new(self.m_Width*0.02, self.m_Height*0.6, self.m_Width*0.5, self.m_Height*0.3, self.m_TabDiplomacy)
 		self.m_DiplomacyRequestGrid:addColumn(_"Fraktion", 0.35)
 		self.m_DiplomacyRequestGrid:addColumn(_"Typ", 0.65)
@@ -362,11 +362,11 @@ function FactionGUI:Event_retrieveDiplomacy(sourceId, diplomacy, permissions, re
 	end
 
 	self.m_DiplomacyLabels = {}
-	self.m_DiplomacyLabels["Current"] = GUILabel:new(self.m_Width*0.34, self.m_Height*0.05, self.m_Width*0.5, self.m_Height*0.08, _("Diplomatie der %s", FactionManager:getSingleton():getFromId(sourceId):getShortName()), self.m_TabDiplomacy)
+	self.m_DiplomacyLabels["Current"] = GUILabel:new(self.m_Width*0.34, self.m_Height*0.05, self.m_Width*0.5, self.m_Height*0.08, _("Diplomasi: %s", FactionManager:getSingleton():getFromId(sourceId):getShortName()), self.m_TabDiplomacy)
 
 	if self.m_DiplomacySelected == localPlayer:getFaction():getId() then
 		for index, label in pairs(self.m_DiplomacyPermissionChangeLabels) do
-			label:setText(_"(ändern)")
+			label:setText(_"(değiştir)")
 		end
 	else
 		for index, label in pairs(self.m_DiplomacyPermissionChangeLabels) do
@@ -385,8 +385,8 @@ function FactionGUI:Event_retrieveDiplomacy(sourceId, diplomacy, permissions, re
 			y = y + self.m_Height*0.06
 
 
-			self.m_DiplomacyPermissionLabels["vehicles"]:setText(_("BND darf %sFahrzeuge verwenden", table.find(permissions, "vehicles") and "" or "keine "))
-			self.m_DiplomacyPermissionLabels["weapons"]:setText(_("BND darf %sWaffen nehmen", table.find(permissions, "weapons") and "" or "keine "))
+			self.m_DiplomacyPermissionLabels["vehicles"]:setText(_("Müttefik %saraç kullanabilir", table.find(permissions, "vehicles") and "" or "hiç "))
+			self.m_DiplomacyPermissionLabels["weapons"]:setText(_("Müttefik %ssilah alabilir", table.find(permissions, "weapons") and "" or "hiç "))
 
 			if factionId == localPlayer:getFaction():getId() then
 				currentDiplomacy = status
@@ -402,16 +402,16 @@ function FactionGUI:Event_retrieveDiplomacy(sourceId, diplomacy, permissions, re
 	self.m_DiplomacyButtons = {}
 	local btnData = {
 		[FACTION_DIPLOMACY["Verbündet"]] = {
-			[1] = {_"Bündnis kündigen", Color.Yellow, FACTION_DIPLOMACY["Waffenstillstand"], "Möchtest du das Bündnis mit der Fraktion %s kündigen?"},
-			[2] = {_"Krieg erklären", Color.Red, FACTION_DIPLOMACY["im Krieg"], "Möchtest du der Fraktion %s den Krieg erklären?"},
+			[1] = {_"İttifakı boz", Color.Yellow, FACTION_DIPLOMACY["Waffenstillstand"], "%s ile ittifakı bozmak istiyor musun?"},
+			[2] = {_"Savaş ilan et", Color.Red, FACTION_DIPLOMACY["im Krieg"], "%s birliğine savaş ilan etmek istiyor musun?"},
 		},
 		[FACTION_DIPLOMACY["Waffenstillstand"]] = {
-			[1] = {_"Bündnis anbieten", Color.Green, FACTION_DIPLOMACY["Verbündet"], "Möchtest du der Fraktion %s ein Bündnis anbieten?"},
-			[2] = {_"Krieg erklären", Color.Red, FACTION_DIPLOMACY["im Krieg"], "Möchtest du der Fraktion %s den Krieg erklären?"},
+			[1] = {_"İttifak teklif et", Color.Green, FACTION_DIPLOMACY["Verbündet"], "%s birliğine ittifak teklif etmek istiyor musun?"},
+			[2] = {_"Savaş ilan et", Color.Red, FACTION_DIPLOMACY["im Krieg"], "%s birliğine savaş ilan etmek istiyor musun?"},
 		},
 		[FACTION_DIPLOMACY["im Krieg"]] = {
-			[1] = {_"Bündnis anbieten", Color.Green, FACTION_DIPLOMACY["Verbündet"], "Möchtest du der Fraktion %s ein Bündnis anbieten?"},
-			[2] = {_"Waffenstillstand anbieten", Color.Yellow, FACTION_DIPLOMACY["Waffenstillstand"], "Möchtest du der Fraktion %s einen Waffenstillstand anbieten?"},
+			[1] = {_"İttifak teklif et", Color.Green, FACTION_DIPLOMACY["Verbündet"], "%s birliğine ittifak teklif etmek istiyor musun?"},
+			[2] = {_"Ateşkes teklif et", Color.Yellow, FACTION_DIPLOMACY["Waffenstillstand"], "%s birliğine ateşkes teklif etmek istiyor musun?"},
 		}
 	}
 	if localPlayer:getFaction():isEvilFaction() and currentDiplomacy then
@@ -438,7 +438,7 @@ function FactionGUI:Event_retrieveDiplomacy(sourceId, diplomacy, permissions, re
 
 	self.m_DiplomacyRequestGrid:clear()
 	if requests then
-		self.m_DiplomacyRequestGrid:addItemNoClick("Eingehend", "")
+		self.m_DiplomacyRequestGrid:addItemNoClick("Gelen", "")
 		for index, data in pairs(requests) do
 			if data["target"] == localPlayer:getFaction():getId() then
 				item = self.m_DiplomacyRequestGrid:addItem(FactionManager.Map[data["source"]]:getShortName(), FACTION_DIPLOMACY_REQUEST[data["status"]])
@@ -447,7 +447,7 @@ function FactionGUI:Event_retrieveDiplomacy(sourceId, diplomacy, permissions, re
 				end
 			end
 		end
-		self.m_DiplomacyRequestGrid:addItemNoClick("Ausgehend", "")
+		self.m_DiplomacyRequestGrid:addItemNoClick("Giden", "")
 
 		for index, data in pairs(requests) do
 			if data["source"] == localPlayer:getFaction():getId() then
@@ -470,7 +470,7 @@ function FactionGUI:onDiplomacyRequestItemSelect(id, data)
 		end
 		return
 	end
-	self.m_DiplomacyRequestText:setText(_("%s der %s an die %s\nvom %s Uhr", FACTION_DIPLOMACY_REQUEST[data["status"]], FactionManager.Map[data["source"]]:getShortName(), FactionManager.Map[data["target"]]:getShortName(), getOpticalTimestamp(data["timestamp"])))
+	self.m_DiplomacyRequestText:setText(_("%s, gönderen %s, alan %s\nsaat %s", FACTION_DIPLOMACY_REQUEST[data["status"]], FactionManager.Map[data["source"]]:getShortName(), FactionManager.Map[data["target"]]:getShortName(), getOpticalTimestamp(data["timestamp"])))
 	if self.m_DiplomacyRequestButtons then
 		for index, button in pairs(self.m_DiplomacyRequestButtons) do
 			delete(button)
@@ -478,16 +478,16 @@ function FactionGUI:onDiplomacyRequestItemSelect(id, data)
 	end
 	self.m_DiplomacyRequestButtons = {}
 	if data["source"] == localPlayer:getFaction():getId() then
-		self.m_DiplomacyRequestButtons["Remove"] = GUIButton:new(self.m_Width*0.54, self.m_Height*0.81, self.m_Width*0.32, self.m_Height*0.07, "Zurückziehen", self.m_TabDiplomacy):setBackgroundColor(Color.Red)
+		self.m_DiplomacyRequestButtons["Remove"] = GUIButton:new(self.m_Width*0.54, self.m_Height*0.81, self.m_Width*0.32, self.m_Height*0.07, "Geri çek", self.m_TabDiplomacy):setBackgroundColor(Color.Red)
 		self.m_DiplomacyRequestButtons["Remove"].onLeftClick = function()
 			triggerServerEvent("factionDiplomacyAnswer", localPlayer, id, "remove")
 		end
 	else
-		self.m_DiplomacyRequestButtons["Accept"] = GUIButton:new(self.m_Width*0.54, self.m_Height*0.81, self.m_Width*0.21, self.m_Height*0.07, "Annehmen", self.m_TabDiplomacy):setBackgroundColor(Color.Green)
+		self.m_DiplomacyRequestButtons["Accept"] = GUIButton:new(self.m_Width*0.54, self.m_Height*0.81, self.m_Width*0.21, self.m_Height*0.07, "Yanıtla", self.m_TabDiplomacy):setBackgroundColor(Color.Green)
 		self.m_DiplomacyRequestButtons["Accept"].onLeftClick = function()
 			triggerServerEvent("factionDiplomacyAnswer", localPlayer, id, "accept")
 		end
-		self.m_DiplomacyRequestButtons["Decline"] = GUIButton:new(self.m_Width*0.77, self.m_Height*0.81, self.m_Width*0.21, self.m_Height*0.07, "Ablehnen", self.m_TabDiplomacy):setBackgroundColor(Color.Red)
+		self.m_DiplomacyRequestButtons["Decline"] = GUIButton:new(self.m_Width*0.77, self.m_Height*0.81, self.m_Width*0.21, self.m_Height*0.07, "Reddet", self.m_TabDiplomacy):setBackgroundColor(Color.Red)
 		self.m_DiplomacyRequestButtons["Decline"].onLeftClick = function()
 			triggerServerEvent("factionDiplomacyAnswer", localPlayer, id, "decline")
 		end
@@ -510,7 +510,7 @@ function FactionGUI:onGangwarItemSelect(item)
 		self.m_GangAttackLogGrid:addColumn(_"Gebiet", 0.3)
 		self.m_GangAttackLogGrid:addColumn(_"Start", 0.3)
 		self.m_GangAttackLogGrid:addColumn(_"Besitzer", 0.2)
-		self.m_GangAttackLogGrid:addColumn(_"Angreif.", 0.2)
+		self.m_GangAttackLogGrid:addColumn(_"Saldıran", 0.2)
 		if self.m_GangwarAttackLog then
 			for i = 1, #self.m_GangwarAttackLog do
 				self.m_GangAttackLogGrid:addItem(self.m_GangwarAttackLog[i][1]:sub(1, 15), getOpticalTimestamp(self.m_GangwarAttackLog[i][4]), self.m_GangwarAttackLog[i][3]:sub(1,5)..".", self.m_GangwarAttackLog[i][2]:sub(1,5)..".")
@@ -519,7 +519,7 @@ function FactionGUI:onGangwarItemSelect(item)
 	elseif item == self.m_GangAttackBestLog then
 		self.m_GangAttackTab = GUITabPanel:new(self.m_Width*0.35, self.m_Height*0.05, self.m_Width*0.62, self.m_Height*0.85, self.m_tabGangwar)
 		local tabWidth, tabHeight = self.m_GangAttackTab:getSize()
-		self.m_GangAttackDamageTab = self.m_GangAttackTab:addTab(_("Schaden"))
+		self.m_GangAttackDamageTab = self.m_GangAttackTab:addTab(_("Hasar"))
 			self.m_GangAttackDamageGrid = GUIGridList:new(tabWidth*0.025, tabHeight*0.05, tabWidth*0.93, tabHeight*0.85, self.m_GangAttackDamageTab)
 			self.m_GangAttackDamageGrid:addColumn(_"", 0.1)
 			self.m_GangAttackDamageGrid:addColumn(_"Name", 0.6)
@@ -527,14 +527,14 @@ function FactionGUI:onGangwarItemSelect(item)
 			if self.m_GangwarTopDamageTable then
 				if self.m_GangwarLocalTopTable then
 					if self.m_GangwarLocalTopTable[5] and self.m_GangwarLocalTopTable[2] then
-						self.m_GangAttackDamageGrid:addItem( "#"..self.m_GangwarLocalTopTable[5], "- Du -", self.m_GangwarLocalTopTable[2] ):setColor(Color.Accent)
+						self.m_GangAttackDamageGrid:addItem( "#"..self.m_GangwarLocalTopTable[5], "- Sen -", self.m_GangwarLocalTopTable[2] ):setColor(Color.Accent)
 					end
 				end
 				for i = 1, #self.m_GangwarTopDamageTable do
 					self.m_GangAttackDamageGrid:addItem( "#"..i,self.m_GangwarTopDamageTable[i][1], self.m_GangwarTopDamageTable[i][2] )
 				end
 			end
-		self.m_GangAttackKillTab = self.m_GangAttackTab:addTab(_("Tötungen"))
+		self.m_GangAttackKillTab = self.m_GangAttackTab:addTab(_("Öldürme"))
 			self.m_GangAttackKillGrid = GUIGridList:new(tabWidth*0.025, tabHeight*0.05, tabWidth*0.93, tabHeight*0.85, self.m_GangAttackKillTab)
 			self.m_GangAttackKillGrid:addColumn(_"", 0.1)
 			self.m_GangAttackKillGrid:addColumn(_"Name", 0.6)
@@ -542,7 +542,7 @@ function FactionGUI:onGangwarItemSelect(item)
 			if self.m_GangwarTopKillTable then
 				if self.m_GangwarLocalTopTable then
 					if self.m_GangwarLocalTopTable[6] and self.m_GangwarLocalTopTable[3] then
-						self.m_GangAttackKillGrid:addItem( "#"..self.m_GangwarLocalTopTable[6], "- Du -", self.m_GangwarLocalTopTable[3] ):setColor(Color.Accent)
+						self.m_GangAttackKillGrid:addItem( "#"..self.m_GangwarLocalTopTable[6], "- Sen -", self.m_GangwarLocalTopTable[3] ):setColor(Color.Accent)
 					end
 				end
 				for i = 1, #self.m_GangwarTopKillTable do
@@ -553,11 +553,11 @@ function FactionGUI:onGangwarItemSelect(item)
 			self.m_GangAttackMVPGrid = GUIGridList:new(tabWidth*0.025, tabHeight*0.05, tabWidth*0.93, tabHeight*0.85, self.m_GangAttackMVPTab)
 			self.m_GangAttackMVPGrid:addColumn(_"", 0.1)
 			self.m_GangAttackMVPGrid:addColumn(_"Name", 0.6)
-			self.m_GangAttackMVPGrid:addColumn(_"Sterne", 0.3)
+			self.m_GangAttackMVPGrid:addColumn(_"Yıldız", 0.3)
 			if self.m_GangwarTopMVPTable then
 				if self.m_GangwarLocalTopTable then
 					if self.m_GangwarLocalTopTable[7] and self.m_GangwarLocalTopTable[4] then
-						self.m_GangAttackMVPGrid:addItem( "#"..self.m_GangwarLocalTopTable[7], "- Du -", self.m_GangwarLocalTopTable[4] ):setColor(Color.Accent)
+						self.m_GangAttackMVPGrid:addItem( "#"..self.m_GangwarLocalTopTable[7], "- Sen -", self.m_GangwarLocalTopTable[4] ):setColor(Color.Accent)
 					end
 				end
 				for i = 1, #self.m_GangwarTopKillTable do
@@ -568,9 +568,9 @@ function FactionGUI:onGangwarItemSelect(item)
 		if item then
 			self.m_AreaName = GUILabel:new(self.m_Width*0.35, self.m_Height*0.05, self.m_Width*0.4, self.m_Height*0.08, item.name, self.m_tabGangwar)
 			local ownerFaction = FactionManager:getSingleton():getFromId(item.owner)
-			self.m_AreaOwner = GUILabel:new(self.m_Width*0.35, self.m_Height*0.14, self.m_Width*0.7, self.m_Height*0.06, _("Besitzer: %s", ownerFaction and ownerFaction:getName() or "-"), self.m_tabGangwar)
-			self.m_LastAttack = GUILabel:new(self.m_Width*0.35, self.m_Height*0.21, self.m_Width*0.4, self.m_Height*0.06,_("Letzter Angriff: %s", getOpticalTimestamp(item.lastAttack)), self.m_tabGangwar)
-			self.m_NextAttack = GUILabel:new(self.m_Width*0.35, self.m_Height*0.28, self.m_Width*0.4, self.m_Height*0.06,_("Nächster Angriff: %s", getOpticalTimestamp(item.lastAttack+(GANGWAR_ATTACK_PAUSE*UNIX_TIMESTAMP_24HRS))), self.m_tabGangwar)
+			self.m_AreaOwner = GUILabel:new(self.m_Width*0.35, self.m_Height*0.14, self.m_Width*0.7, self.m_Height*0.06, _("Sahibi: %s", ownerFaction and ownerFaction:getName() or "-"), self.m_tabGangwar)
+			self.m_LastAttack = GUILabel:new(self.m_Width*0.35, self.m_Height*0.21, self.m_Width*0.4, self.m_Height*0.06,_("Son saldırı: %s", getOpticalTimestamp(item.lastAttack)), self.m_tabGangwar)
+			self.m_NextAttack = GUILabel:new(self.m_Width*0.35, self.m_Height*0.28, self.m_Width*0.4, self.m_Height*0.06,_("Sonraki saldırı: %s", getOpticalTimestamp(item.lastAttack+(GANGWAR_ATTACK_PAUSE*UNIX_TIMESTAMP_24HRS))), self.m_tabGangwar)
 			self.m_Map = GUIMiniMap:new(self.m_Width*0.35, self.m_Height*0.35, self.m_Width*0.62, self.m_Height*0.55, self.m_tabGangwar)
 			self.m_Map:setMapPosition(item.posX, item.posY)
 			self.m_Map:addBlip("Marker.png", item.posX, item.posY)
@@ -599,7 +599,7 @@ function FactionGUI:Event_gangwarLoadTopList( damage, kills, mvp, localToplist)
 	self.m_GangwarTopKillTable = kills
 	self.m_GangwarTopMVPTable = mvp
 	self.m_GangwarLocalTopTable = localToplist
-	ShortMessage:new(_("Achtung! Deine eigenen Statistiken werden nur alle 30 Minuten aktualisiert (sofern nicht in den Top-Ten)!"), _"Bestenliste" , {180, 130, 0})
+	ShortMessage:new(_("Dikkat! Kendi istatistiklerin 30 dakikada bir güncellenir (ilk onda değilsen)!"), _"Sıralama" , {180, 130, 0})
 end
 
 function FactionGUI:Event_factionRetrieveInfo(id, name, rank, money, players, actionStatus, rankNames, rankLoans, validWeapons, rankWeapons)
@@ -616,14 +616,14 @@ function FactionGUI:Event_factionRetrieveInfo(id, name, rank, money, players, ac
 
 			if actionStatus["current"] == false then
 				if getRealTime().timestamp > actionStatus["next"] then
-					self.m_FactionNextActionLabel:setText(_"bereits möglich")
+					self.m_FactionNextActionLabel:setText(_"şimdiden mümkün")
 					self.m_FactionNextActionLabel:setColor(Color.Green)
 				else
-					self.m_FactionNextActionLabel:setText(_("möglich um %s Uhr", getRealTime(actionStatus["next"]).hour..":"..getRealTime(actionStatus["next"]).minute))
+					self.m_FactionNextActionLabel:setText(_("saat %s'de mümkün", getRealTime(actionStatus["next"]).hour..":"..getRealTime(actionStatus["next"]).minute))
 					self.m_FactionNextActionLabel:setColor(Color.Red)
 				end
 			else
-				self.m_FactionNextActionLabel:setText(_("%s läuft", actionStatus["current"]))
+				self.m_FactionNextActionLabel:setText(_("%s sürüyor", actionStatus["current"]))
 				self.m_FactionNextActionLabel:setColor(Color.Red)
 			end
 
@@ -641,8 +641,8 @@ function FactionGUI:Event_factionRetrieveInfo(id, name, rank, money, players, ac
 
 				item.onLeftClick =
 					function()
-						self.m_FactionToggleLoanButton:setText(("Gehalt %saktivieren"):format(info.loanEnabled == 1 and "de" or ""))
-						self.m_FactionToggleWeaponButton:setText(("Waffen %saktivieren"):format(info.weaponEnabled == 1 and "de" or ""))
+						self.m_FactionToggleLoanButton:setText(("Maaşı %saç"):format(info.loanEnabled == 1 and "de" or ""))
+						self.m_FactionToggleWeaponButton:setText(("Silahları %saç"):format(info.weaponEnabled == 1 and "de" or ""))
 					end
 			end
 
@@ -719,7 +719,7 @@ function FactionGUI:FactionRemovePlayerButton_Click()
 			triggerServerEvent("factionDeleteMember", root, selectedItem.Id, internal, external)
 		end)
 	else
-		ErrorBox:new(_"Dieser Spieler ist nicht (mehr) online")
+		ErrorBox:new(_"Bu oyuncu (artık) çevrimiçi değil")
 	end
 end
 
@@ -727,7 +727,7 @@ function FactionGUI:FactionRankUpButton_Click()
 	local selectedItem = self.m_FactionPlayersGrid:getSelectedItem()
 	if selectedItem and selectedItem.Id then
 		if selectedItem.Rank + 1 == FactionRank.Leader and localPlayer:getPublicSync("FactionRank") == FactionRank.Leader  then
-			QuestionBox:new("Bist du sicher, dass du den Spieler befördern und deinen Leaderposten abgeben möchtest?", 
+			QuestionBox:new("Oyuncuyu yükseltip liderliği ona devretmek istediğine emin misin?", 
 				function()
 					triggerServerEvent("factionRankUp", root, selectedItem.Id, true)
 				end,
@@ -791,21 +791,21 @@ function FactionGUI:factionPlayerPermissionsButton_Click()
 	local selectedItem = self.m_FactionPlayersGrid:getSelectedItem()
 	if selectedItem and selectedItem.Id then
 
-		self.m_PermissionsManagmentGUI = GUIButtonMenu:new(_("Rechteverwaltung"))
+		self.m_PermissionsManagmentGUI = GUIButtonMenu:new(_("İzin yönetimi"))
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo("faction", "changePermissions") then
-		self.m_PermissionsManagmentGUI:addItem(_"Rechte bearbeiten", Color.Accent,
+		self.m_PermissionsManagmentGUI:addItem(_"İzinleri düzenle", Color.Accent,
 			function()
 				PlayerPermissionsGUI:new("permission", selectedItem.Rank, "faction", selectedItem.Id)
 			end)
 		end
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo("faction", "editActionPermissions") then
-			self.m_PermissionsManagmentGUI:addItem(_"Aktionsrechte bearbeiten", Color.Accent,
+			self.m_PermissionsManagmentGUI:addItem(_"Eylem izinlerini düzenle", Color.Accent,
 			function()
 				PlayerPermissionsGUI:new("action", selectedItem.Rank, "faction", selectedItem.Id)
 			end)
 		end
 		if PermissionsManager:getSingleton():hasPlayerPermissionsTo("faction", "editWeaponPermissions") then
-			self.m_PermissionsManagmentGUI:addItem(_"Waffenrechte bearbeiten", Color.Accent,
+			self.m_PermissionsManagmentGUI:addItem(_"Silah izinlerini düzenle", Color.Accent,
 			function()
 				PlayerPermissionsGUI:new("weapon", selectedItem.Rank, "faction", selectedItem.Id)
 			end)

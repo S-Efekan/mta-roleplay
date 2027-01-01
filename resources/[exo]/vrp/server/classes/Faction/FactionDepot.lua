@@ -214,7 +214,7 @@ function Depot:takeWeaponsFromDepot(player,weaponTable)
 						end
 						self:takeWeaponD(weaponID,amount)
 					else
-						player:sendError(_("Es sind nicht genug %s im Lager (%s)!", player, WEAPON_NAMES[weaponID], amount))
+						player:sendError(_("Depoda yeterli %s yok (%s)!", player, WEAPON_NAMES[weaponID], amount))
 					end
 				elseif typ == "Munition" then
 					playerWeapons = self:getPlayerWeapons(player)
@@ -237,10 +237,10 @@ function Depot:takeWeaponsFromDepot(player,weaponTable)
 								logData[WEAPON_NAMES[weaponID]] = logData[WEAPON_NAMES[weaponID]] + amount
 							end
 						else
-							player:sendError(_("Es sind nicht genug %s-Magazine im Lager (%s)!", player, WEAPON_NAMES[weaponID], amount))
+							player:sendError(_("Depoda yeterli %s şarjörü yok (%s)!", player, WEAPON_NAMES[weaponID], amount))
 						end
 					else
-						player:sendError(_("Du hast keine %s für ein Magazin!", player, WEAPON_NAMES[weaponID]))
+						player:sendError(_("Şarjör için %s yok!", player, WEAPON_NAMES[weaponID]))
 					end
 				end
 				if logData.w or logData.m then
@@ -249,9 +249,9 @@ function Depot:takeWeaponsFromDepot(player,weaponTable)
 			end
 		end
 	end
-	local textForPlayer = "Du hast folgende Waffen aus dem Lager genommen:"
+	local textForPlayer = "Depodan şu silahları aldın:"
 	for i,v in pairs(logData) do
-		self.m_Owner:addLog(player, "Waffenlager", ("hat ein/e(n) %s mit %s Magazin(en) aus dem Lager genommen!"):format(i, (v-1)))
+		self.m_Owner:addLog(player, "Silah deposu", ("depodan bir %s ve %s şarjör aldı!"):format(i, (v-1)))
 		textForPlayer = textForPlayer.."\n"..i
 		if v > 1 then
 			textForPlayer = textForPlayer.. " ve ".. (v-1) .. " şarjör"
@@ -271,22 +271,22 @@ function Depot:addItem(player, item, amount, giveItemFromServer)
 				if giveItemFromServer or player:getInventory():removeItem(item, amount) then
 					self.m_Items[i]["Item"] = item
 					self.m_Items[i]["Amount"] = amount
-					player:sendInfo(_("Du hast %d %s ins Depot (Slot %d) gelegt!", player, amount, item, i))
+					player:sendInfo(_("Depoya %d %s koydun (yuva %d)!", player, amount, item, i))
 					player:triggerEvent("ItemDepotRefresh", self.m_Id, self.m_Items)
 					StatisticsLogger:getSingleton():addItemDepotLog(player, self.m_Id, item, amount)
-					self.m_Owner:addLog(player, "Itemlager", ("hat %s  %s in das Lager gelegt!"):format(amount, item))
+					self.m_Owner:addLog(player, "Eşya deposu", ("depoya %s  %s koydu!"):format(amount, item))
 					return
 				else
-					player:sendError(_("Du hast nicht genug %s!", player, item))
+					player:sendError(_("Yeterli %s yok!", player, item))
 					return
 				end
 			else
-				player:sendError(_("Du kannst dieses Item nicht einlagern!", player, item))
+				player:sendError(_("Bu eşyayı depoya koyamazsın!", player, item))
 				return
 			end
 		end
 	end
-	player:sendError(_("Es gibt keinen freien Item-Slot in diesem Depot!", player))
+	player:sendError(_("Bu depoda boş eşya yuvası yok!", player))
 end
 
 function Depot:takeItem(player, slotId)
@@ -299,19 +299,19 @@ function Depot:takeItem(player, slotId)
 					self.m_Items[slotId]["Item"] = 0
 					self.m_Items[slotId]["Amount"] = 0
 					player:getInventory():giveItem(item, amount)
-					player:sendInfo(_("Du hast %d %s aus dem Depot (Slot %d) genommen!", player, amount, item, slotId))
+					player:sendInfo(_("Depodan %d %s aldın (yuva %d)!", player, amount, item, slotId))
 					player:triggerEvent("ItemDepotRefresh", self.m_Id, self.m_Items)
 					StatisticsLogger:getSingleton():addItemDepotLog(player, self.m_Id, item, -amount)
-					self.m_Owner:addLog(player, "Itemlager", ("hat %s  %s aus dem Lager genommen!"):format(amount, item))
+					self.m_Owner:addLog(player, "Eşya deposu", ("depodan %s  %s aldı!"):format(amount, item))
 					return
 				else
-					player:sendError(_("Du hast nicht genug Platz in deinem Inventar!", player))
+					player:sendError(_("Envanterinde yeterli yer yok!", player))
 				end
 			--else
 			--	player:sendError("Internal Error Amount to low", player)
 			--end
 		else
-			player:sendError(_("Du hast kein Item in diesem Slot!", player))
+			player:sendError(_("Bu yuvada eşya yok!", player))
 		end
 	end
 end
@@ -351,12 +351,12 @@ function Depot:addEquipment(player, item, amount, forceSpawn)
 				end
 			end
 			StatisticsLogger:getSingleton():addItemDepotLog(player, self.m_Id, item, -amount)
-			self.m_Owner:addLog(player, "Itemlager", ("hat %s  %s in das Lager gelegt!"):format(amount, item))
+			self.m_Owner:addLog(player, "Eşya deposu", ("depoya %s  %s koydu!"):format(amount, item))
 			player:triggerEvent("ItemEquipmentRefresh", self.m_Id, self.m_Equipments, ArmsDealer.Data)
-			player:sendInfo(_("Du hast %d %s ins Depot gelegt!", player, amount, item))
+			player:sendInfo(_("Depoya %d %s koydun!", player, amount, item))
 			return
 		else
-			player:sendError(_("Du hast nicht genug %s!", player, item))
+			player:sendError(_("Yeterli %s yok!", player, item))
 		end
 	end
 end
@@ -372,14 +372,14 @@ end
 
 function Depot:takeEquipment(player, item, amount)
 	if not self:checkDistanceFromEquipment(player) then return end
-	if not player:isFactionDuty() then return player:sendError(_("Du bist nicht im Fraktionsmodus!", player)) end
+	if not player:isFactionDuty() then return player:sendError(_("Birlik modunda değilsin!", player)) end
 	if player:getFaction() then
 		if self.m_Owner == player:getFaction() then
 			local perms = player:getFaction():getEquipmentPermissions()
 			if perms then
 				if perms[item] then
 					if perms[item] > player:getFaction():getPlayerRank(player) then
-						return player:sendError(_("Keine Berechtigung erst ab Rang %i!", player, perms[item]))
+						return player:sendError(_("İzin yok, en az %i. rütbe gerekli!", player, perms[item]))
 					end
 				end
 			end
@@ -412,13 +412,13 @@ function Depot:takeEquipment(player, item, amount)
 					giveWeapon(player, armsData[3], amount)
 				end
 			end
-			player:sendInfo(_("Du hast %d %s aus dem Depot genommen!", player, amount, item))
+			player:sendInfo(_("Depodan %d %s aldın!", player, amount, item))
 			StatisticsLogger:getSingleton():addItemDepotLog(player, self.m_Id, item, -amount)
 			player:triggerEvent("ItemEquipmentRefresh", self.m_Id, self.m_Equipments, ArmsDealer.Data)
-			self.m_Owner:addLog(player, "Itemlager", ("hat %s  %s aus dem Lager genommen!"):format(amount, item))
+			self.m_Owner:addLog(player, "Eşya deposu", ("depodan %s  %s aldı!"):format(amount, item))
 			return
 		else
-			player:sendError(_("Du hast nicht genug Platz in deinem Inventar!", player))
+			player:sendError(_("Envanterinde yeterli yer yok!", player))
 		end
 	end
 end
@@ -427,7 +427,7 @@ function Depot:checkDistanceFromEquipment(player)
 	if player and isElement(player) and player.m_LastEquipmentDepot and isElement(player.m_LastEquipmentDepot)
 	and (player.m_LastEquipmentDepot:getInterior() == player:getInterior())
 	and (player.m_LastEquipmentDepot:getDimension() == player:getDimension()) then
-		return (player:getPosition() - player.m_LastEquipmentDepot:getPosition()):getLength() < 8 or player:sendError("Zu weit entfernt!")
+		return (player:getPosition() - player.m_LastEquipmentDepot:getPosition()):getLength() < 8 or player:sendError("Çok uzak!")
 	end
 	return false
 end

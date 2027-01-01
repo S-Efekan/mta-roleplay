@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareClimb = inherit(Object)
-WareClimb.modeDesc = "Kletter auf die Plattform!"
+WareClimb.modeDesc = "Platforma tırman!"
 WareClimb.timeScale = 0.8
 
 function WareClimb:constructor( super )

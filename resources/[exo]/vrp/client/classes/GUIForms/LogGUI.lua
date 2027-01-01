@@ -15,7 +15,7 @@ function LogGUI:constructor(parent, url)
 	self.m_Filter = GUIChanger:new(parent.m_Width*0.15, parent.m_Height*0.02+yOffset, parent.m_Width*0.25, parent.m_Height*0.07, parent)
 	self.m_Filter.onChange = function(text, index) self:setFilter(text) end
 
-	GUILabel:new(parent.m_Width*0.44, parent.m_Height*0.02+yOffset, parent.m_Width*0.2, parent.m_Height*0.08, _"Suche:", parent)
+	GUILabel:new(parent.m_Width*0.44, parent.m_Height*0.02+yOffset, parent.m_Width*0.2, parent.m_Height*0.08, _"Ara:", parent)
 	self.m_Search = GUIEdit:new(parent.m_Width*0.57, parent.m_Height*0.02+yOffset, parent.m_Width*0.35, parent.m_Height*0.07, parent)
 
 	self.m_RefreshBtn = GUIButton:new(parent.m_Width*0.93, parent.m_Height*0.02+yOffset, parent.m_Height*0.07, parent.m_Height*0.07, FontAwesomeSymbols.Refresh, parent):setFont(FontAwesome(15)):setFontSize(1):setBarEnabled(false):setBackgroundColor(Color.Accent)
@@ -24,8 +24,8 @@ function LogGUI:constructor(parent, url)
 	self.m_LogGrid = GUIGridList:new(parent.m_Width*0.02, parent.m_Height*0.1+yOffset, parent.m_Width*0.96, parent.m_Height*0.87-yOffset, parent)
 	self.m_LogGrid:setFont(VRPFont(20))
 	self.m_LogGrid:setItemHeight(20)
-	self.m_LogGrid:addColumn("Zeit", 0.2)
-	self.m_LogGrid:addColumn("Beschreibung", 0.8)
+	self.m_LogGrid:addColumn("Süre", 0.2)
+	self.m_LogGrid:addColumn("Açıklama", 0.8)
 	self.m_LogGrid:onScrollDown(bind(self.onScrollDown, self))
 
 	self.m_Url = url

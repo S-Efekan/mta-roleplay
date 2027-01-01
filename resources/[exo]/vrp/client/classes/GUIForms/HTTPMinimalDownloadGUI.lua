@@ -14,7 +14,7 @@ function HTTPMinimalDownloadGUI:constructor()
 	else
 		x, y, w = 20, screenHeight - 5, 340*screenWidth/1600+6
 	end
-	GUIFontContainer.constructor(self, "Custom Textur wird geladen...\nTextur: -", 1, VRPFont(24))
+	GUIFontContainer.constructor(self, "Özel kaplama yükleniyor...\nKaplama: -", 1, VRPFont(24))
 	GUIColorable.constructor(self, tocolor(0, 0, 0, 0))
 	local h = textHeight(self.m_Text, w - 8, self:getFont(), self:getFontSize()) + 4
 	GUIElement.constructor(self, x, y - 20 - h, w, h)
@@ -51,7 +51,7 @@ function HTTPMinimalDownloadGUI:setCurrentFile(file)
 		return
 	else
 		self.m_File = file
-		self:updateText(("Custom Textur wird geladen...\nTextur: %s"):format(file))
+		self:updateText(("Özel kaplama yükleniyor...\nKaplama: %s"):format(file))
 	end
 end
 

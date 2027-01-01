@@ -16,13 +16,13 @@ function CinemaPasswordGUI:constructor(lobbyHost, position)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true, false, position)
 	
-	self.m_PasswordWindow = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Passwort eingeben", true, true, self)
+	self.m_PasswordWindow = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Şifre gir", true, true, self)
 
     self.m_PasswordEdit  = GUIGridEdit:new(2, 2, 5, 1, self.m_PasswordWindow)
-    self.m_PasswordEdit:setCaption(_"Passwort")
+    self.m_PasswordEdit:setCaption(_"Şifre")
     self.m_PasswordEdit:setMasked(_"*")
 
-    self.m_PasswordButton = GUIGridButton:new(2, 3, 5, 1, _"Beitreten", self.m_PasswordWindow)
+    self.m_PasswordButton = GUIGridButton:new(2, 3, 5, 1, _"Katıl", self.m_PasswordWindow)
     self.m_PasswordButton:setBackgroundColor(Color.Green)
 
     self.m_PasswordButton.onLeftClick = 

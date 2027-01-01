@@ -3,7 +3,7 @@ inherit(Singleton, DutyGUI)
 addRemoteEvents{"showDutyGUI"}
 
 function DutyGUI:constructor(isFaction, id, isOnDuty, specialSkin)
-	GUIButtonMenu.constructor(self, "Duty-Menü", 300, 380, false, false, localPlayer.position) --posX and posY are false so the standard values will be taken
+	GUIButtonMenu.constructor(self, "Görev menüsü", 300, 380, false, false, localPlayer.position) --posX and posY are false so the standard values will be taken
 	if isFaction then
 		local fac = FactionManager.Map[id]
 		if fac then
@@ -22,30 +22,30 @@ function DutyGUI:loadFactionItems(fac, isOnDuty, specialSkin)
     
     if isOnDuty then
         if fac:isStateFaction() then
-            self:addItem(_"Dienst beenden", Color.Red, bind(self.itemEvent, self, "factionStateToggleDuty")):setBarEnabled(false)
-            self:addItem(_"Kleidung wechseln", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelection"))
-            if specialSkin then self:addItem(_"Einsatzkleidung", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelectionSpecial", core:get("Cache", "LastFactionSkin"))) end
-            self:addItem(_"Ausrüsten", Color.Accent, bind(self.itemEvent, self, "factionStateRearm"))
-            self:addItem(_"Waffen einlagern", Color.Accent, bind(self.openWeaponStoreGUI, self))
+            self:addItem(_"Görevi bitir", Color.Red, bind(self.itemEvent, self, "factionStateToggleDuty")):setBarEnabled(false)
+            self:addItem(_"Kıyafet değiştir", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelection"))
+            if specialSkin then self:addItem(_"Görev kıyafeti", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelectionSpecial", core:get("Cache", "LastFactionSkin"))) end
+            self:addItem(_"Donan", Color.Accent, bind(self.itemEvent, self, "factionStateRearm"))
+            self:addItem(_"Silahları depoya bırak", Color.Accent, bind(self.openWeaponStoreGUI, self))
         elseif fac:isEvilFaction() then
-            self:addItem(_"Fraktionsfarben ablegen", Color.Red, bind(self.itemEvent, self, "factionEvilToggleDuty")):setBarEnabled(false)
-            self:addItem(_"Kleidung wechseln", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelection"))
-            if specialSkin then self:addItem(_"Aktionskleidung", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelectionSpecial", core:get("Cache", "LastFactionSkin"))) end
-            self:addItem(_"Ausrüsten", Color.Accent, bind(self.itemEvent, self, "factionEvilRearm"))
-            self:addItem(_"Waffen einlagern", Color.Accent, bind(self.openWeaponStoreGUI, self))
+            self:addItem(_"Birlik renklerini çıkar", Color.Red, bind(self.itemEvent, self, "factionEvilToggleDuty")):setBarEnabled(false)
+            self:addItem(_"Kıyafet değiştir", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelection"))
+            if specialSkin then self:addItem(_"Eylem kıyafeti", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelectionSpecial", core:get("Cache", "LastFactionSkin"))) end
+            self:addItem(_"Donan", Color.Accent, bind(self.itemEvent, self, "factionEvilRearm"))
+            self:addItem(_"Silahları depoya bırak", Color.Accent, bind(self.openWeaponStoreGUI, self))
         else
-            self:addItem(_"Dienst beenden", Color.Red, bind(self.itemEvent, self, "factionRescueToggleDuty")):setBarEnabled(false)
-            self:addItem(_"Kleidung wechseln", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelection"))
-            if specialSkin then self:addItem(_"Einsatzkleidung", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelectionSpecial", core:get("Cache", "LastFactionSkin"))) end
+            self:addItem(_"Görevi bitir", Color.Red, bind(self.itemEvent, self, "factionRescueToggleDuty")):setBarEnabled(false)
+            self:addItem(_"Kıyafet değiştir", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelection"))
+            if specialSkin then self:addItem(_"Görev kıyafeti", Color.Accent, bind(self.itemEvent, self, "factionRequestSkinSelectionSpecial", core:get("Cache", "LastFactionSkin"))) end
         end
     else
         if fac:isStateFaction() then
-            self:addItem(_"In Dienst gehen", Color.Green, bind(self.itemEvent, self, "factionStateToggleDuty", false, core:get("Cache", "LastFactionSkin"), false)):setBarEnabled(false)
+            self:addItem(_"Göreve başla", Color.Green, bind(self.itemEvent, self, "factionStateToggleDuty", false, core:get("Cache", "LastFactionSkin"), false)):setBarEnabled(false)
         elseif fac:isEvilFaction() then
-            self:addItem(_"Fraktionstätigkeit beginnen", Color.Green, bind(self.itemEvent, self, "factionEvilToggleDuty", false, core:get("Cache", "LastFactionSkin"), false)):setBarEnabled(false)
+            self:addItem(_"Birlik faaliyetine başla", Color.Green, bind(self.itemEvent, self, "factionEvilToggleDuty", false, core:get("Cache", "LastFactionSkin"), false)):setBarEnabled(false)
         else -- Rescue Team 4ever alone
-            self:addItem(_"In Sanitäter-Dienst gehen", Color.Green, bind(self.itemEvent, self, "factionRescueToggleDuty", "medic", false, core:get("Cache", "LastFactionSkin")))
-            self:addItem(_"In Feuerwehr-Dienst gehen", Color.Green, bind(self.itemEvent, self, "factionRescueToggleDuty", "fire", false, core:get("Cache", "AlternativeLastFactionSkin")))
+            self:addItem(_"Sağlıkçı görevine başla", Color.Green, bind(self.itemEvent, self, "factionRescueToggleDuty", "medic", false, core:get("Cache", "LastFactionSkin")))
+            self:addItem(_"İtfaiye görevine başla", Color.Green, bind(self.itemEvent, self, "factionRescueToggleDuty", "fire", false, core:get("Cache", "AlternativeLastFactionSkin")))
         end
     end
 end
@@ -54,11 +54,11 @@ function DutyGUI:loadCompanyItems(cmp, isOnDuty)
     self.m_Window:setTitleBarText(cmp:getShortName().." HQ")
     
     if isOnDuty then
-        self:addItem(_"Dienst beenden", Color.Red, bind(self.itemEvent, self, "companyToggleDuty"))
+        self:addItem(_"Görevi bitir", Color.Red, bind(self.itemEvent, self, "companyToggleDuty"))
                 :setBarEnabled(false)
-        self:addItem(_"Kleidung wechseln", Color.Accent, bind(self.itemEvent, self, "companyRequestSkinSelection"))
+        self:addItem(_"Kıyafet değiştir", Color.Accent, bind(self.itemEvent, self, "companyRequestSkinSelection"))
     else
-        self:addItem(_"In den Dienst gehen", Color.Green, bind(self.itemEvent, self, "companyToggleDuty", false, core:get("Cache", "LastCompanySkin")))
+        self:addItem(_"Göreve başla", Color.Green, bind(self.itemEvent, self, "companyToggleDuty", false, core:get("Cache", "LastCompanySkin")))
                 :setBarEnabled(false)
     end
 end

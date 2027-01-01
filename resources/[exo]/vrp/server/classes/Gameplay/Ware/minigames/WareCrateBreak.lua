@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareCrateBreak = inherit(Object)
-WareCrateBreak.modeDesc = "Vernichte eine Kiste!"
+WareCrateBreak.modeDesc = "Bir sandık parçala!"
 WareCrateBreak.timeScale = 1
 addEvent("onCrateDestroyed",true)
 local allowedWeapons =

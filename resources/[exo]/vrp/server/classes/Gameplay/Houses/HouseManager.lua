@@ -190,7 +190,7 @@ function HouseManager:changeInterior(interior)
 	if client:getRank() < ADMIN_RANK_PERMISSION.editHouseInterior then return end
 	self.m_Houses[client.visitingHouse].m_InteriorID = interior
 	self.m_Houses[client.visitingHouse]:refreshInteriorMarker()
-	client:sendInfo(_("Du hast den Haus-Interior erfolgreich in ID: %d geändert!", client, interior))
+	client:sendInfo(_("Evin iç mekânını değiştirdin, ID: %d!", client, interior))
 end
 
 function HouseManager:freeByAdmin()
@@ -199,7 +199,7 @@ function HouseManager:freeByAdmin()
 	if ownerId and ownerId > 0 then
 		local target, isOffline = DatabasePlayer.get(ownerId)
 		if target then
-			local msg = ("Dein Haus (Hausnr. %s) wurde von %s enteignet!"):format(self.m_Houses[client.visitingHouse].m_Id, client:getName())
+			local msg = ("Evin (No: %s) %s tarafından kamulaştırıldı!"):format(self.m_Houses[client.visitingHouse].m_Id, client:getName())
 			if isOffline then
 				target:addOfflineMessage(msg, 1)
 
@@ -209,10 +209,10 @@ function HouseManager:freeByAdmin()
 				target:sendWarning(msg)
 			end
 			self.m_Houses[client.visitingHouse]:clearHouse()
-			client:sendSuccess(_("Enteignung erfolgreich!", client))
+			client:sendSuccess(_("Kamulaştırma tamamlandı!", client))
 		end
 	else
-		client:sendError(_("Dieses Haus hat keinen Eigentümer!", client))
+		client:sendError(_("Bu evin sahibi yok!", client))
 	end
 end
 
@@ -223,7 +223,7 @@ function HouseManager:teleportToAdmin(houseId, admin)
 			self.m_Houses[houseId]:setPosition(admin:getPosition())
 			sql:queryExec("UPDATE ??_houses SET x = ?, y = ?, z = ? WHERE id = ?;", sql:getPrefix(), admin:getPosition().x, admin:getPosition().y, admin:getPosition().z, houseId)
 		else
-			admin:sendError(_("Kein Haus mit der Nummer %s gefunden.", admin, houseId))
+			admin:sendError(_("%s numaralı ev bulunamadı.", admin, houseId))
 		end
 	end
 end
@@ -324,17 +324,17 @@ function HouseManager:Event_setHouseForSale(forSale, amount, showInTownhall)
 	if not client then return end
 	if not house then return end
 	if not house:isPlayerNearby(client) then 
-		return client:sendError(_("Du bist zu weit entfernt!", client))
+		return client:sendError(_("Çok uzaktasın!", client))
 	end
 	if not tonumber(amount) then
-		return client:sendError(_("Ungültiger Preis!", client))
+		return client:sendError(_("Geçersiz fiyat!", client))
 	end
 	if house.m_Owner ~= client:getId() then
-		return client:sendError(_("Das Haus gehört dir nicht!", client))
+		return client:sendError(_("Bu ev sana ait değil!", client))
 	end
 	if showInTownhall then
-		if not client:transferBankMoney(house.m_BankAccountServer2, 5000, "Gebühr", "House", "ShowInTownhall") then
-			return client:sendError(_("Du hast nicht genügend Geld auf der Bank (5.000$)", client))
+		if not client:transferBankMoney(house.m_BankAccountServer2, 5000, "Ücret", "House", "ShowInTownhall") then
+			return client:sendError(_("Bankada yeterli paran yok (5.000$)", client))
 		end
 	end
 
@@ -357,13 +357,13 @@ function HouseManager:Event_buyHouseFromPlayer()
 	local house = self.m_Houses[client.visitingHouse]
 	if not client then return end
 	if not house:isPlayerNearby(client) then 
-		return client:sendError(_("Du bist zu weit entfernt!", client))
+		return client:sendError(_("Çok uzaktasın!", client))
 	end
 	if #self:getPlayerHouses(client) >= HOUSE_LIMIT then
 		return client:sendWarning(("En çok %d evin olabilir."):format(HOUSE_LIMIT))
 	end
 	if not house.m_Owner or house.m_Owner == 0 then
-		return client:sendError(_("Das Haus hat keinen Besitzer", client)) 
+		return client:sendError(_("Evin sahibi yok", client)) 
 	end
 
 	local price = house:getSalePrice()
@@ -373,10 +373,10 @@ function HouseManager:Event_buyHouseFromPlayer()
 		if price + housePrice <= client:getBankMoney() then
 			house:sellToPlayer(house.m_Owner, client)
 		else
-			return client:sendError(_("Du hast nicht genug Geld auf der Bank. (%s)", client, toMoneyString(housePrice + price)))
+			return client:sendError(_("Bankada yeterli paran yok. (%s)", client, toMoneyString(housePrice + price)))
 		end
 	else
-		return client:sendError(_("Das Haus steht nicht zum Verkauf!", client))
+		return client:sendError(_("Ev satılık değil!", client))
 	end
 end
 

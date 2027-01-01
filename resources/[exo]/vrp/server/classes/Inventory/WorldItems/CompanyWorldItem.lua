@@ -25,7 +25,7 @@ function CompanyWorldItem:hasPlayerPermissionTo(player, action)
 			if self:getObject() and (player:getCompany() ~= self:getOwner() or not (player:isCompanyDuty())) then --just show it if the player used his moderator rights
 				local x, y, z = getElementPosition(self:getObject())
 				local zone1, zone2 = getZoneName(x, y, z), getZoneName(x, y, z, true)
-				self:getOwner():sendShortMessage(("%s %s verschiebt euer Objekt %s in %s, %s!"):format(RANK[player:getRank()], player:getName(), self.m_ItemName, zone1, zone2))
+				self:getOwner():sendShortMessage(("%s %s, eşyanızı taşıyor: %s, yer: %s, %s!"):format(RANK[player:getRank()], player:getName(), self.m_ItemName, zone1, zone2))
 				return true 
 			end
 		end
@@ -33,12 +33,12 @@ function CompanyWorldItem:hasPlayerPermissionTo(player, action)
 			if player:getCompany():getPlayerRank(player) >= rank then
 				return true
 			else
-				player:sendError(_("Dazu benötigst du mindestens Rang %d.", player, rank))
+				player:sendError(_("Bunun için en az %d. rütbe gerekli.", player, rank))
 			end
 		elseif self:getPlacer() == player and not self.m_SuperOwner then
 			return true
 		else
-			player:sendError(_("Dieses Objekt gehört dem Unternehmen %s.", player, self:getOwner():getName()))
+			player:sendError(_("Bu nesne %s şirketine ait.", player, self:getOwner():getName()))
 			return false
 		end
 		return false
@@ -53,13 +53,13 @@ function CompanyWorldItem:hasPlayerPermissionTo(player, action)
 				--outputDebug("rank")
 				return true
 			else
-				player:sendError(_("Dazu benötigst du mindestens Rang %d.", player, rank))
+				player:sendError(_("Bunun için en az %d. rütbe gerekli.", player, rank))
 			end
 		elseif self:getPlacer() == player and not self.m_SuperOwner then
 			 --outputDebug("private")
 			return true
 		else
-			player:sendError(_("Dieses Objekt gehört dem Unternehmen %s.", player, self:getOwner():getName()))
+			player:sendError(_("Bu nesne %s şirketine ait.", player, self:getOwner():getName()))
 			return false
 		end
 		return false
@@ -68,7 +68,7 @@ function CompanyWorldItem:hasPlayerPermissionTo(player, action)
 			if self:getObject() and (player:getCompany() ~= self:getOwner() or not (player:isCompanyDuty())) then --just show it if the player used his moderator rights
 				local x, y, z = getElementPosition(self:getObject())
 				local zone1, zone2 = getZoneName(x, y, z), getZoneName(x, y, z, true)
-				self:getOwner():sendShortMessage(("%s %s hat euer Objekt %s in %s, %s gelöscht!"):format(RANK[player:getRank()], player:getName(), self.m_ItemName, zone1, zone2))
+				self:getOwner():sendShortMessage(("%s %s nesnenizi sildi: %s, konum: %s, %s!"):format(RANK[player:getRank()], player:getName(), self.m_ItemName, zone1, zone2))
 				return true
 			end
 		end
@@ -76,14 +76,14 @@ function CompanyWorldItem:hasPlayerPermissionTo(player, action)
 			if player:getCompany():getPlayerRank(player) >= OBJECT_DELETE_MIN_RANK then
 				local x, y, z = getElementPosition(self:getObject())
 				local zone1, zone2 = getZoneName(x, y, z), getZoneName(x, y, z, true)
-				self:getOwner():sendShortMessage(("%s hat das Objekt %s in %s, %s gelöscht!"):format(player:getName(), self.m_ItemName, zone1, zone2))
+				self:getOwner():sendShortMessage(("%s nesneyi sildi: %s, konum: %s, %s!"):format(player:getName(), self.m_ItemName, zone1, zone2))
 				return true
 			else
-				player:sendError(_("Um das Objekt %s zu löschen benötigst du mindestens Rang %d", player, self.m_ItemName, OBJECT_DELETE_MIN_RANK))
+				player:sendError(_("%s nesnesini silmek için en az %d. rütbe gerekli", player, self.m_ItemName, OBJECT_DELETE_MIN_RANK))
 				return false
 			end
 		else
-			player:sendError(_("Dieses Objekt gehört dem Unternehmen %s", player, self:getOwner():getName()))
+			player:sendError(_("Bu nesne %s şirketine ait", player, self:getOwner():getName()))
 			return false
 		end
 	end

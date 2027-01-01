@@ -41,10 +41,10 @@ function ItemThrowShoe:Event_throwCallback(player)
 end
 
 function ItemThrowShoe:use(player)
-	if Fishing:getSingleton():isPlayerFishing(player) then return player:sendError(_("Pack erst deine Angel weg!")) end
+	if Fishing:getSingleton():isPlayerFishing(player) then return player:sendError(_("Önce oltanı kaldır!")) end
 	if not player:getThrowingObject() then 
-		player:meChat(true, "zieht einen Schuh.")
-		player:sendInfo(_("Der Schuh ist bereit!", player))
+		player:meChat(true, "bir ayakkabı çıkarıyor.")
+		player:sendInfo(_("Ayakkabı hazır!", player))
 		ThrowObject:new(player, ItemThrowShoe.Model, 1654, ItemThrowShoe.OffsetMatrix)
 			:setThrowCallback(bind(self.Event_throwCallback, self))
 			:setSkillBased(true)
@@ -55,8 +55,8 @@ function ItemThrowShoe:use(player)
 		if player:getThrowingObject():getModel() == ItemThrowShoe.Model then 
 			player:getThrowingObject():delete()
 			player:setThrowingObject(nil)
-			player:meChat(true, "legt den Schuh weg.")
-			player:sendInfo(_("Der Schuh wurde zurückgelegt!", player))
+			player:meChat(true, "ayakkabıyı bırakıyor.")
+			player:sendInfo(_("Ayakkabı geri kondu!", player))
 		end
 	end
 end

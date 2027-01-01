@@ -44,31 +44,31 @@ function PhoneInteraction:callStart(player, voiceEnabled, showSkin)
 	if not player then return end
 
 	if not player:isPhoneEnabled() then
-		client:sendError(_("Besetzt... Der Spieler ist gerade nicht erreichbar!", client, player.name))
+		client:sendError(_("Meşgul... Oyuncuya şu anda ulaşılamıyor!", client, player.name))
 		client:triggerEvent("callReplace", player)
 		return
 	end
 
 	if client:getHealth() == 0 or player:getHealth() == 0 then
-		client:sendError(_("Besetzt... Der Spieler ist gerade nicht erreichbar!", client, player.name))
+		client:sendError(_("Meşgul... Oyuncuya şu anda ulaşılamıyor!", client, player.name))
 		client:triggerEvent("callReplace", player)
 		return
 	end
 
 	if client:getData("isInDeathMatch") or player:getData("isInDeathMatch") then
-		client:sendError(_("Besetzt... Der Spieler ist gerade nicht erreichbar!", client, player.name))
+		client:sendError(_("Meşgul... Oyuncuya şu anda ulaşılamıyor!", client, player.name))
 		client:triggerEvent("callReplace", player)
 		return
 	end
 
 	if client.skribbleLobby or player.skribbleLobby then
-		client:sendError(_("Besetzt... Der Spieler ist gerade nicht erreichbar!", client, player.name))
+		client:sendError(_("Meşgul... Oyuncuya şu anda ulaşılamıyor!", client, player.name))
 		client:triggerEvent("callReplace", player)
 		return
 	end
 
 	if player:getPhonePartner() or player.IncomingCall then
-		client:sendError(_("Besetzt... Der Spieler ist gerade nicht erreichbar!", client, player.name))
+		client:sendError(_("Meşgul... Oyuncuya şu anda ulaşılamıyor!", client, player.name))
 		client:triggerEvent("callReplace", player)
 		return
 	end
@@ -135,7 +135,7 @@ function PhoneInteraction:abortCall(player)
 				setPlayerVoiceBroadcastTo(partner, nil)
 				partner:setPhonePartner(nil)
 				partner:triggerEvent("callReplace", player)
-				partner:sendWarning(_("Knack... Das Telefonat wurde abgebrochen!", partner))
+				partner:sendWarning(_("Çıt... Görüşme kesildi!", partner))
 				partner.IncomingCall = false
 			end
 
@@ -158,7 +158,7 @@ function PhoneInteraction:callStartSpecial(number)
 				self.m_LastSpecialCallNumber[client] = number
 				instance:getOwner(instance):phoneCall(client)
 			else
-				client:sendError(_("Du kannst dich nicht selbst anrufen!", client))
+				client:sendError(_("Kendini arayamazsın!", client))
 			end
 		end
 	end
@@ -195,11 +195,11 @@ function PhoneInteraction:callSendLocation()
 
 		if self.m_LocationBlips[client] then
 			delete(self.m_LocationBlips[client])
-			partner:sendMessage(_("[HANDY] %s hat seine Position aktualisiert.", partner, client:getName()), 255, 0, 0)
-			client:sendMessage(_("[HANDY] Du hast deine Position aktualisiert.", client, partner:getName()), 255, 0, 0)
+			partner:sendMessage(_("[TELEFON] %s konumunu güncelledi.", partner, client:getName()), 255, 0, 0)
+			client:sendMessage(_("[TELEFON] Konumunu güncelledin.", client, partner:getName()), 255, 0, 0)
 		else
-			partner:sendMessage(_("[HANDY] %s hat dir seine Position mitgeteilt.", partner, client:getName()), 255, 0, 0)
-			client:sendMessage(_("[HANDY] Du hast %s deine Position mitgeteilt.", client, partner:getName()), 255, 0, 0)
+			partner:sendMessage(_("[TELEFON] %s seninle konumunu paylaştı.", partner, client:getName()), 255, 0, 0)
+			client:sendMessage(_("[TELEFON] Konumunu paylaştığın kişi: %s.", client, partner:getName()), 255, 0, 0)
 		end
 
 		local pos = client:getPosition()

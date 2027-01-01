@@ -93,12 +93,12 @@ function JobManager:Event_jobAccepted(jobId)
 	if not jobId then return end
 
 	if client:isFactionDuty() then
-		client:sendError(_("Du darfst nicht im Dienst jobben! (Fraktion)", client))
+		client:sendError(_("Görevdeyken çalışamazsın! (birlik)", client))
 		return
 	end
 
 	if client:isCompanyDuty() then
-		client:sendError(_("Du darfst nicht im Dienst jobben! (Unternehmen)", client))
+		client:sendError(_("Görevdeyken çalışamazsın! (şirket)", client))
 		return
 	end
 	-- Get the job

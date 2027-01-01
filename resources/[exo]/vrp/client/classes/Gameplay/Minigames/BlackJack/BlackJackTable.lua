@@ -109,7 +109,7 @@ function BlackJackTable:onRender()
 				local sx, sy = getScreenFromWorldPosition(x, y, z+.4)
 				if isElementOnScreen(obj) and sx and sy then
 					if obj:getData("BlackJack:TableBet") then 
-						local text = ("Einsatz: $%s"):format(convertNumber(obj:getData("BlackJack:TableBet")))
+						local text = ("Bahis: $%s"):format(convertNumber(obj:getData("BlackJack:TableBet")))
 						local tw = dxGetTextWidth(text, 1.4, "sans") * distModifier
 
 						dxDrawBoxShape(sx-tw*0.55, sy-th*0.05, tw*1.1, th*1.1)
@@ -117,14 +117,14 @@ function BlackJackTable:onRender()
 						dxDrawText(text, (sx-tw*0.5)+1, sy+1, sx+tw*0.5, sy, Color.Black, 1.4 * distModifier, "sans")
 						dxDrawText(text, sx-tw*0.5, sy, sx+tw*0.5, sy, Color.White, 1.4 * distModifier, "sans")
 
-						dxDrawText("Rechtsklick zum Zuschauen", (sx-tw*0.5)+1, (sy+th*1.1)+1, sx+tw*0.5, sy+th*1.1, Color.Black, 0.9 * distModifier, "sans", "center")
-						dxDrawText("Rechtsklick zum Zuschauen", sx-tw*0.5, sy+th*1.1, sx+tw*0.5, sy+th*1.1, Color.White, 0.9 * distModifier, "sans", "center")
+						dxDrawText("İzlemek için sağ tıkla", (sx-tw*0.5)+1, (sy+th*1.1)+1, sx+tw*0.5, sy+th*1.1, Color.Black, 0.9 * distModifier, "sans", "center")
+						dxDrawText("İzlemek için sağ tıkla", sx-tw*0.5, sy+th*1.1, sx+tw*0.5, sy+th*1.1, Color.White, 0.9 * distModifier, "sans", "center")
 					else 
-						local tw = dxGetTextWidth("Tisch frei", 1.4, "sans") * distModifier
+						local tw = dxGetTextWidth("Masa boş", 1.4, "sans") * distModifier
 						dxDrawBoxShape((sx-tw*0.55)+1, (sy-th*0.05)+1, tw*1.1, th*1.1, Color.Black)
 						dxDrawBoxShape(sx-tw*0.55, sy-th*0.05, tw*1.1, th*1.1)
-						dxDrawText(("Tisch frei"), (sx-tw*0.5)+1, sy+1, sx+tw*0.5, sy, Color.Black, 1.4 *distModifier, "sans")
-						dxDrawText(("Tisch frei"), sx-tw*0.5, sy, sx+tw*0.5, sy, Color.White, 1.4 * distModifier, "sans")
+						dxDrawText(("Masa boş"), (sx-tw*0.5)+1, sy+1, sx+tw*0.5, sy, Color.Black, 1.4 *distModifier, "sans")
+						dxDrawText(("Masa boş"), sx-tw*0.5, sy, sx+tw*0.5, sy, Color.White, 1.4 * distModifier, "sans")
 					end
 				end
 			end

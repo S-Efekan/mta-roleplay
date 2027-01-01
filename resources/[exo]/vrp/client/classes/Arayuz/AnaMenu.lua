@@ -295,6 +295,7 @@ AnaMenu.sayfaEkle({ad = "meslek", baslik = "Meslek", sira = 15, veri = function(
 		local kazanc = math.floor((getJobLevelFactor(seviye) - 1) * 100 + 0.5)
 		isler[#isler + 1] = {id = id, ad = is.name, xp = xp, alt = xp > 0 and ("Seviye %d"):format(seviye) or "Henüz başlamadın", sag = kazanc > 0 and ("+%%%d kazanç"):format(kazanc) or "", renk = "yesil", soluk = xp == 0,
 			ayrinti = {
+				metin = IsRehberi.Liste[id] and IsRehberi.Liste[id].metin, degerler = IsRehberi.Liste[id] and IsRehberi.Liste[id].gerekli, eylemler = IsRehberi.eylemler(id),
 				cubuklar = {{("Seviye %d"):format(seviye), oran, yazi, "sari"}},
 				sartlar = {
 					{"Daha iyi araç", seviye >= JOB_LEVEL_BETTER_VEHICLE, ("Seviye %d"):format(JOB_LEVEL_BETTER_VEHICLE)},
@@ -315,6 +316,12 @@ AnaMenu.sayfaEkle({ad = "meslek", baslik = "Meslek", sira = 15, veri = function(
 	end
 	ver({sekmeler = {"Meslekler", "Seviyeler"}, satirlar = {isler, seviyeler}})
 end, eylem = function(is, veri)
+	local sira = tonumber(tostring(is):match("^yer(%d)$"))
+	if sira then
+		local x, y = IsRehberi.enYakin(veri.id, sira)
+		if x then haritada(x, y, "En yakın yer") end
+		return
+	end
 	if is ~= "yukselt" then return end
 	for _, s in ipairs(SEVIYE) do
 		if s.id == veri.id and s.olay then
@@ -396,8 +403,8 @@ end})
 -- ---- Tuşlar ----
 local TUS_ADI = {tab = "Tab", ralt = "Sağ Alt", lalt = "Sol Alt", lctrl = "Sol Ctrl", rctrl = "Sağ Ctrl", rshift = "Sağ Shift", lshift = "Sol Shift", mouse1 = "Sol tık", mouse2 = "Sağ tık", space = "Boşluk"}
 local TUSLAR = {
-	{"Her yerde", {{"KeyToggleMainMenu", "Ana menü"}, {"KeyToggleInventory", "Envanter"}, {"KeyToggleWallet", "Cüzdan"}, {"KeyTogglePhone", "Telefon"}, {"KeyToggleCustomMap", "Harita"}, {"KeyToggleAnimationMenu", "Hareketler"}, {"KeyToggleScoreboard", "Oyuncular"}, {"KeyToggleCursor", "Fare imleci"}, {"KeyEntranceUse", "Kapıdan gir"}}},
-	{"Araçta", {{"KeyToggleVehicleEngine", "Motor"}, {"KeyToggleVehicleLight", "Far"}, {"KeyToggleSeatbelt", "Emniyet kemeri"}, {"KeyToggleVehicleBrake", "El freni"}, {"KeyIndicatorLeft", "Sol sinyal"}, {"KeyIndicatorRight", "Sağ sinyal"}, {"KeyIndicatorWarn", "Dörtlü"}, {"KeySpeedLimit", "Hız sınırı"}, {"KeyCruisingContro", "Hız sabitleyici"}}}
+	{"Her yerde", {{"KeyToggleMainMenu", "Ana menü"}, {"KeyToggleInventory", "Envanter"}, {"KeyToggleWallet", "Cüzdan"}, {"KeyTogglePhone", "Telefon"}, {"KeyToggleMap", "Harita"}, {"KeyToggleAnimationMenu", "Hareketler"}, {"KeyToggleScoreboard", "Oyuncular"}, {"KeyToggleCursor", "Fare imleci"}, {"KeyEntranceUse", "Kapıdan gir"}}},
+	{"Araçta", {{"KeyToggleVehicleEngine", "Motor"}, {"KeyToggleVehicleLight", "Far"}, {"KeyToggleBelt", "Emniyet kemeri"}, {"KeyToggleVehicleBrake", "El freni"}, {"KeyIndicatorLeft", "Sol sinyal"}, {"KeyIndicatorRight", "Sağ sinyal"}, {"KeyIndicatorWarn", "Dörtlü"}, {"KeySpeedLimit", "Hız sınırı"}, {"KeyCruisingContro", "Hız sabitleyici"}}}
 }
 function AnaMenu.tuslar()
 	local tumu, sonuc = KeyBinds:getSingleton():getBindsList("general"), {}

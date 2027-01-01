@@ -31,7 +31,7 @@ function JobRoadSweeper:onVehicleSpawn(player, vehicleModel, vehicle)
 end
 
 function JobRoadSweeper:start(player)
-	player:sendInfo(_("Job angenommen! Gehe zum roten Marker um ein Fahrzeug zu erhalten!", player))
+	player:sendInfo(_("İş kabul edildi! Araç almak için kırmızı işarete git!", player))
 	player:giveAchievement(13)
 	self.m_VehicleSpawner:toggleForPlayer(player, true)
 	setElementVisibleTo(self.m_DeliveryMarker, player, true)
@@ -50,11 +50,11 @@ function JobRoadSweeper:onDeliveryHit(hitElement, dim)
 			if hitElement.vehicle.Garbage and hitElement.vehicle.Garbage > 0 then
 				local garbage = hitElement.vehicle.Garbage
 				hitElement.vehicle.Garbage = 0
-				hitElement:sendShortMessage(_("%d Abfälle abgegeben!\nAbfallbehälter: %d/%d", hitElement, garbage, hitElement.vehicle.Garbage, SWEEPER_MAX_LOAD))
+				hitElement:sendShortMessage(_("%d çöp teslim edildi!\nÇöp haznesi: %d/%d", hitElement, garbage, hitElement.vehicle.Garbage, SWEEPER_MAX_LOAD))
 
 				self:pay(hitElement, {count = garbage, reason = ("%d atık"):format(garbage)}, "jobRoadSweeper", garbage * 0.15)
 			else
-				hitElement:sendError(_("Du musst erst den Abfall auf den Straßen einsammeln!", hitElement))
+				hitElement:sendError(_("Önce sokaklardaki çöpleri toplamalısın!", hitElement))
 			end
 		end
 	end
@@ -75,9 +75,9 @@ function JobRoadSweeper:Event_sweeperGarbageCollect()
 			end
 			client:setData("Sweeper:Last", getTickCount())
 			client.vehicle.Garbage = client.vehicle.Garbage + 1
-			client:sendShortMessage(_("Abfallbehälter: %d/%d", client, client.vehicle.Garbage, SWEEPER_MAX_LOAD))
+			client:sendShortMessage(_("Çöp haznesi: %d/%d", client, client.vehicle.Garbage, SWEEPER_MAX_LOAD))
 		else
-			client:sendError(_("Dein Abfallbehälter ist voll! Entleere ihn an der Müllstation!", client))
+			client:sendError(_("Çöp haznen dolu! Çöp istasyonunda boşalt!", client))
 		end
 	end
 end

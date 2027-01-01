@@ -66,7 +66,7 @@ Temel: `eXo-OpenSource/mta-gamemode`, commit `2831f93bbe4099261f456457898075d098
 | Cüzdan ve kimlik (`Cuzdan`): vesikalık karakterin gerçek yüzü | `arayuz/ui/yuz` içinde 299 görünüşün oyundan alınmış yüzü. Kimlik gösterme `IDCardGUI` yerine bununla açılır |
 | Gösterge ve küçük harita `arayuz`dan (`Gosterge`) | `HUDUI`, `HUDRadar`, `HUDSpeedo` bilgiyi toplar ama çizmez. `arayuz` kapalıysa eXo'nunki geri gelir |
 | Yol tarifi istemcide hesaplanır (`GPS.lua`, `arayuz/istemci/harita.lua`) | eXo'nun ses dosyaları ve sunucu hesabı kullanılmaz |
-| F11 haritası (`Sehir`) | Gruplar, semt adları, tıklanan yere yol. Harita oyunun kendi yol verisinden çizildi (`tools/harita_uret.py`) |
+| M haritası (`Sehir`, `arayuz/istemci/sehirharita.lua`) | Gruplar, semt adları, tıklanan yere yol; taksi için yer seçme. Ekran kartında çizilir, dokuları bellekte kalır. F11 de açar. Harita oyunun kendi yol verisinden çizildi (`tools/harita_uret.py`) |
 | Tek telefon (`Telefon`; tablolar `vrp_phone_messages`, `vrp_phone_ads`) | Rehber, yazışma, arama, taksi, ilan, 112, havale, hal fiyatları, davetler. eXo telefonundaki uygulamalar kapalı; `arayuz` yoksa eXo telefonu açılır |
 | Destek talebi oyun içinde (`Destek`, tablo `vrp_support`) | eXo'nunki kapanmış web panosuydu. `TicketGUI`, `MigratorPanel` ve yönetici panelinin web sekmesi silindi |
 | Yardım, kurallar ve meslek penceresi oyun içi metinlerle yeniden yazıldı (`HelpGUI`, `LoginGUI`, `JobGUI`) | Metinler web servisinden geliyordu |
@@ -162,3 +162,14 @@ Komutlar: `/cete`, `/kimliksat isim fiyat`; yönetici için `/yeralti acik|kapal
 | Legal sivil | Şirketler, `Firma` grupları, meslekler |
 | İllegal sivil | `Evil` tipi birlikler, `Gang` grupları |
 
+## Almanca metinlerin kaynaktan kaldırılması (2027-01-01)
+
+- Kaynaktaki yaklaşık 8.000 Almanca yazı doğrudan Türkçe yazıldı. Kodun anahtar olarak kullandığı adlar (eşya, birlik, mağaza sınıfı) yerinde duruyor; ekrana, sohbete ve CEF sayfasına giderken `shared/classes/Turkce.lua` çeviriyor.
+- `Migration_20270101_0100_turkce_kayitlar` başarımları, yangınları, araç sınıflarını, mülk ve dükkân adlarını, asansör duraklarını ve yönetici ışınlanma yerlerini çevirir.
+- Sohbet komutları: `/katil`, `/teklif`, `/sonuc`, `/atyarisi`, `/teskilat`, `/sirket`. Eski Almanca adları kalktı.
+- Almanca yazılı görseller (belediye panosu, otobüs durağı, tabela, giyim mağazası) yeniden çizildi. Yol tarifinin Almanca sesi kapatıldı.
+
+## Meslek rehberi
+
+- `client/classes/Arayuz/IsRehberi.lua`: her mesleğin yeri, şartı ve malzemesi. F1 > Meslek sayfasında 1, 2, 3 tuşları en yakın yere yol tarifi verir.
+- Tuşlar: harita M, emniyet kemeri J (eskiden M).

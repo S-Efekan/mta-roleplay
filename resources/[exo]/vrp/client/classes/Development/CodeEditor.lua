@@ -27,15 +27,15 @@ function CodeEditorGUI:constructor()
 	GUIGridLabel:new(1, 1, 6, 1, _"Editor", self.m_Window):setHeader("sub")
 	self.m_ThemeChanger = GUIGridChanger:new(6, 1, 5, 1, self.m_Window)
 	self.m_NameEdit = GUIGridEdit:new(12, 1, 5, 1, self.m_Window)
-	self.m_NewBtn = GUIGridIconButton:new(17, 1, FontAwesomeSymbols.File, self.m_Window):setTooltip("Neue Klasse", "bottom")
-	self.m_RefreshBtn = GUIGridIconButton:new(18, 1, FontAwesomeSymbols.Refresh, self.m_Window):setTooltip("Klasse (neu) laden", "bottom")
-	self.m_CopyBtn = GUIGridIconButton:new(19, 1, FontAwesomeSymbols.Copy, self.m_Window):setTooltip("Code kopieren", "bottom")
+	self.m_NewBtn = GUIGridIconButton:new(17, 1, FontAwesomeSymbols.File, self.m_Window):setTooltip("Yeni sınıf", "bottom")
+	self.m_RefreshBtn = GUIGridIconButton:new(18, 1, FontAwesomeSymbols.Refresh, self.m_Window):setTooltip("Sınıfı (yeniden) yükle", "bottom")
+	self.m_CopyBtn = GUIGridIconButton:new(19, 1, FontAwesomeSymbols.Copy, self.m_Window):setTooltip("Kodu kopyala", "bottom")
     self.m_EditorBrowser = GUIGridWebView:new(1, 2, 19, 12, "http://mta/local/files/html/editor.htm", true, self.m_Window)
 	self.m_EditorBrowser.onDocumentReady = function()
 		self.m_EditorBrowser:callEvent("onCodeEditorClassNameChanged", self.m_NameEdit:getText())
 	end
 
-	self.m_NameEdit:setText("Klassenname")
+	self.m_NameEdit:setText("Sınıf adı")
 
 	for i,v in pairs(CodeEditorGUI.ms_Themes) do
 		self.m_ThemeChanger:addItem(v)
@@ -66,7 +66,7 @@ end
 function CodeEditorGUI:onCodeReceive(code)
 	if self.m_ReceiveMode == "copy" then
 		setClipboard(code)
-		InfoBox:new(_"Code in der Zwischenablage gespeichert.")
+		InfoBox:new(_"Kod panoya kaydedildi.")
 	elseif self.m_ReceiveMode == "load" then
 		local name = self.m_NameEdit:getText()
 		if CodeSession:getSingleton():getClassFromName(name) then
@@ -99,13 +99,13 @@ function CodeSession:loadClass(parsedString, name)
 	if not self.m_Sessions[name] then
 		--outputConsole(parsedString)
 		loadstring(parsedString)()
-		InfoBox:new(_("Klasse %s geladen.", name))
+		InfoBox:new(_("%s sınıfı yüklendi.", name))
 		local instance = self.m_Sessions[name].getSingleton and self.m_Sessions[name]:getSingleton() or self.m_Sessions[name]
 		if self.m_Sessions[name].getSingleton then
 			self.m_Sessions[name]:getSingleton()
 		end
 	else
-		ErrorBox:new(_("Klasse %s ist bereits geladen", name))
+		ErrorBox:new(_("%s sınıfı zaten yüklü", name))
 	end
 end
 

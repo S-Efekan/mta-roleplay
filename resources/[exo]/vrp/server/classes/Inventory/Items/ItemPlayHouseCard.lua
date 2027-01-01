@@ -28,9 +28,9 @@ function ItemPlayHouseCard:use(player, itemId, bag, place, itemName)
 			end
 		end
 		if state then
-			player:sendShortMessage(_("Diese Karte ist aktiv und läuft am %s ab!", player, getOpticalTimestamp(tonumber(value))))
+			player:sendShortMessage(_("Bu kart etkin, bitiş: %s!", player, getOpticalTimestamp(tonumber(value))))
 		else 
-			player:sendShortMessage(_("Diese Karte ist abelaufen am %s!", player, getOpticalTimestamp(tonumber(value))))
+			player:sendShortMessage(_("Bu kartın süresi doldu: %s!", player, getOpticalTimestamp(tonumber(value))))
 		end
 	end
 end

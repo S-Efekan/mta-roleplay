@@ -17,7 +17,7 @@ function ItemNails:use(player)
 				function(item, position, rotation)
 					if item ~= self or not position then return end
 					if (position - player:getPosition()).length > 20 then
-						player:sendError(_("Du musst in der Nähe der Zielposition sein!", player))
+						player:sendError(_("Hedefin yakınında olmalısın!", player))
 						return
 					end
 
@@ -36,15 +36,15 @@ function ItemNails:use(player)
 
 					addEventHandler("onColShapeHit", object.col, self.m_func)
 					local pos = player:getPosition()
-					FactionState:getSingleton():sendShortMessage(_("%s hat ein Nagelband bei %s/%s hingelegt!", player, player:getName(), getZoneName(pos), getZoneName(pos, true)))
-					StatisticsLogger:getSingleton():itemPlaceLogs( player, "Nagelband", pos.x..","..pos.y..","..pos.z)
+					FactionState:getSingleton():sendShortMessage(_("%s çivi şeridi serdi, yer: %s/%s!", player, player:getName(), getZoneName(pos), getZoneName(pos, true)))
+					StatisticsLogger:getSingleton():itemPlaceLogs( player, "Çivili şerit", pos.x..","..pos.y..","..pos.z)
 				end
 			)
 		else
-			player:sendError(_("Es sind bereits %d/%d Nagelbänder ausgelegt!", player, self:count(), MAX_NAILS))
+			player:sendError(_("Zaten %d/%d çivi şeridi serili!", player, self:count(), MAX_NAILS))
 		end
 	else
-		player:sendError(_("Du bist nicht berechtigt! Das Item wurde abgenommen!", player))
+		player:sendError(_("Yetkin yok! Eşya senden alındı!", player))
 		player:getInventory():removeAllItem(self:getName())
 	end
 end

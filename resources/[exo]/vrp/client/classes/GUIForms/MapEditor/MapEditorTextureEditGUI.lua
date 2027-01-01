@@ -22,21 +22,21 @@ function MapEditorTextureEditGUI:constructor(object, textures)
 	self.m_Object = object
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Texturen editieren", true, true, self)
+    self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kaplamaları düzenle", true, true, self)
     
     self.m_TextureBackground = GUIGridImage:new(1, 1, 2, 2, "files/images/Textures/Cityhall/tex4.jpg", self.m_Window):setColorRGB(0, 255, 0, 0)
     self.m_TextureImage = GUIGridImage:new(1, 1, 2, 2, "files/images/Textures/Empty.png", self.m_Window)
-    self.m_TextureName = GUIGridLabel:new(3, 1, 9, 1, "Texturname: -", self.m_Window)
-    self.m_TexturePath = GUIGridLabel:new(3, 2, 9, 1, "Bildpfad: -", self.m_Window)
+    self.m_TextureName = GUIGridLabel:new(3, 1, 9, 1, "Kaplama adı: -", self.m_Window)
+    self.m_TexturePath = GUIGridLabel:new(3, 2, 9, 1, "Resim yolu: -", self.m_Window)
 
-    self.m_BackgroundCheckbox = GUIGridCheckbox:new(1, 3, 11, 1, "Hintergrundbild anzeigen (Für Texturen mit Transparenz)", self.m_Window)
+    self.m_BackgroundCheckbox = GUIGridCheckbox:new(1, 3, 11, 1, "Arka plan resmini göster (saydam kaplamalar için)", self.m_Window)
     self.m_BackgroundCheckbox.onChange = function (state)
         self.m_TextureBackground:setColorRGB(0, 255, 0, state and 255 or 0)
     end
 
 	self.m_Grid = GUIGridGridList:new(1, 4, 11, 4, self.m_Window)
-	self.m_Grid:addColumn("Texturname", 0.4)
-	self.m_Grid:addColumn("Bildpfad", 0.6)
+	self.m_Grid:addColumn("Kaplama adı", 0.4)
+	self.m_Grid:addColumn("Resim yolu", 0.6)
 
     local objectTextures = engineGetModelTextures(self.m_Object:getModel())
     for textureName, textureMaterial in pairs(objectTextures) do
@@ -44,8 +44,8 @@ function MapEditorTextureEditGUI:constructor(object, textures)
 
         item.onLeftDoubleClick = function()
             self.m_TextureImage:setImage(objectTextures[item:getColumnText(1)])
-            self.m_TextureName:setText(("Texturname: %s"):format(item:getColumnText(1)))
-            self.m_TexturePath:setText(("Bildpfad: %s"):format(item:getColumnText(2)))
+            self.m_TextureName:setText(("Kaplama adı: %s"):format(item:getColumnText(1)))
+            self.m_TexturePath:setText(("Resim yolu: %s"):format(item:getColumnText(2)))
 
             self.m_PathEdit:setText(item:getColumnText(2))
         end
@@ -62,7 +62,7 @@ function MapEditorTextureEditGUI:constructor(object, textures)
 		end
 	end
 
-    self.m_PathEdit = GUIGridEdit:new(1, 8, 10, 1, self.m_Window):setCaption("Bildpfad")
+    self.m_PathEdit = GUIGridEdit:new(1, 8, 10, 1, self.m_Window):setCaption("Resim yolu")
     
 	self.m_SaveButton = GUIGridIconButton:new(11, 8, FontAwesomeSymbols.Save, self.m_Window):setBackgroundColor(Color.Green)
     self.m_SaveButton.onLeftClick = function()
@@ -71,7 +71,7 @@ function MapEditorTextureEditGUI:constructor(object, textures)
 
                 if self:isTextureLocal(self.m_PathEdit:getText()) then
                     if not fileExists(self.m_PathEdit:getText()) or not string.find(self.m_PathEdit:getText(), "files/images/Textures/") then
-                        ErrorBox:new("Die Bilddatei existiert lokal nicht!")
+                        ErrorBox:new("Resim dosyası bilgisayarında yok!")
                         return
                     end
                 end
@@ -79,7 +79,7 @@ function MapEditorTextureEditGUI:constructor(object, textures)
                 self.m_Grid:getSelectedItem():setColumnText(2, self.m_PathEdit:getText())
                 self:save()
             else
-                ErrorBox:new("Deine Bilddatei ist im falschen Format! (Nur PNG oder JPG)")
+                ErrorBox:new("Resim dosyanın biçimi yanlış! (Yalnızca PNG veya JPG)")
             end
         end
     end

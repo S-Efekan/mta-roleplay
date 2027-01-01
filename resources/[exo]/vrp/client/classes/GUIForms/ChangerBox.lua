@@ -19,7 +19,7 @@ function ChangerBox:constructor(title, text, items, callback)
 		item = self.m_Changer:addItem(v)
 		self.m_itemTable[v] = index
 	end
-	self.m_SubmitButton = GUIButton:new(16, 128, 218, 36, _"Bestätigen", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_SubmitButton = GUIButton:new(16, 128, 218, 36, _"Onayla", self.m_Window):setFont(VRPFont(27)):setBackgroundColor(Color.Green):setBarEnabled(true)
 
 	self.m_SubmitButton.onLeftClick = function()
 		if callback then

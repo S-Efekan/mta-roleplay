@@ -36,7 +36,7 @@ function AppNavigator:onOpen(form)
 			item.onLeftDoubleClick = function() self:startNavigationClick(pos) end
 		end
 
-		self.m_StartNavigation[category] = GUILabel:new(10, 360, form.m_Width-20, 25, _"Doppelklick um die \nNavigation zu starten!", self.m_Tabs[category]):setMultiline(true):setAlignX("center")
+		self.m_StartNavigation[category] = GUILabel:new(10, 360, form.m_Width-20, 25, _"Navigasyonu başlatmak \niçin çift tıkla!", self.m_Tabs[category]):setMultiline(true):setAlignX("center")
 
 	end
 
@@ -47,7 +47,7 @@ function AppNavigator:startNavigationClick(pos)
 	if pos then
 		GPS:getSingleton():startNavigationTo(pos)
 	else
-		ErrorBox:new(_"Keinen Punkt ausgewählt!")
+		ErrorBox:new(_"Nokta seçilmedi!")
 		return
 	end
 end

@@ -25,23 +25,23 @@ end
 
 function GhostMeetingQuest:startQuest()
     self:createDialog(bind(self.onStart, self), 
-        "Da bist Du ja wieder!",
-        "Du musst diese Quelle der Geister finden!",
-        "Am besten schaust Du dich mal in der Nähe von Ruinen um..."
+        "İşte yine geldin!",
+        "Hayaletlerin kaynağını bulmalısın!",
+        "En iyisi harabelerin yakınına bir bak..."
     )
 end
 
 function GhostMeetingQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Finde die Quelle der Geister!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Hayaletlerin kaynağını bul!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
 end
 
 function GhostMeetingQuest:onClientColShapeHit(hitElement)
     if hitElement == localPlayer then
         toggleAllControls(false)
         self:createDialog(bind(self.onDialogEnd, self), 
-            "Ihr verteilt die Totems, Ich kümmere mich um den Rest!",
-            "Verstanden!"
+            "Siz totemleri dağıtın, gerisini ben hallederim!",
+            "Anladım!"
         )
         self.m_ColShape:destroy()
     end
@@ -56,7 +56,7 @@ function GhostMeetingQuest:onDialogEnd()
         function()
             toggleAllControls(true)
             delete(self.m_QuestMessage)
-            self.m_QuestMessage = ShortMessage:new("Kehre nun zum Friedhof zurück!", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+            self.m_QuestMessage = ShortMessage:new("Şimdi mezarlığa geri dön!", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
             self:setSucceeded()
             for key, ghost in pairs(self.m_Ghosts) do
                 delete(ghost)
@@ -67,7 +67,7 @@ end
 
 function GhostMeetingQuest:endQuest()
     self:createDialog(false, 
-        "Sie verteilen Totems?",
-        "Wofür bloß?"
+        "Totem mi dağıtıyorlar?",
+        "Peki ne için?"
     )
 end

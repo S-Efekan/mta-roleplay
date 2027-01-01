@@ -41,7 +41,7 @@ function GPS:startNavigationTo(position, isRecalculate, soundDisabled)
 
 	-- Disable navigation for the circle radar
 	if HUDRadar:getSingleton():getDesignSet() == RadarDesign.Default then
-		ShortMessage:new(_"Das GPS wird vom runden Radar nicht unterstützt! Bitte wechsle das Design", _"Navigation")
+		ShortMessage:new(_"Yuvarlak radar GPS'i desteklemiyor! Lütfen tasarımı değiştir", _"Navigation")
 		self:stopNavigation()
 		return
 	end
@@ -58,10 +58,10 @@ function GPS:startNavigationTo(position, isRecalculate, soundDisabled)
 	-- Show message if it's not a recalculation
 	if not soundDisabled then
 		if not isRecalculate then
-			ShortMessage:new(_"Route wird berechnet...", _"Navigation")
+			ShortMessage:new(_"Yol hesaplanıyor...", _"Navigation")
 			self:playAnnouncement(INGAME_WEB_PATH .. "/ingame/sounds/RouteWirdBerechnet.mp3")
 		else
-			ShortMessage:new(_"Route wird neu berechnet...", _"Navigation")
+			ShortMessage:new(_"Yol yeniden hesaplanıyor...", _"Navigation")
 			self:playAnnouncement(INGAME_WEB_PATH .. "/ingame/sounds/RouteWirdNeuBerechnet.mp3")
 		end
 	end
@@ -112,7 +112,7 @@ function GPS:Event_retrieveRoute(nodes)
 	if isTimer(self.m_TimerRecalculate) then killTimer(self.m_TimerRecalculate) end
 
 	if #nodes == 0 then
-		ShortMessage:new(_"Es wurde keine Route gefunden!", _"Navigation")
+		ShortMessage:new(_"Yol bulunamadı!", _"Navigation")
 		return
 	end
 
@@ -138,7 +138,7 @@ function GPS:Event_retrieveRoute(nodes)
 					-- Stop route if this is the last checkpoint
 					if #self.m_Nodes == 1 then
 						self:stopNavigation()
-						ShortMessage:new(_"Du hast dein Ziel erreicht!", "Navigation")
+						ShortMessage:new(_"Hedefine ulaştın!", "Navigation")
 						self:playAnnouncement(INGAME_WEB_PATH .. "/ingame/sounds/SieHabenIhrZielErreicht.mp3")
 						return
 					end
@@ -209,6 +209,8 @@ function GPS:processWaypoint(nodeIndex)
 end
 
 function GPS:playAnnouncement(url)
+	-- eXo'nun sesli tarifi Almanca ve kendi sitesinden geliyordu; Türkçe ses dosyaları pakete eklenene kadar tarif sessizdir
+	if url:find("^http") then return end
 	if not core:get("Sounds", "Navi", true) then
 		return
 	end

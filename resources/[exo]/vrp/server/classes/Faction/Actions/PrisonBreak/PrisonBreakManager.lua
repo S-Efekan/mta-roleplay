@@ -61,14 +61,14 @@ function PrisonBreakManager:createDummyPoliceman()
     self.m_Officer:setInterior(2)
     self.m_Officer:setImmortal(true)
     self.m_Officer:setFrozen(true)
-    self.m_Officer.m_Warning = "Du überfällst den Gefängnisaufseher in 5 Sekunden, wenn du weiter auf ihn zielst!"
+    self.m_Officer.m_Warning = "Gardiyana nişan almaya devam edersen 5 saniye içinde onu soyacaksın!"
     self.m_Officer.onTargetted = bind(self.PedTargetted, self)
     self.m_Officer.onTargetRefresh = bind(self.PedTargetRefresh, self)
 end
 
 function PrisonBreakManager:PedTargetted(ped, attacker)
     if not self:getCurrent() then
-        attacker:sendError(_("Derzeit läuft kein Knastausbruch!", attacker))
+        attacker:sendError(_("Şu anda hapishane firarı yok!", attacker))
         return false
     end
 end
@@ -115,12 +115,12 @@ function PrisonBreakManager:BombArea_Place(bombArea, player)
 		return false
 	end
 	if (player:getInventory():getItemAmount("Sprengstoff") or 0) < 1 then
-		player:sendError(_("Du hast keine Bombe im Inventar!", player))
+		player:sendError(_("Envanterinde bomba yok!", player))
 		return false
 	end
 	if not ActionsCheck:getSingleton():isActionAllowed(player) then	return false end
 
-	ActionsCheck:getSingleton():setAction("Knastausbruch")
+	ActionsCheck:getSingleton():setAction("Hapishane kaçışı")
 	StateVars.set("kacis", getRealTime().timestamp)
 	self.m_Outside = outside
 
@@ -129,7 +129,7 @@ function PrisonBreakManager:BombArea_Place(bombArea, player)
 		p:addCrimeReason("Hapishane baskını")
 	end
 	for k, player in pairs(getElementsWithinColShape(self.m_BombColShape, "player")) do
-		player:triggerEvent("Countdown", PrisonBreakManager.BombCountdown/1000, "Bombe zündet")
+		player:triggerEvent("Countdown", PrisonBreakManager.BombCountdown/1000, "Bomba patlıyor")
 	end
 	return true
 end

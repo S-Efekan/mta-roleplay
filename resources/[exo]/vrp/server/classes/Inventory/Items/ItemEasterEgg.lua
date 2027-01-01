@@ -38,7 +38,7 @@ function ItemEasteregg:onEastereggClick(button, state, player)
             if player:getInventory():getFreePlacesForItem("Osterei") >= 1 then
                 source:destroy()
                 player:getInventory():giveItem("Osterei", 1)
-                player:sendInfo(_("Du hast ein Osterei gesammelt!", player))
+                player:sendInfo(_("Bir Paskalya yumurtası topladın!", player))
 
 				player:giveAchievement(88) -- Finde dein erstes Osterei
 
@@ -46,7 +46,7 @@ function ItemEasteregg:onEastereggClick(button, state, player)
 					player:giveAchievement(89) -- Ostereisammler
 				end
             else
-                player:sendError(_("Du kannst nicht soviele Ostereier tragen! Maximal %d Stk.!", player, player:getInventory():getMaxItemAmount("Osterei")))
+                player:sendError(_("Bu kadar Paskalya yumurtası taşıyamazsın! En fazla %d adet!", player, player:getInventory():getMaxItemAmount("Osterei")))
             end
         end
     end

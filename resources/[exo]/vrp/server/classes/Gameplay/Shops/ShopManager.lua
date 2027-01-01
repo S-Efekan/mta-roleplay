@@ -49,7 +49,7 @@ function ShopManager:constructor()
 		if ShopManager.Map[id] then
 			ShopManager.Map[id]:onItemMarkerHit(client, true)
 		else
-			client:sendError(_("Invalid Shop ID!", client))
+			client:sendError(_("Geçersiz dükkân ID'si!", client))
 		end
 	end)
 
@@ -138,12 +138,12 @@ function ShopManager:foodShopBuyMenu(shopId, menu)
 			StatisticsLogger:getSingleton():addHealLog(client, shop.m_Menues[menu]["Health"], "Shop "..shop.m_Menues[menu]["Name"])
 			client:checkLastDamaged() 
 			client:transferMoney(shop.m_BankAccount, shop.m_Menues[menu]["Price"], "Essen", "Gameplay", "Food")
-			client:sendInfo(_("%s wünscht guten Appetit!", client, shop.m_Name))
+			client:sendInfo(_("%s afiyet olsun der!", client, shop.m_Name))
 		else
-			client:sendError(_("Du hast nicht genug Geld dabei!", client))
+			client:sendError(_("Üstünde yeterince para yok!", client))
 		end
 	else
-		client:sendError(_("Internal Error! Menu not found!", client))
+		client:sendError(_("İç hata! Menü bulunamadı!", client))
 	end
 end
 
@@ -170,18 +170,18 @@ function ShopManager:buyItem(shopId, item, amount)
 			end
 
 			if client:getInventory():giveItem(item, amount, value) then
-				client:transferMoney(shop.m_BankAccount, shop.m_Items[item]*amount, "Item-Einkauf", "Gameplay", "Item")
-				client:sendInfo(_("%s bedankt sich für deinen Einkauf!", client, shop.m_Name))
+				client:transferMoney(shop.m_BankAccount, shop.m_Items[item]*amount, "Eşya alışverişi", "Gameplay", "Item")
+				client:sendInfo(_("%s alışverişin için teşekkür eder!", client, shop.m_Name))
 			else
 				--client:sendError(_("Die maximale Anzahl dieses Items beträgt %d!", client, client:getInventory():getMaxItemAmount(item)))
 				return
 			end
 		else
-			client:sendError(_("Du hast nicht genug Geld dabei!", client))
+			client:sendError(_("Üstünde yeterince para yok!", client))
 			return
 		end
 	else
-		client:sendError(_("Internal Error! Item not found!", client))
+		client:sendError(_("İç hata! Eşya bulunamadı!", client))
 		return
 	end
 end
@@ -201,20 +201,20 @@ function ShopManager:buyClothes(shopId, typeId, clotheId)
 					client:addClothesPermanently(texture, model, typeId)
 				end
 				client:giveAchievement(23)
-				client:sendInfo(_("%s bedankt sich für deinen Einkauf!", client, shop.m_Name))
+				client:sendInfo(_("%s alışverişin için teşekkür eder!", client, shop.m_Name))
 				if clothesData.Price > 0 then
-					client:transferMoney(shop.m_BankAccount, clothesData.Price, "Kleidungs-Kauf", "Gameplay", "Clothes")
+					client:transferMoney(shop.m_BankAccount, clothesData.Price, "Kıyafet alımı", "Gameplay", "Clothes")
 				end
 			else
-				client:sendError(_("Du hast nicht genug Geld dabei!", client))
+				client:sendError(_("Üstünde yeterince para yok!", client))
 				return
 			end
 		else
-			client:sendError(_("Internal Error! Clothe not found!", client))
+			client:sendError(_("İç hata! Kıyafet bulunamadı!", client))
 			return
 		end
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 		return
 	end
 end
@@ -235,20 +235,20 @@ function ShopManager:buyWeaponFromItemShop(shopId, weaponId)
 					reloadPedWeapon(client)
 
 					StatisticsLogger:addAmmunationLog(client, "Shop", toJSON({[weaponId] = ammo}), price)
-					client:transferMoney(shop.m_BankAccount, price, "Shop-Einkauf", "Gameplay", "Weapon")
-					client:sendInfo(_("%s bedankt sich für deinen Einkauf!", client, shop.m_Name))
+					client:transferMoney(shop.m_BankAccount, price, "Dükkân alışverişi", "Gameplay", "Weapon")
+					client:sendInfo(_("%s alışverişin için teşekkür eder!", client, shop.m_Name))
 				else
-					client:sendError(_("Du hast bereits ein/e(n) %s auf dem Platz der/des %s!", client, WEAPON_NAMES[client:getWeapon(getSlotFromWeapon(weaponId))], WEAPON_NAMES[weaponId]))
+					client:sendError(_("Sende zaten bir %s var, dolu yuva: %s!", client, WEAPON_NAMES[client:getWeapon(getSlotFromWeapon(weaponId))], WEAPON_NAMES[weaponId]))
 				end
 			else
-				client:sendError(_("Du hast nicht genug Geld dabei!", client))
+				client:sendError(_("Üstünde yeterince para yok!", client))
 				return
 			end
 		else
-			client:sendError(_("Dein Waffenlevel ist zu niedrig!",client))
+			client:sendError(_("Silah seviyen çok düşük!",client))
 		end
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 		return
 	end
 end
@@ -267,7 +267,7 @@ function ShopManager:buyWeapon(shopId, itemType, weaponId, amount)
 				amount = 1
 			elseif itemType == "Magazine" then
 				if not hasPedThisWeaponInSlots(client, weaponId) then
-					client:sendError(_("Du hast nicht die passende Waffe für diese Munition!", client))
+					client:sendError(_("Bu mermiye uygun silahın yok!", client))
 					return false
 				end
 				price = shop.m_Magazines[weaponId].price*amount
@@ -283,16 +283,16 @@ function ShopManager:buyWeapon(shopId, itemType, weaponId, amount)
 				end
 
 				StatisticsLogger:addAmmunationLog(client, "Shop", toJSON({[weaponId] = weaponAmount}), price)
-				client:transferMoney(shop.m_BankAccount, price, "Ammunation-Einkauf", "Gameplay", "Weapon")
+				client:transferMoney(shop.m_BankAccount, price, "Ammunation alışverişi", "Gameplay", "Weapon")
 			else
-				client:sendError(_("Du hast nicht genug Geld dabei!", client))
+				client:sendError(_("Üstünde yeterince para yok!", client))
 				return
 			end
 		else
-			client:sendError(_("Dein Waffenlevel ist zu niedrig!",client))
+			client:sendError(_("Silah seviyen çok düşük!",client))
 		end
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 		return
 	end
 end
@@ -303,7 +303,7 @@ function ShopManager:onTattooSelection(shopId, typeId)
 	if shop then
 		shop:onTattoSelection(client, typeId)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 		return
 	end
 end
@@ -317,8 +317,8 @@ function ShopManager:barBuyDrink(shopId, item, amount)
 	local shop = self:getFromId(shopId)
 	if shop.m_Items[item] then
 		if client:getMoney() >= shop.m_Items[item]*amount then
-			client:transferMoney(shop.m_BankAccount, shop.m_Items[item]*amount, "Item-Einkauf", "Gameplay", "Item")
-			client:sendInfo(_("%s bedankt sich für deinen Einkauf!", client, shop.m_Name))
+			client:transferMoney(shop.m_BankAccount, shop.m_Items[item]*amount, "Eşya alışverişi", "Gameplay", "Item")
+			client:sendInfo(_("%s alışverişin için teşekkür eder!", client, shop.m_Name))
 
 			local instance = ItemManager.Map[item]
 			if instance.use then
@@ -328,11 +328,11 @@ function ShopManager:barBuyDrink(shopId, item, amount)
 			end
 
 		else
-			client:sendError(_("Du hast nicht genug Geld dabei!", client))
+			client:sendError(_("Üstünde yeterince para yok!", client))
 			return
 		end
 	else
-		client:sendError(_("Internal Error! Item not found!", client))
+		client:sendError(_("İç hata! Eşya bulunamadı!", client))
 		return
 	end
 end
@@ -343,7 +343,7 @@ function ShopManager:barMusicChange(shopId, stream)
 	if shop then
 		shop:changeMusic(client, stream)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -353,7 +353,7 @@ function ShopManager:barMusicStop(shopId)
 	if shop then
 		shop:stopMusic(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -373,7 +373,7 @@ function ShopManager:barRentStripper(shopId, minutes)
 	if shop then
 		shop:rentStrippers(client, minutes)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -383,7 +383,7 @@ function ShopManager:barStopStripper(shopId)
 	if shop then
 		shop:stopStripper(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -392,7 +392,7 @@ function ShopManager:barRequestShopItems(shopId)
 	if shop then
 		shop:requestBarShopItems(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -401,7 +401,7 @@ function ShopManager:buy(shopId)
 	if shop then
 		shop:buy(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -410,7 +410,7 @@ function ShopManager:sell(shopId)
 	if shop then
 		shop:sell(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -420,15 +420,15 @@ function ShopManager:deposit(amount, shopId)
     	if not amount then return end
 
 		if client:getMoney() < amount then
-			client:sendError(_("Du hast nicht genügend Geld!", client))
+			client:sendError(_("Yeterince paran yok!", client))
 			return
 		end
 
-		client:transferMoney(shop.m_BankAccount, amount, "Shop-Einlage", "Shop", "Deposit")
-		shop.m_Owner:addLog(client, "Kasse", toMoneyString(amount).." dükkân kasasına koydu! ("..shop:getName()..")")
+		client:transferMoney(shop.m_BankAccount, amount, "Dükkâna para yatırma", "Shop", "Deposit")
+		shop.m_Owner:addLog(client, "Kasa", toMoneyString(amount).." dükkân kasasına koydu! ("..shop:getName()..")")
 		shop:refreshBankGui(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -438,21 +438,21 @@ function ShopManager:withdraw(amount, shopId)
 		if not amount then return end
 
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "withdrawBIZMoney") then
-			client:sendError(_("Du bist nicht berechtigt Geld von Shops abzuheben!", client))
+			client:sendError(_("Dükkânlardan para çekme yetkin yok!", client))
 			-- Todo: Report possible cheat attempt
 			return
 		end
 
 		if shop:getMoney() < amount then
-			client:sendError(_("In der Shop-Kasse befindet sich nicht genügend Geld!", client))
+			client:sendError(_("Dükkân kasasında yeterli para yok!", client))
 			return
 		end
 
-		shop.m_BankAccount:transferMoney(client, amount, "Shop-Auslage", "Shop", "Deposit")
-		shop.m_Owner:addLog(client, "Kasse", toMoneyString(amount).." dükkân kasasından aldı! ("..shop:getName()..")")
+		shop.m_BankAccount:transferMoney(client, amount, "Dükkândan para çekme", "Shop", "Deposit")
+		shop.m_Owner:addLog(client, "Kasa", toMoneyString(amount).." dükkân kasasından aldı! ("..shop:getName()..")")
 		shop:refreshBankGui(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -461,7 +461,7 @@ function ShopManager:openBankGui(shopId)
 	if shop then
 		shop:openBankGui(client)
 	else
-		client:sendError(_("Internal Error! Shop not found!", client))
+		client:sendError(_("İç hata! Dükkân bulunamadı!", client))
 	end
 end
 
@@ -477,7 +477,7 @@ end
 
 function ShopManager:onAmmunationAppOrder(weaponTable)
 	if client:getInterior() > 0 or client:getDimension() > 0 or client.m_JailTime > 0 or client:getData("inAdminPrison") then
-		client:sendError(_("Du kannst hier nicht bestellen!",client))
+		client:sendError(_("Burada sipariş veremezsin!",client))
 		return
 	end
 
@@ -502,18 +502,18 @@ function ShopManager:onAmmunationAppOrder(weaponTable)
 		if client:getBankMoney() >= totalAmount then
 			if totalAmount > 0 then
 
-				client:transferBankMoney(BankServer.get("shop.ammunation"), totalAmount, "AmmuNation Bestellung", "Shop", "Ammunation")
+				client:transferBankMoney(BankServer.get("shop.ammunation"), totalAmount, "AmmuNation siparişi", "Shop", "Ammunation")
 				StatisticsLogger:getSingleton():addAmmunationLog(client, "Bestellung", toJSON(weaponTable), totalAmount)
 				self:createOrder(client, weaponTable)
 			else
-				client:sendError(_("Du hast keine Artikel im Warenkorb!",client))
+				client:sendError(_("Sepetinde ürün yok!",client))
 			end
 		else
-			client:sendError(_("Du hast nicht ausreichend Geld auf deinem Bankkonto! (%d$)",client, totalAmount))
+			client:sendError(_("Banka hesabında yeterli para yok! (%d$)",client, totalAmount))
 		end
 	else
 		-- Possible Cheat attempt?
-		client:sendError(_("An Internal Error occured!", client))
+		client:sendError(_("Bir iç hata oluştu!", client))
 	end
 end
 
@@ -542,7 +542,7 @@ end
 
 function ShopManager:giveWeaponsFromOrder(player, weaponTable)
 	local playerWeapons = self:getPlayerWeapons(player)
-	outputChatBox(_("Du hast folgende Waffen und Magazine erhalten:", player),player,255,255,255)
+	outputChatBox(_("Şu silah ve şarjörleri aldın:", player),player,255,255,255)
 	for weaponID,v in pairs(weaponTable) do
 		for typ,amount in pairs(weaponTable[weaponID]) do
 			if amount > 0 then
@@ -552,16 +552,16 @@ function ShopManager:giveWeaponsFromOrder(player, weaponTable)
 						outputChatBox(_("%s %s", player, amount, WEAPON_NAMES[weaponID]),player,255,125,0)
 						giveWeapon(player, weaponID, mag)
 					else
-						outputChatBox(_("1 Schutzweste", player),player,255,125,0)
+						outputChatBox(_("1 çelik yelek", player),player,255,125,0)
 						player:setArmor(100)
 					end
 				elseif typ == "Munition" then
 					playerWeapons = self:getPlayerWeapons(player)
 					if playerWeapons[weaponID] then
 						giveWeapon(player,weaponID,amount*mag)
-						outputChatBox(_("%s %s Magazin/e", player, amount, WEAPON_NAMES[weaponID]),player,255,125,0)
+						outputChatBox(_("%s %s şarjör", player, amount, WEAPON_NAMES[weaponID]),player,255,125,0)
 					else
-						outputChatBox(_("Du hast keine %s für ein Magazin!", player, WEAPON_NAMES[weaponID]),player,255,0,0)
+						outputChatBox(_("Şarjör için %s yok!", player, WEAPON_NAMES[weaponID]),player,255,0,0)
 					end
 				end
 			end
@@ -574,6 +574,6 @@ function ShopManager:editShopVehicle( shop, model, index, property, value)
 		ShopManager.VehicleShopsMap[shop]:setProperty(model, index, property, value, client)
 		client:triggerEvent("onReceiveVehicleShops", ShopManager.VehicleShopsMap)
 	else 
-		client:sendError(_("Ein Fehler ist aufgetreten, Fahrzeug nicht gefunden!", client))
+		client:sendError(_("Bir hata oluştu, araç bulunamadı!", client))
 	end
 end

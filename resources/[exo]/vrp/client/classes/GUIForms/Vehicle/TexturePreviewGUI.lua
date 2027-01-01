@@ -9,7 +9,7 @@ function TexturePreviewGUI:constructor()
 	self.m_Path = "https://web.invalid/textures/"
 	self.m_Admin = false
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Fahrzeug-Textur Vorschau", false, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Araç kaplaması önizleme", false, true, self)
 	self.m_Window:deleteOnClose(true)
 	self.m_TextureList = GUIGridList:new(0, 40, self.m_Width, self.m_Height*0.6, self.m_Window)
 	self.m_TextureList:addColumn(_"Name", 1)
@@ -51,14 +51,14 @@ function TexturePreviewGUI:loadButtons()
 	if self.m_CheckButton then delete(self.m_CheckButton) end
 
 	if self.m_Admin then
-		self.m_AcceptButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.86, self.m_Width*0.98, self.m_Height*0.05, _"Freischalten", self.m_Window):setBackgroundColor(Color.Green)
+		self.m_AcceptButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.86, self.m_Width*0.98, self.m_Height*0.05, _"Aç", self.m_Window):setBackgroundColor(Color.Green)
 		self.m_AcceptButton.onLeftClick = function()
 			if self.m_SelectedID then
 				triggerServerEvent("texturePreviewUpdateStatus", localPlayer, self.m_SelectedID, TEXTURE_STATUS.Active)
 				triggerServerEvent("texturePreviewRequestTextures", localPlayer, self.m_Admin)
 			end
 		end
-		self.m_DeclineButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.92, self.m_Width*0.98, self.m_Height*0.05, _"Ablehnen", self.m_Window):setBackgroundColor(Color.Red)
+		self.m_DeclineButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.92, self.m_Width*0.98, self.m_Height*0.05, _"Reddet", self.m_Window):setBackgroundColor(Color.Red)
 		self.m_DeclineButton.onLeftClick = function()
 			if self.m_SelectedID then
 				triggerServerEvent("texturePreviewUpdateStatus", localPlayer, self.m_SelectedID, TEXTURE_STATUS.Declined)
@@ -66,10 +66,10 @@ function TexturePreviewGUI:loadButtons()
 			end
 		end
 	else
-		self.m_CheckButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.86, self.m_Width*0.98, self.m_Height*0.05, _"Freischaltung beantragen", self.m_Window):setBackgroundColor(Color.Green)
+		self.m_CheckButton = GUIButton:new(self.m_Width*0.01, self.m_Height*0.86, self.m_Width*0.98, self.m_Height*0.05, _"Onaya gönder", self.m_Window):setBackgroundColor(Color.Green)
 		self.m_CheckButton.onLeftClick = function()
 			if self.m_SelectedID then
-				QuestionBox:new(_("Möchtest du die Textur wirklich zur Überprüfung einsenden?\nVorsicht akzeptierte Texturen können nicht mehr verändert werden!"),
+				QuestionBox:new(_("Kaplamayı incelemeye göndermek istediğine emin misin?\nDikkat, kabul edilen kaplamalar sonradan değiştirilemez!"),
 				function()
 					triggerServerEvent("texturePreviewUpdateStatus", localPlayer, self.m_SelectedID, TEXTURE_STATUS.Pending)
 					triggerServerEvent("texturePreviewRequestTextures", localPlayer, self.m_Admin)
@@ -106,7 +106,7 @@ end
 function TexturePreviewGUI:Texture_Click(item)
     if item.Url then
 		self.m_SelectedID = item.Id
-		self.m_CreatorLabel:setText(_("Ersteller: %s", item.Creator))
+		self.m_CreatorLabel:setText(_("Oluşturan: %s", item.Creator))
 		triggerServerEvent("texturePreviewStartPreview", localPlayer, item.Url, item.Model)
 	end
 end

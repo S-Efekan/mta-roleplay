@@ -17,10 +17,10 @@ function VehicleShopGUI:constructor(rangeElement)
 	self.m_VehicleList = GUIGridList:new(0, self.m_Height/7+30, self.m_Width, self.m_Height-self.m_Height/7-self.m_Height/14-30, self.m_Window)
 	self.m_VehicleList:addColumn("Name", 0.43)
 	self.m_VehicleList:addColumn("Level", 0.11)
-	self.m_VehicleList:addColumn("Preis", 0.2)
-	self.m_VehicleList:addColumn("auf Lager", 0.15)
+	self.m_VehicleList:addColumn("Fiyat", 0.2)
+	self.m_VehicleList:addColumn("stokta", 0.15)
 	self.m_ShopImage = GUIImage:new(0, 30, self.m_Width, self.m_Height/7, "files/images/Shops/CouttSchutz.png", self.m_Window)
-	GUILabel:new(6, self.m_Height-self.m_Height/14, self.m_Width*0.5, self.m_Height/14, _"Doppelklick zum Kaufen", self.m_Window):setFont(VRPFont(self.m_Height*0.045)):setAlignY("center")
+	GUILabel:new(6, self.m_Height-self.m_Height/14, self.m_Width*0.5, self.m_Height/14, _"Satın almak için çift tıkla", self.m_Window):setFont(VRPFont(self.m_Height*0.045)):setAlignY("center")
 
 	self.m_VehicleBought = bind(self.Event_VehicleBought, self)
 	addEventHandler("vehicleBought", root, self.m_VehicleBought)
@@ -42,7 +42,7 @@ end
 
 function VehicleShopGUI:buyVehicle(item)
 	if item.VehicleId then
-		QuestionBox:new(_("Möchtest du das Fahrzeug %s wirklich für %s kaufen?", VehicleCategory:getSingleton():getModelName(item.VehicleId), toMoneyString(item.VehiclePrice)), function()
+		QuestionBox:new(_("%s aracını %s karşılığında almak istediğine emin misin?", VehicleCategory:getSingleton():getModelName(item.VehicleId), toMoneyString(item.VehiclePrice)), function()
 			triggerServerEvent("vehicleBuy", root, self.m_Id, item.VehicleId, item.VehicleIndex)
 		end,
 		nil,
@@ -70,7 +70,7 @@ function VehicleShopGUI:setVehicleList(list)
 	for k, v in pairs(list) do
 		for i = 1, #v do
 			vehicleCount = vehicleCount + 1
-			local stock = v[i][5] == -1 and "Ja" or ("%s/%s"):format(v[i][4], v[i][5])
+			local stock = v[i][5] == -1 and "Evet" or ("%s/%s"):format(v[i][4], v[i][5])
 			local item = self.m_VehicleList:addItem(VehicleCategory:getSingleton():getModelName(k), v[i][3], toMoneyString(v[i][2]), stock)
 			item.VehicleId = k
 			item.VehicleIndex = i
@@ -117,7 +117,7 @@ function VehicleShopGUI:Event_VehicleBought()
 		setElementCollidableWith(self.m_BuyVehicle,vehicle,false)
 	end
 	setTimer(bind(VehicleShopGUI.setColBack,self),15000,1,self.m_BuyVehicle)
-	SuccessBox:new(_"Glückwunsch! Du bist nun Besitzer eines neuen Fahrzeugs!")
+	SuccessBox:new(_"Tebrikler! Artık yeni bir aracın var!")
 end
 
 function VehicleShopGUI:setColBack()
@@ -147,11 +147,11 @@ function VehicleShopInfoGUI:constructor()
 
 	GUIForm.constructor(self, screenWidth-self.m_Width*1.5, screenHeight-self.m_Height*1.5, self.m_Width, self.m_Height, true)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Buffalo", true, false, self)
-	self.m_Label = GUIGridLabel:new(1, 1, 6, 5, "Muscle-Car\n1200kg Leergewicht\nrund 230 km/h Spitze\n5-Gang-Getriebe\nHeck-Antrieb", self.m_Window)
+	self.m_Label = GUIGridLabel:new(1, 1, 6, 5, "Muscle araba\n1200 kg boş ağırlık\nyaklaşık 230 km/sa\n5 vites\nArkadan çekiş", self.m_Window)
 
-	self.m_LightButton = GUIGridIconButton:new(1, 6, FontAwesomeSymbols.Lightbulb, self.m_Window):setTooltip("Licht an/aus", "bottom")
-	self.m_EngineButton = GUIGridIconButton:new(2, 6, FontAwesomeSymbols.Cogs, self.m_Window):setTooltip("Motor an/aus", "bottom")
-	self.m_DoorButton = GUIGridIconButton:new(3, 6, FontAwesomeSymbols.Key, self.m_Window):setTooltip("Türen auf/zu", "bottom")
+	self.m_LightButton = GUIGridIconButton:new(1, 6, FontAwesomeSymbols.Lightbulb, self.m_Window):setTooltip("Farları aç/kapat", "bottom")
+	self.m_EngineButton = GUIGridIconButton:new(2, 6, FontAwesomeSymbols.Cogs, self.m_Window):setTooltip("Motoru aç/kapat", "bottom")
+	self.m_DoorButton = GUIGridIconButton:new(3, 6, FontAwesomeSymbols.Key, self.m_Window):setTooltip("Kapıları aç/kapat", "bottom")
 
 	self.m_LightButton.onLeftClick = function()
 		if isElement(self.m_Veh) then
@@ -176,13 +176,13 @@ function VehicleShopInfoGUI:updateVehicle(veh)
 	self:resetOldVehicle()
 
 	local handling = veh:getHandling()
-	local driveType = {["fwd"] = _"Front-Antrieb", ["rwd"] = _"Heck-Antrieb", ["awd"] = _"Allrad-Antrieb"}
+	local driveType = {["fwd"] = _"Önden çekiş", ["rwd"] = _"Arkadan itiş", ["awd"] = _"Dört çeker"}
 	self.m_Veh = veh
 	self.m_Window:setTitleBarText(veh:getName())
-	self.m_Label:setText(("- %s\n- %s%s\n- %s$ Steuern / PayDay\n- %s kg Leergewicht\n~ %s km/h Höchstgeschw.\n- %s\n- %s Sitzplätze"):format(
+	self.m_Label:setText(("- %s\n- %s%s\n- %s$ vergi / maaş günü\n- %s kg boş ağırlık\n~ %s km/s azami hız\n- %s\n- %s koltuk"):format(
 		veh:getCategoryName(),
-		(veh:getFuelType() ~= "nofuel" and veh:getFuelTankSize().."-Liter-" or ""),
-		(veh:getFuelType() == "nofuel" and "kein Tank" or "Tank ("..FUEL_NAME[veh:getFuelType()]..")"),
+		(veh:getFuelType() ~= "nofuel" and veh:getFuelTankSize().." litre " or ""),
+		(veh:getFuelType() == "nofuel" and "depo yok" or "Tank ("..FUEL_NAME[veh:getFuelType()]..")"),
 		veh:getTax(),
 		handling["mass"],
 		veh:getMaxVelocityShopInfo(),

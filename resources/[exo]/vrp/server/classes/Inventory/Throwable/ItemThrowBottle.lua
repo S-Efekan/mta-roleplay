@@ -41,10 +41,10 @@ function ItemThrowBottle:Event_throwCallback(player)
 end
 
 function ItemThrowBottle:use(player)
-	if Fishing:getSingleton():isPlayerFishing(player) then return player:sendError(_("Pack erst deine Angel weg!")) end
+	if Fishing:getSingleton():isPlayerFishing(player) then return player:sendError(_("Önce oltanı kaldır!")) end
 	if not player:getThrowingObject() then 
-		player:meChat(true, "zieht eine Flasche.")
-		player:sendInfo(_("Die Flasche ist bereit!", player))
+		player:meChat(true, "bir şişe çıkarıyor.")
+		player:sendInfo(_("Şişe hazır!", player))
 		ThrowObject:new(player, ItemThrowBottle.Model, 1654, ItemThrowBottle.OffsetMatrix)
 			:setThrowCallback(bind(self.Event_throwCallback, self))
 			:setSkillBased(true)
@@ -55,8 +55,8 @@ function ItemThrowBottle:use(player)
 		if player:getThrowingObject():getModel() == ItemThrowBottle.Model then 
 			player:getThrowingObject():delete()
 			player:setThrowingObject(nil)
-			player:meChat(true, "legt die Flasche weg.")
-			player:sendInfo(_("Die Flasche wurde zurückgelegt!", player))
+			player:meChat(true, "şişeyi kaldırıyor.")
+			player:sendInfo(_("Şişe geri kondu!", player))
 		end
 	end
 end

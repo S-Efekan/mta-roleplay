@@ -21,23 +21,23 @@ function RankPermissionsGUI:constructor(permissionsType, type)
 
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Berechtigungen verwalten", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"İzinleri yönet", true, true, self)
 	
 	self.m_PermissionsList = GUIGridGridList:new(1, 1, 9, 11, self.m_Window)
-	self.m_PermissionsList:addColumn(_"Berechtigung", 1)
+	self.m_PermissionsList:addColumn(_"İzin", 1)
 	
-	self.m_SaveButton = GUIGridButton:new(1, 12, 11, 1, _"Speichern", self.m_Window)
+	self.m_SaveButton = GUIGridButton:new(1, 12, 11, 1, _"Kaydet", self.m_Window)
 	self.m_SaveButton.onLeftClick = bind(self.saveButton_Click, self)
 	
 	self.m_RankCheckBox = {}
-	self.m_RankCheckBox[0] = GUIGridCheckbox:new(10, 3, 1, 1, _"Rang 0", self.m_Window):setEnabled(false)
-	self.m_RankCheckBox[1] = GUIGridCheckbox:new(10, 4, 1, 1, _"Rang 1", self.m_Window):setEnabled(false)
-	self.m_RankCheckBox[2] = GUIGridCheckbox:new(10, 5, 1, 1, _"Rang 2", self.m_Window):setEnabled(false)
-	self.m_RankCheckBox[3] = GUIGridCheckbox:new(10, 6, 1, 1, _"Rang 3", self.m_Window):setEnabled(false)
-	self.m_RankCheckBox[4] = GUIGridCheckbox:new(10, 7, 1, 1, _"Rang 4", self.m_Window):setEnabled(false)
-	self.m_RankCheckBox[5] = GUIGridCheckbox:new(10, 8, 1, 1, _"Rang 5", self.m_Window):setEnabled(false)
+	self.m_RankCheckBox[0] = GUIGridCheckbox:new(10, 3, 1, 1, _"Rütbe 0", self.m_Window):setEnabled(false)
+	self.m_RankCheckBox[1] = GUIGridCheckbox:new(10, 4, 1, 1, _"Rütbe 1", self.m_Window):setEnabled(false)
+	self.m_RankCheckBox[2] = GUIGridCheckbox:new(10, 5, 1, 1, _"Rütbe 2", self.m_Window):setEnabled(false)
+	self.m_RankCheckBox[3] = GUIGridCheckbox:new(10, 6, 1, 1, _"Rütbe 3", self.m_Window):setEnabled(false)
+	self.m_RankCheckBox[4] = GUIGridCheckbox:new(10, 7, 1, 1, _"Rütbe 4", self.m_Window):setEnabled(false)
+	self.m_RankCheckBox[5] = GUIGridCheckbox:new(10, 8, 1, 1, _"Rütbe 5", self.m_Window):setEnabled(false)
 	if type ~= "company" then 
-		self.m_RankCheckBox[6] = GUIGridCheckbox:new(10, 9, 1, 1, _"Rang 6", self.m_Window):setEnabled(false)
+		self.m_RankCheckBox[6] = GUIGridCheckbox:new(10, 9, 1, 1, _"Rütbe 6", self.m_Window):setEnabled(false)
 	end
 	
 	for i, v in pairs(self.m_RankCheckBox) do

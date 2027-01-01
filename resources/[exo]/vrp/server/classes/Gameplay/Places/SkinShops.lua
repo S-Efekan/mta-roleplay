@@ -10,12 +10,12 @@ SkinShops = inherit(Singleton)
 function SkinShops:constructor()
 	InteriorEnterExit:new(Vector3(2244.5, -1665.1, 15.5), Vector3(207.6, -111.1, 1005.1), 0, 0, 15)
 	local blip = Blip:new("Skinshop.png", 2244.5, -1665.1,root,600)
-	blip:setDisplayText("Kleidungsgeschäft (Secondhand)", BLIP_CATEGORY.Shop)
+	blip:setDisplayText("Giyim mağazası (ikinci el)", BLIP_CATEGORY.Shop)
 	blip:setOptionalColor({217, 240, 224})
 
 	InteriorEnterExit:new(Vector3(477.996, -1534.395, 19.670), Vector3(161.39, -96.69, 1001.81), 0, 0, 18)
 	local blip = Blip:new("Skinshop.png", 477.996, -1534.395,root,600)
-	blip:setDisplayText("Kleidungsgeschäft (Luxus)", BLIP_CATEGORY.Shop)
+	blip:setDisplayText("Giyim mağazası (lüks)", BLIP_CATEGORY.Shop)
 	blip:setOptionalColor({217, 240, 224})
 	self.m_BankAccountServer = BankServer.get("shop.skin")
 
@@ -29,13 +29,13 @@ function SkinShops:Event_skinBuy(skinId)
 
 	if source:getMoney() >= price then
 		source:setSkin(skinId, true)
-		source:transferMoney(self.m_BankAccountServer, price, "Kleidungs-Kauf", "Gameplay", "Skin")
+		source:transferMoney(self.m_BankAccountServer, price, "Kıyafet alımı", "Gameplay", "Skin")
 
 		source:triggerEvent("skinBought", skinId)
 		source:giveAchievement(23)
 		self:giveClothItem(source, skinId)
 	else
-		source:sendError(_("Du hast nicht genügend Geld!", source))
+		source:sendError(_("Yeterince paran yok!", source))
 	end
 end
 

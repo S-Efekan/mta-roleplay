@@ -105,15 +105,15 @@ function EasterEggArcade.HUD:drawOverlay()
 end
 
 function EasterEggArcade.HUD:drawGameOver()
-	dxDrawText("GAME OVER!", 3, 3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
-	dxDrawText("GAME OVER!", 0, 0, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(200, 200, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
-	dxDrawText("Press R to Restart!", 0, self.m_FontBigHeight*3 , EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(200, 200, 0, 255), 1, getVRPFont(self.m_Font), "center", "center")
+	dxDrawText("OYUN BİTTİ!", 3, 3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
+	dxDrawText("OYUN BİTTİ!", 0, 0, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(200, 200, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
+	dxDrawText("Yeniden başlamak için R'ye bas!", 0, self.m_FontBigHeight*3 , EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(200, 200, 0, 255), 1, getVRPFont(self.m_Font), "center", "center")
 end
 
 function EasterEggArcade.HUD:drawWin()
-	dxDrawText("WON!", 3, 3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
-	dxDrawText("WON!", 0, 0, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 200, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
-	dxDrawText("Press Enter to proceed!", 0, self.m_FontBigHeight*3 , EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 200, 0, 255), 1, getVRPFont(self.m_Font), "center", "center")
+	dxDrawText("KAZANDIN!", 3, 3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
+	dxDrawText("KAZANDIN!", 0, 0, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 200, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
+	dxDrawText("Devam etmek için Enter'a bas!", 0, self.m_FontBigHeight*3 , EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 200, 0, 255), 1, getVRPFont(self.m_Font), "center", "center")
 end
 
 function EasterEggArcade.HUD:drawLevelInfo()
@@ -124,8 +124,8 @@ function EasterEggArcade.HUD:drawLevelInfo()
 			dxDrawText("Enemy: "..self.m_Enemy.."!", 0, self.m_FontBigHeight*3+3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_Font), "center", "center")
 			dxDrawText("Enemy: "..self.m_Enemy.."!", 3, self.m_FontBigHeight*3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(244, 66, 194, 255), 1, getVRPFont(self.m_Font), "center", "center")
 		else
-			dxDrawText("Collect your prize!", 3, (EASTEREGG_WINDOW[2].y*0.1)+3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
-			dxDrawText("Collect your prize!", 0, EASTEREGG_WINDOW[2].y*0.1, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(244, 66, 194, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
+			dxDrawText("Ödülünü al!", 3, (EASTEREGG_WINDOW[2].y*0.1)+3, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(0, 0, 0, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
+			dxDrawText("Ödülünü al!", 0, EASTEREGG_WINDOW[2].y*0.1, EASTEREGG_WINDOW[2].x, EASTEREGG_WINDOW[2].y, tocolor(244, 66, 194, 255), 1, getVRPFont(self.m_FontBig), "center", "center")
 		end
 	end
 end

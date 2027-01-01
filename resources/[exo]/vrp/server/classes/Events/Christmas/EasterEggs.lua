@@ -38,8 +38,8 @@ function ChristmasEasterEggs:startPresentSpawnEasterEgg()
     end
 
     for i, player in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
-        player:triggerEvent("breakingNews", "Schneit es?", "Weihnachts News")
-        player:triggerEvent("breakingNews", "Berichten zufolge soll der Weihnachtsmann in Los Santos Geschenke verloren haben.", "Weihnachts News")
-        player:triggerEvent("breakingNews", "Haltet also die Augen auf!", "Weihnachts News")
+        player:triggerEvent("breakingNews", "Kar mı yağıyor?", "Noel haberleri")
+        player:triggerEvent("breakingNews", "Haberlere göre Noel Baba Los Santos'ta hediyelerini kaybetmiş.", "Noel haberleri")
+        player:triggerEvent("breakingNews", "Gözünüzü açık tutun!", "Noel haberleri")
     end
 end

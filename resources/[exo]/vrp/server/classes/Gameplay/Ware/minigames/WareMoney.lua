@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareMoney = inherit(Object)
-WareMoney.modeDesc = "Sammle 6000 Dollar ein!"
+WareMoney.modeDesc = "6000 dolar topla!"
 WareMoney.time = 1
 
 function WareMoney:constructor( super )
@@ -43,7 +43,7 @@ function WareMoney:onCollectPickup( player )
 	if isWareMoney then
 		if player:getDimension() == source:getDimension() then
 			player:setData("ware:money", (player:getData("ware:money") or 0)+1500)
-			player:sendShortMessage(_("%d$/6000$ eingesammelt", player, player:getData("ware:money")))
+			player:sendShortMessage(_("%d$/6000$ toplandı", player, player:getData("ware:money")))
 			if player:getData("ware:money") >= 6000 then
 				self.m_Super:addPlayerToWinners( player )
 			end

@@ -147,28 +147,28 @@ function VehicleHangars:EntranceShape_Hit(hitElement, matchingDimension)
 				return
 			end
 			if table.size(getVehicleOccupants(vehicle)) > 1 then
-				hitElement:sendError(_("Du kannst nur ohne Mitfahrer in deine Garage fahren!", hitElement))
+				hitElement:sendError(_("Garajına yalnızca yolcu yokken girebilirsin!", hitElement))
 				return
 			end
 			if not instanceof(vehicle, Vehicle) or not vehicle:isPermanent() then
-				hitElement:sendError(_("Nicht-permanente Fahrzeuge können nicht in der Garage abgestellt werden!", hitElement))
+				hitElement:sendError(_("Kalıcı olmayan araçlar garaja bırakılamaz!", hitElement))
 				return
 			end
 			if not instanceof(vehicle, Vehicle) or vehicle:getOwner() ~= hitElement:getId() then
-				hitElement:sendError(_("Du kannst nur deine eigenen Fahrzeuge in der Garage abstellen!", hitElement))
+				hitElement:sendError(_("Garaja yalnızca kendi araçlarını bırakabilirsin!", hitElement))
 				return
 			end
         end
 
         if hitElement:getGarageType() == 0 then
-            hitElement:sendError(_("Du besitzt keine Garage!", hitElement))
+            hitElement:sendError(_("Garajın yok!", hitElement))
             return
         end
 
 		local session = self:openSessionForPlayer(hitElement, source.EntranceId)
 		if vehicle then
 			if #session:getSlots() == self:getMaxSlots(hitElement:getGarageType()) then
-				hitElement:sendError(_("Diese Garage bietet keinen Platz für ein weiteres Fahrzeug! Steige aus!", hitElement))
+				hitElement:sendError(_("Bu garajda başka araca yer yok! Araçtan in!", hitElement))
 				return
 			end
 		end

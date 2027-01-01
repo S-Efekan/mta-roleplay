@@ -7,10 +7,10 @@
 -- ****************************************************************************
 ItemDrugs = inherit(Item)
 ItemDrugs.Texts = {
-	["Weed"] = "raucht Weed",
-	["Shrooms"] = "isst einen Magic Mushroom",
-	["Heroin"] = "spritzt sich Heroin",
-	["Kokain"] = "schnupft Kokain",
+	["Weed"] = "ot içiyor",
+	["Shrooms"] = "sihirli mantar yiyor",
+	["Heroin"] = "eroin alıyor",
+	["Kokain"] = "kokain çekiyor",
 
 }
 

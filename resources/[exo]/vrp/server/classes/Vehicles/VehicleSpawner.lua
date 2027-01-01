@@ -42,7 +42,7 @@ function VehicleSpawner:constructor(x, y, z, vehicles, rotation, spawnConditionF
 	self.m_PostSpawnFunc = postSpawnFunc
 
 	self.m_Marker = createMarker(x, y, z, "cylinder", 1.2, 255, 0, 0)
-	ElementInfo:new(self.m_Marker, "Ausgang", 1.2, "Car", true)
+	ElementInfo:new(self.m_Marker, "Çıkış", 1.2, "Car", true)
 	--bind(self.markerHit, self)
 	
 	addEventHandler("onMarkerHit", self.m_Marker, function(hitElement)
@@ -58,7 +58,7 @@ function VehicleSpawner:markerHit(hitElement, matchingDimension)
 		if getElementType(hitElement) == "player" and matchingDimension and not isPedInVehicle(hitElement) then
 			if self.m_ConditionFunc and not self.m_ConditionFunc(hitElement) then
 				if self.m_ConditionError then
-					hitElement:sendError(_("Du bist nicht berechtigt dieses Fahrzeug zu erstellen!", hitElement))
+					hitElement:sendError(_("Bu aracı oluşturma yetkin yok!", hitElement))
 				end
 				return
 			end
@@ -75,7 +75,7 @@ addEventHandler("vehicleSpawn", root,
 		if not shop then return end
 
 		if (client:getPosition() - shop.m_Marker:getPosition()).length > 10 then
-			client:sendError(_("Du bist zu weit entfernt!", client))
+			client:sendError(_("Çok uzaktasın!", client))
 			return
 		end
 
@@ -93,7 +93,7 @@ addEventHandler("vehicleSpawn", root,
 		nextframe(
 			function(player)
 				if not player:hasCorrectLicense(vehicle) then
-					player:sendWarning(_("Du hast nicht den passenden Führerschein!", player))
+					player:sendWarning(_("Uygun ehliyetin yok!", player))
 					vehicle:destroy()
 					return
 				end
@@ -150,12 +150,12 @@ function VehicleSpawner:initializeAll()
 		if player:getMoney() >= VEHICLE_RENTAL_PRICE then
 			return true
 		else
-			player:sendError(_("Du hast nicht genug Geld dabei! (%s$)", player, VEHICLE_RENTAL_PRICE))
+			player:sendError(_("Üstünde yeterli para yok! (%s$)", player, VEHICLE_RENTAL_PRICE))
 		end
 	end
 
 	local function postSpawn(vehicle, player)
-		player:transferMoney({CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT), nil, true}, VEHICLE_RENTAL_PRICE, "Fahrzeugverleih", "Gameplay", "VehicleRent")
+		player:transferMoney({CompanyManager:getSingleton():getFromId(CompanyStaticId.EPT), nil, true}, VEHICLE_RENTAL_PRICE, "Araç kiralama", "Gameplay", "VehicleRent")
 	end
 
 	VehicleSpawner:new( 1508.79, -1749.41, 12.55, {"Bike", "BMX", "Faggio"}, 0, spawnCondition, postSpawn):toggleConditionError(false):showEPTAdvertisement(true) -- city hall

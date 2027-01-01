@@ -29,7 +29,7 @@ function Event:virtual_constructor(Id)
 				if not self:isMember(hitElement) then
 					self:openGUI(hitElement)
 				else
-					hitElement:sendWarning(_("Du nimmst bereits an diesem Event teil!", hitElement))
+					hitElement:sendWarning(_("Bu etkinliğe zaten katılıyorsun!", hitElement))
 				end
 			end
 		end
@@ -43,7 +43,7 @@ function Event:virtual_constructor(Id)
 					-- Quit the player if he leaves the zone
 					self:quit(hitElement, true)
 
-					hitElement:sendWarning(_("Du hast die Eventzone verlassen und nimmst deshalb nicht mehr am Event teil!", hitElement))
+					hitElement:sendWarning(_("Etkinlik alanından çıktığın için artık etkinlikte değilsin!", hitElement))
 					hitElement:triggerEvent("CountdownStop", "Event")
 				end
 			end
@@ -76,7 +76,7 @@ function Event:getId()
 end
 
 function Event:join(player)
-	self:sendMessage("%s ist dem Event beigetreten!", 255, 255, 0, getPlayerName(player))
+	self:sendMessage("%s etkinliğe katıldı!", 255, 255, 0, getPlayerName(player))
 	table.insert(self.m_Players, player)
 
 	if self.onJoin then self:onJoin(player) end
@@ -105,7 +105,7 @@ function Event:start()
 	end
 	if #self.m_Players <= 2 then
 		for k, player in pairs(self.m_Players) do
-			player:sendShortMessage(_("Das Event wurde wegen zu weniger Spieler abgesagt!", player))
+			player:sendShortMessage(_("Etkinlik, yeterli oyuncu olmadığı için iptal edildi!", player))
 		end
 
 		delete(self)

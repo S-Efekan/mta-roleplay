@@ -48,15 +48,15 @@ end
 
 function Item:startObjectPlacing(player, callback, hideObject, customModel)
 	if player.m_PlacingInfo then
-		player:sendError(_("Du kannst nur ein Objekt zur selben Zeit setzen!", player))
+		player:sendError(_("Aynı anda yalnızca bir nesne yerleştirebilirsin!", player))
 		return false
 	end
 	if player:getData("inJail") or player:getData("inAdminPrison") then
-		player:sendError(_("Du kannst hier keine Objekte platzieren.", player)) 
+		player:sendError(_("Buraya nesne yerleştiremezsin.", player)) 
 		return false
 	end
 	if player:isDead() or player:getData("isInDeathMatch") or player:getData("isInColorCars") then
-		player:sendError(_("Du kannst keine Objekte platzieren.", player))
+		player:sendError(_("Nesne yerleştiremezsin.", player))
 		return false
 	end
 
@@ -72,10 +72,10 @@ addEventHandler("itemPlaced", root,
 		local placingInfo = client.m_PlacingInfo
 		if placingInfo then
 			if x then
-				client:sendShortMessage(_("%s %s.", client, placingInfo.item:getName(), moved and "verschoben" or "platziert"), nil, nil, 1000)
+				client:sendShortMessage(_("%s %s.", client, placingInfo.item:getName(), moved and "taşındı" or "yerleştirildi"), nil, nil, 1000)
 				placingInfo.callback(placingInfo.item, Vector3(x, y, z), rotation)
 			else
-				client:sendShortMessage(_("Vorgang abgebrochen.", client), nil, nil, 1000)
+				client:sendShortMessage(_("İşlem iptal edildi.", client), nil, nil, 1000)
 				placingInfo.callback(placingInfo.item, false) 
 			end
 			client.m_PlacingInfo = nil

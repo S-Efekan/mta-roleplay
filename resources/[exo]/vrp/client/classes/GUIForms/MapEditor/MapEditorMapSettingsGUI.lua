@@ -15,20 +15,20 @@ function MapEditorMapSettingsGUI:constructor(id, mapInfos)
 	self.m_Height = grid("y", 6)
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Map Editor: Map Einstellungen", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Harita düzenleyici: Harita ayarları", true, true, self)
 	
 	self.m_NameLabel = GUIGridLabel:new(1, 1, 4, 1, "Name:", self.m_Window)
-	self.m_ActiveLabel = GUIGridLabel:new(1, 2, 4, 1, "Aktiv:", self.m_Window)
-	self.m_SaveObjectsLabel = GUIGridLabel:new(1, 3, 4, 1, "Speichert Objekte:", self.m_Window)
-	self.m_DeactivatableLabel = GUIGridLabel:new(1, 4, 4, 1, "(De-) aktivierbar:", self.m_Window)
+	self.m_ActiveLabel = GUIGridLabel:new(1, 2, 4, 1, "Açık:", self.m_Window)
+	self.m_SaveObjectsLabel = GUIGridLabel:new(1, 3, 4, 1, "Nesneleri saklar:", self.m_Window)
+	self.m_DeactivatableLabel = GUIGridLabel:new(1, 4, 4, 1, "Açılıp kapanabilir:", self.m_Window)
 	
 	self.m_NameEdit = GUIGridEdit:new(5, 1, 7, 1, self.m_Window)
 	self.m_ActiveSwitch = GUIGridSwitch:new(5, 2, 3, 1, self.m_Window)
 	self.m_SaveObjectsSwitch = GUIGridSwitch:new(5, 3, 3, 1, self.m_Window)
 	self.m_DeactivatableSwitch = GUIGridSwitch:new(5, 4, 3, 1, self.m_Window)
 	
-	self.m_SaveButton = GUIGridButton:new(4, 5, 4, 1, "Speichern", self.m_Window)
-    self.m_DiscardButton = GUIGridButton:new(8, 5, 4, 1, "Abbrechen", self.m_Window)
+	self.m_SaveButton = GUIGridButton:new(4, 5, 4, 1, "Kaydet", self.m_Window)
+    self.m_DiscardButton = GUIGridButton:new(8, 5, 4, 1, "İptal", self.m_Window)
 
     self.m_SaveButton.onLeftClick = function()
         local name = self.m_MapInfos[1] ~= self.m_NameEdit:getText() and self.m_NameEdit:getText() or false

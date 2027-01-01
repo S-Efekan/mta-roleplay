@@ -26,7 +26,7 @@ function JobGravel:constructor()
 end
 
 function JobGravel:start()
-	QuestionBox:new(_"Willst du das Tutorial zum Kiesgruben-Job ansehen?", bind(self.onInfo, self))
+	QuestionBox:new(_"Çakıl ocağı işinin tanıtımını izlemek ister misin?", bind(self.onInfo, self))
 	
 	HelpBar:getSingleton():setLexiconPage(LexiconPages.JobGravel)
 
@@ -44,7 +44,7 @@ function JobGravel:start()
 	self.m_DumperDeliverMarker = createMarker(824.22, 919.35, 13.35, "cylinder", 8, 255, 125, 0, 100)
 	self.m_DumperDeliverBlip = Blip:new("Marker.png", 824.22, 919.35, 999)
 	self.m_DumperDeliverBlip:setColor(BLIP_COLOR_CONSTANTS.Red)
-	self.m_DumperDeliverBlip:setDisplayText("Dumper-Abgabe")
+	self.m_DumperDeliverBlip:setDisplayText("Kamyon teslim noktası")
 
 	addEventHandler("onClientColShapeHit", self.m_DumperDeliverCol, bind(self.onDumperDeliverColHit, self))
 
@@ -141,7 +141,7 @@ end
 
 function JobGravel:onInfo()
 	if localPlayer.vehicle then
-		ErrorBox:new(_"Bitte erst aus dem Fahrzeug aussteigen!")
+		ErrorBox:new(_"Lütfen önce araçtan in!")
 		return
 	end
 	CutscenePlayer:getSingleton():playCutscene("GravelJob",
@@ -206,7 +206,7 @@ function JobGravel:generateRocks()
 		self.m_RockCols[index].Blip = Blip:new("Marker.png", data["col"].x, data["col"].y)
 		self.m_RockCols[index].Blip:setColor(BLIP_COLOR_CONSTANTS.Yellow)
 		self.m_RockCols[index].Blip:setSize(Blip.getDefaultSize()/2)
-		self.m_RockCols[index].Blip:setDisplayText("Stein")
+		self.m_RockCols[index].Blip:setDisplayText("Taş")
 		self.m_RockCols[index].Rock = self.m_Rocks[index]
 		self.m_RockCols[index].Times = math.random(4, 10)
 		addEventHandler("onClientColShapeHit", self.m_RockCols[index], self.m_OnRockColHitBind)
@@ -359,13 +359,13 @@ function JobGravelProgress:constructor()
 	self.m_Progress = GUIProgressBar:new(0,0,self.m_Width, self.m_Height,self)
 	self.m_Progress:setForegroundColor(tocolor(50,200,255))
 	self.m_Progress:setBackgroundColor(tocolor(180,240,255))
-	self.m_ProgLabel = GUILabel:new(0, 0, self.m_Width, self.m_Height, "Abgebaut: 0 %", self):setAlignX("center"):setAlignY("center"):setFont(VRPFont(self.m_Height*0.75)):setColor(Color.Black)
+	self.m_ProgLabel = GUILabel:new(0, 0, self.m_Width, self.m_Height, "Kazılan: %0", self):setAlignX("center"):setAlignY("center"):setFont(VRPFont(self.m_Height*0.75)):setColor(Color.Black)
 end
 
 function JobGravelProgress:setProgress(prog, max)
 	if not prog then delete(self) return end
 	prog = math.floor(prog/max*100)
-	self.m_ProgLabel:setText("Abgebaut: "..prog.." %")
+	self.m_ProgLabel:setText("Kazılan: "..prog.." %")
 	self.m_Progress:setProgress(prog)
 end
 

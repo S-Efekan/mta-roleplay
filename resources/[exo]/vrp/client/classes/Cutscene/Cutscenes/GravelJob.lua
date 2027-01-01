@@ -47,7 +47,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 2000;
 			duration = 5000;
-			text = "Es gibt verschiedene Aufgaben in der Kiesgrube!";
+			text = "Çakıl ocağında farklı işler var!";
 		};
 		{
 			action = "Camera.move"; -- Move to Step 1
@@ -67,7 +67,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 12000;
 			duration = 6000;
-			text = "Als erstes müssen mit der Spitzhacke die hellen Felsen abgebaut werden!";
+			text = "Önce açık renkli kayalar kazmayla kırılmalı!";
 		};
 		{
 			action = "Camera.move"; -- Move To Target 1
@@ -87,7 +87,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 19000;
 			duration = 6000;
-			text = "Die gewonnen Steine müssen mit Bulldozern in diese Behälter geschoben werden!";
+			text = "Çıkan taşlar buldozerle bu haznelere itilmeli!";
 		};
 		{
 			action = "Camera.move"; -- Move To Band
@@ -100,7 +100,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 26000;
 			duration = 10000;
-			text = "Steine werden automatisch über die Förderbänder ins Lager transportiert!";
+			text = "Taşlar taşıma bandıyla kendiliğinden depoya gider!";
 		};
 		{
 			action = "Camera.move"; -- Move To Stock
@@ -120,7 +120,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 36000;
 			duration = 5000;
-			text = "Anschließend können die Steine hier in einen Dumper geladen werden,";
+			text = "Sonra taşlar burada damperli kamyona yüklenir,";
 		};
 		{
 			action = "Camera.move"; -- Move Track
@@ -133,7 +133,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 42000;
 			duration = 5000;
-			text = "und vorsichtig über den Weg";
+			text = "dikkatlice bu yoldan";
 		};
 		{
 			action = "Camera.move"; -- Move Delivery Point
@@ -146,7 +146,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 48000;
 			duration = 6000;
-			text = "zu diesem Abgabepunkt gebracht werden!";
+			text = "şu teslim noktasına götürülür!";
 		};
 		{
 			action = "Camera.move"; -- Move Delivery Point
@@ -159,7 +159,7 @@ CutscenePlayer:getSingleton():registerCutscene("GravelJob", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 54000;
 			duration = 8000;
-			text = "Wir hoffen du hast Spaß mit diesem Job!";
+			text = "Bu işte iyi eğlenceler dileriz!";
 		};
 		{
 			action = "General.fade";

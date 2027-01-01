@@ -127,7 +127,7 @@ end
 function FactionVehicle:onEnter(player, seat)
 	if self:getModel() == 425 or self:getModel() == 520 or self:getModel() == 432 then
 		if not player:getFaction() or not player:isFactionDuty() or (player:getFaction() and player:getFaction():getId() ~= self:getOwner()) then
-			player:sendError(_("Du bist kein Soldat im Dienst!", player))
+			player:sendError(_("Görevde bir asker değilsin!", player))
 			removePedFromVehicle(player)
 			local x,y,z = getElementPosition(player)
 			setElementPosition(player,x,y,z)
@@ -246,7 +246,7 @@ function FactionVehicle:loadFactionItem(player, itemName, amount, inventory)
 		if FACTION_TRUNK_MAX_ITEMS[itemName] >= self.m_FactionTrunk[itemName]+amount then
 			if inventory then
 				if not player:getInventory():removeItem(itemName, amount) then
-					player:sendError(_("Du hast keine %d Stk. von diesem Item dabei! (%s)", player, amount, itemName))
+					player:sendError(_("Üstünde bu eşyadan %d adet yok! (%s)", player, amount, itemName))
 					return
 				end 
 			end
@@ -258,30 +258,30 @@ function FactionVehicle:loadFactionItem(player, itemName, amount, inventory)
 				if not forFaction or forFaction == 0 or forFaction == player:getFaction():getId() then
 					if not isEquipment then
 						self.m_FactionTrunk[itemName] = self.m_FactionTrunk[itemName]+amount
-						player:sendShortMessage(_("Du hast %d %s in das Fahrzeug geladen!", player, amount, itemName))
+						player:sendShortMessage(_("Araca %d %s yükledin!", player, amount, itemName))
 						self:setData("factionTrunk", self.m_FactionTrunk, true)
 					else 
 						player:getFaction():getDepot():addEquipment(player, itemName, amount, true)
-						player:sendShortMessage(_("Du hast %d %s gekauft! Diese wurden ins Lager abgelegt!", player, amount, itemName))
+						player:sendShortMessage(_("%d %s satın aldın! Bunlar depoya kondu!", player, amount, itemName))
 					end
 					if price > 0 and not inventory then 
 						player:getFaction().m_BankAccount:transferMoney(FactionState:getSingleton().m_BankAccountServer, price, "SWAT-Equipment", "Faction")
-						player:getFaction():sendShortMessage(("%s hat %d %s gekauft!"):format(player:getName(), amount, itemName))
-						player:getFaction():addLog(player, "Item", ("hat %d %s für $%s gekauft!"):format(amount, itemName, price))
+						player:getFaction():sendShortMessage(("%s satın aldı: %d %s!"):format(player:getName(), amount, itemName))
+						player:getFaction():addLog(player, "Item", ("%d %s satın aldı, tutar: $%s!"):format(amount, itemName, price))
 					end
 				else 
 					if forFaction and forFaction > 0 then
-						player:sendError(_("Nur Mitglieder des %s dürfen dies beladen!", player, FactionManager:getSingleton():getFromId(forFaction) and FactionManager:getSingleton():getFromId(forFaction):getName()))
+						player:sendError(_("Bunu yalnızca %s üyeleri yükleyebilir!", player, FactionManager:getSingleton():getFromId(forFaction) and FactionManager:getSingleton():getFromId(forFaction):getName()))
 					end
 				end
 			else 
-				player:sendError(_("Du kannst dieses Item nicht kaufen!", player))
+				player:sendError(_("Bu eşyayı satın alamazsın!", player))
 			end
 		else
-			player:sendError(_("In dieses Fahrzeug passen maximal %d Stk. dieses Items! (%s)", player, FACTION_TRUNK_MAX_ITEMS[itemName], itemName))
+			player:sendError(_("Bu araca bu eşyadan en fazla %d adet sığar! (%s)", player, FACTION_TRUNK_MAX_ITEMS[itemName], itemName))
 		end
 	else
-		player:sendError(_("Ungültiges Element!", player))
+		player:sendError(_("Geçersiz öğe!", player))
 	end
 end
 
@@ -290,14 +290,14 @@ function FactionVehicle:takeFactionItem(player, itemName)
 		if self.m_FactionTrunk[itemName] >= 1 then
 			if player:getInventory():giveItem(itemName, 1) then
 				self.m_FactionTrunk[itemName] = self.m_FactionTrunk[itemName]-1
-				player:sendShortMessage(_("Du hast 1 %s aus dem Fahrzeug in dein Inventar gepackt!", player, itemName))
-				player:getFaction():addLog(player, "Item", ("hat %s in den %s (%s) gelegt!"):format(itemName, self:getName(), self:getPlateText()))
+				player:sendShortMessage(_("Araçtan 1 %s alıp envanterine koydun!", player, itemName))
+				player:getFaction():addLog(player, "Item", ("eşya koydu: %s, araç: %s (%s)!"):format(itemName, self:getName(), self:getPlateText()))
 			end
 		else
-			player:sendError(_("Dieses Item ist nicht mehr im Fahrzeug! (%s)", player, itemName))
+			player:sendError(_("Bu eşya artık araçta değil! (%s)", player, itemName))
 		end
 	else
-		player:sendError(_("Ungültiges Element!", player))
+		player:sendError(_("Geçersiz öğe!", player))
 	end
 end
 

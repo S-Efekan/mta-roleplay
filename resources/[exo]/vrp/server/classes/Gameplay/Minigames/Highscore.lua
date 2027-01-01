@@ -20,7 +20,7 @@ addEventHandler("highscoreRequestData", root,
 		if Highscore.getFromName(name) then
 			client:triggerEvent("highscoreReceiveData", Highscore.getFromName(name):getHighscoresFormated())
 		else
-			client:sendError("Highscore not found!")
+			client:sendError("Puan tablosu bulunamadı!")
 		end
 	end
 )

@@ -170,7 +170,7 @@ end
 
 function Player:setJailBail( bail )
 	if bail > 0 then
-		self:sendMessage(_("Knast: Du kannst dich mit /bail für %d$ freikaufen!", self, bail), 255, 0, 0)
+		self:sendMessage(_("Hapis: /bail yazarak %d$ karşılığında çıkabilirsin!", self, bail), 255, 0, 0)
 	end
 	self.m_Bail = bail
 end
@@ -316,13 +316,13 @@ function Player:loadCharacterInfo()
 	self:getOfflineMessages()
 	if self.m_OfflineMessages then
 		for key, msg in ipairs( self.m_OfflineMessages ) do
-			self:sendShortMessage(msg[1], "Offlinenachricht", nil, -1)
+			self:sendShortMessage(msg[1], "Çevrimdışı mesaj", nil, -1)
 		end
 	end
 
 	if row.TakeWeaponsOnLogin == 1 then
 		takeAllWeapons(self)
-		self:sendShortMessage("Deine Waffen wurden abgenommen, weil du nicht richtig ausgeloggt wurdest!")
+		self:sendShortMessage("Oyundan düzgün çıkmadığın için silahların alındı!")
 		self:setTakeWeaponsOnLogin(false)
 	end
 
@@ -336,7 +336,7 @@ end
 
 function Player:initialiseBinds()
 	if self:getFaction() then
-		bindKey(self, "y", "down", "chatbox", "Fraktion")
+		bindKey(self, "y", "down", "chatbox", "Teskilat")
 	end
 	bindKey(self, "horn", "both", PoliceAnnouncements:getSingleton().m_BindFunction)
 	bindKey(self, "aim_weapon", "both", Guns:getSingleton().m_GrenadeBind)
@@ -444,10 +444,10 @@ function Player:spawn()
 					if vehicle:getSpeed() == 0 then
 						spawnSuccess = spawnPlayer(self, vehicle.matrix:transformPosition(VEHICLE_SPAWN_OFFSETS[vehicle:getModel()]), 0, self.m_Skin or 0, 0, 0)
 					else
-						self:sendWarning("Spawnen am Fahrzeug nicht möglich, Fahrzeug wird gerade benutzt")
+						self:sendWarning("Aracında doğamazsın, araç şu anda kullanılıyor")
 					end
 				else
-					self:sendWarning("Spawnen am Fahrzeug nicht möglich, dass Fahrzeug ist am Abschlepphof oder ist nicht mehr vorhanden")
+					self:sendWarning("Aracında doğamazsın, araç çekici otoparkında ya da artık yok")
 				end
 			end
 		elseif self.m_SpawnLocation == SPAWN_LOCATIONS.HOUSE then
@@ -458,7 +458,7 @@ function Player:spawn()
 						spawnSuccess = true
 					end
 				else
-					self:sendWarning("Spawnen im Haus nicht möglich, du hast kein Zugriff mehr auf das Haus")
+					self:sendWarning("Evde doğamazsın, artık eve erişimin yok")
 				end
 			end
 		elseif self.m_SpawnLocation == SPAWN_LOCATIONS.FACTION_BASE then
@@ -676,7 +676,7 @@ function Player:takeEquipment(noOutput)
 	end
 	if count > 0 then
 		if not noOutput then
-			self:sendShortMessage(("Dir wurden %i Items vom Equipment abgenommen!"):format(count), "Medical Center - Los Santos")
+			self:sendShortMessage(("Ekipmanından %i eşya alındı!"):format(count), "Medical Center - Los Santos")
 		end
 	end
 end
@@ -762,7 +762,7 @@ function Player.staticFactionAllianceChatHandler(self, command, ...)
 			self.m_Faction:sendBndChatMessage(self, table.concat({...}, " "), bndFaction)
 			bndFaction:sendBndChatMessage(self, table.concat({...}, " "), bndFaction)
 		else
-			self:sendError(_("Eure Allianz hat kein Bündnis!", self))
+			self:sendError(_("Grubunuzun ittifakı yok!", self))
 		end
 	end
 end
@@ -847,7 +847,7 @@ function Player:setXP(xp)
 	local oldLevel = self:getLevel()
 	if self:getLevel() > oldLevel then
 		--self:triggerEvent("levelUp", self:getLevel())
-		self:sendInfo(_("Du bist zu Level %d aufgestiegen", self, self:getLevel()))
+		self:sendInfo(_("%d. seviyeye yükseldin", self, self:getLevel()))
 	end
 end
 
@@ -905,7 +905,7 @@ function Player:checkLastDamaged()
 		if player and isValidElement(player, "player") then
 			if now - tick < 60*3 then
 				local secondsMinutes = string.format("%.2d:%.2d", (now - tick)/60%60, (now - tick)%60)
-				player:sendShortMessage(_("Der Spieler %s hat sich geheilt! (Zeit: %s Minuten)", player, self:getName(), secondsMinutes), "Kampfheilung!", nil, -1)
+				player:sendShortMessage(_("%s kendini iyileştirdi! (Süre: %s dakika)", player, self:getName(), secondsMinutes), "Savaşta iyileşme!", nil, -1)
 				self:removeLastDamaged(player)
 			else
 				if now - tick > 60*3 then
@@ -1013,8 +1013,8 @@ function Player:payDay()
 	if outgoing_vehicles > 0 and time.timestamp - lastVehicleTax < 7 * 86400 then outgoing_vehicles = 0 end
 	if outgoing_vehicles > 0 then
 		self:setPermit("aracVergisi", time.timestamp)
-		self:addPaydayText("outgoing", _("Fahrzeugsteuer", self), outgoing_vehicles)
-		self:transferBankMoney({BankServer.get("server.vehicle_tax"), nil, nil, true}, outgoing_vehicles, _("Fahrzeugsteuer", self), "Vehicle", "Tax", {silent = true, allowNegative = true})
+		self:addPaydayText("outgoing", _("Araç vergisi", self), outgoing_vehicles)
+		self:transferBankMoney({BankServer.get("server.vehicle_tax"), nil, nil, true}, outgoing_vehicles, _("Araç vergisi", self), "Vehicle", "Tax", {silent = true, allowNegative = true})
 		temp_bank_money = temp_bank_money - outgoing_vehicles
 		points_total = points_total + vehiclesTaxAmount*2
 	end
@@ -1028,10 +1028,10 @@ function Player:payDay()
 					outgoing_house = outgoing_house + rent
 					temp_bank_money = temp_bank_money - rent
 					points_total = points_total + 1
-					self:transferBankMoney({house.m_BankAccount, nil, nil, true}, rent, _("Miete an %s von %s", self, Account.getNameFromId(house:getOwner()), self:getName()), "House", "Rent", {silent = true})
-					self:addPaydayText("outgoing", _("Miete an %s", self, Account.getNameFromId(house:getOwner())), rent)
+					self:transferBankMoney({house.m_BankAccount, nil, nil, true}, rent, _("Kira, alan: %s, ödeyen: %s", self, Account.getNameFromId(house:getOwner()), self:getName()), "House", "Rent", {silent = true})
+					self:addPaydayText("outgoing", _("Kira, alan: %s", self, Account.getNameFromId(house:getOwner())), rent)
 				else
-					self:addPaydayText("info", _("Du konntest die Miete von %s's Haus nicht bezahlen.", self, Account.getNameFromId(house:getOwner())))
+					self:addPaydayText("info", _("%s adlı oyuncunun evinin kirasını ödeyemedin.", self, Account.getNameFromId(house:getOwner())))
 					house:unrentHouse(self, true)
 				end
 			end
@@ -1051,33 +1051,33 @@ function Player:payDay()
 
 
 	if self:getWanteds() > 0 then
-		self:addPaydayText("info", _("Dir wurde ein Wanted erlassen!", self))
+		self:addPaydayText("info", _("Bir aranma seviyen silindi!", self))
 		self:takeWanteds(1)
 	end
 
 	self:givePoints(points_total, "Payday", true, true)
-	self:addPaydayText("info", _("Du hast %s Punkte bekommen.", self, points_total))
+	self:addPaydayText("info", _("%s puan aldın.", self, points_total))
 
 	if EVENT_EASTER then
-		self:addPaydayText("info", _("Du hast 5 Ostereier bekommen!", self))
+		self:addPaydayText("info", _("5 Paskalya yumurtası aldın!", self))
 		self:getInventory():giveItem("Osterei", 5)
 	end
 
 	if EVENT_CHRISTMAS then
-		self:addPaydayText("info", _("Du hast 3 Zuckerstangen bekommen!", self))
+		self:addPaydayText("info", _("3 baston şeker aldın!", self))
 		self:getInventory():giveItem("Zuckerstange", 3)
 
 		if self:getFaction() and not self:getFaction():isRescueFaction() and ChristmasTruckManager:getSingleton():getPresentsCount(self:getFaction()) then
 			local presentCount = ChristmasTruckManager:getSingleton():getPresentsCount(self:getFaction())
 			if presentCount >= ChristmasTruckManager.MaxPresents then
-				self:addPaydayText("info", _("Du hast %s zusätzliche Zuckerstangen bekommen (Voller Baum)!", self, ChristmasTruckManager.SugarcaneBonusIfFull))
+				self:addPaydayText("info", _("%s baston şeker daha aldın (dolu ağaç)!", self, ChristmasTruckManager.SugarcaneBonusIfFull))
 				self:getInventory():giveItem("Zuckerstange", ChristmasTruckManager.SugarcaneBonusIfFull)
 			end
 		end
 	end
 
 	if EVENT_HALLOWEEN then
-		self:addPaydayText("info", _("Du hast 5 Süßigkeiten bekommen!", self))
+		self:addPaydayText("info", _("5 şeker aldın!", self))
 		self:getInventory():giveItem("Suessigkeiten", 5)
 	end
 
@@ -1133,7 +1133,7 @@ function Player:__giveMoney(money, reason, silent) -- Overriden
 	local success = DatabasePlayer.__giveMoney(self, money, reason)
 	if success then
 		if money ~= 0 and not silent then
-			self:sendShortMessage(("%s%s"):format("+"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (Bar)", {0, 94, 255}, 3000)
+			self:sendShortMessage(("%s%s"):format("+"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (nakit)", {0, 94, 255}, 3000)
 		end
 		self:triggerEvent("playerCashChange", silent)
 	end
@@ -1146,7 +1146,7 @@ function Player:__takeMoney(money, reason, silent) -- Overriden
 	if success then
 		local money = math.abs(money)
 		if money ~= 0 and not silent then
-			self:sendShortMessage(("%s%s"):format("-"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (Bar)", {0, 94, 255}, 3000)
+			self:sendShortMessage(("%s%s"):format("-"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (nakit)", {0, 94, 255}, 3000)
 		end
 		self:triggerEvent("playerCashChange", silent)
 	end
@@ -1158,7 +1158,7 @@ function Player:__giveBankMoney(money, reason, silent) -- Overriden
 	local success = DatabasePlayer.__giveBankMoney(self, money, reason, silent)
 	if success then
 		if money ~= 0 and not silent then
-			self:sendShortMessage(("%s%s"):format("+"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (Konto)", {0, 94, 255}, 3000)
+			self:sendShortMessage(("%s%s"):format("+"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (hesap)", {0, 94, 255}, 3000)
 		end
 		self:triggerEvent("playerCashChange", bNoSound)
 	end
@@ -1170,7 +1170,7 @@ function Player:__takeBankMoney(money, reason, silent) -- Overriden
 	local success = DatabasePlayer.__takeBankMoney(self, money, reason, silent)
 	if success then
 		if money ~= 0 and not silent then
-			self:sendShortMessage(("%s%s"):format("-"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (Konto)", {0, 94, 255}, 3000)
+			self:sendShortMessage(("%s%s"):format("-"..toMoneyString(money), reason ~= nil and " - "..reason or ""), "SA National Bank (hesap)", {0, 94, 255}, 3000)
 		end
 		self:triggerEvent("playerCashChange", bNoSound)
 	end
@@ -1213,14 +1213,14 @@ end
 function Player:givePoints(p, reason, bNoSound, silent) -- Overriden
 	DatabasePlayer.givePoints(self, p, reason)
 	if p ~= 0 and not silent then
-		self:sendShortMessage(("%s Punkte%s"):format("+"..p, reason ~= nil and " - "..reason or ""), "Spielfortschritt", {0, 94, 255}, 3000)
+		self:sendShortMessage(("%s puan%s"):format("+"..p, reason ~= nil and " - "..reason or ""), "İlerleme", {0, 94, 255}, 3000)
 	end
 end
 
 function Player:takePoints(p, reason, bNoSound, silent) -- Overriden
 	DatabasePlayer.takePoints(self, p, reason)
 	if p ~= 0 and not silent then
-		self:sendShortMessage(("%s Punkte%s"):format("-"..p , reason ~= nil and " - "..reason or ""), "Spielfortschritt", {0, 94, 255}, 3000)
+		self:sendShortMessage(("%s puan%s"):format("-"..p , reason ~= nil and " - "..reason or ""), "İlerleme", {0, 94, 255}, 3000)
 	end
 end
 
@@ -1232,7 +1232,7 @@ function Player:giveCombinedReward(reason, tblReward)
 			if name == "money" then
 				if type(amount) ~= "table" then amount.amount = math.floor(amount.amount) end
 				local prefix = amount.mode == "give" and "+" or ""
-				local bank = amount.bank and " (Konto)" or ""
+				local bank = amount.bank and " (hesap)" or ""
 
 				if amount.mode == "give" then
 					if amount.toOrFrom then
@@ -1252,10 +1252,10 @@ function Player:giveCombinedReward(reason, tblReward)
 			elseif name == "points" then
 				if amount > 0 then
 					self:givePoints(amount, reason, false, true)
-					smText = smText .. ("+%s Punkte\n"):format(amount)
+					smText = smText .. ("+%s puan\n"):format(amount)
 				elseif amount < 0 then
 					self:takePoints(math.abs(amount), reason, false, true)
-					smText = smText .. ("%s Punkte\n"):format(amount)
+					smText = smText .. ("%s puan\n"):format(amount)
 				end
 			end
 		end
@@ -1334,13 +1334,13 @@ function Player:attachPlayerObject(object)
 			local settings = PlayerAttachObjects[model]
 			-- first, check if the player is in any blocked vehicle and stop attaching the object
 			if settings.blockVehicle and (self.vehicle or (getElementAttachedTo(self) and getElementType(getElementAttachedTo(self)) == "vehicle")) then
-				self:sendError(_("Mit diesem Objekt kannst du dich nicht in Fahrzeugen befinden!", self))
+				self:sendError(_("Bu nesneyle araçta bulunamazsın!", self))
 				return false
 			end
 			if settings.blockFlyingVehicles then
 				local veh = self.vehicle or (getElementAttachedTo(self) and getElementType(getElementAttachedTo(self)) == "vehicle" and getElementAttachedTo(self))
 				if veh and veh:isAirVehicle() or self:getPublicSync("isDoingHelicopterDriveby") then
-					self:sendError(_("Mit diesem Objekt kannst du dich nicht in Fluggeräten befinden!", self))
+					self:sendError(_("Bu nesneyle hava aracında bulunamazsın!", self))
 					return false
 				end
 			end
@@ -1365,7 +1365,7 @@ function Player:attachPlayerObject(object)
 			self:toggleControlsWhileObjectAttached(false, unpack(self.m_PlayerAttachedObjectSettings))
 
 			if settings.placeDown then
-				self:sendShortMessage(_("Drücke 'n' um den/die %s abzulegen!", self, settings["name"]))
+				self:sendShortMessage(_("Bırakmak için 'n' tuşuna bas: %s!", self, settings["name"]))
 				bindKey(self, "n", "down", self.m_detachPlayerObjectBindFunc, object)
 			end
 
@@ -1378,7 +1378,7 @@ function Player:attachPlayerObject(object)
 			addEventHandler("onPlayerQuit", self, self.m_DetachOnPlayerQuit)
 			return true
 		else
-			self:sendError(_("Du hast bereits ein Objekt dabei!", self))
+			self:sendError(_("Üstünde zaten bir nesne var!", self))
 		end
 	else
 		--self:sendError("Internal Error: attachPlayerObject: Wrong Object")
@@ -1473,7 +1473,7 @@ function Player:attachToVehicle(forceDetach)
 		return
 	end
 
-	if self:getData("PreventVehicles") then return self:sendError(_("Du kannst dich mit deinem Objekt nicht am Fahrzeug festhalten!", self)) end
+	if self:getData("PreventVehicles") then return self:sendError(_("Bu nesneyle araca tutunamazsın!", self)) end
 
 	if forceDetach or not self.contactElement or self.contactElement:getType() ~= "vehicle" then return end
 	if self.contactElement:getVehicleType() == VehicleType.Boat or VEHICLE_PICKUP[self.contactElement:getModel()] then
@@ -1503,9 +1503,9 @@ function Player:attachToVehicle(forceDetach)
 
 			self:attach(self.contactElement, x, y, z, rotX, rotY, rotZ)
 			self:setPrivateSync("isAttachedToVehicle", self.contactElement)
-			self:sendShortMessage(_("Drücke 'X' um dich nicht mehr am Fahrzeug festzuhalten.", self))
+			self:sendShortMessage(_("Aracı bırakmak için 'X' tuşuna bas.", self))
 		else
-			self:sendWarning(_("Dieses Fahrzeug ist zu schnell, um sich daran festzuhalten!", self))
+			self:sendWarning(_("Bu araç tutunmak için çok hızlı!", self))
 		end
 	end
 end
@@ -1530,7 +1530,7 @@ function Player:endPrison()
 		self:triggerEvent("playerLeftPrison")
 		self:triggerEvent("checkNoDm")
 		self:setData("inAdminPrison",false,true)
-		self:sendInfo(_("Du wurdest aus dem Prison entlassen! Benimm dich nun besser!", self))
+		self:sendInfo(_("Admin hapsinden çıktın! Artık daha düzgün davran!", self))
 	end
 	if self.m_PrisonTimer then killTimer(self.m_PrisonTimer) end
 	self.m_PrisonTime = 0
@@ -1569,7 +1569,7 @@ function Player:sendPedChatMessage( name, ...)
 	local argTable = { ... }
 	local text = table.concat ( argTable , " " )
 	local playersToSend = self:getPlayersInChatRange( 1 )
-	local systemText = name.." sagt:"
+	local systemText = name.." :"
 	local receivedPlayers = {}
 	local message = text
 	for index = 1,#playersToSend do

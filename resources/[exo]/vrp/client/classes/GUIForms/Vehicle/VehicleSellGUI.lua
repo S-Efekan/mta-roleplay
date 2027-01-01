@@ -15,15 +15,15 @@ function VehicleSellGUI:constructor( ts, veh )
 	local date = ts[1].."/"..(ts[2]+1).."/"..ts[3]+1900
 	self.m_Veh = veh
 	GUIForm.constructor(self, (screenWidth*0.5 - width/2) /ASPECT_RATIO_MULTIPLIER , (screenHeight*0.5-height/2)/ASPECT_RATIO_MULTIPLIER, width, height)
-	self.m_Window = GUIWindow:new(0,0,width,height,_"Handelsvertrag - Autoverkauf",true,true,self)
-	self.m_LabelContract =	GUILabel:new(width*0.2,height*0.2,width*0.8, height*0.1,_"Vertragsfahrzeug: "..model, self.m_Window)
-	self.m_LabelContract2 =	GUILabel:new(width*0.2,height*0.32,width*0.8, height*0.1,_"Vertragsdatum: "..date, self.m_Window)
-	self.m_LabelContract3 =	GUILabel:new(width*0.2,height*0.44,width*0.3, height*0.1,_"Verkauf an: ", self.m_Window)
+	self.m_Window = GUIWindow:new(0,0,width,height,_"Satış sözleşmesi - araç satışı",true,true,self)
+	self.m_LabelContract =	GUILabel:new(width*0.2,height*0.2,width*0.8, height*0.1,_"Sözleşmedeki araç: "..model, self.m_Window)
+	self.m_LabelContract2 =	GUILabel:new(width*0.2,height*0.32,width*0.8, height*0.1,_"Sözleşme tarihi: "..date, self.m_Window)
+	self.m_LabelContract3 =	GUILabel:new(width*0.2,height*0.44,width*0.3, height*0.1,_"Alıcı: ", self.m_Window)
 	self.m_Edit = GUIEdit:new(width*0.55, height*0.44, width*0.3, height*0.07, self.m_Window )
-	self.m_LabelContract4 =	GUILabel:new(width*0.2,height*0.56,width*0.3, height*0.1,_"Verkaufspreis ($): ", self.m_Window)
+	self.m_LabelContract4 =	GUILabel:new(width*0.2,height*0.56,width*0.3, height*0.1,_"Satış fiyatı ($): ", self.m_Window)
 	self.m_Edit2 = GUIEdit:new(width*0.55, height*0.56, width*0.3, height*0.07, self.m_Window )
 	self.m_Edit2:setNumeric(true, true)
-	self.m_AcceptButton = GUIButton:new(width*0.3, height*0.8, width*0.4, height*0.1, "Weiter", self.m_Window)
+	self.m_AcceptButton = GUIButton:new(width*0.3, height*0.8, width*0.4, height*0.1, "İleri", self.m_Window)
 	self.m_AcceptButton.onLeftClick = bind(self.AcceptButton_applyContract, self)
 end
 
@@ -41,17 +41,17 @@ function VehicleSellGUI:AcceptButton_applyContract()
 						local distance = getDistanceBetweenPoints2D( px, py, mx, my)
 						if distance <= 10 then
 							triggerServerEvent("VehicleSell_requestSell", localPlayer, name, price, self.m_Veh)
-						else ErrorBox:new(_"Käufer zu weit entfernt!")
+						else ErrorBox:new(_"Alıcı çok uzakta!")
 						end
-					else ErrorBox:new(_"Käufer nicht gefunden!")
+					else ErrorBox:new(_"Alıcı bulunamadı!")
 					end
-				else ErrorBox:new(_"Bitte gebe einen gültigen Preis an!")
+				else ErrorBox:new(_"Lütfen geçerli bir fiyat gir!")
 				end
-			else ErrorBox:new(_"Bitte gebe einen gültigen Preis an!")
+			else ErrorBox:new(_"Lütfen geçerli bir fiyat gir!")
 			end
-		else ErrorBox:new(_"Bitte gebe einen gültigen Spieler an!")
+		else ErrorBox:new(_"Lütfen geçerli bir oyuncu gir!")
 		end
-	else ErrorBox:new(_"Bitte fülle die Felder aus!")
+	else ErrorBox:new(_"Lütfen alanları doldur!")
 	end
 end
 

@@ -33,7 +33,7 @@ function VehicleCustomTextureShop:constructor()
         addEventHandler("onColShapeHit", colshape, bind(self.EntryColShape_Hit, self, garageId))
 
         local blip = Blip:new("VehicleTexture.png", position.x, position.y,root,600)
-		blip:setDisplayText("Speziallackierungs-Shop", BLIP_CATEGORY.VehicleMaintenance)
+		blip:setDisplayText("Özel kaplama dükkânı", BLIP_CATEGORY.VehicleMaintenance)
 		blip:setOptionalColor({255,235,59})
     end
 
@@ -66,45 +66,45 @@ function VehicleCustomTextureShop:EntryColShape_Hit(garageId, hitElement, matchi
 
         if instanceof(vehicle, CompanyVehicle) then
           if not vehicle:canBeModified() then
-              hitElement:sendError(_("Dieser Unternehmens-Wagen darf nicht getunt werden!", hitElement))
+              hitElement:sendError(_("Bu şirket aracı modifiye edilemez!", hitElement))
               return
           end
 		elseif instanceof(vehicle, FactionVehicle) then
           if not vehicle:canBeModified() then
-              hitElement:sendError(_("Dieser Fraktions-Wagen darf nicht getunt werden!", hitElement))
+              hitElement:sendError(_("Bu birlik aracı modifiye edilemez!", hitElement))
               return
           end
         elseif instanceof(vehicle, GroupVehicle) then
 			if vehicle:getGroup() ~= hitElement:getGroup() then
-                hitElement:sendError(_("Du kannst dieses Fahrzeug nicht tunen!", hitElement))
+                hitElement:sendError(_("Bu aracı modifiye edemezsin!", hitElement))
                 return
             end
             if not vehicle:canBeModified() then
-                hitElement:sendError(_("Dein Leader muss das Tunen von Fahrzeugen aktivieren! Im Firmen/Gangmenü unter Leader!", hitElement))
+                hitElement:sendError(_("Liderin araç modifiyesini açmalı! Firma/çete menüsünde Lider altında!", hitElement))
                 return
             end
 			if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(hitElement, "group", "editVehicleTexture") then
-                hitElement:sendError(_("Du bist nicht berechtigt Gruppen-Fahrzeuge zu tunen!", hitElement))
+                hitElement:sendError(_("Grup araçlarını modifiye etme yetkin yok!", hitElement))
                 return
             end
         elseif vehicle:isPermanent() then
             if vehicle:getOwner() ~= hitElement:getId() then
-                hitElement:sendError(_("Du kannst nur deine eigenen Fahrzeuge tunen!", hitElement))
+                hitElement:sendError(_("Yalnızca kendi araçlarını modifiye edebilirsin!", hitElement))
                 return
             end
         else
             --hitElement:sendWarning(_("Achtung! Du tunst gerade ein temporäres Fahrzeug!", hitElement))
-			hitElement:sendError(_("Du kannst dieses Fahrzeug nicht tunen!", hitElement))
+			hitElement:sendError(_("Bu aracı modifiye edemezsin!", hitElement))
 			return
         end
 
 		if not vehicle.m_Tunings then
-              hitElement:sendError(_("Dieses Fahrzeug kann nicht getuned werden!", hitElement))
+              hitElement:sendError(_("Bu araç modifiye edilemez!", hitElement))
 		end
 
         -- removing occupants via removeFromVehicle() is not save as laggs can delay removal and the occupants end up in the interior
         if vehicle:getOccupantsCount(true) > 1 then 
-            hitElement:sendError(_("Lasse deine Mitfahrer zuerst aussteigen!", hitElement))
+            hitElement:sendError(_("Önce yolcularını indir!", hitElement))
             return
         end
 
@@ -113,7 +113,7 @@ function VehicleCustomTextureShop:EntryColShape_Hit(garageId, hitElement, matchi
 			vehicle.m_TextureCount = table.size(vehicle.m_Texture or {})
 			vehicle:setData("TextureCount", vehicle.m_TextureCount, true)
         else
-            hitElement:sendError(_("Mit diesem Fahrzeugtyp kannst du die Tuningwerkstatt nicht betreten!", hitElement))
+            hitElement:sendError(_("Bu araç türüyle modifiye garajına giremezsin!", hitElement))
         end
     end
 end
@@ -228,12 +228,12 @@ function VehicleCustomTextureShop:Event_vehicleTextureBuy(id, url, color1, color
 		source.m_TextureCount = 1
 		source:setData("TextureCount", 1, true)
 		if price == 120000 then
-			client:sendInfo(_("Textur erstmalig gekauft!", client))
+			client:sendInfo(_("Kaplama ilk kez satın alındı!", client))
 		else
-			client:sendInfo(_("Textur gekauft!", client))
+			client:sendInfo(_("Kaplama satın alındı!", client))
 		end
 	else
-		client:sendError(_("Du hast nicht genug Geld dabei! (%s)", client, toMoneyString(price)))
+		client:sendError(_("Üstünde yeterli para yok! (%s)", client, toMoneyString(price)))
 	end
 end
 
@@ -264,7 +264,7 @@ function VehicleCustomTextureShop:Event_texRemove()
 		client.vehicle.m_Tunings:applyTuning()
 		client.vehicle.m_TextureCount = 0
 		client.vehicle:setData("TextureCount", 0, true)
-		client:sendInfo(_("Du hast alle Texturen entfernt!", client))
+		client:sendInfo(_("Tüm kaplamaları kaldırdın!", client))
 	end
 end
 
@@ -317,26 +317,26 @@ end
 function VehicleCustomTextureShop:Event_texPreviewUpdateStatus(id, status)
 	if status == TEXTURE_STATUS.Active then
 		if client:getRank() < ADMIN_RANK_PERMISSION["vehicleTexture"] then
-			client:sendError(_("Du bist kein Moderator oder höher!", client))
+			client:sendError(_("Moderatör veya üstü değilsin!", client))
 			return
 		end
-		client:sendInfo(_("Du hast die Textur bestätigt!", client))
+		client:sendInfo(_("Kaplamayı onayladın!", client))
 	elseif status == TEXTURE_STATUS.Declined then
 		if client:getRank() < ADMIN_RANK_PERMISSION["vehicleTexture"] then
-			client:sendError(_("Du bist kein Moderator oder höher!", client))
+			client:sendError(_("Moderatör veya üstü değilsin!", client))
 			return
 		end
-		client:sendInfo(_("Du hast die Textur abgelehnt!", client))
+		client:sendInfo(_("Kaplamayı reddettin!", client))
 	elseif status == TEXTURE_STATUS.Pending then
 		local result = sql:queryFetchSingle("SELECT UserId FROM ??_textureshop WHERE Id = ?;", sql:getPrefix(), id)
 		if result and result.UserId and result.UserId == client:getId() then
-			client:sendInfo(_("Du hast die Textur zur Überprüfung freigegeben!", client))
+			client:sendInfo(_("Kaplamayı incelemeye gönderdin!", client))
 		else
-			client:sendError(_("Du kannst nur eigene Texturen zur Überprüfung freigeben!", client))
+			client:sendError(_("Yalnızca kendi kaplamalarını incelemeye gönderebilirsin!", client))
 			return
 		end
 	else
-		client:sendError(_("Ungültiger Status!", client))
+		client:sendError(_("Geçersiz durum!", client))
 		return
 	end
 

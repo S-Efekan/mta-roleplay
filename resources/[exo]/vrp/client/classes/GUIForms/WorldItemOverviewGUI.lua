@@ -25,7 +25,7 @@ function WorldItemOverviewGUI:constructor(sOwnerName, tblObjects, id, type)
 	self.m_Refreshing = false
 	self.m_FilterApplied = false
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _("Objektübersicht - %s", sOwnerName), true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _("Nesne listesi - %s", sOwnerName), true, true, self)
 	if type == "player" then
 		self.m_Window:addBackButton(function () SelfGUI:getSingleton():show() delete(self) end)
 	elseif type == "faction" then
@@ -36,8 +36,8 @@ function WorldItemOverviewGUI:constructor(sOwnerName, tblObjects, id, type)
 	self.m_ObjectList = GUIGridList:new(5, 65, self.m_Width - 10, 200, self)
 		:addColumn(_"Name", 0.2)
 		:addColumn(_"Position", 0.3)
-		:addColumn(_"Ersteller", 0.2)
-		:addColumn(_"Erstellzeit", 0.3)
+		:addColumn(_"Oluşturan", 0.2)
+		:addColumn(_"Oluşturulma", 0.3)
 	self.m_ObjectList.onLeftClick = bind(WorldItemOverviewGUI.Event_OnListItemClick, self)
 
 	self.m_ListRefreshButton = GUIButton:new(self.m_Width-35, 65, 30, 30, " "..FontAwesomeSymbols.Refresh, self):setFont(FontAwesome(15)):setFontSize(1)
@@ -61,13 +61,13 @@ function WorldItemOverviewGUI:constructor(sOwnerName, tblObjects, id, type)
 	self.m_FilterApplyButton.onLeftClick = bind(WorldItemOverviewGUI.applyFilter, self)
 
 	--options
-	GUILabel:new(5, 340, self.m_Width, 30, _"Optionen", self)
+	GUILabel:new(5, 340, self.m_Width, 30, _"Seçenekler", self)
 	self.m_Changer = GUIChanger:new(5, 375, 250, 30, self)
-	self.m_Changer:addItem("Filter (gesamte Liste)")
-	self.m_Changer:addItem("Auswahl in Liste")
-	self.m_CollectBtn = GUIButton:new(260, 375, 185, 30, _"Aufheben", self):setBarEnabled(true)
+	self.m_Changer:addItem("Süzgeç (bütün liste)")
+	self.m_Changer:addItem("Listedeki seçim")
+	self.m_CollectBtn = GUIButton:new(260, 375, 185, 30, _"Al", self):setBarEnabled(true)
 	self.m_CollectBtn.onLeftClick = bind(WorldItemOverviewGUI.Event_OnActionButtonClick, self, WorldItemOverviewGUI.Action.Collect)
-	self.m_DeleteBtn = GUIButton:new(450, 375, 185, 30, _"Löschen", self):setBackgroundColor(Color.Red):setBarEnabled(true)
+	self.m_DeleteBtn = GUIButton:new(450, 375, 185, 30, _"Sil", self):setBackgroundColor(Color.Red):setBarEnabled(true)
 	self.m_DeleteBtn.onLeftClick = bind(WorldItemOverviewGUI.Event_OnActionButtonClick, self, WorldItemOverviewGUI.Action.Delete)
 end
 
@@ -131,7 +131,7 @@ function WorldItemOverviewGUI:loadObjectsInList(tblObjects)
 		end
 	end
 	self.m_ListSize = i - 1
-	self.m_PlacedObjectsLabel:setText(_("platzierte Objekte (%d)", self.m_ListSize))
+	self.m_PlacedObjectsLabel:setText(_("yerleştirilen nesneler (%d)", self.m_ListSize))
 	self.m_FilteredObjectList = self.m_FullObjectList
 	if self.m_FilterApplied then
 		self:applyFilter()
@@ -143,7 +143,7 @@ function WorldItemOverviewGUI:Event_OnListItemClick()
 	nextframe(function()
 		self.m_SelectedListItem = self.m_ObjectList:getSelectedItem()
 		if self.m_SelectedListItem and not isElement(self.m_FilteredObjectList[self.m_SelectedListItem.m_Id].Object) then
-			WarningBox:new(_"Dieses Objekt existiert nicht mehr!")
+			WarningBox:new(_"Bu nesne artık yok!")
 		end
 		self:updateDebugArrow()
 	end)
@@ -175,7 +175,7 @@ function WorldItemOverviewGUI:applyFilter()
 	end
 	self.m_FilterApplied = true
 	self.m_ListSize = i - 1
-	self.m_PlacedObjectsLabel:setText(_("platzierte Objekte (%d)", self.m_ListSize))
+	self.m_PlacedObjectsLabel:setText(_("yerleştirilen nesneler (%d)", self.m_ListSize))
 end
 
 function WorldItemOverviewGUI:updateDebugArrow(forceDestroy)
@@ -217,12 +217,12 @@ function WorldItemOverviewGUI:Event_OnActionButtonClick(action)
 	if type == 1 then -- list
 		outputDebug(action.." list")
 		if action == WorldItemOverviewGUI.Action.Collect then
-			QuestionBox:new(_("Möchtest du wirklich %d Objekte aufheben? (dazu benötigst du den entsprechenden Platz im Inventar)", self.m_ListSize),
+			QuestionBox:new(_("%d nesneyi almak istediğine emin misin? (envanterinde yer olmalı)", self.m_ListSize),
 			function()
 				triggerServerEvent("worldItemMassCollect", root, self:getObjectsInList(), true, self.m_OwnerId, self.m_OwnerType)
 			end)
 		elseif action == WorldItemOverviewGUI.Action.Delete then
-			QuestionBox:new(_("Möchtest du wirklich %d Objekte permanent löschen?", self.m_ListSize),
+			QuestionBox:new(_("%d nesneyi kalıcı olarak silmek istediğine emin misin?", self.m_ListSize),
 			function()
 				triggerServerEvent("worldItemMassDelete", root, self:getObjectsInList(), true, self.m_OwnerId, self.m_OwnerType)
 			end)
@@ -238,7 +238,7 @@ function WorldItemOverviewGUI:Event_OnActionButtonClick(action)
 				self:updateDebugArrow(true)
 			end
 		else
-			ErrorBox:new(_"Bitte wähle ein Objekt aus der Liste aus oder ändere deine Auswahl links.")
+			ErrorBox:new(_"Lütfen listeden bir nesne seç veya soldaki seçimini değiştir.")
 		end
 	end
 end
@@ -248,7 +248,7 @@ addEventHandler("recieveWorldItemListOfOwner", root, function(sOwnerName, tblObj
 		if id == WorldItemOverviewGUI:getSingleton().m_OwnerId then
 			WorldItemOverviewGUI:getSingleton():loadObjectsInList(tblObjects)
 		else
-			ErrorBox:new(_"Bitte schließe erst das alte Objektübersichts-Fenster!")
+			ErrorBox:new(_"Lütfen önce eski nesne listesi penceresini kapat!")
 		end
 	else
 		WorldItemOverviewGUI:new(sOwnerName, tblObjects, id, type)

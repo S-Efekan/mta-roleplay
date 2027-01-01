@@ -15,7 +15,7 @@ function TownhallInfoGUI:constructor()
 	self.m_TabJobs = tabJobs
 
 	-- Aktivitäten
-	local tabActivities = self.m_TabPanel:addTab(_"Aktivitäten")
+	local tabActivities = self.m_TabPanel:addTab(_"Etkinlikler")
 	self.m_TabActivities = tabActivities
 
 	-- Gangs
@@ -23,13 +23,13 @@ function TownhallInfoGUI:constructor()
 	self.m_TabGangs = tabGangs
 
 	-- Inventar/Items
-	local tabInventory = self.m_TabPanel:addTab(_"Inventar")
+	local tabInventory = self.m_TabPanel:addTab(_"Envanter")
 	self.m_TabInventory = tabInventory
 
 	-- Info
 	local tabInfo = self.m_TabPanel:addTab(_"Info")
 	self.m_TabInfo = tabInfo
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.31, self.m_Height*0.10, _"Informationen", tabInfo)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.31, self.m_Height*0.10, _"Bilgiler", tabInfo)
 	GUILabel:new(self.m_Width*0.02, self.m_Height*0.11, self.m_Width*0.25, self.m_Height*0.06, _"Build:", tabInfo)
 	GUILabel:new(self.m_Width*0.3, self.m_Height*0.11, self.m_Width*0.4, self.m_Height*0.06, Version:getSingleton():getVersion(), tabInfo)
 end

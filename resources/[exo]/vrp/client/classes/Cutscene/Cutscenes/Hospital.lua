@@ -134,19 +134,19 @@ CutscenePlayer:getSingleton():registerCutscene("Hospital", {
 			action = "Graphic.setLetterBoxText";
 			duration = 2000;
 			starttick = 11000;
-			text = "Doktor: Guten Tag, sie sehen gut aus!";
+			text = "Doktor: İyi günler, iyi görünüyorsunuz!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			duration = 4000;
 			starttick = 13000;
-			text = "Doktor: Wir können Sie heute aus dem Krankenhaus entlassen!";
+			text = "Doktor: Bugün sizi taburcu edebiliriz!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			duration = 4000;
 			starttick = 17000;
-			text = "Patient: Wir ja auch endlich Zeit! Auf Wiedersehen!";
+			text = "Hasta: Sonunda! Hoşça kalın!";
 		};
 		{
 			action = "General.finish";

@@ -1,6 +1,6 @@
 function stage(player, cmd, pw)
 	if pw and pw == "eXoTrailerTeam" then
-		outputChatBox("Stage-Tool aktiviert", player, 255, 0, 0)
+		outputChatBox("Sahne aracı açıldı", player, 255, 0, 0)
 		triggerClientEvent(player,"doLoadStage", player)
 		loadStage()
 	else

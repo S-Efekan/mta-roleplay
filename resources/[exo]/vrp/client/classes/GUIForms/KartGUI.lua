@@ -20,19 +20,19 @@ function KartGUI:constructor(marker)
 	self.m_CloseButton = GUIButton:new(self.m_Width-30, 0, 30, 30, FontAwesomeSymbols.Close, self):setFont(FontAwesome(20)):setBackgroundColor(Color.Clear):setBackgroundHoverColor(Color.Red):setHoverColor(Color.White):setFontSize(1)
 	self.m_CloseButton.onLeftClick = function() self:delete() end
 
-	local tabTimeRace = self.m_TabPanel:addTab(_("Zeitrennen"))
+	local tabTimeRace = self.m_TabPanel:addTab(_("Zamana karşı yarış"))
 	local tabToptimes = self.m_TabPanel:addTab(_("Toptimes"))
 
 	-- Zeitrennen
 	GUILabel:new(self.m_Width*0.02, self.m_Height*0.02, self.m_Width*0.4, self.m_Height*0.1, "Karting", tabTimeRace)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.11, self.m_Width*0.25, self.m_Height*0.06, _"Aktuelle Map:", tabTimeRace)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.11, self.m_Width*0.25, self.m_Height*0.06, _"Şu anki harita:", tabTimeRace)
 	self.m_MapNameLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.11, self.m_Width*0.68, self.m_Height*0.06, "", tabTimeRace)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.17, self.m_Width*0.25, self.m_Height*0.06, _"Autor:", tabTimeRace)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.17, self.m_Width*0.25, self.m_Height*0.06, _"Yapan:", tabTimeRace)
 	self.m_AuthorLabel = GUILabel:new(self.m_Width*0.3, self.m_Height*0.17, self.m_Width*0.4, self.m_Height*0.06, "", tabTimeRace)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.25, self.m_Width*0.8, self.m_Height*0.07, _"Runden", tabTimeRace)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.25, self.m_Width*0.8, self.m_Height*0.07, _"Turlar", tabTimeRace)
 	self.m_LapChange = GUIChanger:new(self.m_Width*0.02, self.m_Height*0.32, self.m_Width*0.35, self.m_Height*0.07, tabTimeRace)
 	self.m_LapChange:addItem("2")
 	self.m_LapChange:addItem("5")
@@ -77,17 +77,17 @@ function KartGUI:constructor(marker)
 			triggerServerEvent("startKartTimeRace", localPlayer, self.m_LapChange:getIndex())
 		end
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.42, self.m_Width*0.25, self.m_Height*0.06, _"Preis:", tabTimeRace)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.42, self.m_Width*0.25, self.m_Height*0.06, _"Fiyat:", tabTimeRace)
 	self.m_PriceLabel = GUILabel:new(self.m_Width*0.25, self.m_Height*0.42, self.m_Width*0.25, self.m_Height*0.06,"", tabTimeRace)
 	self.m_DiscountLabel = GUILabel:new(self.m_Width*0.34, self.m_Height*0.42, self.m_Width*0.25, self.m_Height*0.06,"", tabTimeRace)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.06, _"Benötigte Zeit:", tabTimeRace)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.06, _"Geçen süre:", tabTimeRace)
 	self.m_CalcedTimeLabel = GUILabel:new(self.m_Width*0.25, self.m_Height*0.5, self.m_Width*0.25, self.m_Height*0.06,"", tabTimeRace)
 
-	GUILabel:new(self.m_Width*0.02, self.m_Height*0.57, self.m_Width*0.98, self.m_Height*0.06, _"ACHTUNG: Du bekommst kein Geld erstattet, wenn du nicht alle runden fährst!", tabTimeRace):setColor(Color.Red)
+	GUILabel:new(self.m_Width*0.02, self.m_Height*0.57, self.m_Width*0.98, self.m_Height*0.06, _"DİKKAT: Tüm turları tamamlamazsan paran iade edilmez!", tabTimeRace):setColor(Color.Red)
 
-	self.m_GhostCheckbox = GUILabel:new(self.m_Width*0.02, self.m_Height*0.85, self.m_Width, self.m_Height*0.06, _"Doppelklick auf eine beliebige Toptime um den Geist zu aktivieren!", tabTimeRace)
-	self.m_DisableGhost = GUIButton:new(self.m_Width*0.02, self.m_Height*0.79, self.m_Width*0.3, self.m_Height*0.06, _"Geist deaktivieren", tabTimeRace):setBackgroundColor(Color.Red):setVisible(false)
+	self.m_GhostCheckbox = GUILabel:new(self.m_Width*0.02, self.m_Height*0.85, self.m_Width, self.m_Height*0.06, _"Hayaleti açmak için bir sürenin üzerine çift tıkla!", tabTimeRace)
+	self.m_DisableGhost = GUIButton:new(self.m_Width*0.02, self.m_Height*0.79, self.m_Width*0.3, self.m_Height*0.06, _"Hayaleti kapat", tabTimeRace):setBackgroundColor(Color.Red):setVisible(false)
 	self.m_DisableGhost.onLeftClick =
 		function()
 			Kart.record = false
@@ -97,7 +97,7 @@ function KartGUI:constructor(marker)
 	-- Toptimes
 	self.m_GridList = GUIGridList:new(10, 10, self.m_Width-20, self.m_Height-50, tabToptimes)
 	self.m_GridList:addColumn("Rank", .1)
-	self.m_GridList:addColumn("Zeit", .4)
+	self.m_GridList:addColumn("Süre", .4)
 	self.m_GridList:addColumn("Spieler", .5)
 
 	self.m_fnReceiveToptimes = bind(KartGUI.receiveToptimes, self)
@@ -135,7 +135,7 @@ function KartGUI:receiveToptimes(mapname, mapauthor, toptimes, mapID)
 
 				fetchRemote((INGAME_WEB_PATH .. "/ingame/kart/getGhost.php?playerId=%s&mapId=%s"):format(item.playerId, self.m_MapID), Kart.receiveGhostDriver)
 			else
-				WarningBox:new("Bitte warte bis die letzte Anfrage verarbeitet wurde")
+				WarningBox:new("Lütfen son istek işlenene kadar bekle")
 			end
 		end
 	end

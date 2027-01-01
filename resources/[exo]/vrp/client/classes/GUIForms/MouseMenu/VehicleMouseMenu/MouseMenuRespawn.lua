@@ -11,10 +11,10 @@ function VehicleMouseMenuRespawn:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1) -- height doesn't matter as it will be set automatically
 	local owner = getElementData(element, "OwnerName")
 	if owner then
-		self:addItem(_("Besitzer: %s", owner)):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s", owner)):setTextColor(Color.Red)
 	end
 
-	self:addItem(_"<<< Zurück",
+	self:addItem(_"<<< Geri",
 		function()
 			if self:getElement() then
 				delete(self)
@@ -31,14 +31,14 @@ function VehicleMouseMenuRespawn:constructor(posX, posY, element)
 			end
 		)
 	else
-		self:addItem(_"Respawn @ Garage",
+		self:addItem(_"Garaja gönder",
 			function()
 				if self:getElement() then
 					triggerServerEvent("vehicleRespawn", self:getElement(), true)
 				end
 			end
 		)
-		self:addItem(_"Respawn @ Parkposition",
+		self:addItem(_"Park yerine gönder",
 			function()
 				if self:getElement() then
 					triggerServerEvent("vehicleRespawnWorld", self:getElement())
@@ -47,13 +47,13 @@ function VehicleMouseMenuRespawn:constructor(posX, posY, element)
 	)
 	end
 
-	self:addItem(_"Fahrzeug parken",
+	self:addItem(_"Aracı park et",
 		function()
 			if self:getElement() then
 				if localPlayer:getRank() >= ADMIN_RANK_PERMISSION["parkVehicle"] or not localPlayer.m_DisallowParking then 
 					triggerServerEvent("vehiclePark", self:getElement())
 				else 
-					ErrorBox:new(_("Du kannst dein Auto hier nicht parken!"))
+					ErrorBox:new(_("Aracını buraya park edemezsin!"))
 				end
 			end
 		end

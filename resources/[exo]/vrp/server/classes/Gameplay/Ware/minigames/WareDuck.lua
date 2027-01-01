@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareDuck = inherit(Object)
-WareDuck.modeDesc = "Duck dich!"
+WareDuck.modeDesc = "Eğil!"
 WareDuck.timeScale = 0.3
 
 addRemoteEvents{"Ware:clientDucked"}

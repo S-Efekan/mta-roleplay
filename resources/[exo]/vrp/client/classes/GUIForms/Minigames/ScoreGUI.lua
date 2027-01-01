@@ -21,7 +21,7 @@ function ScoreGUI:constructor()
 end
 
 function ScoreGUI:setScore(score)
-	self.m_ScoreLabel:setText(_("Score: %d", score))
+	self.m_ScoreLabel:setText(_("Skor: %d", score))
 end
 
 addEventHandler("showScore", root,

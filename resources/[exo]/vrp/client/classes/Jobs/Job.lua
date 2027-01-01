@@ -25,7 +25,7 @@ function Job:constructor(skin, posX, posY, posZ, rotZ, blipPath, blipColor, head
 	self.m_Ped:setData("Job", self)
 	self.m_Ped:setData("NPC:Immortal", true)
 	self.m_Ped:setFrozen(true)
-	SpeakBubble3D:new(self.m_Ped, _("Job: %s", self.m_Name), _"Für einen Job klicke mich an!")
+	SpeakBubble3D:new(self.m_Ped, _("Meslek: %s", self.m_Name), _"Meslek için bana tıkla!")
 end
 
 function Job:onPedClick()

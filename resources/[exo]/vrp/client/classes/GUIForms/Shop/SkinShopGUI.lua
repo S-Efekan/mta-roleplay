@@ -14,18 +14,18 @@ function SkinShopGUI:constructor(marker, levels)
 
 	GUIForm.constructor(self, 10, 10, screenWidth/5/ASPECT_RATIO_MULTIPLIER, screenHeight/2, true, false, marker)
 
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kleidungsgeschäft", false, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Giyim mağazası", false, true, self)
 	self.m_SkinList = GUIGridList:new(0, self.m_Height*0.22, self.m_Width, self.m_Height*0.72, self.m_Window)
 	self.m_SkinList:addColumn(_"Name", 0.75)
-	self.m_SkinList:addColumn(_"Preis", 0.25)
+	self.m_SkinList:addColumn(_"Fiyat", 0.25)
 	self.m_ShopImage = GUIImage:new(0, 30, self.m_Width, self.m_Height/7, "files/images/Shops/ClothesHeader.png", self.m_Window)
 	GUILabel:new(0, self.m_Height-self.m_Height/14, self.m_Width, self.m_Height/14, "↕", self.m_Window):setAlignX("center")
-	GUILabel:new(6, self.m_Height-self.m_Height/14, self.m_Width*0.5, self.m_Height/14, _"Doppelklick zum Kaufen", self.m_Window):setFont(VRPFont(self.m_Height*0.045)):setAlignY("center"):setColor(Color.Red)
+	GUILabel:new(6, self.m_Height-self.m_Height/14, self.m_Width*0.5, self.m_Height/14, _"Satın almak için çift tıkla", self.m_Window):setFont(VRPFont(self.m_Height*0.045)):setAlignY("center"):setColor(Color.Red)
 
 	-- Load skin info
 	for i, levelInfo in pairs(SkinShopLevel) do
 		if levelInfo >= levels[1] and levelInfo <= levels[2] then
-			self.m_SkinList:addItemNoClick(_("Stufe %d", levelInfo))
+			self.m_SkinList:addItemNoClick(_("Seviye %d", levelInfo))
 			for skinId, info in pairs(SkinInfo) do
 				if info[3] >= levels[1] and info[3] <= levels[2] then
 					if info[3] == levelInfo then
@@ -37,7 +37,7 @@ function SkinShopGUI:constructor(marker, levels)
 							if localPlayer:getSkinLevel() >= SkinInfo[skinId][3] then
 								triggerServerEvent("skinBuy", localPlayer, skinId) 
 							else
-								ErrorBox:new(_"Für diese Kleidung benötigst du ein höheres Skin-Level!")
+								ErrorBox:new(_"Bu kıyafet için daha yüksek görünüm seviyesi gerekiyor!")
 							end
 						end
 						item.onLeftClick = function () localPlayer:setModel(skinId) end
@@ -73,7 +73,7 @@ function SkinShopGUI:Event_SkinBought(skinId)
 	localPlayer.m_OldSkin = skinId
 	delete(self)
 
-	SuccessBox:new(_"Skin erfolgreich übernommen!")
+	SuccessBox:new(_"Görünüm değiştirildi!")
 end
 
 function SkinShopGUI:rotatePlayer()
@@ -117,7 +117,7 @@ function SkinShopGUI.initializeAll()
 
 							SkinShopGUI:new(marker, v.Levels)
 						else
-							ErrorBox:new(_"Du kannst im Dienst nicht den Skin wechseln!")
+							ErrorBox:new(_"Görevdeyken görünümünü değiştiremezsin!")
 						end
 					--else
 					--	ErrorBox:new(_"Du kannst in deiner Fraktion nicht den Skin wechseln!")

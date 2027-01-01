@@ -12,13 +12,13 @@ addRemoteEvents{"setPropGUIActive","sendGroupKeyList","updateGroupDoorState","fo
 function GroupPropertyGUI:constructor( tObj )
 	self.m_PropertyTable = tObj
 	GUIForm.constructor(self, screenWidth/2 - screenWidth*0.4/2, screenHeight/2 - screenHeight*0.5/2, screenWidth*0.4, screenHeight*0.5, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Immobilienpanel", true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "Mülk paneli", true, false, self)
 	self.m_TabPanel = GUITabPanel:new(0, self.m_Height*0.1, self.m_Width, self.m_Height*0.8, self.m_Window)
-	local tabManage = self.m_TabPanel:addTab(_("Verwaltung"))
+	local tabManage = self.m_TabPanel:addTab(_("Yönetim"))
 	self.m_TabManage = tabManage
-	GUILabel:new(self.m_Width*0.01, self.m_Height*0.05, self.m_Width*0.99, self.m_Height*0.14, _"Verwaltung", tabManage):setFontSize(1)
+	GUILabel:new(self.m_Width*0.01, self.m_Height*0.05, self.m_Width*0.99, self.m_Height*0.14, _"Yönetim", tabManage):setFontSize(1)
 	GUIRectangle:new(self.m_Width*0.01, self.m_Height*0.19, self.m_Width*0.98, self.m_Height*0.01, tocolor(200,200,200,255),tabManage)
-	self.m_LockButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.3, self.m_Width*0.35, self.m_Height*0.08, _"Auf-/Abschließen", tabManage):setBackgroundColor(Color.Orange):setFontSize(1)
+	self.m_LockButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.3, self.m_Width*0.35, self.m_Height*0.08, _"Kilitle/Aç", tabManage):setBackgroundColor(Color.Orange):setFontSize(1)
 	self.m_KeyImage = GUIImage:new(self.m_Width*0.09-(self.m_Height*0.1), self.m_Height*0.3, self.m_Height*0.1, self.m_Height*0.1,"files/images/Other/KeyIcon.png", self.m_TabManage)
 	self.m_LockButton.onLeftClick = function() triggerServerEvent("switchGroupDoorState",localPlayer) end
 	self:setGroupDoorState( tObj.m_Open )
@@ -27,11 +27,11 @@ function GroupPropertyGUI:constructor( tObj )
 	self.m_DepotBtnFunc = function() self:openDepot() end
 	self.m_DepotButton.onLeftClick = self.m_DepotBtnFunc
 
-	self.m_MessageButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.56, self.m_Width*0.35, self.m_Height*0.08, _"Eingangsnachricht", tabManage):setBackgroundColor(Color.Orange):setFontSize(1)
+	self.m_MessageButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.56, self.m_Width*0.35, self.m_Height*0.08, _"Giriş mesajı", tabManage):setBackgroundColor(Color.Orange):setFontSize(1)
 	self.m_MessageFunc = function() self:newMessageWindow() end
 	self.m_MessageButton.onLeftClick = self.m_MessageFunc
 	self.m_MessageButton:setVisible(false) -- nicht fertig
-	self.m_SellButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.69, self.m_Width*0.35, self.m_Height*0.08, _"Verkaufen", tabManage):setBackgroundColor(Color.Red):setFontSize(1)
+	self.m_SellButton = GUIButton:new(self.m_Width*0.1, self.m_Height*0.69, self.m_Width*0.35, self.m_Height*0.08, _"Sat", tabManage):setBackgroundColor(Color.Red):setFontSize(1)
 	self.m_SellButton:setEnabled(PermissionsManager:getSingleton():hasPlayerPermissionsTo("group", "sellProperty"))
 	self.m_SellButton.onLeftClick = bind(GroupPropertyGUI.OnSellClick,self)
 
@@ -41,23 +41,23 @@ function GroupPropertyGUI:constructor( tObj )
 	self.m_Map:setMapPosition(x, y)
 	self.m_Map:addBlip("Marker.png", x, y)
 
-	local tabAccess = self.m_TabPanel:addTab(_("Berechtigung"))
+	local tabAccess = self.m_TabPanel:addTab(_("İzin"))
 	self.m_TabAccess = tabAccess
 
-	GUILabel:new(self.m_Width*0.01, self.m_Height*0.05, self.m_Width*0.99, self.m_Height*0.14, _"Schlüssel-Berechtigung", tabAccess):setFont(VRPFont(self.m_Height*0.14))
+	GUILabel:new(self.m_Width*0.01, self.m_Height*0.05, self.m_Width*0.99, self.m_Height*0.14, _"Anahtar izni", tabAccess):setFont(VRPFont(self.m_Height*0.14))
 	GUIRectangle:new(self.m_Width*0.01, self.m_Height*0.2, self.m_Width*0.98, self.m_Height*0.01, tocolor(200,200,200,255),tabAccess)
-	GUILabel:new(self.m_Width*0.01, self.m_Height*0.25, self.m_Width*0.45, self.m_Height*0.1, _"Name des Spielers:", tabAccess)
+	GUILabel:new(self.m_Width*0.01, self.m_Height*0.25, self.m_Width*0.45, self.m_Height*0.1, _"Oyuncunun adı:", tabAccess)
 	self.m_PlayerEdit = GUIEdit:new(self.m_Width*0.45, self.m_Height*0.25, self.m_Width*0.5, self.m_Height*0.08, tabAccess)
-	self.m_KeyAddButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.37, self.m_Width*0.3, self.m_Height*0.08, _"Vergeben", tabAccess):setBackgroundColor(Color.Green):setFontSize(1)
-	self.m_KeyRemoveButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.47, self.m_Width*0.3, self.m_Height*0.08, _"Abnehmen", tabAccess):setBackgroundColor(Color.Red):setFontSize(1)
-	self.m_KeyRemoveAllButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.57, self.m_Width*0.3, self.m_Height*0.08, _"Alle Abnehmen", tabAccess):setBackgroundColor(Color.Red):setFontSize(1)
-	self.m_KeyRefreshButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.67, self.m_Width*0.3, self.m_Height*0.08, _"Aktualisieren", tabAccess):setBackgroundColor(Color.Orange):setFontSize(1)
+	self.m_KeyAddButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.37, self.m_Width*0.3, self.m_Height*0.08, _"Ver", tabAccess):setBackgroundColor(Color.Green):setFontSize(1)
+	self.m_KeyRemoveButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.47, self.m_Width*0.3, self.m_Height*0.08, _"Geri al", tabAccess):setBackgroundColor(Color.Red):setFontSize(1)
+	self.m_KeyRemoveAllButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.57, self.m_Width*0.3, self.m_Height*0.08, _"Hepsini geri al", tabAccess):setBackgroundColor(Color.Red):setFontSize(1)
+	self.m_KeyRefreshButton = GUIButton:new(self.m_Width*0.65, self.m_Height*0.67, self.m_Width*0.3, self.m_Height*0.08, _"Yenile", tabAccess):setBackgroundColor(Color.Orange):setFontSize(1)
 	self.m_KeyAddButton.onLeftClick = function() triggerServerEvent("KeyChangeAction",localPlayer, self.m_PlayerEdit:getDrawnText(),"add") end
 	self.m_KeyRemoveButton.onLeftClick = function() triggerServerEvent("KeyChangeAction", localPlayer, self.m_PlayerEdit:getDrawnText(),"remove") end
 	self.m_KeyRemoveAllButton.onLeftClick = function() triggerServerEvent("KeyChangeAction", localPlayer, false, "all") end
 	self.m_KeyRefreshButton.onLeftClick = function() self:triggerRefresh()  end
 	self.m_KeyGrid = GUIGridList:new(self.m_Width*0.01, self.m_Height*0.37, self.m_Width*0.62, self.m_Height*0.38, tabAccess)
-	self.m_KeyGrid:addColumn(_"Spieler mit Schlüssel", 1)
+	self.m_KeyGrid:addColumn(_"Anahtarı olan oyuncular", 1)
 
 
 	local tabInfo = self.m_TabPanel:addTab(_("Information"))
@@ -66,7 +66,7 @@ function GroupPropertyGUI:constructor( tObj )
 	GUIRectangle:new(self.m_Width*0.1, self.m_Height*0.23, self.m_Width*0.8, self.m_Height*0.01, tocolor(255,255,255,255),tabInfo)
 	GUILabel:new(self.m_Width*0.1, self.m_Height*0.24, self.m_Width*0.65, self.m_Height*0.10, "Alış fiyatı: "..self.m_PropertyTable.m_Price.."$", tabInfo):setFont(VRPFont(self.m_Height*0.08))
 	GUILabel:new(self.m_Width*0.1, self.m_Height*0.36, self.m_Width*0.65, self.m_Height*0.10, "Satış fiyatı (sistem): "..math.floor(self.m_PropertyTable.m_Price*0.66).."$", tabInfo):setFont(VRPFont(self.m_Height*0.08))
-	GUILabel:new(self.m_Width*0.1, self.m_Height*0.48, self.m_Width*0.65, self.m_Height*0.10, "Lage: "..getZoneName(tObj.m_CamMatrix[1],tObj.m_CamMatrix[2],tObj.m_CamMatrix[3]), tabInfo):setFont(VRPFont(self.m_Height*0.08))
+	GUILabel:new(self.m_Width*0.1, self.m_Height*0.48, self.m_Width*0.65, self.m_Height*0.10, "Konum: "..getZoneName(tObj.m_CamMatrix[1],tObj.m_CamMatrix[2],tObj.m_CamMatrix[3]), tabInfo):setFont(VRPFont(self.m_Height*0.08))
 
 	addEventHandler("sendGroupKeyList", root, function(tList, tChangeList)
 		self:refreshGrid(tList,tChangeList)
@@ -84,7 +84,7 @@ end
 
 function GroupPropertyGUI:OnSellClick()
 	QuestionBox:new(
-		_"Bist du dir sicher, dass du diese Immobilie verkaufen möchtest?",
+		_"Bu mülkü satmak istediğine emin misin?",
 		function() 	triggerServerEvent("GroupPropertySell",localPlayer) end
 	)
 end
@@ -154,6 +154,6 @@ end
 
 addEventHandler("setPropGUIActive",localPlayer,function(pickup)
 	bindKey("f6","up", GroupPropertyGUI.toggle, pickup)
-	ShortMessage:new(_"Drücke F6 für das Immobilien-Panel!")
+	ShortMessage:new(_"Mülk paneli için F6'ya bas!")
 end
 )

@@ -52,14 +52,14 @@ function AppCall:openMain()
 	local parent, width, height = self.m_Background, self.m_Background.m_Width, self.m_Background.m_Height
 	self.m_TabPanel = GUIPhoneTabPanel:new(0, 0, width, height, parent)
 	self.m_Tabs = {}
-	self.m_Tabs["Keyboard"] = self.m_TabPanel:addTab(_"Ziffernblock", FontAwesomeSymbols.Phone)
+	self.m_Tabs["Keyboard"] = self.m_TabPanel:addTab(_"Tuş takımı", FontAwesomeSymbols.Phone)
 	self.m_Label = GUILabel:new(10, 10, 200, 50, _"Telefon", self.m_Tabs["Keyboard"]) -- 3
 	self.m_Edit = GUIEdit:new(10, 60, 200, 40, self.m_Tabs["Keyboard"])
-	self.m_Edit:setCaption(_"Telefonnummer")
+	self.m_Edit:setCaption(_"Telefon numarası")
 	self.m_ButtonDelete = GUIButton:new(215, 60, 40, 40, "⌫", self.m_Tabs["Keyboard"]):setBackgroundColor(Color.Red):setBarEnabled(false)
 	self.m_ButtonDelete.onLeftClick = function() self.m_Edit:setText(self.m_Edit:getText():sub(1, #self.m_Edit:getText() - 1)) end
 
-	self.m_ButtonCallNumpad = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Anrufen", self.m_Tabs["Keyboard"]):setBackgroundColor(Color.Green):setBarEnabled(false)
+	self.m_ButtonCallNumpad = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Ara", self.m_Tabs["Keyboard"]):setBackgroundColor(Color.Green):setBarEnabled(false)
 	self.m_ButtonCallNumpad.onLeftClick = bind(self.ButtonCallNumpad_Click, self)
 
 	self.m_NumpadButton = {}
@@ -80,14 +80,14 @@ function AppCall:openMain()
 	self.m_PlayerListGrid = GUIGridList:new(10, 10, self.m_Width-20, self.m_Height-145, self.m_Tabs["Players"])
 	self.m_PlayerListGrid:addColumn(_"Spieler", 0.7)
 	self.m_PlayerListGrid:addColumn(_"Num.", 0.3)
-	GUILabel:new(10, 330, 50, 25, "Suche:", self.m_Tabs["Players"])
+	GUILabel:new(10, 330, 50, 25, "Ara:", self.m_Tabs["Players"])
 	self.m_PlayerSearch = GUIEdit:new(65, 330, 185, 25, self.m_Tabs["Players"])
 	self.m_PlayerSearch.onChange = function () self:searchPlayer() end
 
 	self.m_ButtonAddToContacts = GUIButton:new(10, 370, 30, 30, "+", self.m_Tabs["Players"]):setBackgroundColor(Color.Accent):setBarEnabled(false)
 	self.m_ButtonAddToContacts.onLeftClick = bind(self.ButtonAddContact_Click, self)
 
-	self.m_ButtonCallPlayers = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Anrufen", self.m_Tabs["Players"]):setBackgroundColor(Color.Green):setBarEnabled(false)
+	self.m_ButtonCallPlayers = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Ara", self.m_Tabs["Players"]):setBackgroundColor(Color.Green):setBarEnabled(false)
 	self.m_ButtonCallPlayers.onLeftClick = bind(self.ButtonCallPlayer_Click, self)
 	--self.m_CheckVoicePlayers = GUICheckbox:new(10, 375, 120, 20, _"Sprachanruf", self.m_Tabs["Players"]):setFontSize(1.2)
 
@@ -99,16 +99,16 @@ function AppCall:openMain()
 
 	self.m_Tabs["Service"] = self.m_TabPanel:addTab(_"Service", FontAwesomeSymbols.Book)
 	self.m_ServiceListGrid = GUIGridList:new(10, 10, self.m_Width-20, self.m_Height-110, self.m_Tabs["Service"])
-	self.m_ServiceListGrid:addColumn(_"Frak/Untern.", 0.7)
+	self.m_ServiceListGrid:addColumn(_"Birlik/şirket", 0.7)
 	self.m_ServiceListGrid:addColumn(_"Num.", 0.3)
-	self.m_ButtonCallService = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Anrufen", self.m_Tabs["Service"]):setBackgroundColor(Color.Green):setBarEnabled(false)
+	self.m_ButtonCallService = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Ara", self.m_Tabs["Service"]):setBackgroundColor(Color.Green):setBarEnabled(false)
 	self.m_ButtonCallService.onLeftClick = function() self:startSpecialCall(self.m_ServiceListGrid) end
 
-	self.m_Tabs["Group"] = self.m_TabPanel:addTab(_"Firmen/Gangs", FontAwesomeSymbols.Group)
+	self.m_Tabs["Group"] = self.m_TabPanel:addTab(_"Firma/çete", FontAwesomeSymbols.Group)
 	self.m_GroupListGrid = GUIGridList:new(10, 10, self.m_Width-20, self.m_Height-110, self.m_Tabs["Group"])
-	self.m_GroupListGrid:addColumn(_"Firma/Gang", 0.7)
+	self.m_GroupListGrid:addColumn(_"Firma/çete", 0.7)
 	self.m_GroupListGrid:addColumn(_"Num.", 0.3)
-	self.m_ButtonCallGroup = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Anrufen", self.m_Tabs["Group"]):setBackgroundColor(Color.Green):setBarEnabled(false)
+	self.m_ButtonCallGroup = GUIButton:new(self.m_Width-110, 370, 100, 30, _"Ara", self.m_Tabs["Group"]):setBackgroundColor(Color.Green):setBarEnabled(false)
 	self.m_ButtonCallGroup.onLeftClick = function() self:startSpecialCall(self.m_GroupListGrid) end
 
 	self.m_InCall = false
@@ -139,12 +139,12 @@ function AppCall:ButtonCallNumpad_Click()
 
 	local number = tonumber(self.m_Edit:getText())
 	if not number or string.len(number) < 3 then
-		ErrorBox:new(_"Ungültige Telefonnummer eingegeben!")
+		ErrorBox:new(_"Geçersiz telefon numarası!")
 		return
 	end
 
 	if not self.m_PhoneNumbers[number] then
-		ErrorBox:new(_"Diese Telefonnummer ist nicht vergeben!")
+		ErrorBox:new(_"Bu telefon numarası kullanılmıyor!")
 		return
 	end
 
@@ -154,7 +154,7 @@ function AppCall:ButtonCallNumpad_Click()
 			self:openInCall("player", player, CALL_RESULT_CALLING, self.m_CheckVoiceNumpad:isChecked())
 			triggerServerEvent("callStart", root, player, self.m_CheckVoiceNumpad:isChecked(), core:getConfig():get("Phone", "ShowSkin", true))
 		else
-			ErrorBox:new(_"Der Spieler ist nicht online!")
+			ErrorBox:new(_"Oyuncu çevrimiçi değil!")
 		end
 	else
 		self:openInCall(self.m_PhoneNumbers[number]["OwnerType"], self.m_PhoneNumbers[number]["OwnerName"], CALL_RESULT_CALLING, false)
@@ -171,11 +171,11 @@ end
 function AppCall:ButtonCallPlayer_Click()
 	local player = getPlayerFromName(self.m_PlayerListGrid:getSelectedItem().Owner)
 	if not player then
-		ErrorBox:new(_"Dieser Spieler ist nicht online!")
+		ErrorBox:new(_"Bu oyuncu çevrimiçi değil!")
 		return
 	end
 	if player == localPlayer then
-		ErrorBox:new(_"Du kannst dich nicht selbst anrufen!")
+		ErrorBox:new(_"Kendini arayamazsın!")
 		return
 	end
 
@@ -190,7 +190,7 @@ function AppCall:ButtonAddContact_Click()
 
 	for i, contact in pairs(playerContacts) do
 		if contact[1] == item.Owner then
-			ErrorBox:new(_"Kontakt ist bereits in der Kontaktliste!")
+			ErrorBox:new(_"Kişi zaten rehberde!")
 			return
 		end
 	end
@@ -235,16 +235,16 @@ function AppCall:openIncoming(caller, voiceEnabled, showSkin)
 	self.m_VoiceEnabled = voiceEnabled
 	self.m_ShowSkin = showSkin
 
-	self.m_CallLabel = GUILabel:new(8, 10, width, 30, _("Eingehender Anruf von \n%s", caller:getName()), parent):setMultiline(true):setAlignX("center")
+	self.m_CallLabel = GUILabel:new(8, 10, width, 30, _("Gelen arama: \n%s", caller:getName()), parent):setMultiline(true):setAlignX("center")
 	self.m_CallLabel:setColor(Color.Black)
 	if showSkin then
 		self.m_SkinPreview = GUIImage:new(width/2-80, 70, 160, 250, string.format("files/images/Skins/head/%s.png", caller:getModel()), parent)
 		self.m_SkinPreview:fitBySize(270, 300)
 	end
-	self.m_ButtonAnswer = GUIButton:new(10, height-50, 110, 30, _"Annehmen", parent)
+	self.m_ButtonAnswer = GUIButton:new(10, height-50, 110, 30, _"Yanıtla", parent)
 	self.m_ButtonAnswer:setBackgroundColor(Color.Green)
 	self.m_ButtonAnswer.onLeftClick = bind(self.ButtonAnswer_Click, self)
-	self.m_ButtonBusy = GUIButton:new(width-120, height-50, 110, 30, _"Ablehnen", parent)
+	self.m_ButtonBusy = GUIButton:new(width-120, height-50, 110, 30, _"Reddet", parent)
 	self.m_ButtonBusy:setBackgroundColor(Color.Red)
 	self.m_ButtonBusy.onLeftClick = bind(self.ButtonBusy_Click, self)
 
@@ -255,14 +255,14 @@ end
 
 function AppCall:showIncomingCallShortMessage(caller, voiceEnabled, message, title, tblColor, type)
 	self:playRingSound(true, true, type)
-	local shortMessage = ShortMessage:new(message.._"\nKlicke hier, um abzuheben.", title, tocolor(unpack(tblColor)), -1)
+	local shortMessage = ShortMessage:new(message.._"\nAçmak için buraya tıkla.", title, tocolor(unpack(tblColor)), -1)
 	shortMessage.m_Callback = function()
 		if not Phone:getSingleton():isOn() then
-			ErrorBox:new(_"Dein Handy ist ausgeschaltet!")
+			ErrorBox:new(_"Telefonun kapalı!")
 			return "forceOpen"
 		end
 		if localPlayer:isDead() then
-			ErrorBox:new(_"Du bist nicht in der Lage den Anruf anzunehmen!")
+			ErrorBox:new(_"Aramayı yanıtlayacak durumda değilsin!")
 			return "forceOpen"
 		end
 		if shortMessage.m_CallData then
@@ -286,15 +286,15 @@ function AppCall:removeIncomingCallShortMessage(caller, callee)
 	if self.m_IncomingCallSMs[caller] then
 		if callee and callee.getName then
 			if caller.getName then
-				self.m_IncomingCallSMs[caller]:setText(_("%s hat den Anruf von %s entgegengenommen.", callee:getName(), caller:getName()))
+				self.m_IncomingCallSMs[caller]:setText(_("%s, %s adlı kişinin aramasını yanıtladı.", callee:getName(), caller:getName()))
 			else
-				self.m_IncomingCallSMs[caller]:setText(_("%s hat den Anruf entgegengenommen.", callee:getName()))
+				self.m_IncomingCallSMs[caller]:setText(_("%s aramayı yanıtladı.", callee:getName()))
 			end
 		else
 			if caller.getName then
-				self.m_IncomingCallSMs[caller]:setText(_("%s hat den Anruf abgebrochen.", caller:getName()))
+				self.m_IncomingCallSMs[caller]:setText(_("%s aramayı sonlandırdı.", caller:getName()))
 			else
-				self.m_IncomingCallSMs[caller]:setText(_"Der Anruf wurde abgebrochen.")
+				self.m_IncomingCallSMs[caller]:setText(_"Arama sonlandırıldı.")
 			end
 		end
 		self.m_IncomingCallSMs[caller]:setTimeout(3000)
@@ -371,32 +371,32 @@ function AppCall:openInCall(calleeType, callee, resultType, voiceCall, showSkin)
 	self.m_ResultLabel = GUILabel:new(0, 10, self.m_Width, 40, "", parent):setAlignX("center")
 	if resultType == CALL_RESULT_ANSWER then
 		self.m_Caller = callee
-		self.m_ResultLabel:setText(_"Verbunden mit")
+		self.m_ResultLabel:setText(_"Görüşülen:")
 		self.m_ResultLabel:setColor(Color.Green)
 		GUILabel:new(0, 50, self.m_Width, 30, callee:getName(), parent):setColor(Color.Black):setAlignX("center")
 		if voiceCall then
-			GUILabel:new(8, self.m_Height-110, self.m_Width, 20, _"Drücke z für Voicechat", parent):setColor(Color.Black):setAlignX("center")
+			GUILabel:new(8, self.m_Height-110, self.m_Width, 20, _"Sesli konuşmak için z'ye bas", parent):setColor(Color.Black):setAlignX("center")
 		end
 		if showSkin then
 			self.m_SkinPreview = GUIImage:new(self.m_Width/2-80, 80, 160, 250, string.format("files/images/Skins/head/%s.png", callee:getModel()), parent)
 			self.m_SkinPreview:fitBySize(270, 300)
 		end
-		self.m_ButtonSendLocation = GUIButton:new(10, self.m_Height-100, self.m_Width-20, 40, _"Position senden", parent)
+		self.m_ButtonSendLocation = GUIButton:new(10, self.m_Height-100, self.m_Width-20, 40, _"Konum gönder", parent)
 		self.m_ButtonSendLocation:setBackgroundColor(Color.Green)
 		self.m_ButtonSendLocation.onLeftClick = function()
 			if self.m_LastClick and getTickCount() - self.m_LastClick < 10000 then
-				ErrorBox:new(_"Bitte warte ein paar Sekunden bevor du deine Position aktualisierst")
+				ErrorBox:new(_"Konumunu güncellemeden önce lütfen birkaç saniye bekle")
 				return
 			end
 
 			self.m_LastClick = getTickCount()
 			triggerServerEvent("callSendLocation", root, self.m_Callee)
 		end
-		self.m_ButtonReplace = GUIButton:new(10, self.m_Height-50, self.m_Width-20, 40, _"Auflegen", parent)
+		self.m_ButtonReplace = GUIButton:new(10, self.m_Height-50, self.m_Width-20, 40, _"Kapat", parent)
 		self.m_ButtonReplace:setBackgroundColor(Color.Red)
 		self.m_ButtonReplace.onLeftClick = bind(self.ButtonReplace_Click, self)
 	elseif resultType == CALL_RESULT_BUSY then
-		self.m_ResultLabel:setText("Abgelehnt...")
+		self.m_ResultLabel:setText("Reddedildi...")
 		self.m_ResultLabel:setColor(Color.Red)
 		setTimer(
 			function()
@@ -409,7 +409,7 @@ function AppCall:openInCall(calleeType, callee, resultType, voiceCall, showSkin)
 			end, 3000, 1
 		)
 	elseif resultType == CALL_RESULT_REPLACE then
-		self.m_ResultLabel:setText(_"Aufgelegt")
+		self.m_ResultLabel:setText(_"Kapatıldı")
 		self.m_ResultLabel:setColor(Color.Red)
 		self:playRingSound(false)
 		setTimer(
@@ -423,14 +423,14 @@ function AppCall:openInCall(calleeType, callee, resultType, voiceCall, showSkin)
 			end, 3000, 1
 		)
 	elseif resultType == CALL_RESULT_CALLING then
-		self.m_ResultLabel:setText(_"Anrufen...")
+		self.m_ResultLabel:setText(_"Aranıyor...")
 		self.m_ResultLabel:setColor(Color.Black)
 		if calleeType == "player" then
 			GUILabel:new(0, 50, self.m_Width, 30, callee:getName(), parent):setColor(Color.Black):setAlignX("center")
 		else
 			GUILabel:new(0, 50, self.m_Width, 30, callee, parent):setColor(Color.Black):setAlignX("center")
 		end
-		self.m_ButtonReplace = GUIButton:new(10, self.m_Height-50, self.m_Width-20, 40, _"Auflegen", parent)
+		self.m_ButtonReplace = GUIButton:new(10, self.m_Height-50, self.m_Width-20, 40, _"Kapat", parent)
 		self.m_ButtonReplace:setBackgroundColor(Color.Red)
 		self.m_ButtonReplace.onLeftClick = bind(self.ButtonReplace_Click, self)
 	end
@@ -510,6 +510,6 @@ function AppCall:startCall(type, target)
 		self:openInCall(type, target, CALL_RESULT_CALLING, false)
 		triggerServerEvent("callStart", root, target, false, core:getConfig():get("Phone", "ShowSkin", true))
 	else
-		WarningBox:new("Dein Handy ist ausgeschaltet!")
+		WarningBox:new("Telefonun kapalı!")
 	end
 end

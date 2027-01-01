@@ -43,7 +43,7 @@ end
 
 function JobTreasureSeeker:checkRequirements(player)
 	if not (player:getJobLevel() >= JOB_LEVEL_TREASURESEEKER) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_TREASURESEEKER))
+		player:sendError(_("Bu iş için en az %d. meslek seviyesi gerekli", player, JOB_LEVEL_TREASURESEEKER))
 		return false
 	end
 	return true
@@ -85,18 +85,18 @@ function JobTreasureSeeker:onDeliveryHit(hitElement, dim)
 						if not self.m_TreasureTypes[model] then return end
 						local base = (self.m_TreasureTypes[model]["Min"] + self.m_TreasureTypes[model]["Max"]) / 2
 						local loan = self:pay(hitElement, {base = base, reason = "Hazine"}, "jobTreasureSeeker", 5)
-						hitElement:sendShortMessage(_("Du hast eine%s für %d$ verkauft!", hitElement, self.m_TreasureTypes[model]["Name"], loan))
+						hitElement:sendShortMessage(_("Sattığın:%s, fiyat: %d$!", hitElement, self.m_TreasureTypes[model]["Name"], loan))
 						hitElement:getOccupiedVehicle().Magnet.Object:destroy()
 
 						self:loadTreasure(hitElement)
 					else
-						hitElement:sendError(_("Du hast kein Objekt dabei!", hitElement))
+						hitElement:sendError(_("Yanında nesne yok!", hitElement))
 					end
 				else
-					hitElement:sendError(_("Du benutzt ein falsches Boot!", hitElement))
+					hitElement:sendError(_("Yanlış tekne kullanıyorsun!", hitElement))
 				end
 			else
-				hitElement:sendError(_("Du bist im falschen Fahrzeug!", hitElement))
+				hitElement:sendError(_("Yanlış araçtasın!", hitElement))
 			end
 			end
 	end
@@ -118,10 +118,10 @@ function JobTreasureSeeker:takeUp(player, key, keyState)
 			if col and isElement(col) and player:isWithinColShape(col) then
 				local veh = player:getOccupiedVehicle()
 				if veh.Magnet and veh.Magnet.Object and isElement(veh.Magnet.Object) then
-					player:sendError(_("Du hast bereits ein Objekt am Schiff!\nLade es erst am Startpunkt ab!", player))
+					player:sendError(_("Gemide zaten bir nesne var!\nÖnce başlangıç noktasında indir!", player))
 					return
 				end
-				player:sendShortMessage(_("Das gefundene Objekt wird angehoben! Bitte warten!", player))
+				player:sendShortMessage(_("Bulunan nesne yukarı çekiliyor! Lütfen bekle!", player))
 				local objectModel = self:getRandomTreasureModel()
 				veh:setFrozen(true)
 				veh.Magnet:detach(veh)
@@ -142,7 +142,7 @@ function JobTreasureSeeker:takeUp(player, key, keyState)
 
 				setTimer(function()
 					veh.Magnet:attach(veh, 0, -6.2, 2)
-					player:sendShortMessage(_("Glückwunsch, du hast eine%s gefunden!\nBringe das Fundstück zum Startpunkt!", player, self.m_TreasureTypes[objectModel]["Name"]), _("Schatzsucher-Job", player))
+					player:sendShortMessage(_("Tebrikler, buldun:%s!\nBulduğunu başlangıç noktasına götür!", player, self.m_TreasureTypes[objectModel]["Name"]), _("Define avcısı işi", player))
 					veh:setFrozen(false)
 				end, 30000, 1)
 
@@ -152,7 +152,7 @@ function JobTreasureSeeker:takeUp(player, key, keyState)
 				return
 			end
 		end
-		player:sendError(_("Hier ist kein Objekt!", player))
+		player:sendError(_("Burada nesne yok!", player))
 	end
 end
 
@@ -189,7 +189,7 @@ end
 function JobTreasureSeeker:onTreasureHit(hitElement, dim)
 	if dim and hitElement == source.Player then
 		if hitElement:getOccupiedVehicle() and hitElement:getOccupiedVehicle() == hitElement.jobVehicle then
-			hitElement:sendInfo(_("Der Radar registriert ein Objekt unter dir!\nDrücke Leertaste um es hochzuheben!", hitElement))
+			hitElement:sendInfo(_("Radar altında bir nesne algıladı!\nYukarı çekmek için boşluk tuşuna bas!", hitElement))
 		end
 	end
 end

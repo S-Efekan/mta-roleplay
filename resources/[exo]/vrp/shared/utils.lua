@@ -322,9 +322,9 @@ function string.duration(seconds)
 		hrest = ((seconds / 3600)%1)*60
 		return string.format("%02dh:%02dm", hours, hrest)
 	elseif minutes > 0 then
-		return string.format("%dmin", minutes)
+		return string.format("%d dk", minutes)
 	else
-		return string.format("%dsec", seconds)
+		return string.format("%d sn", seconds)
 	end
 end
 

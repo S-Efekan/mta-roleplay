@@ -11,7 +11,7 @@ inherit(Singleton, SkyscraperGUI)
 addRemoteEvents{"Skyscraper:showGUI"}
 
 function SkyscraperGUI:constructor(id, apartments, apartmentsOwner, rangeElement)
-    GUIButtonMenu.constructor(self, _("Hochhaus #%s", id), false, false, false, false, rangeElement)
+    GUIButtonMenu.constructor(self, _("Gökdelen #%s", id), false, false, false, false, rangeElement)
 
     local apartmentsOwner = table.reverse(apartmentsOwner)
     for i, houseId in pairs(table.reverse(apartments)) do
@@ -19,9 +19,9 @@ function SkyscraperGUI:constructor(id, apartments, apartmentsOwner, rangeElement
         local floorName = floorNumber == 0 and "EG" or floorNumber..". OG"
         local color = apartmentsOwner[i] and Color.Red or Color.Green
         local idPrefix = localPlayer:getRank() >= 4 and "["..houseId.."]" or ""
-        local rentStatus = apartmentsOwner[i] and "vermietet" or "frei"
+        local rentStatus = apartmentsOwner[i] and "kirada" or "boş"
 
-        self:addItem(("%s Wohnung %s - %s"):format(idPrefix, floorName, rentStatus), color, bind(self.itemCallback, self, houseId))
+        self:addItem(("%s Daire %s - %s"):format(idPrefix, floorName, rentStatus), color, bind(self.itemCallback, self, houseId))
     end
 end
 

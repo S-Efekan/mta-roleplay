@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareRamp = inherit(Object)
-WareRamp.modeDesc = "Springe durch den Ring!"
+WareRamp.modeDesc = "Çemberin içinden geç!"
 WareRamp.timeScale = 1.5
 
 function WareRamp:constructor(super)

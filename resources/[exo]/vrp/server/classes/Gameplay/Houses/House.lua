@@ -124,7 +124,7 @@ end
 
 function House:toggleLockState( player )
 	if not self:isLockable() then
-		return player:sendError(_("Das Haus steht zum Verkauf und kan deshalb nicht auf oder abgeschlossen werden!", player))
+		return player:sendError(_("Ev satışta olduğu için kilitlenemez veya açılamaz!", player))
 	end
 
 	self.m_LockStatus = not self.m_LockStatus
@@ -146,9 +146,9 @@ function House:showGUI(player)
 		pickup = SkyscraperManager.Map[self.m_SkyscraperId].m_Pickup
 	end
 	if player:getId() == self.m_Owner then
-		player:triggerEvent("showHouseMenu", Account.getNameFromId(self.m_Owner), self.m_Price, self.m_RentPrice, false, self.m_LockStatus, tenants, self.m_BankAccount:getMoney(), true, self.m_Id, pickup, #self.m_Garage ~= 0 and "Ja" or "Nein", self.m_SalePrice)
+		player:triggerEvent("showHouseMenu", Account.getNameFromId(self.m_Owner), self.m_Price, self.m_RentPrice, false, self.m_LockStatus, tenants, self.m_BankAccount:getMoney(), true, self.m_Id, pickup, #self.m_Garage ~= 0 and "Evet" or "Hayır", self.m_SalePrice)
 	else
-		player:triggerEvent("showHouseMenu", Account.getNameFromId(self.m_Owner), self.m_Price, self.m_RentPrice, self:isValidRob(player), self.m_LockStatus, tenants, false, self:isValidToEnter(player) and true or false, self.m_Id, pickup, #self.m_Garage ~= 0 and "Ja" or "Nein", self.m_SalePrice)
+		player:triggerEvent("showHouseMenu", Account.getNameFromId(self.m_Owner), self.m_Price, self.m_RentPrice, self:isValidRob(player), self.m_LockStatus, tenants, false, self:isValidToEnter(player) and true or false, self.m_Id, pickup, #self.m_Garage ~= 0 and "Evet" or "Hayır", self.m_SalePrice)
 	end
 end
 
@@ -156,7 +156,7 @@ function House:breakHouse(player)
 	if player:isNewbieProtected() then player:sendError("İlk 5 saatte suç işleyemezsin.") return end
 	if getRealTime().timestamp >= self.m_LastRobbed + ROB_DELAY then
 		if not HouseManager:getSingleton():isCharacterAllowedToRob(player) then
-			player:sendWarning(_("Du hast vor kurzem schon ein Haus ausgeraubt!", player))
+			player:sendWarning(_("Kısa süre önce zaten bir ev soydun!", player))
 			return
 		end
 		self.m_CurrentRobber = player
@@ -164,8 +164,8 @@ function House:breakHouse(player)
 		HouseManager:getSingleton():addCharacterToRoblist(player)
 		self:enterHouse(player)
 		player:reportCrime(Crime.HouseRob)
-		player:sendMessage("Halte die Stellung für %d Minuten!", 125, 0, 0, ROB_NEEDED_TIME/1000/60)
-		player:triggerEvent("Countdown", ROB_NEEDED_TIME/1000, "Haus-Raub")
+		player:sendMessage("%d dakika boyunca yerini koru!", 125, 0, 0, ROB_NEEDED_TIME/1000/60)
+		player:triggerEvent("Countdown", ROB_NEEDED_TIME/1000, "Ev soygunu")
 
 		setTimer(
 			function(unit)
@@ -176,9 +176,9 @@ function House:breakHouse(player)
 				end
 				if isRobSuccessfully then
 					local loot = math.floor(self.m_Price/20*(math.random(75, 100)/100))
-					self.m_BankAccountServer:transferMoney(unit, loot, "Haus-Überfall", "Action", "HouseRob")
-					unit:sendMessage("Du hast den Raub erfolgreich abgeschlossen! Dafür erhälst du $%s.", 0, 125, 0, loot)
-					unit:triggerEvent("CountdownStop", "Haus-Raub")
+					self.m_BankAccountServer:transferMoney(unit, loot, "Ev baskını", "Action", "HouseRob")
+					unit:sendMessage("Soygunu tamamladın! Bunun için $%s aldın.", 0, 125, 0, loot)
+					unit:triggerEvent("CountdownStop", "Ev soygunu")
 					self:leaveHouse(unit)
 				end
 
@@ -187,7 +187,7 @@ function House:breakHouse(player)
 			ROB_NEEDED_TIME, 1, player)
 		return
 	end
-	player:sendMessage("Dieses Haus wurde erst vor kurzem ausgeraubt!", 125, 0, 0)
+	player:sendMessage("Bu ev kısa süre önce soyuldu!", 125, 0, 0)
 end
 
 function House:onMarkerHit(hitElement, matchingDimension)
@@ -195,7 +195,7 @@ function House:onMarkerHit(hitElement, matchingDimension)
 		if hitElement.vehicle then return end
 		hitElement.visitingHouse = self.m_Id
 		hitElement.lastHousePickup = source
-		hitElement:triggerEvent("onTryEnterExit", source, "Haus")
+		hitElement:triggerEvent("onTryEnterExit", source, "Ev")
 	end
 end
 
@@ -234,20 +234,20 @@ function House:isValidToEnter(player)
 end
 
 function House:rentHouse(player)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	if not self.m_Keys[player:getId()] then
 		if not self.m_Owner or self.m_Owner == 0 then
-			player:sendError(_("Einmieten fehlgeschlagen - dieses Haus hat keinen Eigentümer!", player))
+			player:sendError(_("Kiralama başarısız, bu evin sahibi yok!", player))
 			return
 		end
 		if self.m_RentPrice <= 0 then
-			player:sendError(_("Einmieten fehlgeschlagen - Der Eigentümer erlaubt kein einmieten!", player))
+			player:sendError(_("Kiralama başarısız, ev sahibi kiracı kabul etmiyor!", player))
 			return
 		end
 
 		if player:getId() ~= self.m_Owner then
 			self.m_Keys[player:getId()] = getRealTime().timestamp
-			player:sendSuccess(_("Du wurdest erfolgreich eingemietet", player))
+			player:sendSuccess(_("Eve kiracı oldun", player))
 			RealEstate:getSingleton():payRentReferral(player, self.m_Id)
 			if #self.m_Garage > 0 then
 				for i, garage in pairs(self.m_Garage) do
@@ -257,19 +257,19 @@ function House:rentHouse(player)
 			player:triggerEvent("addHouseBlip", self.m_Id, self.m_Pos.x, self.m_Pos.y)
 			self:showGUI(player)
 		else
-			player:sendError(_("Du kannst dich nicht in dein eigenes Haus einmieten!", player))
+			player:sendError(_("Kendi evine kiracı olamazsın!", player))
 		end
 	else
-		player:sendError(_("Du bist bereits in diesem Haus eingemietet!", player))
+		player:sendError(_("Bu evde zaten kiracısın!", player))
 	end
 end
 
 function House:unrentHouse(player, noDistanceCheck)
-	if not self:isPlayerNearby(player) and not noDistanceCheck then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) and not noDistanceCheck then player:sendError(_("Çok uzaktasın!", player)) return end
 	if self.m_Keys[player:getId()] then
 		self.m_Keys[player:getId()] = nil
 		if player and isElement(player) then
-			player:sendSuccess(_("Du hast deinen Mietvertrag gekündigt!", player))
+			player:sendSuccess(_("Kira sözleşmeni bitirdin!", player))
 			player:triggerEvent("removeHouseBlip", self.m_Id)
 			for i, garage in pairs(self.m_Garage) do
 				player:triggerEvent("removeGarageBlip", garage.m_Id)
@@ -284,20 +284,20 @@ function House:unrentHouse(player, noDistanceCheck)
 			end
 		end
 	else
-		player:sendError(_("Du bist in diesem Haus nicht eingemietet!", player))
+		player:sendError(_("Bu evde kiracı değilsin!", player))
 	end
 end
 
 function House:setRent(player, rent)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	if player:getId() == self.m_Owner then
 		self.m_RentPrice = rent
 		if rent > 0 then
-			player:sendInfo(_("Du hast die Miete auf %d$ gesetzt!", player, rent))
-			self:sendTenantsMessage(_("%s hat die Miete für sein Haus auf %d$ gesetzt!", player, player:getName(), rent))
+			player:sendInfo(_("Kirayı %d$ yaptın!", player, rent))
+			self:sendTenantsMessage(_("%s evinin kirasını %d$ yaptı!", player, player:getName(), rent))
 		else
-			player:sendInfo(_("Nun kann sich keiner mehr in deinem Haus einmieten!", player, rent))
-			self:sendTenantsMessage(_("%s hat das einmieten für sein Haus deaktiviert!", player, player:getName()))
+			player:sendInfo(_("Artık evine kimse kiracı olamaz!", player, rent))
+			self:sendTenantsMessage(_("%s evinde kiralamayı kapattı!", player, player:getName()))
 		end
 		self:showGUI(player)
 	end
@@ -308,45 +308,45 @@ function House:getRent()
 end
 
 function House:deposit(player, amount)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	amount = tonumber(amount)
 	if player:getId() == self.m_Owner then
 		if player:getMoney() >= amount then
-			player:transferMoney(self.m_BankAccount, amount, "Hauskasse", "House", "Deposit")
+			player:transferMoney(self.m_BankAccount, amount, "Ev kasası", "House", "Deposit")
 			self:showGUI(player)
 		else
-			player:sendError(_("Du hast nicht genug Geld dabei!", player))
+			player:sendError(_("Üstünde yeterince para yok!", player))
 		end
 	else
-		player:sendError(_("Das ist nicht dein Haus!", player))
+		player:sendError(_("Bu senin evin değil!", player))
 	end
 end
 
 function House:withdraw(player, amount)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	amount = tonumber(amount)
 	if player:getId() == self.m_Owner then
 		if self.m_BankAccount:getMoney() >= amount then
-			self.m_BankAccount:transferMoney(player, amount, "Hauskasse", "House", "Withdraw")
+			self.m_BankAccount:transferMoney(player, amount, "Ev kasası", "House", "Withdraw")
 			self:showGUI(player)
 		else
-			player:sendError(_("In der Hauskasse ist nicht genug Geld!", player))
+			player:sendError(_("Ev kasasında yeterli para yok!", player))
 		end
 	else
-		player:sendError(_("Das ist nicht dein Haus!", player))
+		player:sendError(_("Bu senin evin değil!", player))
 	end
 end
 
 function House:removeTenant(player, id)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	if player:getId() == self.m_Owner then
 		if self.m_Keys[id] then
 			self.m_Keys[id] = nil
 			local name = Account.getNameFromId(id)
-			player:sendSuccess(_("Du hast den Mietvertrag mit %s gekündigt!", player, name))
+			player:sendSuccess(_("%s ile kira sözleşmesini bitirdin!", player, name))
 			if getPlayerFromName(name) then
 				local target = getPlayerFromName(name)
-				target:sendSuccess(_("%s hat den Mietvertrag mit dir gekündigt!", target, player:getName()))
+				target:sendSuccess(_("%s seninle kira sözleşmesini bitirdi!", target, player:getName()))
 				target:triggerEvent("removeHouseBlip", self.m_Id)
 				for i, garage in pairs(self.m_Garage) do
 					target:triggerEvent("removeGarageBlip", garage.m_Id)
@@ -355,7 +355,7 @@ function House:removeTenant(player, id)
 			self:showGUI(player)
 		end
 	else
-		player:sendError(_("Das ist nicht dein Haus!", player))
+		player:sendError(_("Bu senin evin değil!", player))
 	end
 end
 
@@ -397,7 +397,7 @@ function House:save()
 end
 
 function House:sellHouse(player)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	if player:getId() == self.m_Owner then
 		-- destroy blip
 		player:triggerEvent("removeHouseBlip", self.m_Id)
@@ -406,14 +406,14 @@ function House:sellHouse(player)
 		end
 
 		local price = math.floor(self.m_BuyPrice*0.75)
-		player:sendInfo(_("Du hast dein Haus für %d$ verkauft!", player, price))
-		self.m_BankAccountServer2:transferMoney({player, true}, price, "Haus-Verkauf", "House", "Sell")
-		self.m_BankAccount:transferMoney(player, self.m_BankAccount:getMoney(), "Hauskasse", "House", "Sell")
+		player:sendInfo(_("Evini %d$ karşılığında sattın!", player, price))
+		self.m_BankAccountServer2:transferMoney({player, true}, price, "Ev satışı", "House", "Sell")
+		self.m_BankAccount:transferMoney(player, self.m_BankAccount:getMoney(), "Ev kasası", "House", "Sell")
 
 		self:clearHouse()
 		self:showGUI(player)
 	else
-		player:sendError(_("Das ist nicht dein Haus!", player))
+		player:sendError(_("Bu senin evin değil!", player))
 	end
 end
 
@@ -424,9 +424,9 @@ function House:sellToPlayer(seller, buyer)
 		local housePrice = math.floor(self.m_BuyPrice*0.75)
 		local salePrice = self.m_SalePrice
 
-		self.m_BankAccountServer2:transferMoney({"player", seller, true}, housePrice, "Haus-Verkauf", "House", "Sell")
-		self.m_BankAccount:transferMoney({"player", seller, true}, self.m_BankAccount:getMoney(), "Hauskasse", "House", "Sell")
-		buyer:transferBankMoney({"player", seller, true}, salePrice, "Haus-Kauf (Kaufpreis)", "House", "SellToPlayer")
+		self.m_BankAccountServer2:transferMoney({"player", seller, true}, housePrice, "Ev satışı", "House", "Sell")
+		self.m_BankAccount:transferMoney({"player", seller, true}, self.m_BankAccount:getMoney(), "Ev kasası", "House", "Sell")
+		buyer:transferBankMoney({"player", seller, true}, salePrice, "Ev alımı (alış fiyatı)", "House", "SellToPlayer")
 		self.m_KeepFurniture = true -- eşya evle birlikte yeni sahibine geçer
 		self:clearHouse()
 		self:buyHouse(buyer)
@@ -439,9 +439,9 @@ function House:sellToPlayer(seller, buyer)
 			for i, garage in pairs(self.m_Garage) do
 				sellerPlayer:triggerEvent("removeGarageBlip", garage.m_Id)
 			end
-			sellerPlayer:sendInfo(_("Du hast dein Haus für %s (%s Grundpreis & %s Verkaufspreis) an %s verkauft!", sellerPlayer, toMoneyString(salePrice + housePrice), toMoneyString(housePrice), toMoneyString(salePrice)))
+			sellerPlayer:sendInfo(_("Evini %s karşılığında (%s taban fiyat ve %s satış fiyatı) sattın, alan: %s!", sellerPlayer, toMoneyString(salePrice + housePrice), toMoneyString(housePrice), toMoneyString(salePrice)))
 		else
-			sellerPlayer:addOfflineMessage(("Du hast dein Haus für %s (%s Grundpreis & %s Verkaufspreis) an %s verkauft!"):format(toMoneyString(salePrice + housePrice), toMoneyString(housePrice), toMoneyString(salePrice), buyer:getName()), 1)
+			sellerPlayer:addOfflineMessage(("Evini %s karşılığında (%s taban fiyat ve %s satış fiyatı) sattın, alan: %s!"):format(toMoneyString(salePrice + housePrice), toMoneyString(housePrice), toMoneyString(salePrice), buyer:getName()), 1)
 		end
 	else
 		return false
@@ -457,7 +457,7 @@ function House:clearHouse()
 	self.m_KeepFurniture = nil
 	self:setForSale(false, false)
 	if self.m_BankAccount:getMoney() > 0 then
-		self.m_BankAccount:transferMoney(self.m_BankAccountServer2, self.m_BankAccount:getMoney(), "Hausräumung", "House", "Cleared")
+		self.m_BankAccount:transferMoney(self.m_BankAccountServer2, self.m_BankAccount:getMoney(), "Evin boşaltılması", "House", "Cleared")
 	end
 	self:updatePickup()
 	if self.m_IsInSkyscraper then
@@ -471,7 +471,7 @@ function House:onPickupHit(hitElement)
 		if hitElement.vehicle then return end
 		hitElement.visitingHouse = self.m_Id
 		hitElement.lastHousePickup = source
-		hitElement:triggerEvent("onTryEnterExit", source, "Haus")
+		hitElement:triggerEvent("onTryEnterExit", source, "Ev")
 	end
 end
 
@@ -480,15 +480,15 @@ function House:enterHouseTry(player)
 		if not player:isInGangwar() then
 			self:enterHouse(player)
 		else 
-			player:sendError(_("Du darfst dieses Haus nicht betreten (Gangwar) !", player))
+			player:sendError(_("Bu eve giremezsin (çete savaşı) !", player))
 		end
 	else
-		player:sendError(_("Du darfst dieses Haus nicht betreten!", player))
+		player:sendError(_("Bu eve giremezsin!", player))
 	end
 end
 
 function House:enterHouse(player)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	local isRobberEntering = false
 
 	if self.m_RobGroup then
@@ -499,7 +499,7 @@ function House:enterHouse(player)
 
 	local int, x, y, z = unpack(HOUSE_INTERIOR_TABLE[self.m_InteriorID])
 	if isRobberEntering  then
-		player:meChat(true, "betritt das Haus an der kaputten Tür vorbei!")
+		player:meChat(true, "kırık kapıdan eve giriyor!")
 		if player.m_LastRobHouse then
 			if player.m_LastRobHouse ~= self then
 				player:triggerEvent("onClientStartHouseRob", int, self, {x,y,z})
@@ -512,7 +512,7 @@ function House:enterHouse(player)
 			self.hasRobbedHouse[player:getId()] = true
 		end
 	else
-		player:meChat(true, "öffnet die Tür und betritt das Haus!")
+		player:meChat(true, "kapıyı açıp eve giriyor!")
 	end
 
 	player:setPosition(x, y, z)
@@ -525,18 +525,18 @@ function House:enterHouse(player)
 end
 
 function House:ringDoorBell(player)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	if player.m_HouseDoorBellCooldown then return end
 	local playersOnRing = {}
 	for pInside in pairs(self.m_PlayersInterior) do 
 		if isElement(pInside) then
 			pInside:playSound("files/audio/door_bell.wav")
-			pInside:sendInfo(_("Es klingelt an der Haustür!", player))
+			pInside:sendInfo(_("Kapı çalıyor!", player))
 			playersOnRing[pInside] = pInside.position
 		end
 	end
 	player:playSound("files/audio/door_bell.wav")
-	player:meChat(true, "klingelt an der Haustür!")
+	player:meChat(true, "kapıyı çalıyor!")
 	player.m_HouseDoorBellCooldown = true
 	local timeForResponse = EVENT_HALLOWEEN and math.random(15000, 25000) or 5000
 	local playerId = player:getId()
@@ -564,12 +564,12 @@ function House:ringDoorBell(player)
 						end
 					end
 					if playerMoved == true then --output sound activity
-						player:sendShortMessage(_("Du hörst Geräusche im Haus!", player))
+						player:sendShortMessage(_("Evden sesler geliyor!", player))
 					elseif playerMoved == false then --just pretend there arent any players inside
-						player:sendShortMessage(_("Es scheint niemand zu Hause zu sein.", player))
+						player:sendShortMessage(_("Evde kimse yok gibi.", player))
 					end --do not output anything if playerMoved = nil (this means a player left the house and is probably standing outside)
 				else
-					player:sendShortMessage(_("Es scheint niemand zu Hause zu sein.", player))
+					player:sendShortMessage(_("Evde kimse yok gibi.", player))
 				end
 			end	
 			player.m_HouseDoorBellCooldown = false		
@@ -594,10 +594,10 @@ function House:leaveHouse(player)
 		end
 	end
 	if isRobberLeaving then
-		player:meChat(true, "verlässt das Haus!")
+		player:meChat(true, "evden çıkıyor!")
 		player:triggerEvent("onClientEndHouseRob")
 	else
-		player:meChat(true, "öffnet die Tür und verlässt das Haus!")
+		player:meChat(true, "kapıyı açıp evden çıkıyor!")
 	end
 	self:removePlayerFromList(player)
 	player:setPosition(self.m_Pos)
@@ -605,7 +605,7 @@ function House:leaveHouse(player)
 	setElementDimension(player, 0)
 	player.m_CurrentHouse = false
 	if self.m_CurrentRobber == player then
-		player:triggerEvent("CountdownStop", "Haus-Raub")
+		player:triggerEvent("CountdownStop", "Ev soygunu")
 	end
 end
 
@@ -646,7 +646,7 @@ function House:tryToCatchRobbers( player )
 					end
 
 					group.m_RobReported = true
-					FactionState:getSingleton():sendWarning("Hauseinbruch gemeldet - die Täterbeschreibung bisher passt auf Mitglieder der Gruppe %s!", "Neuer Einsatz", false, serialiseVector(pickup:getPosition()), group:getName())
+					FactionState:getSingleton():sendWarning("Eve hırsız girdi, eşkâl %s grubunun üyelerine uyuyor!", "Yeni görev", false, serialiseVector(pickup:getPosition()), group:getName())
 				end
 			end
 		end
@@ -654,13 +654,13 @@ function House:tryToCatchRobbers( player )
 end
 
 function House:breakDoor(player)
-	if not self:isCopNearby(player) then return player:sendError(_("Du brauchst einen Partner um die Tür aufzubrechen!", player)) end
+	if not self:isCopNearby(player) then return player:sendError(_("Kapıyı kırmak için bir ortağa ihtiyacın var!", player)) end
 	
 	if self.m_LockStatus then
 		self.m_LockStatus = false
-		player:meChat(true, _("nimmt anlauf und bricht die Tür auf.", player))
+		player:meChat(true, _("gerilip kapıyı kırıyor.", player))
 	else
-		player:sendError(_("Die Tür ist bereits auf.", player))
+		player:sendError(_("Kapı zaten açık.", player))
 	end
 end
 
@@ -669,14 +669,14 @@ function House:onPlayerFade()
 end
 
 function House:buyHouse(player)
-	if not self:isPlayerNearby(player) then player:sendError(_("Du bist zu weit entfernt!", player)) return end
+	if not self:isPlayerNearby(player) then player:sendError(_("Çok uzaktasın!", player)) return end
 	if #HouseManager:getSingleton():getPlayerHouses(player) >= HOUSE_LIMIT then
 		player:sendWarning(("En çok %d evin olabilir."):format(HOUSE_LIMIT))
 		return
 	end
 
 	if (self.m_Owner or 0) > 0 then
-		player:sendError(_("Dieses Haus hat schon einen Besitzer!", player))
+		player:sendError(_("Bu evin zaten bir sahibi var!", player))
 		return
 	end
 
@@ -687,7 +687,7 @@ function House:buyHouse(player)
 		end
 		player:giveAchievement(34)
 
-		player:transferBankMoney(self.m_BankAccountServer2, self.m_Price, "Haus-Kauf (Grundpreis)", "House", "Buy")
+		player:transferBankMoney(self.m_BankAccountServer2, self.m_Price, "Ev alımı (taban fiyat)", "House", "Buy")
 		self.m_BuyPrice = self.m_Price
 		RealEstate:getSingleton():payReferral(player, self.m_Id, self.m_Price, self.m_BankAccountServer2)
 		self.m_Owner = player:getId()
@@ -695,7 +695,7 @@ function House:buyHouse(player)
 		if self.m_IsInSkyscraper then
 			SkyscraperManager.Map[self.m_SkyscraperId]:updatePickup()
 		end
-		player:sendSuccess(_("Du hast das Haus erfolgreich gekauft!", player))
+		player:sendSuccess(_("Evi satın aldın!", player))
 		self:save()
 		-- create blip
 		if #self.m_Garage > 0 then
@@ -706,7 +706,7 @@ function House:buyHouse(player)
 		player:triggerEvent("addHouseBlip", self.m_Id, self.m_Pos.x, self.m_Pos.y)
 		self:showGUI(player)
 	else
-		player:sendError(_("Du hast nicht genügend Geld!", player))
+		player:sendError(_("Yeterince paran yok!", player))
 	end
 end
 
@@ -719,7 +719,7 @@ function House:refreshInteriorMarker()
 	if self.m_HouseMarker and isElement(self.m_HouseMarker) then self.m_HouseMarker:destroy() end
 	local int, ix, iy, iz  = unpack(HOUSE_INTERIOR_TABLE[self.m_InteriorID])
 	self.m_HouseMarker = createMarker(ix, iy, iz-0.8, "cylinder", 1.2, 255, 255, 255, 125)
-	ElementInfo:new(self.m_HouseMarker, "Ausgang", 1.2, "Walking", true)
+	ElementInfo:new(self.m_HouseMarker, "Çıkış", 1.2, "Walking", true)
 	self.m_HouseMarker:setDimension(self.m_Id)
 	self.m_HouseMarker:setInterior(int)
 	addEventHandler("onMarkerHit", self.m_HouseMarker, bind(self.onMarkerHit, self))

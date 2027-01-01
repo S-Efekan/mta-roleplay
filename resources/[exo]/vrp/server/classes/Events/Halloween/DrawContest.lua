@@ -42,7 +42,7 @@ end
 
 function DrawContest:requestPlayers()
 	local contestName, contestType = self:getCurrentEvent()
-	if not contestName then client:sendError("Aktuell läuft kein Zeichen-Wettbewerb!") return end
+	if not contestName then client:sendError("Şu anda çizim yarışması yok!") return end
 
 	self:sendToClient(client)
 end
@@ -71,17 +71,17 @@ end
 
 function DrawContest:rateImage(drawId, rating)
 	local contestName, contestType = self:getCurrentEvent()
-	if not contestName then client:sendError("Aktuell läuft kein Zeichen-Wettbewerb!") return end
-	if not contestType == "vote" then client:sendError("Aktuell kann nicht Abgestimmt werden!") return end
+	if not contestName then client:sendError("Şu anda çizim yarışması yok!") return end
+	if not contestType == "vote" then client:sendError("Şu anda oy verilemez!") return end
 
 	local hasVoted = self:getVotes(drawId, client:getId())
 	if hasVoted then
-		client:sendError("Du hast bereits für dieses Bild abgestimmt!")
+		client:sendError("Bu resme zaten oy verdin!")
 		return
 	end
 
 	sql:queryExec("INSERT INTO ??_drawcontest_votes (DrawId, UserId, Vote) VALUES (?, ?, ?)", sql:getPrefix(), drawId, client:getId(), rating)
-	client:sendSuccess("Du hast das Bild erfolgreich bewertet!")
+	client:sendSuccess("Resmi puanladın!")
 end
 
 function DrawContest:hideImage(drawId)
@@ -89,10 +89,10 @@ function DrawContest:hideImage(drawId)
 		return
 	end
 	local contestName, contestType = self:getCurrentEvent()
-	if not contestName then client:sendError("Aktuell läuft kein Zeichen-Wettbewerb!") return end
+	if not contestName then client:sendError("Şu anda çizim yarışması yok!") return end
 
 	sql:queryExec("UPDATE ??_drawContest SET Hidden = 1 WHERE Id = ?", sql:getPrefix(), drawId)
-	client:sendSuccess("Du hast das Bild erfolgreich deaktiviert!")
+	client:sendSuccess("Resmi kapattın!")
 
 	self:sendToClient(client)
 end
@@ -105,7 +105,7 @@ function DrawContest:requestRating(drawId)
 	if not contestName then return end
 	if not contestType == "vote" then return end
 
-	local admin = "0 Abstimmungen"
+	local admin = "0 oy"
 	local votes = self:getVotes(drawId)
 	local votesCount = table.size(votes)
 
@@ -116,7 +116,7 @@ function DrawContest:requestRating(drawId)
 			votesSum = votesSum + vote.Vote
 		end
 
-		admin = ("%d Abstimmung%s | %s Sterne"):format(votesCount, votesCount == 1 and "" or "en", math.round(votesSum/votesCount, 2))
+		admin = ("%d oy | %s yıldız"):format(votesCount, math.round(votesSum/votesCount, 2))
 	end
 
 	client:triggerEvent("drawingContestReceiveVote", admin)

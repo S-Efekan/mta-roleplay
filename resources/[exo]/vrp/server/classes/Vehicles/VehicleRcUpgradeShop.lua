@@ -13,7 +13,7 @@ function VehicleRcUpgradeShop:constructor()
 
 	self.m_UpgradeNPC = Ped.create(306,Vector3(-2238.13, 128.59, 1035.41), 0)
 	self.m_UpgradeNPC:setInterior(6)
-	ElementInfo:new(self.m_UpgradeNPC, "RC Fahrzeugverkauf", 1.3)
+	ElementInfo:new(self.m_UpgradeNPC, "RC araç satışı", 1.3)
 	self.m_UpgradeNPC:setData("NPC:Immortal", true, true)
 	self.m_UpgradeNPC:setData("Ped:fakeNameTag", "Zero", true)
 	self.m_UpgradeNPC:setData("clickable", true, true)
@@ -70,32 +70,32 @@ function VehicleRcUpgradeShop:Event_requestOwningRcVehicle(vehicle)
 end
 
 function VehicleRcUpgradeShop:Event_onUpgradeBuy(vehicleId)
-	if not RC_UPGRADE_VEHICLE[vehicleId] then return client:sendError(_("Internal Error: Invalid Upgrade", client)) end
+	if not RC_UPGRADE_VEHICLE[vehicleId] then return client:sendError(_("İç hata: Geçersiz yükseltme", client)) end
 	
 	if client:getBankMoney() < RC_UPGRADE_VEHICLE_PRICE[vehicleId] then
-        client:sendError(_("Du hast nicht genügend Geld!", client))
+        client:sendError(_("Yeterince paran yok!", client))
         return
     end
 	if instanceof(client.rcVan, GroupVehicle) then
 		if client.rcVan:getGroup() ~= client:getGroup() then
-			client:sendError(_("Das Fahrzeug gehört nicht deiner Gruppe!", client))
+			client:sendError(_("Araç grubuna ait değil!", client))
 			return
 		end
 		if not PermissionsManager:getSingleton():hasPlayerPermissionsTo(client, "group", "buyRcVehicles") then
-			client:sendError(_("Du bist nicht berechtigt RC Fahrzeuge zu kaufen!", client))
+			client:sendError(_("RC araç satın alma yetkin yok!", client))
 			return
 		end
 	elseif client.rcVan:isPermanent() then
 		if client.rcVan:getOwner() ~= client:getId() then
-			client:sendError(_("Das Fahrzeug gehört nicht dir!", client))
+			client:sendError(_("Araç sana ait değil!", client))
 			return
 		end
 	else
-		client:sendError(_("Du kannst keine RC Fahrzeuge für dieses Fahrzeug kaufen!", client))
+		client:sendError(_("Bu araç için RC araç satın alamazsın!", client))
 		return
 	end
 	if table.find(client.rcVan.m_Tunings:getTunings()["RcVehicles"], vehicleId) then
-		client:sendError(_("Du besitzt dieses RC Fahrzeug bereits.", client))
+		client:sendError(_("Bu RC araç zaten sende var.", client))
 		return
 	end
 
@@ -108,7 +108,7 @@ function VehicleRcUpgradeShop:Event_onUpgradeBuy(vehicleId)
 		RcVanExtensionLastUse[client.rcVan:getId()][vehicleId] = 0
 		RcVanExtensionBattery[client.rcVan:getId()][vehicleId] = 900
 
-		client:sendSuccess(_("Upgrade gekauft!", client))
+		client:sendSuccess(_("Yükseltme satın alındı!", client))
 		if instanceof(client.rcVan, PermanentVehicle) then
 			client.rcVan:save()
 		end

@@ -1,4 +1,4 @@
--- F11: büyük harita. Çizim arayuz'de (ui/js/sehir.js); yerler eXo'nun haritadaki simgelerinden, yol tarifi GPS sınıfından gelir.
+-- M: büyük harita. Çizim arayuz'de (istemci/sehirharita.lua, liste ui/js/sehir.js); yerler eXo'nun haritadaki simgelerinden, yol tarifi GPS sınıfından gelir.
 -- CustomF11Map.toggle ve setCustomClickCallback arayuz çalışırken buraya yönlenir.
 Sehir = {Acik = false}
 
@@ -63,11 +63,20 @@ local function alanlar()
 	return l
 end
 
+-- Soldaki listenin içeriği; yalnız bu değişince sayfadaki liste yeniden kurulur
+local function listeIzi(g)
+	local l = {}
+	for _, grup in ipairs(g) do
+		for _, s in ipairs(grup.satirlar) do l[#l + 1] = s.id .. s.ad .. #s.yerler .. tostring(s.gizli) end
+	end
+	return table.concat(l, "|")
+end
+
 local function anlik()
 	local x, y = getElementPosition(localPlayer)
 	local _, _, yon = getElementRotation(getPedOccupiedVehicle(localPlayer) or localPlayer)
 	local r = Arayuz.cagir("haritaRota")
-	return {ben = {x = math.floor(x), y = math.floor(y), yon = math.floor(yon)}, rota = r and r.rota or {}, hedef = r and {x = r.x, y = r.y} or false, mesafe = r and r.mesafe or false}
+	return {ben = {x = math.floor(x), y = math.floor(y), yon = math.floor(yon)}, hedef = r and {x = r.x, y = r.y} or false, mesafe = r and r.mesafe or false}
 end
 
 local function isinla(x, y)
@@ -111,17 +120,18 @@ end
 function Sehir.ac(baslik)
 	local veri = anlik()
 	veri.gruplar, veri.alanlar, veri.secim = gruplar(), alanlar(), baslik or false
-	sonListe = toJSON({veri.gruplar, veri.alanlar}, true)
+	veri.tus = tostring(core:get("KeyBindings", "KeyToggleMap", "m")):lower()
+	sonListe = listeIzi(veri.gruplar)
 	Sehir.Acik, tur = true, 0
 	Arayuz.ac("sehir", veri, dinle)
 	if isTimer(zamanlayici) then killTimer(zamanlayici) end
 	zamanlayici = setTimer(function()
 		tur = tur + 1
 		local yeni = anlik()
-		if tur % 5 == 0 then -- simgeler ve bölgeler yalnız değişince yeniden gider
-			local g, a = gruplar(), alanlar()
-			local iz = toJSON({g, a}, true)
-			if iz ~= sonListe then sonListe, yeni.gruplar, yeni.alanlar = iz, g, a end
+		if tur % 5 == 0 then
+			yeni.gruplar, yeni.alanlar = gruplar(), alanlar()
+			local iz = listeIzi(yeni.gruplar)
+			yeni.listeDegisti, sonListe = iz ~= sonListe, iz
 		end
 		Arayuz.guncelle("sehir", yeni)
 	end, 400, 0)

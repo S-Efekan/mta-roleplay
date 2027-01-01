@@ -71,7 +71,7 @@ function ItemSmokeGrenade:useLowMode()
 	if self.m_ReplaceShader and self.m_RenderTarget then
 		engineApplyShaderToWorldTexture(self.m_ReplaceShader, "bullethitsmoke")
 	end
-	ShortMessage:new(_"Achtung! Da du den Low-Mode für Rauch benutzt wird dir evtl. kein Motorrauch angezeigt!", _"Einstellungen", {230, 0, 0}, 10000)
+	ShortMessage:new(_"Dikkat! Duman için düşük modu kullandığından motor dumanı görünmeyebilir!", _"Ayarlar", {230, 0, 0}, 10000)
 end
 
 function ItemSmokeGrenade:disableLowMode()

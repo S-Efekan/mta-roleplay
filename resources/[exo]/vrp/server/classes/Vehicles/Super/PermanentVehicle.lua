@@ -390,7 +390,7 @@ function PermanentVehicle:respawn(garageOnly)
             	garageSession:addVehicle(self)
           	end
 
-          	owner:sendShortMessage(_("Dein Fahrzeug (%s) wurde in deiner Garage respawnt", owner, self:getName()))
+          	owner:sendShortMessage(_("Aracın (%s) garajında yeniden oluşturuldu", owner, self:getName()))
           	return true
         end
       end
@@ -399,7 +399,7 @@ function PermanentVehicle:respawn(garageOnly)
 
   if garageOnly then
 	if owner then
-		owner:sendShortMessage(_("Du hast keinen Platz in deiner Garage!", owner))
+		owner:sendShortMessage(_("Garajında yer yok!", owner))
 	end
 	return false
 
@@ -411,7 +411,7 @@ function PermanentVehicle:respawn(garageOnly)
 			if vehicleType ~= VehicleType.Boat and vehicleType ~= VehicleType.Plane and vehicleType ~= VehicleType.Helicopter then
 				CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC):respawnVehicle(self)
 				if owner and isElement(owner) then
-				owner:sendShortMessage(_("Dein Fahrzeug (%s) wurde in der Mechaniker-Base respawnt", owner, self:getName()))
+				owner:sendShortMessage(_("Aracın (%s) tamirci üssünde yeniden oluşturuldu", owner, self:getName()))
 				end
 				return true
 			end
@@ -420,7 +420,7 @@ function PermanentVehicle:respawn(garageOnly)
 			if vehicleType == VehicleType.Boat or (vehicleType == VehicleType.Plane and self:getModel() == 460) or (vehicleType == VehicleType.Helicopter and self:getModel() == 447) then
 				VehicleHarbor:getSingleton():respawnVehicle(self)
 				if owner and isElement(owner) then
-				owner:sendShortMessage(_("Dein Fahrzeug (%s) wurde im Industrie-Hafen (Logistik-Job) respawnt", owner, self:getName()))
+				owner:sendShortMessage(_("Aracın (%s) sanayi limanında (nakliyeci işi) yeniden oluşturuldu", owner, self:getName()))
 				end
 				return true
 			end
@@ -452,17 +452,17 @@ function PermanentVehicle:toggleRegister(player)
 		self:setPositionType(VehiclePositionType.World)
 		self:setDimension(0)
 		local x, y, z, rotation = unpack(Randomizer:getRandomTableValue(VehicleSpawnPositionAfterRegister))
-		local pickUpText = "Du kannst es hinter der Stadthalle abholen."
+		local pickUpText = "Belediyenin arkasından alabilirsin."
 		if self:isAirVehicle() and self:getModel() ~= 460 then
-			pickUpText = "Du kannst es am Flughafen in Los Santos abholen."
+			pickUpText = "Los Santos havalimanından alabilirsin."
 			x, y, z, rotation = 2008.82, -2453.75, 13, 120 -- ls airport east
 		elseif self:isWaterVehicle() or self:getModel() == 460 then
-			pickUpText = "Du kannst es an den Ocean Docks abholen"
+			pickUpText = "Ocean Docks'tan alabilirsin"
 			x, y, z, rotation = 2350.26, -2523.06, 0, 180 -- ls docks
 		end
 		self:setPosition(x, y, z + self:getBaseHeight())
 		self:setRotation(0, 0, rotation)
-		player:sendInfo(_("Dein Fahrzeug ist nun wieder angemeldet! \n%s", player, pickUpText))
+		player:sendInfo(_("Aracın yeniden kayıtlı! \n%s", player, pickUpText))
 	else
 		self:removeAttachedPlayers()
 		self:setPositionType(VehiclePositionType.Unregistered)

@@ -12,14 +12,14 @@ function VendingMouseMenu:constructor(posX, posY, element)
 
 	local snackString = ""
 	if element:getModel() == 1775 then
-		self:addItem(_"Sprunk-Automat"):setTextColor(Color.Red)
-		snackString = "Getränk kaufen (20$)"
+		self:addItem(_"Sprunk otomatı"):setTextColor(Color.Red)
+		snackString = "İçecek al (20$)"
 	elseif element:getModel() == 1776 then
-		self:addItem(_"Süßigkeiten-Automat"):setTextColor(Color.Red)
-		snackString = "Snack kaufen (20$)"
+		self:addItem(_"Şekerleme otomatı"):setTextColor(Color.Red)
+		snackString = "Atıştırmalık al (20$)"
 	elseif element:getModel() == 1209 then
-		self:addItem(_"Soda-Automat"):setTextColor(Color.Red)
-		snackString = "Getränk kaufen (20$)"
+		self:addItem(_"Gazoz otomatı"):setTextColor(Color.Red)
+		snackString = "İçecek al (20$)"
 	end
 
 	self:addItem(_(snackString),
@@ -29,10 +29,10 @@ function VendingMouseMenu:constructor(posX, posY, element)
 			end
 		end
 	)
-	self:addItem(_"Ausrauben",
+	self:addItem(_"Soy",
 		function()
 			if self:getElement() then
-				QuestionBox:new(_("Möchtest du wirklich den Automaten ausrauben? Du erhälst dafür 1 Wanted!"),
+				QuestionBox:new(_("Otomatı soymak istediğine emin misin? Bunun için 1 aranma seviyesi alırsın!"),
 					function() 	triggerServerEvent("vendingRob", self:getElement()) end,
 					nil,
 					element

@@ -95,12 +95,12 @@ end
 
 function Faction:startRespawnAnnouncement(announcer)
 	local seconds = 15
-	local whoAnnouncedText = _("%s einen Respawn angekündigt.", announcer == localPlayer and "Du hast" or _("%s hat", announcer:getName())) 
-	local secondsLeftText = _("Alle Fahrzeuge werden in %d Sekunden respawned!", seconds)
-	local stopRespawnText = _"Klicke hier, um den Respawn zu stoppen."
+	local whoAnnouncedText = _("%s araçların yenileneceğini duyurdu.", announcer == localPlayer and "Sen" or _("%s", announcer:getName())) 
+	local secondsLeftText = _("Tüm araçlar %d saniye içinde yerine dönecek!", seconds)
+	local stopRespawnText = _"Durdurmak için buraya tıkla."
 
 	self.m_RespawnAnnouncement = ShortMessage:new(_("%s %s\n %s", whoAnnouncedText, secondsLeftText, stopRespawnText), 
-	_"Fahrzeug Respawn", 
+	_"Araçları yenileme", 
 	tocolor(self:getColor().r, self:getColor().g, self:getColor().b), 
 	15000, function()
 		triggerServerEvent("stopFactionRespawnAnnouncement", localPlayer, self:getId())
@@ -108,7 +108,7 @@ function Faction:startRespawnAnnouncement(announcer)
 
 	self.m_RespawnCountdown = setTimer(function() 
 		seconds = seconds - 1
-		secondsLeftText = _("Alle Fahrzeuge werden in %d Sekunde%s respawned!", seconds, seconds ~= 1 and "n" or "")
+		secondsLeftText = _("Tüm araçlar %d saniye içinde yerine dönecek!", seconds)
 		self.m_RespawnAnnouncement:setText(_("%s %s\n%s", whoAnnouncedText, secondsLeftText, stopRespawnText))
 	end, 1000, 15)
 end
@@ -116,11 +116,11 @@ end
 function Faction:stopRespawnAnnoucement(stopper)
 	local whoStoppedText
 	if stopper == localPlayer then
-		whoStoppedText = _"Du hast den Respawn gestoppt."
+		whoStoppedText = _"Araçların yenilenmesini durdurdun."
 	else
-		whoStoppedText = _("%s hat den Respawn gestoppt.", stopper:getName())
+		whoStoppedText = _("%s araçların yenilenmesini durdurdu.", stopper:getName())
 	end
 	killTimer(self.m_RespawnCountdown)
 	self.m_RespawnAnnouncement:delete()
-	self.m_RespawnAnnouncement = ShortMessage:new(whoStoppedText, _"Fahrzeug Respawn")
+	self.m_RespawnAnnouncement = ShortMessage:new(whoStoppedText, _"Araçları yenileme")
 end

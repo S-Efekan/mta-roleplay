@@ -17,6 +17,6 @@ function ItemHealpack:destructor()
 end
 
 function ItemHealpack:use(player)
-	player:meChat(true, "benutzt ein Medikit!")
+	player:meChat(true, "ilk yardım çantası kullanıyor!")
 	player:setHealth(100)
 end

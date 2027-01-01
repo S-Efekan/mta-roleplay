@@ -29,7 +29,7 @@ function QuestFortuneWheel:onFortuneWheelPlay()
 	if table.find(self:getPlayers(), player) then
 		if not self.m_WheelPlayed[player:getId()] then self.m_WheelPlayed[player:getId()] = 0 end
 		self.m_WheelPlayed[player:getId()] = self.m_WheelPlayed[player:getId()] +1
-		player:sendShortMessage(_("Quest: Du hast das Glücksrad bereits %d/%dx gedreht!", player, self.m_WheelPlayed[player:getId()], QuestFortuneWheel.Target))
+		player:sendShortMessage(_("Görev: Şans çarkını %d/%d kez çevirdin!", player, self.m_WheelPlayed[player:getId()], QuestFortuneWheel.Target))
 		if self.m_WheelPlayed[player:getId()] >= QuestFortuneWheel.Target then
 			self:success(player)
 		end

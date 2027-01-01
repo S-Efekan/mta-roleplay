@@ -55,7 +55,7 @@ function HistoryPlayer:Event_SearchPlayerHistory(name)
 	if not name then return end
 
     if not ((faction and faction:getPlayerRank(client) >= FactionRank.Manager) or (company and company:getPlayerRank(client) >= CompanyRank.Manager) or (client:getRank() >= RANK.Supporter)) then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
@@ -67,7 +67,7 @@ function HistoryPlayer:Event_SearchPlayerHistory(name)
         end
         client:triggerEvent("historyReceiveSearchedPlayers", resultPlayers)
 	else
-		client:sendError(_("Bitte versuchen sie es erneut!", client))
+		client:sendError(_("Lütfen tekrar dene!", client))
 	end
 end
 
@@ -78,7 +78,7 @@ function HistoryPlayer:Event_PlayerHistory(userId)
 	if not userId then return end
 
 	if not ((faction and faction:getPlayerRank(client) >= FactionRank.Manager) or (company and company:getPlayerRank(client) >= CompanyRank.Manager) or (client:getRank() >= RANK.Supporter)) then
-		client:sendError(_("Dazu bist du nicht berechtigt!", client))
+		client:sendError(_("Bunun için yetkin yok!", client))
 		return
 	end
 
@@ -99,13 +99,13 @@ function HistoryPlayer:Event_PlayerHistory(userId)
 			}
 
             if row.InviterId == 0 then
-                playerFile[row.Id].Inviter = "keinem"
+                playerFile[row.Id].Inviter = "hiç kimse"
             else
                 playerFile[row.Id].Inviter = Account.getNameFromId(row.InviterId)
             end
 
             if row.UninviterId == 0 then
-                playerFile[row.Id].Uninviter = "keinem"
+                playerFile[row.Id].Uninviter = "hiç kimse"
             else
                 playerFile[row.Id].Uninviter = Account.getNameFromId(row.UninviterId)
             end
@@ -127,7 +127,7 @@ function HistoryPlayer:Event_PlayerHistory(userId)
 
         client:triggerEvent("historyPlayerReceived", playerFile)
 	else
-		client:sendError(_("Bitte versuchen sie es erneut!", client))
+		client:sendError(_("Lütfen tekrar dene!", client))
 	end
 end
 

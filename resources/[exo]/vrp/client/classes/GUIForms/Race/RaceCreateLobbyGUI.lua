@@ -13,21 +13,21 @@ function RaceCreateLobbyGUI:constructor()
 	self.m_Width = grid("x", 16)
 	self.m_Height = grid("y", 6) 
 	GUIForm.constructor(self, screenWidth/2-300, screenHeight/2-230, self.m_Width, self.m_Height)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Sitzung erstellen", true, false, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Oturum oluştur", true, false, self)
 
-	GUIGridLabel:new(1, 1, 16, 1, "Warnung: Die Lobby wird gelöscht sobald kein Spieler mehr darin spielt!", self.m_Window)
+	GUIGridLabel:new(1, 1, 16, 1, "Uyarı: İçinde oyuncu kalmayınca oda silinir!", self.m_Window)
 
 	self.m_MapChanger = GUIGridChanger:new(2, 2, 13, 1, self.m_Window)
-	:addItem("Karte auswählen")
+	:addItem("Harita seç")
 
 	GUIGridRectangle:new(2, 3, 13, 1, Color.Grey, self.m_Window)
-	GUIGridLabel:new(3, 3, 11, 1, "Passwort der Lobby", self.m_Window)
+	GUIGridLabel:new(3, 3, 11, 1, "Odanın şifresi", self.m_Window)
 	self.m_Password = GUIGridEdit:new(9, 3, 6, 1, self.m_Window)
 
-	self.m_CreateSolo = GUIGridButton:new(2, 5, 7, 1, _"Zeitrennen (Solo) (100$)", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_CreateSolo = GUIGridButton:new(2, 5, 7, 1, _"Zamana karşı (tek kişi) (100$)", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 	self.m_CreateSolo.onLeftClick = bind(self.createLobby, self)
 
-	self.m_CreateFree = GUIGridButton:new(9, 5, 7, 1, _"Freeroam (500$)", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
+	self.m_CreateFree = GUIGridButton:new(9, 5, 7, 1, _"Serbest sürüş (500$)", self.m_Window):setBackgroundColor(Color.Green):setBarEnabled(true)
 	self.m_CreateFree.onLeftClick = bind(self.createLobby, self)
 
 	self.m_DestroyVehicle = true	

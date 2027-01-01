@@ -18,7 +18,7 @@ function QuestSantaKill:init(pos)
 			self.m_SantaAreas[#self.m_SantaAreas+1] = HUDRadar:getSingleton():addArea(x-rx, y, 200, 200, tocolor(200,50,0,255))
 			self.m_SantaPeds[#self.m_SantaPeds+1] = createPed(41, x, y, z)
 			self.m_SantaPeds[#self.m_SantaPeds].m_Area = self.m_SantaAreas[#self.m_SantaAreas]
-			setElementData(self.m_SantaPeds[#self.m_SantaPeds], "Ped:fakeNameTag", "Unbekannter Mann")
+			setElementData(self.m_SantaPeds[#self.m_SantaPeds], "Ped:fakeNameTag", "Tanınmayan adam")
 			setPedAnimation(self.m_SantaPeds[#self.m_SantaPeds], "on_lookers", "lkaround_loop", -1,true, false, false)
 			addEventHandler("onClientPedWasted", self.m_SantaPeds[#self.m_SantaPeds], self.m_PedWasted)
 			addEventHandler("onClientPedDamage", self.m_SantaPeds[#self.m_SantaPeds], self.m_PedDamage)

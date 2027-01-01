@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareStayTop = inherit(Object)
-WareStayTop.modeDesc = "Bleib auf dem Boden!"
+WareStayTop.modeDesc = "Yerden düşme!"
 WareStayTop.time = 1
 WareStayTop.rotateTimes =
 {

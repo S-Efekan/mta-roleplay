@@ -12,10 +12,10 @@ function BurgerShot:constructor(id, name, position, rotation, typeData, dimensio
 
 	self.m_Type = "BurgerShot"
 	self.m_Menues = {
-		["Small"] = {["Name"] = "Kleines Menü", ["Price"] = 30, ["Health"] = 30},
-		["Middle"] = {["Name"] = "Mittleres Menü", ["Price"] = 50, ["Health"] = 50},
-		["Big"] = {["Name"] = "Großes Menü", ["Price"] = 80, ["Health"] = 80},
-		["Healthy"] = {["Name"] = "Vegetarier Menü", ["Price"] = 50, ["Health"] = 50}
+		["Small"] = {["Name"] = "Küçük menü", ["Price"] = 30, ["Health"] = 30},
+		["Middle"] = {["Name"] = "Orta menü", ["Price"] = 50, ["Health"] = 50},
+		["Big"] = {["Name"] = "Büyük menü", ["Price"] = 80, ["Health"] = 80},
+		["Healthy"] = {["Name"] = "Vejetaryen menü", ["Price"] = 50, ["Health"] = 50}
 	}
 	self.m_Items = {["Burger"] = 50}
 

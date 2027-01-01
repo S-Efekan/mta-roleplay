@@ -28,7 +28,7 @@ end
 function Time:Event_onTimeSync(clientTick, clienTime, serverTime, serverTick)
 	self.m_TimeOffset = os.time() - serverTime + os.time() - clienTime
 	if self.m_TimeOffset > 1 then
-		outputChatBox(_("Deine lokale Zeit weicht von der Serverzeit um %s Sekunden ab.", self.m_TimeOffset), 200, 0, 0)
+		outputChatBox(_("Bilgisayarının saati sunucu saatinden %s saniye farklı.", self.m_TimeOffset), 200, 0, 0)
 	end
 	self.m_TickOffset = getTickCount() - (serverTick + (getTickCount() - clientTick) / 2)
 end

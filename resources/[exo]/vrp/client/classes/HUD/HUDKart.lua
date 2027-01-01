@@ -89,8 +89,8 @@ function HUDKart:updateRenderTarget()
 	dxDrawRectangle(0, 0, self.m_Width, self.m_Height, tocolor(0, 0, 0, 200))
 	dxDrawRectangle(0, 0, self.m_Width, 5, Color.Accent)
 
-	dxDrawText("Aktuell", 0, 5, self.m_Width/2, self.m_Height/2 + 5, Color.White, 1, getVRPFont(self.m_FontMain), "center", "center")
-	dxDrawText("Beste", self.m_Width/2, 5, self.m_Width, self.m_Height/2 + 5, Color.White, 1, getVRPFont(self.m_FontMain), "center", "center")
+	dxDrawText("Şu an", 0, 5, self.m_Width/2, self.m_Height/2 + 5, Color.White, 1, getVRPFont(self.m_FontMain), "center", "center")
+	dxDrawText("En iyi", self.m_Width/2, 5, self.m_Width, self.m_Height/2 + 5, Color.White, 1, getVRPFont(self.m_FontMain), "center", "center")
 
 	dxDrawText(self.m_Time and timeMsToTimeText(self.m_Time) or "--.---", 0, self.m_Height/2, self.m_Width/2, self.m_Height, Color.White, 1, getVRPFont(self.m_FontMain), "center", "center")
 	dxDrawText(self.m_BestTime and timeMsToTimeText(self.m_BestTime.time) or "--.---", self.m_Width/2, self.m_Height/2, self.m_Width, self.m_Height, Color.White, 1, getVRPFont(self.m_FontMain), "center", "center")
@@ -100,7 +100,7 @@ function HUDKart:updateRenderTarget()
 	if not self.m_TrackStats then return end
 	self.m_TrackStats:setAsTarget(true)
 	dxDrawRectangle(0, self.m_TS_Size.y-28*2-5, self.m_TS_Size.x, 28, tocolor(0, 0, 0, 200))
-	dxDrawText("Deine Bestzeit", 0, self.m_TS_Size.y-28*2-5, self.m_TS_Size.x - 5, 28, Color.White, 1, getVRPFont(self.m_FontStats), "right")
+	dxDrawText("En iyi süren", 0, self.m_TS_Size.y-28*2-5, self.m_TS_Size.x - 5, 28, Color.White, 1, getVRPFont(self.m_FontStats), "right")
 	dxDrawText(self.m_PersonalBestTime and timeMsToTimeText(self.m_PersonalBestTime) or "--.---", 5, self.m_TS_Size.y-28*2-5, self.m_TS_Size.x - 5, 28, Color.White, 1, getVRPFont(self.m_FontStats))
 
 	if self.m_DeltaTime then
@@ -128,7 +128,7 @@ function HUDKart:render()
 	end
 
 	if self.m_ShowRespawnLabel then
-		dxDrawText("Drücke 'x' zum respawnen!", 0, screenHeight - 25, screenWidth, 0, Color.White, 1, getVRPFont(self.m_FontRespawn), "center")
+		dxDrawText("Yeniden doğmak için 'x' tuşuna bas!", 0, screenHeight - 25, screenWidth, 0, Color.White, 1, getVRPFont(self.m_FontRespawn), "center")
 	end
 
 	if DEBUG then ExecTimeRecorder:getSingleton():endRecording("UI/HUD/Kart", 1, 1) end

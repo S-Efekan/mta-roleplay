@@ -35,7 +35,7 @@ function SkinSelectGUI:constructor(skinTable, groupId, groupType, editable, allS
 
 
 	GUIForm.constructor(self, screenWidth/2-self.m_Width/2, screenHeight/2-self.m_Height/2, self.m_Width, self.m_Height, true)
-	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kleidungs-Auswahl", true, true, self)
+	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, _"Kıyafet seçimi", true, true, self)
 	if editable then
 		self.m_Window:addTitlebarButton(FontAwesomeSymbols.Cogs, bind(SkinSelectGUI.setEditable, self))
 	end
@@ -49,7 +49,7 @@ function SkinSelectGUI:virtual_destructor()
 		killTimer(self.m_SkinUpdateTimer)
 	end
 	if self.m_Edit then
-		ErrorBox:new(_"Einstellungen wurden nicht gespeichert (Bitte zuerst Edit-Modus beenden)!")
+		ErrorBox:new(_"Ayarlar kaydedilmedi (önce düzenleme modunu kapat)!")
 	end
 end
 
@@ -117,9 +117,9 @@ function SkinSelectGUI:setEditable()
 		end
 		if self.m_GroupType == "faction" then
 			--if specials < 1 then return ErrorBox:new(_"Es muss mindestens eine Spezialkleidung ausgewählt werden.") end
-			if specials > 1 then return ErrorBox:new(_"Es darf maximal eine Spezialkleidung ausgewählt werden.") end
+			if specials > 1 then return ErrorBox:new(_"En fazla bir özel kıyafet seçilebilir.") end
 		end
-		if rank0s < 1 then return ErrorBox:new(_"Es muss mindestens eine Kleidung für Rang 0 festgelegt werden.") end
+		if rank0s < 1 then return ErrorBox:new(_"Rütbe 0 için en az bir kıyafet belirlenmeli.") end
 		if self.m_GroupType == "faction" then
 			triggerServerEvent("factionUpdateSkinPermissions", localPlayer, self.m_AllSkins)
 		elseif self.m_GroupType == "company" then

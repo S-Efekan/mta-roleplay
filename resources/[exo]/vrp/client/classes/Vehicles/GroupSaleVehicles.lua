@@ -46,7 +46,7 @@ function GroupSaleVehicles.loadSpeekBubble(veh)
 		delete(SpeakBubble3D.Map[veh])
 	end
 
-	SpeakBubble3D.Map[veh] = SpeakBubble3D:new(veh, _"Zu Verkaufen!", _("Preis: %d$", getElementData(veh, "forSalePrice")))
+	SpeakBubble3D.Map[veh] = SpeakBubble3D:new(veh, _"Satılık!", _("Fiyat: %d$", getElementData(veh, "forSalePrice")))
 end
 
 

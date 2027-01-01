@@ -6,7 +6,7 @@
 -- *
 -- ****************************************************************************
 WareExplodingCars = inherit(Object)
-WareExplodingCars.modeDesc = "Bleib am Leben in der Apokalypse!"
+WareExplodingCars.modeDesc = "Kıyamette hayatta kal!"
 WareExplodingCars.time = 2.5
 WareExplodingCars.possibleVehicles = 
 {

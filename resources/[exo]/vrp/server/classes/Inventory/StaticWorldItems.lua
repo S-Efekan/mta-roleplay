@@ -58,7 +58,7 @@ end
 
 function StaticWorldItems:addPosition(player, cmd, type, dontSave)
 	if player:getRank() < RANK.Moderator then
-		player:sendError(_("Du bist nicht berechtigt!", player))
+		player:sendError(_("Bunun için yetkin yok!", player))
 		return
 	end
     if not type or not self.m_Items[type] then
@@ -66,7 +66,7 @@ function StaticWorldItems:addPosition(player, cmd, type, dontSave)
 		for index, class in pairs(self.m_Items) do
 			allowed = index..allowed..", "
 		end
-		player:sendError(_("Ungültiger Typ! (%s)", player, allowed))
+		player:sendError(_("Geçersiz tür! (%s)", player, allowed))
 		return
 	end
 
@@ -75,19 +75,19 @@ function StaticWorldItems:addPosition(player, cmd, type, dontSave)
 		pos.z = pos.z + self.m_Items[type]["offsetZ"]
 		local rot = player:getRotation()
 		self.m_Items[type]["class"]:addObject(sql:lastInsertId(), pos, rot+Vector3(0, 0, 180), player:getInterior(), player:getDimension()) 
-		player:sendInfo(_("%s hinzugefügt!", player, type))
+		player:sendInfo(_("%s eklendi!", player, type))
 
 		if dontSave then return end
 		sql:queryExec("INSERT INTO ??_static_world_items(Typ, PosX, PosY, PosZ, RotationZ, Interior, Dimension, ZoneName, Admin, Date) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, NOW());", sql:getPrefix(), type, pos.x, pos.y, pos.z, rot.z, player:getInterior(), player:getDimension(), getZoneName(pos).."/"..getZoneName(pos, true), player:getId())
     else
-        player:sendError(_("Du darfst in keinem Fahrzeug sitzen!", player))
+        player:sendError(_("Bir araçta oturmamalısın!", player))
     end
 end
 
 
 function StaticWorldItems:removePosition(player)
     if player:getRank() < RANK.Moderator then
-		player:sendError(_("Du bist nicht berechtigt!", player))
+		player:sendError(_("Bunun için yetkin yok!", player))
 		return
 	end
 	if not player:getOccupiedVehicle() then
@@ -97,16 +97,16 @@ function StaticWorldItems:removePosition(player)
 		local tempCol = createColSphere(pos, 5)
 		for index, element in pairs(getElementsWithinColShape(tempCol, "object")) do
 			if element.Id then
-				player:sendInfo(_("%s entfernt!", player, element.Type))
+				player:sendInfo(_("%s kaldırıldı!", player, element.Type))
 				sql:queryExec("DELETE FROM ??_static_world_items WHERE Id = ?;", sql:getPrefix(), element.Id)
 				self.m_Objects[element.Id] = nil
 				element:destroy()
 			else
-				player:sendError(_("Osterei nicht gefunden!", player))
+				player:sendError(_("Paskalya yumurtası bulunamadı!", player))
 			end
 		end
     else
-        player:sendError(_("Du darfst in keinem Fahrzeug sitzen!", player))
+        player:sendError(_("Bir araçta oturmamalısın!", player))
     end
 end
 

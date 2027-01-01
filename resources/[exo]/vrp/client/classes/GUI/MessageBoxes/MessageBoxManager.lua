@@ -58,10 +58,10 @@ function MessageBoxManager.onRadarPositionChange()
 end
 
 function testMessages()
-	ShortMessage:new("Hi im a ShortMessage.")
-	ToastSuccess:new("Hi im a SuccessToast.")
-	ShortMessage:new("Hi im a ShortMessage with title", "u suck")
-	ToastError:new("im a important error!!11eleven!!!")
+	ShortMessage:new("Bu kısa bir mesaj.")
+	ToastSuccess:new("Bu bir başarı mesajı.")
+	ShortMessage:new("Bu başlıklı kısa bir mesaj", "u suck")
+	ToastError:new("Bu önemli bir hata!")
 	ToastWarning:new("U suck!")
 	ShortMessage:new("u 2.")
 end

@@ -224,11 +224,11 @@ function VehicleTransportExtension:internalCheckVehicleLoading(vehicleToLoad)
 
         local function onSlope(rot) return math.abs(math.abs(math.abs(rot)-180)-180) > 2 end
         if onSlope(rx) or onSlope(ry) then
-            driver:sendWarning(_("Stelle dein Fahrzeug gerade auf die Ladefläche.", driver))
+            driver:sendWarning(_("Aracını kasaya düz park et.", driver))
             return false 
         end
         if vehicleToLoad:getVelocity().length > 0.001 then 
-            driver:sendWarning(_("Fahre langsamer um das Fahrzeug auf den Transporter zu laden.", driver))
+            driver:sendWarning(_("Aracı kamyona yüklemek için daha yavaş sür.", driver))
             return false 
         end
         -- prevent loading a vehicle directly after unloading if there is another dft nearby

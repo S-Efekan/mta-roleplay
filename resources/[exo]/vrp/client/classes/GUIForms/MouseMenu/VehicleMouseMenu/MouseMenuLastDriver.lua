@@ -11,10 +11,10 @@ function LastDriverMouseMenu:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1) -- height doesn't matter as it will be set automatically
 	local owner = getElementData(element, "OwnerName")
 	if owner then
-		self:addItem(_("Besitzer: %s", owner)):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s", owner)):setTextColor(Color.Red)
 	end
 
-	self:addItem(_"<<< Zurück",
+	self:addItem(_"<<< Geri",
 		function()
 			if self:getElement() then
 				delete(self)

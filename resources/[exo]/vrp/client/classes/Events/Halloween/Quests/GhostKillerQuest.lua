@@ -29,30 +29,30 @@ end
 
 function GhostKillerQuest:startQuest()
     self:createDialog(bind(self.onStart, self), 
-        "Du schon wieder!",
-        "Scheinbar spukt es nicht nur in meinem Haus...",
-        "Tust du mir den Gefallen und schaust dich mal um?"
+        "Yine sen!",
+        "Görünüşe göre hayalet yalnız benim evimde değil...",
+        "Bana bir iyilik yapıp etrafa bakar mısın?"
     )
 end
 
 function GhostKillerQuest:onStart()
     triggerServerEvent("Halloween:giveGhostCleaner", localPlayer)
-    self.m_QuestMessage = ShortMessage:new("Vertreibe die Geister aus den Häusern in Los Santos!\n(4 verbleibend)", "Halloween: Quest", Color.Orange, -1, false, false, false, false, true)
+    self.m_QuestMessage = ShortMessage:new("Los Santos'taki evlerden hayaletleri kov!\n(4 kaldı)", "Cadılar Bayramı: Görev", Color.Orange, -1, false, false, false, false, true)
 end
 
 function GhostKillerQuest:onGhostKill()
     if self.m_KilledGhosts == 3 then
-        self.m_QuestMessage:setText("Kehre nun zum Friedhof zurück!")
+        self.m_QuestMessage:setText("Şimdi mezarlığa geri dön!")
         self:setSucceeded()
     else
         self.m_KilledGhosts = self.m_KilledGhosts + 1
-        self.m_QuestMessage:setText(("Vertreibe die Geister aus den Häusern in Los Santos!\n(%s verbleibend)"):format(4-self.m_KilledGhosts))
+        self.m_QuestMessage:setText(("Los Santos'taki evlerden hayaletleri kov!\n(%s kaldı)"):format(4-self.m_KilledGhosts))
     end
 end
 
 function GhostKillerQuest:endQuest()
     self:createDialog(false, 
-        "Ich danke dir vielmals für deine Hilfe!",
-        "Hier, eine Belohnung für deine Arbeit!"
+        "Yardımın için çok teşekkür ederim!",
+        "Al, emeğin için bir ödül!"
     )
 end

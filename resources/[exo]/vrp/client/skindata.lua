@@ -4,7 +4,7 @@ skindata = {
 	texture = "bmydj";
 	[1] = 
 	{
-		name = "Schuhe";
+		name = "Ayakkabı";
 		position = { 0.5, 1.0, -0.7, -0.5 };
 		color = {
 			{ 	1,   0,   0 };
@@ -14,7 +14,7 @@ skindata = {
 	};
 	[2] = 
 	{
-		name = "Hose";
+		name = "Pantolon";
 		position = { 0.0, 0.5, -1.0, -0.5 };
 		color = {
 			{ 	1,   0,   0 };

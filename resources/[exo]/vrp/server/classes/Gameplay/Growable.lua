@@ -54,10 +54,10 @@ function Growable:checkGrow(force)
 			local watered = ""
 			if self.m_LastWatered + self.ms_HoursWatered*60*60 - ts > 0 then
 				grow = self.ms_GrowPerHourWatered
-				watered = "(watered)"
+				watered = "(sulandı)"
 			else
 				self.m_Object:setData("Plant:Hydration", false, true)
-				watered = "(not watered)"
+				watered = "(sulanmadı)"
 			end
 			if force then outputDebugString(("Grow Plant %s +%d %s"):format(self.m_Type, grow, watered)) end
 			self.m_Size = self.m_Size + grow
@@ -86,16 +86,16 @@ function Growable:harvest(player)
 			if amount >= 1 then
 				if player:getWeapon(10) ~= 14 then
 					player:triggerEvent("hidePlantGUI")
-					player:sendInfo(_("Du hast einen Blumenstrauß geerntet!", player))
+					player:sendInfo(_("Bir buket çiçek topladın!", player))
 					giveWeapon(player, 14, 1, true)
 					sql:queryExec("DELETE FROM ??_plants WHERE Id = ?", sql:getPrefix(), self.m_Id)
 					triggerClientEvent("ColshapeStreamer:deleteColshape", player, "growable", self.m_Id)
 					delete(self)
 				else
-					player:sendError(_("Du hast bereits einen Blumenstrauß dabei!", player))
+					player:sendError(_("Üstünde zaten bir buket çiçek var!", player))
 				end
 			else
-				player:sendError(_("Die Blumen sind noch nicht ausreichend gewachsen!", player))
+				player:sendError(_("Çiçekler henüz yeterince büyümedi!", player))
 			end
 			return
 		end
@@ -112,7 +112,7 @@ function Growable:harvest(player)
 			delete(self)
 		elseif amount > 0 then
 			if player:getInventory():getFreePlacesForItem(self.ms_Item) >= amount then
-				player:sendInfo(_("Du hast %d %s geerntet!", player, amount, self.ms_Item))
+				player:sendInfo(_("%d %s hasat ettin!", player, amount, self.ms_Item))
 				player:getInventory():giveItem(self.ms_Item, amount)
 				player:triggerEvent("hidePlantGUI")
 				self.m_Size = 0
@@ -126,16 +126,16 @@ function Growable:harvest(player)
 				end
 				player:setData("Plant:Current", false)
 			else
-				player:sendError(_("Du hast in deinem Inventar nicht Platz für %d %s!", player, amount, self.ms_Item))
+				player:sendError(_("Envanterinde %d %s için yer yok!", player, amount, self.ms_Item))
 			end
 		else
-			player:sendError(_("Die Pflanze ist noch nicht gewachsen!", player))
+			player:sendError(_("Bitki henüz büyümedi!", player))
 		end
 	--else
 	--	player:sendError(_("Die Pflanze gehört nicht dir!", player))
 	--end
 	else
-		player:sendError(_("Du sitzt in einem Fahrzeug!", player))
+		player:sendError(_("Bir araçtasın!", player))
 	end
 end
 
@@ -151,7 +151,7 @@ function Growable:waterPlant(player)
 		self:onColShapeLeave(player, true)
 		self:onColShapeHit(player, true)
 	else
-		player:sendError(_("Du sitzt in einem Fahrzeug!", player))
+		player:sendError(_("Bir araçtasın!", player))
 	end
 end
 

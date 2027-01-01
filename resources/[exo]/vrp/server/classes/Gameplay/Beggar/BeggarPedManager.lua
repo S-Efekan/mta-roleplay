@@ -137,7 +137,7 @@ end
 
 function BeggarPedManager:Event_createPed()
 	if client:getRank() < ADMIN_RANK_PERMISSION["pedMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!!", client))
 		return
 	end
 
@@ -148,12 +148,12 @@ end
 
 function BeggarPedManager:Event_pedPlaced(x, y, z, rotation)
 	if client:getRank() < ADMIN_RANK_PERMISSION["pedMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!!", client))
 		return
 	end
 
 	if client.m_PlacingInfo then
-		client:sendError(_("Du kannst nur ein Objekt zur selben Zeit setzen!", client))
+		client:sendError(_("Aynı anda yalnızca bir nesne yerleştirebilirsin!", client))
 		return false
 	end
 
@@ -161,14 +161,14 @@ function BeggarPedManager:Event_pedPlaced(x, y, z, rotation)
 		local classId = math.random(1, #BeggarPedManager.Classes)
 		local ped = BeggarPed:new(sql:lastInsertId(), classId, Vector3(x, y, z), Vector3(0, 0, rotation), {})
 		self:addRef(ped)
-		client:sendInfo(_("Neuen NPC hinzugefügt!", client))
+		client:sendInfo(_("Yeni NPC eklendi!", client))
 		self:loadPositions()
 	end
 end
 
 function BeggarPedManager:Event_adminRequestData()
 	if client:getRank() < ADMIN_RANK_PERMISSION["pedMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!!", client))
 		return
 	end
 
@@ -181,7 +181,7 @@ function BeggarPedManager:adminSendData(player)
 		table[i] = {}
 		table[i]["Pos"] = serialiseVector(v.Pos)
 		table[i]["Rot"] = serialiseVector(v.Rot)
-		table[i]["Name"] = BeggarPedManager.Map[i] and BeggarPedManager.Map[i].m_Name or "- nicht geladen"
+		table[i]["Name"] = BeggarPedManager.Map[i] and BeggarPedManager.Map[i].m_Name or "- yüklenmedi"
 		table[i]["CurrentRole"] = BeggarPedManager.Map[i] and BeggarPedManager.Map[i].m_RoleName or "n. V."
 		table[i]["Roles"] = v.Roles
 		table[i]["Spawned"] = BeggarPedManager.Map[i] and true or false
@@ -191,7 +191,7 @@ end
 
 function BeggarPedManager:Event_changeRole(pedId, func, roleId)
 	if client:getRank() < ADMIN_RANK_PERMISSION["pedMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!!", client))
 		return
 	end
 	--roleId = tonumber(roleId)
@@ -199,14 +199,14 @@ function BeggarPedManager:Event_changeRole(pedId, func, roleId)
 	if self.m_Positions[pedId] then
 		if func == "add" then
 			if table.find(self.m_Positions[pedId]["Roles"], roleId) then
-				client:sendError(_("Dieser Ped hat diese Rolle bereits zugewiesen!", client))
+				client:sendError(_("Bu karakterde bu rol zaten var!", client))
 				return
 			end
 			table.insert(self.m_Positions[pedId]["Roles"], roleId)
-			client:sendInfo(_("Du hast dem Ped ID %d die Rolle %s zugewiesen!", client, pedId, BeggarTypeNames[roleId]))
+			client:sendInfo(_("%d ID'li karaktere %s rolünü verdin!", client, pedId, BeggarTypeNames[roleId]))
 		elseif func == "rem" then
 			table.remove(self.m_Positions[pedId]["Roles"], table.find(self.m_Positions[pedId]["Roles"], roleId))
-			client:sendInfo(_("Du hast dem Ped ID %d die Rolle %s entfernt!", client, pedId, BeggarTypeNames[roleId]))
+			client:sendInfo(_("%d ID'li karakterden %s rolünü aldın!", client, pedId, BeggarTypeNames[roleId]))
 		end
 		self:savePedRoles(pedId)
 	end
@@ -221,20 +221,20 @@ end
 
 function BeggarPedManager:Event_adminPedSpawn(pedId)
 	if client:getRank() < ADMIN_RANK_PERMISSION["pedMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!!", client))
 		return
 	end
 
 	if BeggarPedManager.Map[pedId] then
 		delete(BeggarPedManager.Map[pedId])
-		client:sendInfo(_("Ped mit ID %d despawnt!", client, pedId))
+		client:sendInfo(_("%d ID'li karakter kaldırıldı!", client, pedId))
 	else
 		if self.m_Positions[pedId] then
 			local classId = #self.m_Positions[pedId].Roles > 0 and Randomizer:getRandomTableValue(self.m_Positions[pedId].Roles) or math.random(1, #BeggarPedManager.Classes)
 			local ped = BeggarPed:new(pedId, classId, self.m_Positions[pedId].Pos, self.m_Positions[pedId].Rot)
 			if ped then
 				self:addRef(ped)
-				client:sendInfo(_("Ped mit ID %d gespawnt!", client, pedId))
+				client:sendInfo(_("%d ID'li karakter oluşturuldu!", client, pedId))
 			end
 		end
 	end
@@ -243,12 +243,12 @@ end
 
 function BeggarPedManager:Event_adminPedDelete(pedId)
 	if client:getRank() < ADMIN_RANK_PERMISSION["pedMenu"] then
-		client:sendError(_("Du darfst diese Funktion nicht nutzen!", client))
+		client:sendError(_("Bu işlevi kullanamazsın!", client))
 		return
 	end
 
 	if BeggarPedManager.Map[pedId] then delete(BeggarPedManager.Map[pedId]) end
-	client:sendInfo(_("Ped-Position mit ID %d gelöscht!", client, pedId))
+	client:sendInfo(_("%d ID'li karakterin konumu silindi!", client, pedId))
 	sql:queryExec("DELETE FROM ??_npc WHERE Id = ?", sql:getPrefix(), pedId)
 	self.m_Positions[pedId] = nil
 

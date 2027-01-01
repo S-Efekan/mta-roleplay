@@ -70,7 +70,7 @@ function GrowableManager:constructor()
 	addCommandHandler("growPlants", function(player)
 		if player:getRank() >= RANK.Developer then
 			self:grow(true)
-			player:sendShortMessage("DEBUG: Alle Pflanzen wachsen nun!")
+			player:sendShortMessage("DEBUG: Bütün bitkiler artık büyüyor!")
 		end
 	end)
 end
@@ -146,15 +146,15 @@ end
 
 function GrowableManager:checkPlantConditionsForPlayer(player, seed)
 	local plantName = GrowableManager:getSingleton():getPlantNameFromSeed(seed)
-	if not plantName then player:sendError(_("Internal Error: Invalid Plant", player)) return false end
-	if player:isInWater() then player:sendError(_("Du bist im Wasser! Hier kannst du nichts pflanzen!", player)) return false end
-	if player.vehicle then player:sendError(_("Du sitzt in einem Fahrzeug!", player)) return false end
-	if GrowableManager:getSingleton():getNextPlant(player, GrowableManager.Types[plantName].SizeBetweenPlants) then player:sendError(_("Du bist zu nah an einer anderen Pflanze!", player)) return false end
+	if not plantName then player:sendError(_("İç hata: Geçersiz bitki", player)) return false end
+	if player:isInWater() then player:sendError(_("Sudasın! Burada ekim yapamazsın!", player)) return false end
+	if player.vehicle then player:sendError(_("Bir araçtasın!", player)) return false end
+	if GrowableManager:getSingleton():getNextPlant(player, GrowableManager.Types[plantName].SizeBetweenPlants) then player:sendError(_("Başka bir bitkiye çok yakınsın!", player)) return false end
 	return true
 end
 
 function GrowableManager:getClientCheck(seed, bool, z_pos, isUnderWater)
-	if not bool or isUnderWater then client:sendError(_("Dies ist kein guter Untergrund zum Anpflanzen! Suche dir ebene Gras- oder Erdflächen", client)) return false end
+	if not bool or isUnderWater then client:sendError(_("Burası ekime uygun değil! Düz bir çim veya toprak alan bul", client)) return false end
 	if not self:checkPlantConditionsForPlayer(client, seed) then return false end
 	
 	local pos = client:getPosition()

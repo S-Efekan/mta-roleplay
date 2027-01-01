@@ -175,7 +175,7 @@ function ModdingCheck:addBan(userId, adminId, duration, reason)
 	sql:queryExec("INSERT INTO ??_account_mod_bans (UserId, AdminId, CreatedAt, ValidUntil) VALUES (?, ?, NOW(), NOW() + INTERVAL ? Day)", sql:getPrefix(), userId, adminId, duration)
 	
 	if DatabasePlayer.Map[userId] then
-		DatabasePlayer.Map[userId]:kick(_("Du hast eine Sperre für Modifikationen erhalten! Grund: %s", DatabasePlayer.Map[userId], reason))
+		DatabasePlayer.Map[userId]:kick(_("Oyun değişiklikleri (mod) için yasaklandın! Sebep: %s", DatabasePlayer.Map[userId], reason))
 	end
 	self:loadBans(true)
 end

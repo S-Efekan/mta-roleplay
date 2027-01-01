@@ -38,7 +38,7 @@ end
 
 function QuestionBox.Accept(id)
 	if not QuestionBox.Map[id] then
-		client:sendError(_("Die Anfrage ist abgelaufen und kann daher nicht mehr akzeptiert werden!", client))
+		client:sendError(_("İsteğin süresi doldu, artık kabul edilemez!", client))
 		return
 	end
 
@@ -56,7 +56,7 @@ end
 
 function QuestionBox.Discard(id)
 	if not QuestionBox.Map[id] then
-		client:sendError(_("Die Anfrage ist abgelaufen und kann daher nicht mehr abgelehnt werden!", client))
+		client:sendError(_("İsteğin süresi doldu, artık reddedilemez!", client))
 		return
 	end
 

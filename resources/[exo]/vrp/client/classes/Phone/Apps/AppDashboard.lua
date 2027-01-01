@@ -24,23 +24,22 @@ function AppDashboard:onOpen(form)
 	local tabInfo = self.m_TabPanel:addTab(_"Information", FontAwesomeSymbols.Info)
 	GUILabel:new(10, 3, 200, 50, "Dashboard", tabInfo):setColor(Color.White)
 	self.m_TabInfo = tabInfo
-	GUILabel:new(10, 65, form.m_Width-20, 22, _[[
-		Verschiedene Anfragen wie Fraktions,
-		Unternehmens, Firmen und Gang
-		Einladungen aber auch Spiele-Anfragen
-		von anderen usern werden dir hier
-		zentral angezeigt.
+	GUILabel:new(10, 65, form.m_Width-20, 22, _[[		Birlik, şirket, firma ve çete
+		davetleri ile diğer oyuncuların
+		oyun istekleri burada
+		toplu olarak görünür.
 
-		Du kannst diese hier akzeptieren oder ablehnen!
+		Buradan kabul edebilir ya da
+		reddedebilirsin!
 	]], self.m_TabInfo):setMultiline(true)
 
-	local tabInvitation = self.m_TabPanel:addTab(_"Einladungen", FontAwesomeSymbols.Mail)
-	GUILabel:new(10, 3, 200, 50, "Einladungen", tabInvitation):setColor(Color.White)
+	local tabInvitation = self.m_TabPanel:addTab(_"Davetler", FontAwesomeSymbols.Mail)
+	GUILabel:new(10, 3, 200, 50, "Davetler", tabInvitation):setColor(Color.White)
 	tabInvitation.m_DashArea = GUIScrollableArea:new(1, 53, 258, 355, 258, 1, true, false, tabInvitation, 53)
 	self.m_TabInvitation = tabInvitation
 
-	local tabGameInvitation = self.m_TabPanel:addTab(_"Anfragen", FontAwesomeSymbols.Gamepad)
-	GUILabel:new(10, 3, 200, 50, "Spielanfragen", tabGameInvitation):setColor(Color.White)
+	local tabGameInvitation = self.m_TabPanel:addTab(_"İstekler", FontAwesomeSymbols.Gamepad)
+	GUILabel:new(10, 3, 200, 50, "Oyun istekleri", tabGameInvitation):setColor(Color.White)
 	tabGameInvitation.m_DashArea = GUIScrollableArea:new(1, 53, 258, 355, 258, 1, true, false, tabGameInvitation, 53)
 	self.m_TabGameInvitation = tabGameInvitation
 
@@ -83,7 +82,7 @@ function AppDashboard:addNotification(title, text, type, acceptHandler, declineH
 		self:refreshNotifications()
 	end
 
-	ShortMessage:new(_"Du hast eine Benachrichtigung erhalten!\n(Du kannst diese in der Dashboard App ansehen)", "Dashboard", Color.Grey)
+	ShortMessage:new(_"Bir bildirim aldın!\n(Panel uygulamasında görebilirsin)", "Dashboard", Color.Grey)
 end
 
 DashboardNotification = inherit(GUIRectangle)
@@ -144,7 +143,7 @@ addEventHandler("onAppDashboardGameInvitation", root,
 	function(player, game, acceptEvent, declineEvent, ...)
 		local args = {...}
 		local dashboard = Phone:getSingleton():getDashboard()
-		dashboard:addNotification(game, _("Der Spieler \"%s\" möchte mit dir \"%s\" spielen!", player:getName(), game), NOTIFICATION_TYPE_GAME,
+		dashboard:addNotification(game, _("\"%s\" adlı oyuncu seninle \"%s\" oynamak istiyor!", player:getName(), game), NOTIFICATION_TYPE_GAME,
 			function()
 				triggerServerEvent(acceptEvent, localPlayer, unpack(args))
 			end,

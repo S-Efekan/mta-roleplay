@@ -601,6 +601,7 @@
 	<script src="server/migrations/Migration_20261231_1910_telefon.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_1920_destek.lua" type="server"/>
 	<script src="server/migrations/Migration_20261231_2000_adsiz.lua" type="server"/>
+	<script src="server/migrations/Migration_20270101_0100_turkce_kayitlar.lua" type="server"/>
 	<script src="server/classes/Arayuz/Karakter.lua" type="server"/>
 	<script src="shared/classes/TaksiYolu.lua" type="shared"/>
 	<script src="server/classes/Arayuz/DurakTaksisi.lua" type="server"/>
@@ -654,6 +655,7 @@
 	<script src="server/classes/Jobs/JobHunter.lua" type="server"/>
 	<script src="client/classes/Ekonomi/ScreenManager.lua" type="client"/>
 	<!-- /Ekonomi ve legal meslekler -->
+	<script src="client/classes/Arayuz/IsRehberi.lua" type="client"/>
 	<script src="client/classes/Arayuz/AnaMenu.lua" type="client"/>
 
 	<!-- İllegal taraf ve yeraltı -->

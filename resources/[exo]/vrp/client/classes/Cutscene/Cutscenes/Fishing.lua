@@ -47,7 +47,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 600;
 			duration = 10000;
-			text = "Hallo werter Angel Freund, ich bin Lutz und werde dir nun einige Grundlagen zum Angeln erklären!";
+			text = "Merhaba balıkçı dostum, ben Kemal. Sana balık tutmanın temellerini anlatacağım!";
 		};
 		{
 			action = "Camera.move";
@@ -62,7 +62,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 11000;
 			duration = 9000;
-			text = "Bevor du loslegen kannst, benötigst du eine Angel und etwas, wo du deinen Fang aufbewahren kannst.\nDas bekommst du alles im Angelshop, der hier in der Nähe ist.";
+			text = "Başlamadan önce bir oltaya ve tuttuğun balıkları saklayacak bir şeye ihtiyacın var.\nHepsini buranın yakınındaki balıkçı dükkânında bulursun.";
 		};
 		{
 			action = "Camera.move";
@@ -77,7 +77,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 20000;
 			duration = 12500;
-			text = "Einige Dinge wirst du erst kaufen können, wenn du genug Erfahrung gesammelt hast.\nDie Angel und eine kleine Kühltasche ist für den Anfang erst mal ausreichend!";
+			text = "Bazı şeyleri ancak yeterince deneyim kazanınca satın alabilirsin.\nBaşlangıç için olta ve küçük bir soğutucu çanta yeterli!";
 		};
 		{
 			action = "General.fade";
@@ -105,13 +105,13 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 33000;
 			duration = 3000;
-			text = "Es ist nicht egal wo du Angeln gehst!";
+			text = "Nerede balık tuttuğun önemlidir!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 36000;
 			duration = 6000;
-			text = "Es wird unterschieden zwischen\nMeer (bzw. Ozean) ...";
+			text = "Sular üçe ayrılır:\nDeniz (yani okyanus) ...";
 		};
 		{
 			action = "General.fade";
@@ -138,7 +138,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 46000;
 			duration = 4000;
-			text = "\n... Flüssen ...";
+			text = "\n... nehirler ...";
 		};
 		{
 			action = "General.fade";
@@ -165,20 +165,20 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 51000;
 			duration = 4000;
-			text = "\n... und Seen.";
+			text = "\n... ve göller.";
 		};
 
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 56000;
 			duration = 5000;
-			text = "Die meisten Fische sind unabhängig vom Wetter.\nJedoch gibt es Fische die sich nur fangen lassen, wenn es trocken ist ...";
+			text = "Balıkların çoğu havadan etkilenmez.\nAma bazıları yalnızca hava kuruyken yakalanır ...";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 61000;
 			duration = 8000;
-			text = "... oder wenn es regnet.";
+			text = "... ya da yağmur yağarken.";
 		};
 		{
 			action = "General.weather";
@@ -224,13 +224,13 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 71000;
 			duration = 5000;
-			text = "Was?! Du kannst nicht rund um die Uhr angeln gehen?\nDann wars das wohl mit dem Profi Angler!";
+			text = "Ne?! Günün her saati balık tutamıyor musun?\nO zaman profesyonel balıkçılık hayal oldu!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 76000;
 			duration = 5000;
-			text = "Auch Fische gehen schlafen. Wann? Das entscheiden sie selbst.\n Einige lassen sich nur am Tag fangen ...";
+			text = "Balıklar da uyur. Ne zaman mı? Ona kendileri karar verir.\n Bazıları yalnızca gündüz yakalanır ...";
 		};
 		{
 			action = "General.weather";
@@ -257,7 +257,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 81000;
 			duration = 4000;
-			text = "... einige nur nachts ...";
+			text = "... bazıları yalnızca gece ...";
 		};
 		{
 			action = "General.fade";
@@ -284,7 +284,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingBehavior", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 85000;
 			duration = 5000;
-			text = "... oder ganz früh am Morgen!";
+			text = "... bazıları da sabahın erken saatlerinde!";
 		};
 		{
 			action = "General.fade";
@@ -343,35 +343,35 @@ CutscenePlayer:getSingleton():registerCutscene("FishingCatch", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 50;
 			duration = 4000;
-			text = "Nun gut, dass Verhalten der Fische sollte nun geklärt sein.";
+			text = "Balıkların huyunu öğrendiğimize göre devam edelim.";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 4050;
 			duration = 5950;
-			text = "Jetzt musst du noch lernen, wie man mit der Angel umgeht.";
+			text = "Şimdi oltayı nasıl kullanacağını öğrenmelisin.";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 10000;
 			duration = 10000;
-			text = "Nachdem du dir eine Angel gekauft hast, kannst du diese im Inventar ausrüsten.\nDrücke dafür einfach 'i' und klicke mit der Maus auf die Angel.";
+			text = "Olta satın aldıktan sonra envanterden kuşanabilirsin.\nEnvanteri aç ve fareyle oltaya tıkla.";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 20000;
 			duration = 5000;
-			text = "Vergiss die Kühltasche nicht, um deine Fische aufzubewahren!";
+			text = "Balıklarını saklamak için soğutucu çantayı unutma!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 25000;
 			duration = 5000;
-			text = "Alles dabei? Perfekt. Jetzt schnell zum Wasser und die Angel auswerfen!";
+			text = "Her şey tamam mı? Harika. Şimdi suya git ve oltanı at!";
 		};
 		{
 			action = "Graphic.drawImage";
-			path = "files/images/CutsceneAssets/tour_power_info.png";
+			path = "files/images/CutsceneAssets/cutscene_power_info.png";
 			pos = {0.6, 0.45};
 			size = {0.171, 0.185};
 			starttick = 31000;
@@ -381,37 +381,37 @@ CutscenePlayer:getSingleton():registerCutscene("FishingCatch", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 30000;
 			duration = 10000;
-			text = "Halte zum auswerfen die linke Maustaste gedrückt. Du siehst einen Indikator.\nVersuche die Angel möglichst perfekt auszuwerfen!";
+			text = "Oltayı atmak için sol fare tuşunu basılı tut. Bir gösterge göreceksin.\nOltayı olabildiğince kusursuz atmaya çalış!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 40000;
 			duration = 5000;
-			text = "Landet der Schwimmer im Wasser, heißt es warten ...";
+			text = "Şamandıra suya düşünce bekleme zamanı ...";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 45000;
 			duration = 3500;
-			text = "... und warten ...";
+			text = "... bekle ...";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 48500;
 			duration = 3500;
-			text = "... bis ein Fisch anbeißt!";
+			text = "... ta ki bir balık vurana kadar!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 52000;
 			duration = 8000;
-			text = "Du hast was gehört? Oder vielleicht etwas im Wasser gesehen? Perfekt!\n Drücke die linke Maustaste um die Angel einzuziehen.";
+			text = "Bir ses mi duydun? Yoksa suda bir şey mi gördün? Harika!\n Oltayı çekmek için sol fare tuşuna bas.";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 60000;
 			duration = 5000;
-			text = "Solltest du zu langsam sein, entkommt der Fisch.";
+			text = "Yavaş kalırsan balık kaçar.";
 		};
 		{
 			action = "General.fade";
@@ -436,7 +436,7 @@ CutscenePlayer:getSingleton():registerCutscene("FishingCatch", {
 		};
 		{
 			action = "Graphic.drawImage";
-			path = "files/images/CutsceneAssets/tour_bobberbar_info.png";
+			path = "files/images/CutsceneAssets/cutscene_bobberbar_info.png";
 			pos = {0.7, 0.2};
 			size = {0.17, 0.62};
 			starttick = 65000;
@@ -446,19 +446,19 @@ CutscenePlayer:getSingleton():registerCutscene("FishingCatch", {
 			action = "Graphic.setLetterBoxText";
 			starttick = 65000;
 			duration = 10000;
-			text = "Auch hier zeigt jeder Fisch sein eigenes Verhalten.\nBalanciere den grünen Balken wie auf dem Bild zu sehen auf Höhe des Fisches.";
+			text = "Burada da her balık farklı davranır.\nYeşil çubuğu resimdeki gibi balığın hizasında tut.";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 75000;
 			duration = 7500;
-			text = "Zum Balancieren klicke mehrfach und schnell mit der linken Maustaste.\nIst der rechte balken komplett gefüllt, hast du den Fisch gefangen!";
+			text = "Dengede tutmak için sol fare tuşuna art arda hızlıca bas.\nSağdaki çubuk tamamen dolunca balığı yakaladın demektir!";
 		};
 		{
 			action = "Graphic.setLetterBoxText";
 			starttick = 82500;
 			duration = 6500;
-			text = "Mit jedem Fang steigt deine Erfahrung.\n Dein Fischer Level und Fortschritt ist unter F2 -> Punkte sichtbar.";
+			text = "Her avda deneyimin artar.\n Balıkçılık seviyeni ve ilerlemeni F2 -> Puanlar altında görebilirsin.";
 		};
 		{
 			action = "General.fade";

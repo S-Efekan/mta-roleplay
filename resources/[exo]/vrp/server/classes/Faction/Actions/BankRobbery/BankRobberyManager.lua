@@ -45,7 +45,7 @@ function BankRobberyManager:stopRob()
 			killTimer(self.m_OpenVaulTimer)
 			if self.m_RobFaction then
 				for k, pl in pairs(self.m_CurrentBank:getEvilPeople()) do
-					pl:triggerEvent("CountdownStop","Safe offen:")
+					pl:triggerEvent("CountdownStop","Kasa açık:")
 				end
 			end
 		end
@@ -62,7 +62,7 @@ function BankRobberyManager:Event_onStartHacking()
 			client.m_InCircuitBreak = true
 			triggerClientEvent(client, "startCircuitBreaker", client, "bankRobberyPcHackSuccess", "bankRobberyPcHackStepFailed")
 		else
-			client:sendError(_("Derzeit läuft kein Bankraub!", client))
+			client:sendError(_("Şu anda banka soygunu yok!", client))
 		end
 	end
 end
@@ -72,7 +72,7 @@ function BankRobberyManager:Event_onDisarmAlarm()
 		if self.m_IsBankrobRunning then
 			triggerClientEvent("bankAlarmStop", root)
 		else
-			client:sendError(_("Derzeit läuft kein Bankraub!", client))
+			client:sendError(_("Şu anda banka soygunu yok!", client))
 		end
 	end
 end
@@ -80,7 +80,7 @@ end
 function BankRobberyManager:Event_onHackStepFailed() --somebody hit the wall
 	if not self.m_CurrentBank.m_AlarmTriggered then
 		for k, player in pairs(self.m_CurrentBank:getEvilPeople()) do
-			player:sendWarning(_("%s war unvorsichtig und hat beim Hacken die Polizei alarmiert!", player, client:getName()))
+			player:sendWarning(_("%s dikkatsiz davrandı, sistemi kırarken polisi alarma geçirdi!", player, client:getName()))
 		end
 		self.m_CurrentBank:loadDestinationsAndInformState()
 	end
@@ -99,8 +99,8 @@ function BankRobberyManager:Event_onHackSuccessful() --all three steps
 	local brobFaction = client:getFaction()
 	local openTime = self.m_CurrentBank.ms_VaultOpenTime
 	for k, player in pairs(self.m_CurrentBank:getEvilPeople()) do
-		player:sendSuccess(_("Das Sicherheitssystem wurde von %s geknackt! Die Safetür ist offen", player, client:getName()))
-		player:triggerEvent("Countdown", (openTime/1000), "Safe offen:")
+		player:sendSuccess(_("Güvenlik sistemini %s kırdı! Kasa kapısı açık", player, client:getName()))
+		player:triggerEvent("Countdown", (openTime/1000), "Kasa açık:")
 	end
 	self.m_OpenVaulTimer = setTimer(bind(self.m_CurrentBank.openSafeDoor,self.m_CurrentBank), openTime, 1)
 end

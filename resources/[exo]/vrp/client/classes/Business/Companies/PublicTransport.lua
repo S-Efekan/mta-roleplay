@@ -18,21 +18,21 @@ function PublicTransport:constructor()
 	setElementData(self.m_Ped, "clickable", true)
 	self.m_Ped:setData("NPC:Immortal", true)
 	self.m_Ped:setFrozen(true)
-	SpeakBubble3D:new(self.m_Ped, _"Fahrzeugimporteur", _"Starte den Fahrzeugtransport")
+	SpeakBubble3D:new(self.m_Ped, _"Araç ithalatçısı", _"Araç taşımayı başlat")
 	self.m_Ped:setData("onClickEvent", bind(self.onImportListRequest, self))
 end
 
 function PublicTransport:onImportListRequest()
 	if not localPlayer:getCompany() or localPlayer:getCompany():getId() ~= CompanyStaticId.EPT then 
-		ErrorBox:new(_"Nur Mitglieder des EPT können Fahrzeuge importieren.")
+		ErrorBox:new(_"Yalnızca toplu taşıma çalışanları araç ithal edebilir.")
 		return
 	end
 	if not localPlayer:getPublicSync("Company:Duty") then
-		ErrorBox:new(_"Du bist nicht im Unternehmensdienst.")
+		ErrorBox:new(_"Şirket görevinde değilsin.")
 		return
 	end
 	if not PermissionsManager:getSingleton():hasPlayerPermissionsTo("company", "startVehicleImport") then
-		ErrorBox:new(_"Du bist nicht berechtigt einen Fahrzeugimport zu starten!")
+		ErrorBox:new(_"Araç ithalatı başlatma yetkin yok!")
 		return
 	end
 	triggerServerEvent("requestVehicleImportList", localPlayer) 
@@ -51,7 +51,7 @@ function PublicTransport:setBusDisplayText(vehicle, text, line)
 	dxDrawRectangle(0, 80, 256, 60, Color.Grey)
 	dxDrawText(text, 0, 80, 256, 110, Color.Yellow, 1, getVRPFont(self.m_FontMain), "center", "center", false, true)
 	if line then
-		dxDrawText("Linie "..line, 10, 110, 246, 140, Color.Yellow, 1, getVRPFont(self.m_Font), "left", "center", false, true)
+		dxDrawText("Hat "..line, 10, 110, 246, 140, Color.Yellow, 1, getVRPFont(self.m_Font), "left", "center", false, true)
 	end
 	dxDrawText("Public Transport", 10, 110, 246, 140, Color.Yellow, 1, getVRPFont(self.m_Font), "right", "center", false, true)
 	dxSetRenderTarget(nil)
@@ -67,7 +67,7 @@ function PublicTransport:busStopStreamIn(obj)
 		addEventHandler("onClientColShapeHit", source.m_BusCol, function(hit, dim)
 			if not dim then return end
 			if hit ~= localPlayer or localPlayer.vehicle then return end
-			InfoBox:new(_"Klicke auf die Bushaltestelle, um den Busfahrplan einzusehen.")
+			InfoBox:new(_"Sefer saatlerini görmek için durağa tıkla.")
 		end)
 	end
 end
@@ -94,7 +94,7 @@ function PublicTransport:Event_busReachNextStop(vehicle, nextStopName, endStop, 
 
 		local text = nextStopName
 		if endStop then
-			text = nextStopName..". Endstation"
+			text = nextStopName..". Son durak"
 		end
 		setTimer(function()
 			if localPlayer.vehicle ~= vehicle then return end
@@ -104,13 +104,13 @@ function PublicTransport:Event_busReachNextStop(vehicle, nextStopName, endStop, 
 				if getElementData(vehicle, "i:warn") then
 					Indicator:getSingleton():switchIndicatorState("warn")
 				end
-				playSound("http://translate.google.com/translate_tts?ie=UTF-8&tl=de-De&q=Naechster%20Halt: "..text.."&client=tw-ob")
+				playSound("http://translate.google.com/translate_tts?ie=UTF-8&tl=tr&q=S%C4%B1radaki%20durak: "..text.."&client=tw-ob")
 			end, 2000, 1)
 		end, 5000, 1)
 	else
 		for stopObj, name in pairs(self.m_StreamedInBusObjects) do -- output message at next stop
 			if name == nextStopName then
-				ShortMessage:new(_("Ein Bus der Linie %d (%s) kommt in Kürze an der Haltestelle %s an.", line, EPTBusData.lineData.lineDisplayData[line].displayName, nextStopName), _"Public Transport", {230, 170, 0})
+				ShortMessage:new(_("%d numaralı hattın (%s) otobüsü birazdan %s durağına varacak.", line, EPTBusData.lineData.lineDisplayData[line].displayName, nextStopName), _"Public Transport", {230, 170, 0})
 				break
 			end
 		end
@@ -124,13 +124,13 @@ function PublicTransport:updateLineCounter(vehicle, line)
 			local line = self.m_ActiveBusVehicles[vehicle]
 			self.m_ActiveLines[line] = self.m_ActiveLines[line] - 1
 			if self.m_ActiveLines[line] == 0 then
-				ShortMessage:new(_("Buslinie %d (%s) wird leider nicht mehr bedient.", line, EPTBusData.lineData.lineDisplayData[line].displayName), _"Public Transport", {230, 170, 0})
+				ShortMessage:new(_("%d numaralı otobüs hattı (%s) artık çalışmıyor.", line, EPTBusData.lineData.lineDisplayData[line].displayName), _"Public Transport", {230, 170, 0})
 			end
 			self.m_ActiveBusVehicles[vehicle] = nil
 		elseif not self.m_ActiveBusVehicles[vehicle] and line then -- vehicle onduty
 			self.m_ActiveBusVehicles[vehicle] = line
 			if self.m_ActiveLines[line] == 0 then
-				ShortMessage:new(_("Buslinie %d (%s) wird wieder bedient.", line, EPTBusData.lineData.lineDisplayData[line].displayName), _"Public Transport", {230, 170, 0})
+				ShortMessage:new(_("%d numaralı otobüs hattı (%s) yeniden çalışıyor.", line, EPTBusData.lineData.lineDisplayData[line].displayName), _"Public Transport", {230, 170, 0})
 			end
 			self.m_ActiveLines[line] = self.m_ActiveLines[line] + 1
 		end
@@ -185,9 +185,9 @@ BusLineMouseMenu = inherit(GUIMouseMenu)
 function BusLineMouseMenu:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1)
 
-	 self:addItem(_"Anzeigetafel ändern"):setTextColor(Color.Red)
+	 self:addItem(_"Tabelayı değiştir"):setTextColor(Color.Red)
 
-	self:addItem(_"Linie 1 nach Blueberry bedienen",
+	self:addItem(_"1. hat: Blueberry yönü",
 		function()
 			if self:getElement() then
 				triggerServerEvent("publicTransportChangeBusDutyState", self:getElement(), "dutyLine", 1)
@@ -195,7 +195,7 @@ function BusLineMouseMenu:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Linie 1 nach Ganton bedienen",
+	self:addItem(_"1. hat: Ganton yönü",
 		function()
 			if self:getElement() then
 				triggerServerEvent("publicTransportChangeBusDutyState", self:getElement(), "dutyLine", 1, true)
@@ -203,7 +203,7 @@ function BusLineMouseMenu:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Linie 2 nach Dillimore bedienen",
+	self:addItem(_"2. hat: Dillimore yönü",
 		function()
 			if self:getElement() then
 				triggerServerEvent("publicTransportChangeBusDutyState", self:getElement(), "dutyLine", 2)
@@ -211,7 +211,7 @@ function BusLineMouseMenu:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Linie 2 nach Jefferson bedienen",
+	self:addItem(_"2. hat: Jefferson yönü",
 		function()
 			if self:getElement() then
 				triggerServerEvent("publicTransportChangeBusDutyState", self:getElement(), "dutyLine", 2, true)
@@ -219,7 +219,7 @@ function BusLineMouseMenu:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Sonderfahrt",
+	self:addItem(_"Özel sefer",
 		function()
 			if self:getElement() then
 				triggerServerEvent("publicTransportChangeBusDutyState", self:getElement(), "dutySpecial")
@@ -227,7 +227,7 @@ function BusLineMouseMenu:constructor(posX, posY, element)
 		end
 	)
 
-	self:addItem(_"Dienst beenden",
+	self:addItem(_"Görevi bitir",
 		function()
 			if self:getElement() then
 				triggerServerEvent("publicTransportChangeBusDutyState", self:getElement(), "offDuty")

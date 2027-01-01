@@ -148,7 +148,7 @@ function Indicator:updateIndicatorState ( state )
 
 	local model = tostring(getElementModel(state.vehicle))
 	if not self.m_Data[model] then
-		outputDebugString("Blinkersystem: self.m_Data für Model "..model.." - "..getVehicleNameFromModel(model).." nicht gefunden!")
+		outputDebugString("Blinkersystem: self.m_Data für Model "..model.." - "..getVehicleNameFromModel(model).." bulunamadı!")
 		return
 	end
 
@@ -423,7 +423,7 @@ function Indicator:switchIndicatorState ( indicator )
                         end
                     end
                 else
-                    outputChatBox(_"Du hast die Blinker deaktiviert! Aktiviere die Blinker im F2 Menü!",255,0,0)
+                    outputChatBox(_"Sinyalleri kapatmışsın! F2 menüsünden aç!",255,0,0)
                 end
             end
         end

@@ -24,7 +24,7 @@ function DeathmatchGUI:constructor(data)
 	self.m_LobbyGrid:addColumn(_"D", 0.15)
 	self.m_LobbyGrid:addColumn(_"P", 0.15)
 
-	self.m_LeaveButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Lobby verlassen", self.m_Window):setBackgroundColor(Color.Red)
+	self.m_LeaveButton = GUIButton:new(self.m_Width*0.02, self.m_Height*0.9, self.m_Width*0.96, self.m_Height*0.08, _"Odadan çık", self.m_Window):setBackgroundColor(Color.Red)
 	self.m_LeaveButton.onLeftClick = bind(self.leaveLobby, self)
 
 	DeathmatchManager.CurrentGUI = self
@@ -40,7 +40,7 @@ end
 
 function DeathmatchGUI:leaveLobby()
 	if localPlayer:isDead() then
-		ErrorBox:new(_"Bitte warte bis du wieder gespawnt bist!")
+		ErrorBox:new(_"Lütfen yeniden doğana kadar bekle!")
 		return
 	end
 	triggerServerEvent("deathmatchLeaveLobby", localPlayer)

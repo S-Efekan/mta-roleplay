@@ -13,7 +13,7 @@ function HorseRace:constructor()
 	self.m_CalcBind = bind(self.calc, self)
 
 	self.m_Blip = Blip:new("Horse.png", 1631.80, -1172.73)
-	self.m_Blip:setDisplayText("Pferderennen-Wettbüro", BLIP_CATEGORY.Leisure)
+	self.m_Blip:setDisplayText("At yarışı bayisi", BLIP_CATEGORY.Leisure)
 	self.m_Blip:setOptionalColor({110, 70, 20})
 
 
@@ -32,7 +32,7 @@ function HorseRace:constructor()
 		end
 	end)
 
-	addCommandHandler("pferderennen", bind(self.startRaceCmd, self))
+	addCommandHandler("atyarisi", bind(self.startRaceCmd, self))
 
 	addRemoteEvents{"horseRaceReceiveProgress", "horseRaceAddBet", "horseRaceAddPlayer"}
 	addEventHandler("horseRaceReceiveProgress", root, bind(self.receiveProgress, self))
@@ -68,12 +68,12 @@ end
 
 
 function HorseRace:showShortMessage()
-	self:sendShortmessageToPlayers("Das Pferderennen startet in wenigen Sekunden! Klicke hier um die Liveübertragung mit zu verfolgen!")
+	self:sendShortmessageToPlayers("At yarışı birkaç saniye içinde başlıyor! Canlı yayını izlemek için buraya tıkla!")
 end
 
 function HorseRace:sendShortmessageToPlayers(text)
 	for index, playeritem in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
-		playeritem:sendShortMessage(_(text, playeritem), _("Pferde-Wetten", playeritem), {255, 150, 255})
+		playeritem:sendShortMessage(_(text, playeritem), _("At bahisleri", playeritem), {255, 150, 255})
 	end
 end
 
@@ -84,16 +84,16 @@ end
 function HorseRace:addPlayer()
 	if not table.find(self.m_Players, client) then
 		self.m_Players[#self.m_Players+1] = client
-		client:sendShortMessage(_("Du wurdest für die Liveübertragung angemeldet!", client), _("Pferde-Wetten", client), {255, 150, 255})
+		client:sendShortMessage(_("Canlı yayına kaydoldun!", client), _("At bahisleri", client), {255, 150, 255})
 	else
-		client:sendError(_("Du hast dich bereits für die Liveübertragung angemeldet!", client))
+		client:sendError(_("Canlı yayına zaten kaydoldun!", client))
 	end
 end
 
 function HorseRace:startRace()
 	if not self.m_IsRunning == true then
 		self:reset()
-		self:sendShortmessageToPlayers("Die Pferderennen Live-Übertragung beginnt!")
+		self:sendShortmessageToPlayers("At yarışı canlı yayını başlıyor!")
 		self.m_IsRunning = true
 		for index, playeritem in pairs(self.m_Players) do
 			if isElement(playeritem) then
@@ -114,14 +114,14 @@ end
 
 function HorseRace:startRaceCmd(player)
 	if player:getRank() < RANK.Moderator then
-		player:sendError(_("Du bist nicht berechtigt!", player))
+		player:sendError(_("Bunun için yetkin yok!", player))
 		return
 	end
 
 	if not self.m_IsRunning == true then
 		self:startRace()
 	else
-		outputChatBox("Es läuft schon ein Pferderennen!",player,255,0,0)
+		outputChatBox("Zaten bir at yarışı sürüyor!",player,255,0,0)
 	end
 end
 
@@ -180,7 +180,7 @@ end
 function HorseRace:setWinner(horseId)
 	if self.m_WinningHorse == 0 then
 		self.m_WinningHorse = horseId
-		self:sendShortmessageToPlayers(("Das Pferderennen wurde beendet. Pferd %d hat gewonnen!"):format(horseId))
+		self:sendShortmessageToPlayers(("At yarışı bitti. %d numaralı at kazandı!"):format(horseId))
 		self:reset()
 
 		triggerClientEvent(root, "stopProgTimerPferdeRennenClient", root)
@@ -215,16 +215,16 @@ function HorseRace:checkWinner(winningHorse)
 				if isOffline then player:load() end
 
 				local win = tonumber(row["Bet"])*3
-				self.m_BankAccountServer:transferMoney({player, true}, win, "Pferde-Wetten", "Event", "HorseRace")
+				self.m_BankAccountServer:transferMoney({player, true}, win, "At bahisleri", "Event", "HorseRace")
 				self.m_Stats["Outgoing"] = self.m_Stats["Outgoing"] + win
 
 				if not isOffline then
-					player:sendShortMessage(_("Du hast auf das richtige Pferd (%d) gesetzt und %d$ gewonnen!", player, winningHorse, win), _("Pferde-Wetten", player), {255, 150, 255})
+					player:sendShortMessage(_("Doğru ata (%d) oynadın ve %d$ kazandın!", player, winningHorse, win), _("At bahisleri", player), {255, 150, 255})
 				end
 			end
 		else
 			if not isOffline then
-				player:sendShortMessage(_("Du hast auf das falsche Pferd (%d) gesetzt und nichts gewonnen!", player, row["Horse"]), _("Pferde-Wetten", player), {255, 150, 255})
+				player:sendShortMessage(_("Yanlış ata (%d) oynadın, bir şey kazanamadın!", player, row["Horse"]), _("At bahisleri", player), {255, 150, 255})
 			end
 		end
 
@@ -245,20 +245,20 @@ function HorseRace:addBet(horse, bet)
 				if not row then
 					client:transferMoney(self.m_BankAccountServer, bet, "Horse-Race", "Event", "HorseRace")
 					sql:queryExec("INSERT INTO ??_horse_bets (UserId, Bet, Horse) VALUES (?, ?, ?)", sql:getPrefix(), client:getId(), bet, horse)
-					client:sendShortMessage(_("Du hast %d$ auf Pferd %d gesetzt!", client, bet, horse), _("Pferde-Wetten", client), {255, 150, 255})
+					client:sendShortMessage(_("%d$ yatırdın, at numarası: %d!", client, bet, horse), _("At bahisleri", client), {255, 150, 255})
 					self.m_Stats["Incoming"] = self.m_Stats["Incoming"]+bet
 					self.m_Stats["Played"] = self.m_Stats["Played"]+1
 				else
-					client:sendError(_("Du hast bereits eine Wette am laufen!", client))
+					client:sendError(_("Zaten bir bahsin var!", client))
 				end
 			else
-				client:sendError(_("Du hast nicht genug Geld! (%d$)", client, bet))
+				client:sendError(_("Yeterli paran yok! (%d$)", client, bet))
 			end
 		else
-			client:sendError(_("Das Pferderennen läuft bereits!!", client))
+			client:sendError(_("At yarışı zaten sürüyor!!", client))
 		end
 	else
-		client:sendError(_("Kein Pferd oder Einsatz angegeben!", client))
+		client:sendError(_("At veya bahis girilmedi!", client))
 	end
 end
 

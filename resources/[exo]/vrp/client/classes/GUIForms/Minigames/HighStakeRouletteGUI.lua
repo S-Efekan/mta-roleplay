@@ -6,12 +6,12 @@ function HighStakeRouletteGUI:constructor(customBank)
 	self.m_Window = GUIWindow:new(0, 0, self.m_Width, self.m_Height, "High-Stake Roulette", true, true, self)
 	self.m_Window:deleteOnClose(true)
 
-    self.m_SpinButton = GUIButton:new(10, 40, 150, 25, "Drehen", self.m_Window)
+    self.m_SpinButton = GUIButton:new(10, 40, 150, 25, "Çevir", self.m_Window)
     self.m_SpinButton.onLeftClick = function()
         HighStakeRoulette:getSingleton():spin()
     end
 
-    self.m_ClearTokens = GUIButton:new(10, 70, 150, 25, "Jetons entfernen", self.m_Window)
+    self.m_ClearTokens = GUIButton:new(10, 70, 150, 25, "Fişleri kaldır", self.m_Window)
     self.m_ClearTokens.onLeftClick = function()
         HighStakeRoulette:getSingleton():clearTokens(true)
     end
@@ -22,7 +22,7 @@ function HighStakeRouletteGUI:constructor(customBank)
         Roulette:getSingleton():cheatSpin(tonumber(self.m_CheatEdit:getText()))
     end
 ]]
-    self.m_BetLabel = GUILabel:new(170, 40, 150, 25, "Gesamter Einsatz:\n0$", self.m_Window):setMultiline(true)
+    self.m_BetLabel = GUILabel:new(170, 40, 150, 25, "Toplam bahis:\n0$", self.m_Window):setMultiline(true)
 
     triggerServerEvent("highStakeRouletteCreateNew", localPlayer, customBank)
 end

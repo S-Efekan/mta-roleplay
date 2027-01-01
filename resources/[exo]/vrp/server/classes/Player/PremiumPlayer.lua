@@ -29,14 +29,13 @@ function PremiumPlayer:refresh()
 		self.m_Player:setPublicSync("DeathTime", DEATH_TIME_PREMIUM)
 		if not freeVIP then
 			setTimer(function()
-				self.m_Player:sendShortMessage(_([[
-				Dein Premiumaccount ist gültig
-				bis %s
+				self.m_Player:sendShortMessage(_([[				Premium hesabın
+				%s tarihine kadar geçerli
 				]], self.m_Player, getOpticalTimestamp(self.m_PremiumUntil)), _("Premium", self.m_Player), {50, 200, 255})
 			end, 1500, 1)
 		else 
 			setTimer(function()
-				self.m_Player:sendShortMessage(_("Du erhälst kostenlos Premium aufgrund deiner Stellung im Team.", self.m_Player), _("Premium", self.m_Player), {50, 200, 255})
+				self.m_Player:sendShortMessage(_("Ekipteki görevin nedeniyle Premium sana ücretsiz.", self.m_Player), _("Premium", self.m_Player), {50, 200, 255})
 			end, 1500, 1)
 		end
 	end
@@ -55,9 +54,9 @@ function PremiumPlayer:openVehicleList()
 		for i, v in ipairs(row) do
 			vehicles[v.ID] = v.Model
 		end
-		client:triggerEvent("vehicleTakeMarkerGUI", vehicles, "premiumTakeVehicle", "abholen")
+		client:triggerEvent("vehicleTakeMarkerGUI", vehicles, "premiumTakeVehicle", "Al")
 	else
-		self.m_Player:sendError(_("Keine Fahrzeuge zum Abholen bereit!", self.m_Player))
+		self.m_Player:sendError(_("Alınmaya hazır araç yok!", self.m_Player))
 	end
 end
 
@@ -75,13 +74,13 @@ function PremiumPlayer:takeVehicle(model)
 					vehicle.m_Tunings:applyTuning()
 				end
 			else
-				self.m_Player:sendMessage(_("Fehler beim Erstellen des Fahrzeugs. Bitte benachrichtige einen Admin!", self.m_Player), 255, 0, 0)
+				self.m_Player:sendMessage(_("Araç oluşturulurken hata oldu. Lütfen bir admine haber ver!", self.m_Player), 255, 0, 0)
 			end
 		else
-			self.m_Player:sendError(_("Maximaler Fahrzeug-Slot erreicht!", self.m_Player))
+			self.m_Player:sendError(_("Araç yerlerin dolu!", self.m_Player))
 		end
 	else
-		self.m_Player:sendError(_("Ungültiges Fahrzeug!", self.m_Player))
+		self.m_Player:sendError(_("Geçersiz araç!", self.m_Player))
 	end
 end
 

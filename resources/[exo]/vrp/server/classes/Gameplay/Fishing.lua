@@ -217,13 +217,13 @@ function Fishing:FishingRodCast()
 	local accessorieName = fishingRodEquipments["accessories"] or false
 
 	if client:getInventory():decreaseItemWearLevel(fishingRodName) then
-		client:sendWarning(_("Deine %s ist kaputt gegangen!", client, fishingRodName))
+		client:sendWarning(_("%s kırıldı!", client, fishingRodName))
 		self:inventoryUse(client)
 		return
 	end
 
 	if accessorieName and client:getInventory():decreaseItemWearLevel(accessorieName) then
-		client:sendWarning(_("Dein %s an der Angel ist kaputt gegangen!", client, accessorieName))
+		client:sendWarning(_("Oltandaki %s kırıldı!", client, accessorieName))
 		self:removeFishingRodEquipment(client, fishingRodName, accessorieName)
 		self:updateFishingRodEquipments(client, fishingRodName)
 	end
@@ -235,7 +235,7 @@ function Fishing:FishingRodCast()
 			playerInventory:removeItem(baitName, 1)
 
 			if itemAmount == 1 then
-				client:sendWarning(_("Das ist der letzte %s!", client, baitName))
+				client:sendWarning(_("Bu son %s!", client, baitName))
 				self:removeFishingRodEquipment(client, fishingRodName, baitName)
 				self:updateFishingRodEquipments(client, fishingRodName)
 
@@ -290,7 +290,7 @@ function Fishing:FishHit(location, castPower)
 				end
 			end
 		end
-		client:meChat(true, ("zieht %s aus dem Wasser!"):format(randomMessage))
+		client:meChat(true, ("sudan %s çekiyor!"):format(randomMessage))
 		client:increaseStatistics("FishBadCatch")
 		return
 	end
@@ -381,11 +381,11 @@ function Fishing:FishCaught(client, score)
 	end
 
 	if allBagsFull then
-		client:sendError(_("Deine Kühltaschen sind voll!", client))
+		client:sendError(_("Soğutucu çantaların dolu!", client))
 		return
 	end
 
-	client:sendError(_("Du besitzt keine Kühltaschen, in der du deine Fische lagern kannst!", client))
+	client:sendError("Balıklarını koyacak soğutucu çantan yok! Balıkçı dükkânında 50 $; yerini F1 menüsündeki Meslek sayfası gösterir.")
 end
 
 function Fishing:FishEscape(client)
@@ -534,6 +534,10 @@ function Fishing:inventoryUse(player, fishingRodName)
 	fishingRod:setDimension(player.dimension)
 	player:attachPlayerObject(fishingRod)
 
+	local canta = false
+	for ad in pairs(FISHING_BAGS) do canta = canta or player:getInventory():getItemAmount(ad) > 0 end
+	if not canta then player:sendWarning("Soğutucu çantan yok, yakaladığın balığı saklayamazsın. Balıkçı dükkânında 50 $'a satılır.") end
+
 	self.m_Players[player] = {
 		fishingRod = fishingRod,
 		fishingRodName = fishingRodName,
@@ -627,7 +631,7 @@ function Fishing:addFishingRodEquipment(player, fishingRodName, equipment)
 		fishingRodValue[savingTable] = equipment
 
 		playerInventory:setItemValueByBag(FISHING_INVENTORY_BAG, place, toJSON(fishingRodValue))
-		player:sendInfo(_("%s an %s angebracht!", player, equipment, fishingRodName))
+		player:sendInfo(_("%s takıldı: %s!", player, equipment, fishingRodName))
 
 		return true
 	end

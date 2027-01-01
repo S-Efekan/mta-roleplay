@@ -78,7 +78,7 @@ function EventManager:openEvent(eventClass)
 	self.m_RunningEvents[self.m_EventIdCounter] = event
 
 	for k, player in pairs(PlayerManager:getSingleton():getReadyPlayers()) do
-		player:sendShortMessage(_("In 5min startet ein '%s'! Begib dich zum Flaggen-Blip, um teilzunehmen.", player, event:getName()), "San News - Event", {0, 32, 63}, 15000)
+		player:sendShortMessage(_("5 dakika sonra '%s' başlıyor! Katılmak için bayrak işaretine git.", player, event:getName()), "San News - Event", {0, 32, 63}, 15000)
 	end
 
 	-- Start the event in 5min
@@ -124,17 +124,17 @@ function EventManager:Event_eventJoin(eventId)
 
 	local event = self.m_RunningEvents[eventId]
 	if not event then
-		client:sendError(_("Dieses Event existiert nicht mehr!", client))
+		client:sendError(_("Bu etkinlik artık yok!", client))
 		return
 	end
 
 	if #event:getPlayers() >= MAX_PLAYERS_PER_EVENT then
-		client:sendError(_("Dieses Event ist schon voll!", client))
+		client:sendError(_("Bu etkinlik zaten dolu!", client))
 		return
 	end
 
 	event:join(client)
-	client:sendShortMessage(_("Du hast dich erfolgreich für dieses Event eingetragen. Bleibe in der Nähe!", client))
+	client:sendShortMessage(_("Bu etkinliğe kaydoldun. Yakında kal!", client))
 	client:triggerEvent("Countdown", event:getStartTime() - getRealTime().timestamp, "Event")
 
 end

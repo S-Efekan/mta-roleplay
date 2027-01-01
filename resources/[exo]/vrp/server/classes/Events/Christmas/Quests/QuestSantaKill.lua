@@ -51,7 +51,7 @@ function QuestSantaKill:Event_onSantaKilled( )
 		local santaCount = self.m_KilledSantas[getPlayerName(client)]
 		santaCount = santaCount + 1
 		if santaCount >= 3 then
-			client:sendSuccess(_("Glückwunsch! Du hast alle Kobolde getötet!", client))
+			client:sendSuccess(_("Tebrikler! Tüm cinleri öldürdün!", client))
 			self:success(client)
 			return
 		else

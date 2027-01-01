@@ -22,7 +22,7 @@ function ItemSkyBeam:use(player)
 			end
 		)
 	else
-		player:sendError(_("Du bist nicht im News-Dienst!", player))
+		player:sendError(_("Haber görevinde değilsin!", player))
 		player:getInventory():removeAllItem(self:getName())
 	end
 end

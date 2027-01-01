@@ -199,7 +199,7 @@ function GangArea:startTurfing(group)
 		local onlinePlayers = self.m_OwnerGroup:getOnlinePlayers()
 		for k, player in pairs(onlinePlayers) do
 			local x, y, z = getElementPosition(self.m_ColShape)
-			player:sendWarning(_("Achtung! Eines eurer Gebiete in %s wird angegriffen!", player, getZoneName(x, y, z, false)))
+			player:sendWarning(_("Dikkat! %s bölgesindeki alanlarınızdan biri saldırı altında!", player, getZoneName(x, y, z, false)))
 		end
 	end
 

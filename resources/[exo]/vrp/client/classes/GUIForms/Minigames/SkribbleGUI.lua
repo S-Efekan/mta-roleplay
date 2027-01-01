@@ -28,7 +28,7 @@ function SkribbleGUI:constructor()
 
 	self.m_PlayersGrid = GUIGridGridList:new(1, 2, 5, 14, self.m_Window)
 	self.m_PlayersGrid:addColumn(_"Spieler", .5)
-	self.m_PlayersGrid:addColumn(_"Punkte", .3)
+	self.m_PlayersGrid:addColumn(_"Puan", .3)
 	self.m_PlayersGrid:addColumn(_"", .2)
 
 	self.m_Skribble = GUIGridSkribble:new(6, 2, 19, 13, self.m_Window)
@@ -105,16 +105,16 @@ function SkribbleGUI:showDrawResult()
 
 	local posX, posY = self.m_Skribble:getPosition()
 	local width, height = self.m_Skribble:getSize()
-	local subText = self.m_SyncData.timesUp and "Zeit abgelaufen!" or "Alle Spieler haben das Wort erraten!"
+	local subText = self.m_SyncData.timesUp and "Süre doldu!" or "Tüm oyuncular kelimeyi bildi!"
 	local guessingWord = self.m_SyncData.guessingWord
 	local offset = width/4
 
 	if not self.m_Players[self.m_SyncData.drawer] then
-		subText = "Der Zeichner hat das Spiel verlassen!"
+		subText = "Çizen oyundan çıktı!"
 	end
 
 	self.m_ResultLabels = {}
-	self.m_ResultLabels[1] = GUILabel:new(posX, posY, width, 80, ("Das Wort war: %s"):format(guessingWord), self.m_Window):setFont(VRPFont(50)):setAlignX("center"):setAlpha(0)
+	self.m_ResultLabels[1] = GUILabel:new(posX, posY, width, 80, ("Kelime şuydu: %s"):format(guessingWord), self.m_Window):setFont(VRPFont(50)):setAlignX("center"):setAlpha(0)
 	self.m_ResultLabels[2] = GUILabel:new(posX, posY + 55, width, 25, subText, self.m_Window):setFont(VRPFont(25)):setAlignX("center"):setColor(Color.LightGrey):setAlpha(0)
 
 	Animation.FadeAlpha:new(self.m_ResultLabels[1], 250, 0, 255)
@@ -133,7 +133,7 @@ function SkribbleGUI:showDrawResult()
 end
 
 function SkribbleGUI:showGameResult()
-	self:showInfoText("Ergebnis\n\n\n\n\n\n\n\n")
+	self:showInfoText("Sonuç\n\n\n\n\n\n\n\n")
 
 	local posX, posY = self.m_Skribble:getPosition()
 	local width, height = self.m_Skribble:getSize()
@@ -184,7 +184,7 @@ function SkribbleGUI:updateInfos(state, players, currentDrawing, currentRound, r
 	self.m_SyncData = syncData
 	self.m_Hints = hints
 
-	self.m_RoundLabel:setText(("Runde %s von %s"):format(currentRound, rounds))
+	self.m_RoundLabel:setText(("Tur %s / %s"):format(currentRound, rounds))
 
 	self.m_PlayersGrid:clear()
 	for player, data in pairs(self.m_Players) do
@@ -266,7 +266,7 @@ function SkribbleGUI:updateGuessingWordLabel()
 end
 
 function SkribbleGUI:choosingWord(words)
-	self:showInfoText("Wähle ein Wort aus ...\n\n\n\n")
+	self:showInfoText("Bir kelime seç ...\n\n\n\n")
 
 	self.m_WordButtons = {}
 	for key, word in pairs(words) do
@@ -340,7 +340,7 @@ end
 
 function SkribbleGUI:checkAFK()
 	if localPlayer.m_AFKCheckCount and localPlayer.m_AFKCode then
-		self.m_AFKWarningLabel:setText(("AFK Warnung (/noafk %s)"):format(localPlayer.m_AFKCode))
+		self.m_AFKWarningLabel:setText(("AFK uyarısı (/noafk %s)"):format(localPlayer.m_AFKCode))
 	else
 		self.m_AFKWarningLabel:setText("")
 	end

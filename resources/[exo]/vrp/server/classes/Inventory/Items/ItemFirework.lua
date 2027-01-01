@@ -24,12 +24,12 @@ end
 
 function ItemFirework:use(player, itemId, bag, place, itemName)
 	if not FIREWORK_ENABLED then
-		player:sendError(_("Das Feuerwerk ist zurzeit deaktiviert!", player))
+		player:sendError(_("Havai fişek şu anda kapalı!", player))
 		return
 	end
 
 	if player.vehicle then
-		player:sendError(_("Du kannst kein Feuerwerk in einem Fahrzeug zünden!", player))
+		player:sendError(_("Araçta havai fişek yakamazsın!", player))
 		return
 	end
 
@@ -38,7 +38,7 @@ function ItemFirework:use(player, itemId, bag, place, itemName)
 			if not player.fireworkCooldown then player.fireworkCooldown = {} end
 			if player.fireworkCooldown[itemName] then
 				if not timestampCoolDown(player.fireworkCooldown[itemName], ItemFirework.Cooldown[itemName]) then
-					player:sendError(_("Du kannst die %s nicht so knapp hintereinander nutzen!", player, itemName))
+					player:sendError(_("%s bu kadar art arda kullanılamaz!", player, itemName))
 					return
 				end
 			end
@@ -51,11 +51,11 @@ function ItemFirework:use(player, itemId, bag, place, itemName)
 		elseif itemName == "Römische Kerze" then rnd = math.random(10, 15)
 		elseif itemName == "Römische Kerzen Batterie" then rnd = math.random(7, 12)
 		end
-		player:meChat(true, _("zündet eine/n %s!", player, itemName))
+		player:meChat(true, _("havai fişek yakıyor: %s!", player, itemName))
 
 		triggerClientEvent(root, "onClientFireworkStart", player, itemName, serialiseVector(player:getPosition()), rnd)
 		player:getInventory():removeItem(itemName, 1)
 	else
-		player:sendError(_("Du kannst kein Feuerwerk in einem Interior zünden!", player))
+		player:sendError(_("İç mekânda havai fişek yakamazsın!", player))
 	end
 end

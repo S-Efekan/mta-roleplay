@@ -41,7 +41,7 @@ end
 
 function QuestNPCTransport:onVehicleEnter(player, seat)
 	if table.find(self:getPlayers(), player) then
-		player:sendWarning("Der Weihnachtsmann ist zu dick um in ein Auto einzusteigen!")
+		player:sendWarning("Noel Baba bir arabaya binemeyecek kadar şişman!")
 	end
 end
 
@@ -50,10 +50,10 @@ function QuestNPCTransport:onMarkerHit(player, dim)
 		if table.find(self:getPlayers(), player) then
 			if self.m_Bots[player] then
 				if (self.m_Bots[player]:getPosition() - player:getPosition()).length < 30 then
-					player:sendSuccess("Du hast den Weihnachtsmann erfolgreich abgeliefert!")
+					player:sendSuccess("Noel Baba'yı teslim ettin!")
 					self:success(player)
 				else
-					player:sendWarning("Dein Weihnachtsmann ist zu weit entfernt, gehe nochmal in den Marker sobald er näher bei dir ist!")
+					player:sendWarning("Noel Baban çok uzakta, sana yaklaşınca işarete tekrar gir!")
 				end
 			end
 		end
@@ -66,10 +66,10 @@ function QuestNPCTransport:checkDistance()
 			if self.m_Bots[player] then
 				if (self.m_Bots[player]:getPosition() - player:getPosition()).length > 30 then
 					if not player.christmasBotWarning then
-						player:sendWarning("Vorsicht, dein Weihnachtsmann ist zu weit von dir entfernt! Bleibe bei ihm, ansonsten wird die Quest abgebrochen!")
+						player:sendWarning("Dikkat, Noel Baban senden çok uzakta! Yanında kal, yoksa görev iptal olur!")
 						player.christmasBotWarning = true
 					else
-						player:sendError("Du hast dich zu weit von deinem Weihnachtsmann entfernt!")
+						player:sendError("Noel Babandan çok uzaklaştın!")
 						self:removePlayer(player)
 						player.christmasBotWarning = nil
 					end

@@ -216,7 +216,7 @@ function ItemEntrance:Event_onConfirmEntranceDelete( id )
 	if source.m_EntranceQuestionDeleteId then 
 		if source:getRank() < ADMIN_RANK_PERMISSION["placeKeypadObjects"] then return end
 		self:removeObject( source.m_EntranceQuestionDeleteId )
-		source:sendSuccess(_("Der Eingang mit der ID %s wurde gelöscht!", source, id))
+		source:sendSuccess(_("%s ID'li giriş silindi!", source, id))
 	end
 end
 
@@ -227,7 +227,7 @@ function ItemEntrance:Event_onEntranceConfirm( id )
 			if not obj:getObject().m_Closed then 
 				self:enter( source, id )
 			else 
-				client:sendError(_("Der Eingang ist verschlossen!", client))
+				client:sendError(_("Giriş kilitli!", client))
 			end
 		end
 	end
@@ -319,7 +319,7 @@ function ItemEntrance:Event_onEntranceDataChange( padId, removePadId, houseId, p
 						entrance.Description = desc
 					end
 					entrance.UpdateEntrance = true
-					client:sendSuccess(_("Der Eingang wurde aktualisiert!", client))
+					client:sendSuccess(_("Giriş güncellendi!", client))
 				end
 			end
 		end
@@ -336,7 +336,7 @@ function ItemEntrance:use(player, itemId, bag, place, itemName)
 		if item ~= self or not position then return end
 		local valueString = (value or "#:"..self.m_Model)
 		player:getInventory():removeItem(self:getName(), 1)
-		player:sendInfo(_("%s hinzugefügt!", player, "Eingang Modell ("..model..")"))
+		player:sendInfo(_("%s eklendi!", player, "Giriş modeli ("..model..")"))
 		local dim = getElementDimension(player) 
 		local int = getElementInterior(player)
 		StatisticsLogger:getSingleton():itemPlaceLogs( player, "Eingang", position.x..","..position.y..","..position.z)
@@ -346,7 +346,7 @@ function ItemEntrance:use(player, itemId, bag, place, itemName)
 		local id = worldObject:forceSave() 
 		if id then 
 			if not self:addWorldObjectCallback(id, worldObject) then
-				player:sendInfo(_("Ein Fehler trat auf beim Platzieren!", player))
+				player:sendInfo(_("Yerleştirirken bir hata oluştu!", player))
 			end
 		end
 	end, false, model)
@@ -397,7 +397,7 @@ function ItemEntrance:Event_onNearbyCommand( source, cmd)
 	if source:getRank() < ADMIN_RANK_PERMISSION["placeKeypadObjects"] then return end
 	local position = source:getPosition()
 	local objectPosition, dist
-	outputChatBox("** Eingänge in deiner Nähe **", source, 244, 182, 66)
+	outputChatBox("** Yakınındaki girişler **", source, 244, 182, 66)
 	local count = 0
 	local house = ""
 	for id , obj in pairs(self.m_Entrances) do 
@@ -408,12 +408,12 @@ function ItemEntrance:Event_onNearbyCommand( source, cmd)
 			if obj.HouseID then 
 				house = obj:getObject().HouseID 
 			else 
-				house = "Keins"
+				house = "Yok"
 			end
-			outputChatBox(" #ID "..obj:getObject().Id.." Model: "..obj:getObject():getModel().." Ev ID: "..house.." Distanz: "..dist , source, 244, 182, 66)
+			outputChatBox(" #ID "..obj:getObject().Id.." Model: "..obj:getObject():getModel().." Ev ID: "..house.." Uzaklık: "..dist , source, 244, 182, 66)
 		end
 	end
-	if count == 0 then outputChatBox(" Keine in der Nähe",  source, 244, 182, 66) end
+	if count == 0 then outputChatBox(" Yakında yok",  source, 244, 182, 66) end
 end
 
 function ItemEntrance:Event_onDeleteCommand( source, cmd, id) 
@@ -427,7 +427,7 @@ function ItemEntrance:Event_onDeleteCommand( source, cmd, id)
 			local sourcePos = source:getPosition() 
 			if getDistanceBetweenPoints2D(objPos.x, objPos.y, sourcePos.x, sourcePos.y) <= 10 then 
 				self:removeObject( tonumber(id) ) 
-				source:sendInfo(_("Der Eingang mit der ID %s wurde gelöscht!", source, id))
+				source:sendInfo(_("%s ID'li giriş silindi!", source, id))
 			end
 		end
 	end

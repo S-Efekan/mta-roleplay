@@ -29,7 +29,7 @@ end
 
 function JobHeliTransport:checkRequirements(player)
 	if not (player:getJobLevel() >= JOB_LEVEL_HELITRANSPORT) then
-		player:sendError(_("Für diesen Job benötigst du mindestens Joblevel %d", player, JOB_LEVEL_HELITRANSPORT))
+		player:sendError(_("Bu iş için en az %d. meslek seviyesi gerekli", player, JOB_LEVEL_HELITRANSPORT))
 		return false
 	end
 	return true
@@ -54,11 +54,11 @@ function JobHeliTransport:onVehicleSpawn(player,vehicleModel,vehicle)
 	vehicle.player = player
 	player.heliJobVehicle = vehicle
 	player:triggerEvent("jobHeliTransportCreateMarker", "pickup")
-	player:sendInfo(_("Bitte belade deinen Helikopter am Ladepunkt!", player))
+	player:sendInfo(_("Lütfen helikopterini yükleme noktasında yükle!", player))
 	addEventHandler("onVehicleExplode", vehicle, bind(self.onCargoBobExplode, self))
 	addEventHandler("onVehicleStartEnter",vehicle, function(vehPlayer, seat)
 		if vehPlayer ~= player then
-			vehPlayer:sendError(_("Du kannst nicht in dieses Job-Fahrzeug!", vehPlayer))
+			vehPlayer:sendError(_("Bu iş aracına binemezsin!", vehPlayer))
 			cancelEvent()
 		end
 	end)
@@ -69,7 +69,7 @@ end
 function JobHeliTransport:onCargoBobExplode()
 	local player = source:getOccupant()
 	player:setPosition(Vector3(1788.84, -2275.36, 26.78))
-	player:sendError(_("Dein Helikopter ist explodiert! Der Job wurde beendet!", player))
+	player:sendError(_("Helikopterin patladı! İş sona erdi!", player))
 	self:stop(player)
 end
 
@@ -89,16 +89,16 @@ function JobHeliTransport:onPickupLoad()
 		self.m_VehData[vehicle].load = true
 		self.m_PickupPos = vehicle:getPosition()
 		if client:getData("JobHeliTransport:Money") and client:getData("JobHeliTransport:Money") > 0 then
-			client:sendInfo(_("Dein Helikopter wurde wieder neu beladen.", client)) --TODO
+			client:sendInfo(_("Helikopterin yeniden yüklendi.", client)) --TODO
 			local distance = client:getData("JobHeliTransport:Money")
 			client:setData("JobHeliTransport:Money", 0)
 			self:pay(client, {factor = math.max(0.4, math.min(1.4, distance / 3000)), reason = "Kargo uçuşu"}, "jobHeliTransport", 10)
 		else
-			client:sendInfo(_("Ladung aufgenommen! Liefere Sie nun ab!", client))
+			client:sendInfo(_("Yük alındı! Şimdi teslim et!", client))
 		end
 		client:triggerEvent("jobHeliTransportCreateMarker", "delivery")
 	else
-		client:sendInfo(_("Falsches Fahrzeug!", client))
+		client:sendInfo(_("Yanlış araç!", client))
 	end
 end
 
@@ -109,10 +109,10 @@ function JobHeliTransport:onDelivery()
 		self.m_VehData[vehicle].load = false
 		local distance = getDistanceBetweenPoints3D(self.m_PickupPos, vehicle:getPosition())
 		client:setData("JobHeliTransport:Money", math.floor(distance)) -- metre; ödeme geri dönünce
-		client:sendInfo(_("Du hast die Ladung abgegeben! Flieg zurück und hole dir dein Geld ab!", client))
+		client:sendInfo(_("Yükü teslim ettin! Geri uçup paranı al!", client))
 		client:triggerEvent("jobHeliTransportCreateMarker", "pickup")
 		vehicle:setFuel(100)
 	else
-		client:sendInfo(_("Falsches Fahrzeug!", client))
+		client:sendInfo(_("Yanlış araç!", client))
 	end
 end

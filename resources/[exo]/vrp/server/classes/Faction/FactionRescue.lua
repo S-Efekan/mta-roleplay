@@ -165,7 +165,7 @@ function FactionRescue:createDutyPickup(x,y,z,int)
 							hitElement.m_CurrentDutyPickup = source
 							faction:updateDutyGUI(hitElement)
 						else
-      						hitElement:sendError(_("Du darfst nicht in einem Fahrzeug sitzen!", hitElement))
+      						hitElement:sendError(_("Bir araçta oturmamalısın!", hitElement))
 						end
 					end
 				end
@@ -185,7 +185,7 @@ function FactionRescue:Event_toggleDuty(type, wasted, prefSkin, dontChangeSkin, 
 					client:setCorrectSkin()
 				end
 				client:setFactionDuty(false)
-				client:sendInfo(_("Du bist nicht mehr im Dienst deiner Fraktion!", client))
+				client:sendInfo(_("Birliğinin görevinden çıktın!", client))
 				client:setPublicSync("Rescue:Type",false)
 				client:getInventory():removeAllItem("Warnkegel")
 				RadioCommunication:getSingleton():allowPlayer(client, false)
@@ -207,7 +207,7 @@ function FactionRescue:Event_toggleDuty(type, wasted, prefSkin, dontChangeSkin, 
 					client:setPublicSync("RadioStatus", 3)
 				end
 				client:setFactionDuty(true)
-				client:sendInfo(_("Du bist nun im Dienst deiner Fraktion!", client))
+				client:sendInfo(_("Artık birliğinin görevindesin!", client))
 				client:setPublicSync("Rescue:Type",type)
 				client:getInventory():removeAllItem("Warnkegel")
 				client:getInventory():giveItem("Warnkegel", 10)
@@ -222,10 +222,10 @@ function FactionRescue:Event_toggleDuty(type, wasted, prefSkin, dontChangeSkin, 
 				client:checkLastDamaged()
 			end
 		else
-			client:sendError(_("Du bist zu weit entfernt!", client))
+			client:sendError(_("Çok uzaktasın!", client))
 		end
 	else
-		client:sendError(_("Du bist in nicht im Rescue-Team!", client))
+		client:sendError(_("Kurtarma ekibinde değilsin!", client))
 		return false
 	end
 end
@@ -246,13 +246,13 @@ function FactionRescue:Event_ToggleStretcher(vehicle)
 						end
 					end
 				else
-					client:sendError(_("Du kannst die Trage nicht so oft hintereinander aus/einladen!", client))
+					client:sendError(_("Sedyeyi bu kadar sık indirip yükleyemezsin!", client))
 				end
 			else
 
 			end
 		else
-			client:sendError(_("Du bist nicht im Medic-Dienst!", client))
+			client:sendError(_("Sağlıkçı görevinde değilsin!", client))
 		end
 	end
 end
@@ -270,7 +270,7 @@ function FactionRescue:Event_ToggleDefibrillator(vehicle)
 
 			end
 		else
-			client:sendError(_("Du bist nicht im Medic-Dienst!", client))
+			client:sendError(_("Sağlıkçı görevinde değilsin!", client))
 		end
 	end
 end
@@ -352,28 +352,28 @@ function FactionRescue:removeStretcher(player, vehicle)
 					else
 						deadPlayer:destroy()
 					end
-					player:sendShortMessage(_("Du hast den Bürger erfolgreich wiederbelebt!", player))
-					self.m_BankAccountServer:transferMoney(self.m_Faction, 100, "Rescue Team Wiederbelebung", "Faction", "Revive")
+					player:sendShortMessage(_("Vatandaşı hayata döndürdün!", player))
+					self.m_BankAccountServer:transferMoney(self.m_Faction, 100, "Sağlık ekibi: hayata döndürme", "Faction", "Revive")
 					DevletKazanc.ode(player, "tedavi")
-					self.m_Faction:addLog(player, "Wiederbel.", "hat einen Bürger wiederbelebt!")
+					self.m_Faction:addLog(player, "Hayata dönd.", "bir vatandaşı hayata döndürdü!")
 				elseif isElement(deadPlayer) then
 					if deadPlayer:isDead() then
 						deadPlayer:triggerEvent("abortDeathGUI")
 						local pos = vehicle.position - vehicle.matrix.forward*4
-						deadPlayer:sendInfo(_("Du wurdest erfolgreich wiederbelebt!", deadPlayer))
-						player:sendShortMessage(_("Du hast den Spieler erfolgreich wiederbelebt!", player))
+						deadPlayer:sendInfo(_("Hayata döndürüldün!", deadPlayer))
+						player:sendShortMessage(_("Oyuncuyu hayata döndürdün!", player))
 						deadPlayer:setCameraTarget(player)
 						deadPlayer:respawn(pos)
 						deadPlayer:fadeCamera(true, 1)
-						self.m_BankAccountServer:transferMoney(self.m_Faction, 100, "Rescue Team Wiederbelebung", "Faction", "Revive")
+						self.m_BankAccountServer:transferMoney(self.m_Faction, 100, "Sağlık ekibi: hayata döndürme", "Faction", "Revive")
 						DevletKazanc.ode(player, "canlandirma", {hedefId = deadPlayer:getId()})
-						self.m_Faction:addLog(player, "Wiederbel.", ("hat %s wiederbelebt!"):format(deadPlayer.name))
+						self.m_Faction:addLog(player, "Hayata dönd.", ("%s adlı kişiyi hayata döndürdü!"):format(deadPlayer.name))
 						if deadPlayer:giveReviveWeapons() then
-							deadPlayer:sendSuccess(_("Du hast deine Waffen während des Verblutens gesichert!", deadPlayer))
+							deadPlayer:sendSuccess(_("Kan kaybederken silahlarını emniyete aldın!", deadPlayer))
 						end
 						deadPlayer:clearReviveWeapons()
 					else
-						player:sendShortMessage(_("Der Spieler ist nicht tot!", player))
+						player:sendShortMessage(_("Oyuncu ölü değil!", player))
 					end
 				end
 			end
@@ -399,7 +399,7 @@ function FactionRescue:getDefibrillator(player, vehicle)
 			end
 		end, 2 * 60 * 1000, 1)
 	else
-		player:sendError("Aus diesem Fahrzeug wurde bereit ein Defibrillator entladen!")
+		player:sendError("Bu araçtan zaten bir defibrilatör alınmış!")
 	end
 end
 
@@ -414,13 +414,13 @@ function FactionRescue:removeDefibrillator(player, vehicle)
 			vehicle.m_RescueDefibrillatorTimer = nil
 		end
 	else
-		player:sendError("Der Defibrillator gehört nicht in dieses Fahrzeug!")
+		player:sendError("Defibrilatör bu araca ait değil!")
 	end
 end
 
 function FactionRescue:useDefibrillator(player, target)
 	for index, rescuePlayer in pairs(self:getOnlinePlayers()) do
-		rescuePlayer:sendShortMessage(_("%s versucht, %s vor dem Verbluten zu retten, ein RTW wird dringend benötigt!\nPosition: %s - %s", rescuePlayer, player:getName(), target:getName(), getZoneName(player:getPosition()), getZoneName(player:getPosition(), true)))
+		rescuePlayer:sendShortMessage(_("%s, %s adlı kişiyi kan kaybından kurtarmaya çalışıyor, acil ambulans gerekli!\nKonum: %s - %s", rescuePlayer, player:getName(), target:getName(), getZoneName(player:getPosition()), getZoneName(player:getPosition(), true)))
 	end
 
 	local abort = function()
@@ -435,7 +435,7 @@ function FactionRescue:useDefibrillator(player, target)
 		player:setAnimation(nil)
 	end
 
-	player:sendShortMessage(_("Drücke 'Leertaste' zum Beenden des Vorgangs!", player))
+	player:sendShortMessage(_("İşlemi bitirmek için boşluk tuşuna bas!", player))
 	player:setAnimation("medic", "cpr", -1, true, false, false, true)
 	bindKey(player, "space", "down", abort)
 
@@ -445,7 +445,7 @@ function FactionRescue:useDefibrillator(player, target)
 	else
 		player:setAnimation(nil)
 		unbindKey(player, "space", "down", abort)
-		player:sendError("Internal Error occured!")
+		player:sendError("Bir iç hata oldu!")
 	end
 end
 
@@ -461,9 +461,9 @@ function FactionRescue:createDeathPickup(player, ...)
 	if not player:isInGangwar() then
 		if player:getInterior() == 0 and player:getDimension() == 0 then
 			for index, rescuePlayer in pairs(self:getOnlinePlayers()) do
-				local text = _("%s benötigt ärztliche Hilfe.\nPosition: %s - %s", rescuePlayer, player:getName(), getZoneName(player:getPosition()), getZoneName(player:getPosition(), true))
+				local text = _("%s tıbbi yardıma ihtiyaç duyuyor.\nKonum: %s - %s", rescuePlayer, player:getName(), getZoneName(player:getPosition()), getZoneName(player:getPosition(), true))
 				if rescuePlayer:isFactionDuty() and rescuePlayer:getPublicSync("Rescue:Type") == "medic" then
-					rescuePlayer:sendWarning(text, 10000, "Arzt benötigt")
+					rescuePlayer:sendWarning(text, 10000, "Doktor gerekli")
 				else
 					rescuePlayer:sendShortMessage(text)
 				end
@@ -473,7 +473,7 @@ function FactionRescue:createDeathPickup(player, ...)
 				self.m_DeathBlips[player] = nil
 			end
 			self.m_DeathBlips[player] = Blip:new("Rescue.png", player.position.x, player.position.y, {faction = 4, duty = true}, 2000, {200, 50, 0})
-			self.m_DeathBlips[player]:setDisplayText("verwundeter Spieler")
+			self.m_DeathBlips[player]:setDisplayText("yaralı oyuncu")
 		end
 	end
 
@@ -495,7 +495,7 @@ function FactionRescue:createDeathPickup(player, ...)
 								if player:getExecutionPed() then delete(player:getExecutionPed()) end
 								hitPlayer.m_RescueStretcher.player = player
 								if source.m_DeathMoneyDrop and source.m_DeathMoneyDrop > 0 then
-									Guns:getSingleton().m_BankAccountServerCorpse:transferMoney(hitPlayer, source.m_DeathMoneyDrop, "verlorenes Geld zurückbekommen", "Player", "Corpse")
+									Guns:getSingleton().m_BankAccountServerCorpse:transferMoney(hitPlayer, source.m_DeathMoneyDrop, "kaybedilen para geri alındı", "Player", "Corpse")
 									source.m_DeathMoneyDrop = 0
 								end
 
@@ -506,16 +506,16 @@ function FactionRescue:createDeathPickup(player, ...)
 									self.m_DeathBlips[player] = nil
 								end
 							else
-								hitPlayer:sendError(_("Es liegt bereits ein Spieler auf der Trage! (%s)", hitPlayer, inspect(hitPlayer.m_RescueStretcher.player)))
+								hitPlayer:sendError(_("Sedyede zaten bir oyuncu var! (%s)", hitPlayer, inspect(hitPlayer.m_RescueStretcher.player)))
 							end
 						elseif hitPlayer.m_RescueDefibrillator then
 							self:useDefibrillator(hitPlayer, player)
 						else
-							hitPlayer:sendError(_("Du hast kein(e) Defibrillator oder Trage dabei!", hitPlayer))
+							hitPlayer:sendError(_("Yanında defibrilatör veya sedye yok!", hitPlayer))
 						end
 					end
 				else
-					hitPlayer:sendShortMessage(("He's dead son.\nIn Memories of %s"):format(player:getName()))
+					hitPlayer:sendShortMessage(("Öldü.\n%s anısına"):format(player:getName()))
 				end
 			end
 		end
@@ -558,14 +558,14 @@ function FactionRescue:createPedDeathPickup(ped, pedname)
 	ped.m_DeathPickup = Pickup(pos, 3, 1254, 0)
 
 	for index, rescuePlayer in pairs(self:getOnlinePlayers()) do
-		rescuePlayer:sendShortMessage(_("%s benötigt ärztliche Hilfe.\nPosition: %s - %s", rescuePlayer, pedname, getZoneName(pos), getZoneName(pos, true)))
+		rescuePlayer:sendShortMessage(_("%s tıbbi yardıma ihtiyaç duyuyor.\nKonum: %s - %s", rescuePlayer, pedname, getZoneName(pos), getZoneName(pos, true)))
 	end
 	if self.m_DeathBlips[ped] then
 		self.m_DeathBlips[ped]:delete()
 		self.m_DeathBlips[ped] = nil
 	end
 	self.m_DeathBlips[ped] = Blip:new("Rescue.png", ped.position.x, ped.position.y, {faction = 4, duty = true}, 2000, {150, 50, 0})
-	self.m_DeathBlips[ped]:setDisplayText("verwundeter Bürger")
+	self.m_DeathBlips[ped]:setDisplayText("yaralı vatandaş")
 
 	nextframe(function () if ped.m_DeathPickup then ped:setPosition(ped.m_DeathPickup:getPosition()) end end)
 
@@ -582,17 +582,17 @@ function FactionRescue:createPedDeathPickup(ped, pedname)
 									hitPlayer.m_RescueStretcher.player = ped
 									self:removePedDeathPickup(ped)
 								else
-									hitPlayer:sendError(_("Der Bürger konnte nicht auf die Trage gelegt werden (%s)!", hitPlayer, ped))
+									hitPlayer:sendError(_("Vatandaş sedyeye yatırılamadı (%s)!", hitPlayer, ped))
 								end
 							else
-								hitPlayer:sendError(_("Es liegt bereits ein Bürger auf der Trage! (%s)", hitPlayer, inspect(hitPlayer.m_RescueStretcher.player)))
+								hitPlayer:sendError(_("Sedyede zaten bir vatandaş var! (%s)", hitPlayer, inspect(hitPlayer.m_RescueStretcher.player)))
 							end
 						else
-							hitPlayer:sendError(_("Du hast keine Trage dabei!", hitPlayer))
+							hitPlayer:sendError(_("Yanında sedye yok!", hitPlayer))
 						end
 					end
 				else
-					hitPlayer:sendShortMessage(("He's dead son.\nIn Memories of %s"):format(pedname))
+					hitPlayer:sendShortMessage(("Öldü.\n%s anısına"):format(pedname))
 				end
 			end
 		end
@@ -632,18 +632,18 @@ function FactionRescue:Event_healPlayerQuestion(target)
 	if isElement(target) then
 		if target:getHealth() < 100 then
 			local costs = math.floor(100-target:getHealth())
-			QuestionBox:new(target, _("Der Medic %s bietet Ihnen eine Heilung an! \nDiese kostet %d$! Annehmen?", target, client.name, costs), "factionRescueHealPlayer", "factionRescueDiscardHealPlayer", client, 20, client, target)
+			QuestionBox:new(target, _("Sağlıkçı %s size tedavi teklif ediyor! \nÜcreti %d$! Kabul ediyor musunuz?", target, client.name, costs), "factionRescueHealPlayer", "factionRescueDiscardHealPlayer", client, 20, client, target)
 		else
-			client:sendError(_("Der Spieler hat volles Leben!", client))
+			client:sendError(_("Oyuncunun canı dolu!", client))
 		end
 	else
-		client:sendError(_("Interner Fehler: Argumente falsch @FactionRescue:Event_healPlayerQuestion!", client))
+		client:sendError(_("İç hata: Hatalı değerler @FactionRescue:Event_healPlayerQuestion!", client))
 	end
 end
 
 function FactionRescue:Event_discardHealPlayer(medic, target)
-    medic:sendError(_("Der Spieler %s hat die Heilung abgelehnt!", medic, target.name))
-    target:sendError(_("Du hast die Heilung mit %s abgelehnt!", target, medic.name))
+    medic:sendError(_("%s adlı oyuncu tedaviyi reddetti!", medic, target.name))
+    target:sendError(_("%s adlı sağlıkçının tedavisini reddettin!", target, medic.name))
 end
 
 function FactionRescue:Event_healPlayer(medic, target)
@@ -652,26 +652,26 @@ function FactionRescue:Event_healPlayer(medic, target)
 
 			local costs = math.floor(100-target:getHealth())
 			if target:getMoney() >= costs then
-				medic:sendInfo(_("Du hast den Spieler %s für %d$ geheilt!", medic, target.name, costs ))
-				target:sendInfo(_("Du wurdest vom Medic %s für %d$ geheilt!", target, medic.name, costs ))
+				medic:sendInfo(_("%s adlı oyuncuyu %d$ karşılığında tedavi ettin!", medic, target.name, costs ))
+				target:sendInfo(_("Sağlıkçı %s seni %d$ karşılığında tedavi etti!", target, medic.name, costs ))
 				target:setHealth(100)
 				StatisticsLogger:getSingleton():addHealLog(client, 100, "Rescue Team "..medic.name)
 				client:checkLastDamaged()
-				target:transferMoney(self.m_Faction, costs, "Rescue Team Heilung", "Faction", "Healing")
+				target:transferMoney(self.m_Faction, costs, "Sağlık ekibi: tedavi", "Faction", "Healing")
 				-- Çizik için prim yok; aynı kişi günde bir kez
 				if costs >= 30 and medic ~= target then DevletKazanc.ode(medic, "tedavi", {hedefId = target:getId()}) end
 
-				self.m_Faction:addLog(medic, "Heilung", ("hat %s geheilt!"):format(target.name))
+				self.m_Faction:addLog(medic, "Tedavi", ("%s adlı kişiyi tedavi etti!"):format(target.name))
 			else
-				medic:sendError(_("Der Spieler hat nicht genug Geld! (%d$)", medic, costs))
-				target:sendError(_("Du hast nicht genug Geld! (%d$)", target, costs))
+				medic:sendError(_("Oyuncunun yeterli parası yok! (%d$)", medic, costs))
+				target:sendError(_("Yeterli paran yok! (%d$)", target, costs))
 
 			end
 		else
-			medic:sendError(_("Der Spieler hat volles Leben!", medic))
+			medic:sendError(_("Oyuncunun canı dolu!", medic))
 		end
 	else
-		medic:sendError(_("Interner Fehler: Argumente falsch @FactionRescue:Event_healPlayer!", medic))
+		medic:sendError(_("İç hata: Hatalı değerler @FactionRescue:Event_healPlayer!", medic))
 	end
 end
 
@@ -683,14 +683,14 @@ function FactionRescue:Event_healPlayerHospital()
 				client:setHealth(100)
 				StatisticsLogger:getSingleton():addHealLog(client, 100, "Rescue Team [Heal-Bot]")
 				client:checkLastDamaged()
-				client:sendInfo(_("Du wurdest für %s$ von dem Arzt geheilt!", client, costs))
+				client:sendInfo(_("Doktor seni %s$ karşılığında tedavi etti!", client, costs))
 
-				client:transferMoney(self.m_Faction, costs, "Rescue Team Heilung", "Faction", "Healing")
+				client:transferMoney(self.m_Faction, costs, "Sağlık ekibi: tedavi", "Faction", "Healing")
 			else
-				client:sendError(_("Du hast zu wenig Geld dabei! (%s$)", client, costs))
+				client:sendError(_("Üstünde çok az para var! (%s$)", client, costs))
 			end
 		else
-			client:sendError(_("Du hast bereits volles Leben.", client))
+			client:sendError(_("Canın zaten dolu.", client))
 		end
 	end
 end
@@ -698,9 +698,9 @@ end
 function FactionRescue:onLadderTruckEnter(player, seat)
 	if seat > 0 then return end
 	if not source.LadderEnabled then
-		player:sendShortMessage(_("Klicke auf das Fahrzeug um die Leiter zu bedienen!", player))
+		player:sendShortMessage(_("Merdiveni kullanmak için araca tıkla!", player))
 	else
-		player:sendShortMessage(_("Du befindest dich im Leiter-Modus. Bedienung:\nW, A, S, D - Leiter drehen, hoch/herunterfahren\nSTRG, SHIFT - Leiter ein/ausfahren\nMausrad - Kamera-Zoom ändern\nKlick auf die Leiter - Modus beenden", player), _("Leiterwagen", player), {0, 50, 100}, 10000)
+		player:sendShortMessage(_("Merdiven modundasın. Kullanım:\nW, A, S, D - merdiveni döndür, kaldır/indir\nCTRL, SHIFT - merdiveni uzat/kısalt\nFare tekeri - kamera yakınlığı\nMerdivene tıkla - moddan çık", player), _("Merdivenli araç", player), {0, 50, 100}, 10000)
 		self:toggleLadder(source, player, true)
 	end
 end
@@ -792,7 +792,7 @@ function FactionRescue:toggleLadder(veh, player, force)
 			killTimer(veh.LadderTimer)
 		end
 		if player then
-			player:sendShortMessage(_("Leiter deaktiviert! Du Kannst das Fahrzeug wieder fahren!", player))
+			player:sendShortMessage(_("Merdiven kapatıldı! Aracı yeniden sürebilirsin!", player))
 			self:disableLadderBinds(player)
 			player:triggerEvent("stopCenteredFreecam", veh)
 		end
@@ -801,7 +801,7 @@ function FactionRescue:toggleLadder(veh, player, force)
 		triggerClientEvent("rescueLadderUpdateCollision", veh, false)
 	else
 		if (veh.rotation.x < 5 or veh.rotation.x > 355) and (veh.rotation.y < 10 or veh.rotation.y > 350) then
-			player:sendShortMessage(_("Du befindest dich im Leiter-Modus. Bedienung:\nW, A, S, D - Leiter drehen, hoch/herunterfahren\nSTRG, SHIFT - Leiter ein/ausfahren\nMausrad - Kamera-Zoom ändern\nKlick auf die Leiter - Modus beenden", player), _("Leiterwagen", player), {0, 50, 100}, 10000)
+			player:sendShortMessage(_("Merdiven modundasın. Kullanım:\nW, A, S, D - merdiveni döndür, kaldır/indir\nCTRL, SHIFT - merdiveni uzat/kısalt\nFare tekeri - kamera yakınlığı\nMerdivene tıkla - moddan çık", player), _("Merdivenli araç", player), {0, 50, 100}, 10000)
 			veh.LadderEnabled = true
 			bindKey(player, "w", "both", self.m_LadderBind)
 			bindKey(player, "a", "both", self.m_LadderBind)
@@ -817,7 +817,7 @@ function FactionRescue:toggleLadder(veh, player, force)
 			triggerClientEvent("rescueLadderUpdateCollision", veh, true)
 			player:triggerEvent("startCenteredFreecam", veh, 25)
 		else
-			player:sendError(_("Suche dir eine ebenere Fläche!", player))
+			player:sendError(_("Daha düz bir zemin bul!", player))
 		end
 	end
 end
@@ -895,12 +895,12 @@ function FactionRescue:addVehicleFire(veh)
 
 	local pos = veh:getPosition()
 	local zone = getZoneName(pos).."/"..getZoneName(pos, true)
-	self:sendWarning("Ein Auto hat sich entzündet! Position: %s", "Brand-Meldung", true, pos, zone)
+	self:sendWarning("Bir araba alev aldı! Konum: %s", "Yangın ihbarı", true, pos, zone)
 	self.m_VehicleFires[veh] = FireRoot:new(pos.x-4, pos.y-4, pos.z, 8, 8)
 	self.m_VehicleFires[veh]:setName("Araç yangını "..zone)
 
 	if veh.controller then
-		veh.controller:sendWarning(_("Dein Fahrzeug hat Feuer gefangen! Steige schnell aus!", veh.controller))
+		veh.controller:sendWarning(_("Aracın alev aldı! Hemen in!", veh.controller))
 	end
 
 	local model = veh:getModel()
@@ -922,7 +922,7 @@ function FactionRescue:addVehicleFire(veh)
 
 		self.m_VehicleFires[veh].Blip = Blip:new("Warning.png", pos.x, pos.y, root, 400)
 		self.m_VehicleFires[veh].Blip:setOptionalColor(BLIP_COLOR_CONSTANTS.Orange)
-		self.m_VehicleFires[veh].Blip:setDisplayText("Verkehrsbehinderung")
+		self.m_VehicleFires[veh].Blip:setDisplayText("Yol kapalı")
 
 		local tempVehicle = TemporaryVehicle.create(model, pos.x, pos.y, pos.z, rz)
 		tempVehicle:setHealth(300)
@@ -933,10 +933,10 @@ function FactionRescue:addVehicleFire(veh)
 		tempVehicle.burned = true
 		tempVehicle.Blip = Blip:new("CarShop.png", 0, 0, {company = CompanyStaticId.MECHANIC}, 400)
 		tempVehicle.Blip:setColor({150, 150, 150}) -- gets deleted on tow
-		tempVehicle.Blip:setDisplayText("Auto-Wrack")
+		tempVehicle.Blip:setDisplayText("Araç enkazı")
 		tempVehicle.Blip:attachTo(tempVehicle)
 
-		CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC):sendWarning("Ein verbranntes Auto-Wrack muss abgeschleppt werden! Position: %s", "Auto-Wrack", true, pos, zone)
+		CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC):sendWarning("Yanmış bir araç enkazı çekilmeli! Konum: %s", "Araç enkazı", true, pos, zone)
 		for i= 0, 5 do tempVehicle:setDoorState(i, chance(50) and 2 or 4) end
 		tempVehicle:setWheelStates(chance(50) and 1 or 0, chance(50) and 1 or 0, chance(50) and 1 or 0, chance(50) and 1 or 0)
 
@@ -949,7 +949,7 @@ function FactionRescue:addVehicleFire(veh)
 		local mostPoints = {}
 		for player, score in pairs(stats.pointsByPlayer) do
 			if isElement(player) then
-				player:giveCombinedReward("Fahrzeugbrand gelöscht", {
+				player:giveCombinedReward("Araç yangını söndürüldü", {
 					money = {
 						mode = "give",
 						bank = true,
@@ -965,11 +965,11 @@ function FactionRescue:addVehicleFire(veh)
 				table.insert(mostPoints, score)
 			end
 		end
-		FactionRescue:getSingleton().m_BankAccountServer:transferMoney(FactionRescue:getSingleton().m_Faction, moneyForFaction * table.size(stats.pointsByPlayer), "Fahrzeugbrand gelöscht", "Faction", "VehicleFire")
+		FactionRescue:getSingleton().m_BankAccountServer:transferMoney(FactionRescue:getSingleton().m_Faction, moneyForFaction * table.size(stats.pointsByPlayer), "Araç yangını söndürüldü", "Faction", "VehicleFire")
 		StatisticsLogger:getSingleton():addFireLog(-1, math.floor(self.m_VehicleFires[veh]:getTimeSinceStart()/1000), toJSON(playersByID), (table.size(stats.pointsByPlayer) > 0) and 1 or 0, moneyForFaction)
 		
 		table.sort(mostPoints, function(a, b) return a > b end)
-		FactionRescue:getSingleton().m_Faction:addLog(table.find(playersByID, mostPoints[1]), "Brand", ("hat ein abgebranntes Fahrzeug (%s Min.) gelöscht (+%s$)."):format(math.floor((getTickCount()-stats.startTime)/1000/60), moneyForFaction))
+		FactionRescue:getSingleton().m_Faction:addLog(table.find(playersByID, mostPoints[1]), "Brand", ("yanan bir aracı (%s dk.) söndürdü (+%s$)."):format(math.floor((getTickCount()-stats.startTime)/1000/60), moneyForFaction))
 
 		self.m_VehicleFires[veh] = nil
 	end, zone)
@@ -995,10 +995,10 @@ function FactionRescue:outputMegaphone(player, ...)
 				FactionState:getSingleton():addBugLog(player, "(Megafon)", text)
 				return true
 			else
-				player:sendError(_("Du sitzt in keinem Fraktions-Fahrzeug!", player))
+				player:sendError(_("Bir birlik aracında değilsin!", player))
 			end
 		else
-			player:sendError(_("Du bist nicht im Dienst!", player))
+			player:sendError(_("Görevde değilsin!", player))
 		end
 	end
 	return false
@@ -1012,9 +1012,9 @@ function FactionRescue:Event_changeRadioStatus(status)
 			local rankName = faction:getRankName(faction:getPlayerRank(client))
 			for i, player in pairs(self:getOnlinePlayers(false, true)) do
 				if player ~= client then
-					player:sendShortMessage(_("%s %s meldet Status %s", player, rankName, client:getName(), status))
+					player:sendShortMessage(_("%s %s durum bildiriyor: %s", player, rankName, client:getName(), status))
 				else
-					client:sendInfo(_("Du meldest Status %s", client, status))
+					client:sendInfo(_("Durum bildirdin: %s", client, status))
 				end
 			end
 			client.lastStatusChange = getRealTime().timestamp
@@ -1022,7 +1022,7 @@ function FactionRescue:Event_changeRadioStatus(status)
 		end
 	else
 		if client:getFaction() and client:getFaction():isRescueFaction() then
-			client:sendError(_("Du bist nicht im Dienst!", client))
+			client:sendError(_("Görevde değilsin!", client))
 		end
 	end
 end

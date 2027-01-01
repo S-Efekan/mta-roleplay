@@ -19,8 +19,8 @@ function CatchGame:constructor(hostPlayer, targetPlayer)
 	self.m_PlayerEnemy[hostPlayer] = targetPlayer
 	self.m_PlayerEnemy[targetPlayer] = hostPlayer
 
-	hostPlayer:sendInfo("Das Fangen beginnt in 5 Sekunden!")
-	targetPlayer:sendInfo("Das Fangen beginnt in 5 Sekunden!")
+	hostPlayer:sendInfo("Kovalamaca 5 saniye içinde başlıyor!")
+	targetPlayer:sendInfo("Kovalamaca 5 saniye içinde başlıyor!")
 
 	self.m_CatchMarker = createMarker(0, 0, 0, "arrow", .4, 255, 80, 0, 125)
 	self.m_CatchSphere = createColSphere(0, 0, 0, 1)
@@ -43,19 +43,19 @@ end
 function CatchGame:startup()
 	self.m_CatchingPlayer = self.m_Players[math.random(1, 2)]
 
-	self.m_CatchingPlayer:sendInfo(("Du bist an der Reihe und musst %s fangen!"):format(self.m_PlayerEnemy[self.m_CatchingPlayer].name))
-	self.m_PlayerEnemy[self.m_CatchingPlayer]:sendInfo(("%s ist an der Reihe und muss dich fangen!"):format(self.m_CatchingPlayer.name))
+	self.m_CatchingPlayer:sendInfo(("Sıra sende, %s adlı oyuncuyu yakala!"):format(self.m_PlayerEnemy[self.m_CatchingPlayer].name))
+	self.m_PlayerEnemy[self.m_CatchingPlayer]:sendInfo(("Sıra %s adlı oyuncuda, seni yakalamaya çalışacak!"):format(self.m_CatchingPlayer.name))
 
-	self.m_CatchingPlayer:triggerEvent("Countdown", 90, "Fangen")
-	self.m_PlayerEnemy[self.m_CatchingPlayer]:triggerEvent("Countdown", 90, "Fangen")
+	self.m_CatchingPlayer:triggerEvent("Countdown", 90, "Yakalamaca")
+	self.m_PlayerEnemy[self.m_CatchingPlayer]:triggerEvent("Countdown", 90, "Yakalamaca")
 
 	self.m_CatchSphere:attach(self.m_PlayerEnemy[self.m_CatchingPlayer])
 	self.m_CatchMarker:attach(self.m_CatchingPlayer, 0, 0, 1.5)
 end
 
 function CatchGame:timesup()
-	self.m_CatchingPlayer:sendInfo(("Die Zeit ist um!\nDu hast gegen %s verloren!"):format(self.m_PlayerEnemy[self.m_CatchingPlayer].name))
-	self.m_PlayerEnemy[self.m_CatchingPlayer]:sendInfo(("Die Zeit ist um!\nDu hast gegen %s gewonnen!"):format(self.m_CatchingPlayer.name))
+	self.m_CatchingPlayer:sendInfo(("Süre doldu!\n%s seni yendi!"):format(self.m_PlayerEnemy[self.m_CatchingPlayer].name))
+	self.m_PlayerEnemy[self.m_CatchingPlayer]:sendInfo(("Süre doldu!\n%s adlı oyuncuyu yendin!"):format(self.m_CatchingPlayer.name))
 
 	delete(self)
 end
@@ -67,8 +67,8 @@ function CatchGame:onColShapeHit(hitElement, matchDimension)
 		self.m_LastHit = getTickCount()
 
 		hitElement:giveAchievement(108)
-		hitElement:sendInfo(("Du hast %s gefangen!"):format(self.m_PlayerEnemy[hitElement].name))
-		self.m_PlayerEnemy[hitElement]:sendInfo(("Du wurdest von %s gefangen!"):format(hitElement.name))
+		hitElement:sendInfo(("%s adlı oyuncuyu yakaladın!"):format(self.m_PlayerEnemy[hitElement].name))
+		self.m_PlayerEnemy[hitElement]:sendInfo(("%s seni yakaladı!"):format(hitElement.name))
 
 		self.m_CatchingPlayer = self.m_PlayerEnemy[self.m_CatchingPlayer]
 
@@ -87,7 +87,7 @@ addEventHandler("catchQuestionAccept", root,
 		host.catchRequestSend = false
 
 		if CatchGame.Map[host] or CatchGame.Map[client] then
-			host:sendError(_("Du oder dein Gegner ist noch in einem Spiel!", host))
+			host:sendError(_("Sen veya rakibin hâlâ bir oyunda!", host))
 			return
 		end
 
@@ -98,7 +98,7 @@ addEventHandler("catchQuestionAccept", root,
 addEventHandler("catchQuestionDecline", root,
 	function(host)
 		if host.catchRequestSend then
-			host:sendError(_("Der Spieler %s hat abgelehnt!", host, client.name))
+			host:sendError(_("%s adlı oyuncu reddetti!", host, client.name))
 			host.catchRequestSend = false
 		end
 	end
@@ -106,9 +106,9 @@ addEventHandler("catchQuestionDecline", root,
 
 addEventHandler("catchQuestion", root,
 	function(target)
-		if client.catchRequestSend then client:sendError(_("Du hast bereits eine Anfrage an einen Spieler gesendet", client)) return end
-		client:sendShortMessage(_("Du hast eine Anfrage an %s gesendet!", client, target:getName()))
+		if client.catchRequestSend then client:sendError(_("Bir oyuncuya zaten istek gönderdin", client)) return end
+		client:sendShortMessage(_("%s adlı oyuncuya istek gönderdin!", client, target:getName()))
 		client.catchRequestSend = true
-		target:triggerEvent("onAppDashboardGameInvitation", client, "Fangen!", "catchQuestionAccept", "catchQuestionDecline", client)
+		target:triggerEvent("onAppDashboardGameInvitation", client, "Yakalamaca!", "catchQuestionAccept", "catchQuestionDecline", client)
 	end
 )

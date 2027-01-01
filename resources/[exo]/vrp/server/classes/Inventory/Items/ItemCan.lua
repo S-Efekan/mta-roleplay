@@ -43,9 +43,9 @@ function ItemCan:action(player, key, state, bag, place)
 			if isElementInWater( player ) then
 				player:getInventory():setItemValueByBag(bag, place, 10)
 				player:triggerEvent("itemCanRefresh", 10)
-				player:sendInfo(_("Kanne aufgefüllt!", player))
+				player:sendInfo(_("Sulama kabı dolduruldu!", player))
 			else
-				player:sendError(_("Du befindest dich nicht im Wasser!", player))
+				player:sendError(_("Suda değilsin!", player))
 			end
 		else
 			local plant = player:getData("Plant:Current")
@@ -54,7 +54,7 @@ function ItemCan:action(player, key, state, bag, place)
 				player:triggerEvent("itemCanRefresh", fillstate-1)
 				plant:waterPlant(player)
 			else
-				player:sendError(_("Keine Pflanze zum Bewässern in der Nähe!", player))
+				player:sendError(_("Yakında sulanacak bitki yok!", player))
 			end
 		end
 	end

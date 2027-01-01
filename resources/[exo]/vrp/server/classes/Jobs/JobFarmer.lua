@@ -114,7 +114,7 @@ end
 
 function JobFarmer:storeHit(hitElement, matchingDimension)
 	if getElementType(hitElement) == "player" and not hitElement.vehicle and hitElement:getJob() == self then
-		hitElement:sendShortMessage(_("Hier kannst du den Walton mit Getreide beladen!",hitElement))
+		hitElement:sendShortMessage(_("Walton'a burada tahıl yükleyebilirsin!",hitElement))
 	end
 	if getElementType(hitElement) ~= "vehicle" then
 		return
@@ -127,7 +127,7 @@ function JobFarmer:storeHit(hitElement, matchingDimension)
 		if self.m_CurrentSeeds[player] and self.m_CurrentSeeds[player] > 0 then
 			if not hitElement.m_HasSeeds then
 				self.m_CurrentSeeds[player] = 0
-				player:sendError(_("Noughty boy", player))
+				player:sendError(_("Yaramaz çocuk", player))
 				return
 			end
 			hitElement.m_HasSeeds = false
@@ -145,7 +145,7 @@ function JobFarmer:storeHit(hitElement, matchingDimension)
 			end
 		end
 		if self.m_CurrentPlants[player] ~= 0 then
-			player:sendError(_("Du hast schon %d Getreide auf deinem Walton!", player, self.m_CurrentPlants[player]))
+			player:sendError(_("Walton'unda zaten %d tahıl var!", player, self.m_CurrentPlants[player]))
 			return
 		end
 		if self.m_CurrentPlantsFarm >= PLANTSONWALTON then
@@ -154,7 +154,7 @@ function JobFarmer:storeHit(hitElement, matchingDimension)
 			local x,y,z = unpack (PLANT_DELIVERY)
 			player:startNavigationTo(Vector3(x, y, z))
 
-			player:sendInfo(_("Dein Transporter wurde mit Getreide beladen. Liefere es nach Fort Carson!", player))
+			player:sendInfo(_("Kamyonetine tahıl yüklendi. Fort Carson'a teslim et!", player))
 			self.m_CurrentPlantsFarm = self.m_CurrentPlantsFarm - PLANTSONWALTON
 			self:updateClientData()
 			hitElement:setFrozen(true)
@@ -176,7 +176,7 @@ function JobFarmer:storeHit(hitElement, matchingDimension)
 				end, 3500, 1, hitElement
 			)
 		else
-			player:sendError(_("Zum Aufladen werden mindestens %d Getreide benötigt. Momentanes Getreide: %d!", player, PLANTSONWALTON, self.m_CurrentPlantsFarm))
+			player:sendError(_("Yüklemek için en az %d tahıl gerekli. Şu anki tahıl: %d!", player, PLANTSONWALTON, self.m_CurrentPlantsFarm))
 		end
 		self:setDeliveryBlipMode(player, "delivery")
 	end
@@ -255,12 +255,12 @@ function JobFarmer:setDeliveryBlipMode(player, mode)
 	if mode == "delivery" then
 		local x, y, z = unpack(PLANT_DELIVERY)
 		self.m_DeliveryBlips[player:getId()] = Blip:new("Marker.png", x, y, player, 4000, BLIP_COLOR_CONSTANTS.Red)
-		self.m_DeliveryBlips[player:getId()]:setDisplayText("Kisten-Abgabe & Saatgut-Beladung")
+		self.m_DeliveryBlips[player:getId()]:setDisplayText("Kasa teslimi ve tohum yükleme")
 		self.m_DeliveryBlips[player:getId()]:setZ(z)
 	elseif mode == "farm" then
 		local x, y, z = unpack(STOREMARKERPOS)
 		self.m_DeliveryBlips[player:getId()] = Blip:new("Marker.png", x, y, player, 4000, BLIP_COLOR_CONSTANTS.Red)
-		self.m_DeliveryBlips[player:getId()]:setDisplayText("Saatgut-Abgabe & Kisten-Beladung")
+		self.m_DeliveryBlips[player:getId()]:setDisplayText("Tohum teslimi ve kasa yükleme")
 		self.m_DeliveryBlips[player:getId()]:setZ(z)
 	end
 	
@@ -268,7 +268,7 @@ end
 
 function JobFarmer:deliveryHit (hitElement,matchingDimension)
 	if getElementType(hitElement) == "player" and not hitElement.vehicle and hitElement:getJob() == self then
-		hitElement:sendShortMessage(_("Hier kannst du den Walton mit Saatgut beladen!",hitElement))
+		hitElement:sendShortMessage(_("Walton'a burada tohum yükleyebilirsin!",hitElement))
 	end
 	if not isValidElement(hitElement, "vehicle") then
 		return
@@ -295,7 +295,7 @@ function JobFarmer:deliveryHit (hitElement,matchingDimension)
 		end
 
 		if not self.m_CurrentSeeds[player] or self.m_CurrentSeeds[player] == 0 then
-			player:sendInfo(_("Dein Transporter wurde mit Saatgut beladen. Fahre zurück zur Farm!", player))
+			player:sendInfo(_("Kamyonetine tohum yüklendi. Çiftliğe geri dön!", player))
 			self.m_CurrentSeeds[player] = SEEDSONWALTON
 			self:updatePrivateData(player)
 			local x,y,z = unpack(STOREMARKERPOS)
@@ -335,7 +335,7 @@ function JobFarmer:createPlant(position, vehicle)
 
 	if vehicleID == getVehicleModelFromName("Tractor") and vehicle == client.jobVehicle then
 		if self.m_CurrentSeedsFarm <= 0 then
-			client:sendError(_("Es gibt kein Saatgut mehr!", player))
+			client:sendError(_("Hiç tohum kalmadı!", player))
 			return false
 		end
 		local found = false

@@ -17,7 +17,7 @@ function HalloweenTotem:constructor(position, rotation, callback)
     setElementData(self.m_ClickObject, "clickable", true)
     self.m_ClickObject:setData("onClickEvent", 
         function()
-            SuccessBox:new("Totem abgebaut!")
+            SuccessBox:new("Totem söküldü!")
             if self.m_CallBack then
                 self.m_CallBack()
             end

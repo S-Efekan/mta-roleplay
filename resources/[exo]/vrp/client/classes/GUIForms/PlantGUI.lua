@@ -23,21 +23,21 @@ function PlantGUI:constructor(id, type, lastGrow, size, maxSize, item, itemsPerS
 	self.m_Progress:setProgress(size/maxSize*100)
 	self.m_Progress:setForegroundColor(tocolor(50,200,255))
 	self.m_Progress:setBackgroundColor(tocolor(180,240,255))
-	GUILabel:new(10, 40, self.m_Width-20, 25, _("Größe: %d/%d", size, maxSize), self):setAlignX("center")
+	GUILabel:new(10, 40, self.m_Width-20, 25, _("Boy: %d/%d", size, maxSize), self):setAlignX("center")
 	if size < maxSize then
 		local nextGrow = lastGrow+60*60
 		nextGrow = math.floor((nextGrow-ts)/60)
-		GUILabel:new(10, 70, self.m_Width-20, 20, _("Nächster Wachstum in ~%d Minuten", nextGrow), self):setAlignX("center")
+		GUILabel:new(10, 70, self.m_Width-20, 20, _("Sonraki büyüme yaklaşık %d dakika sonra", nextGrow), self):setAlignX("center")
 	end
-	GUILabel:new(10, 90, self.m_Width-20, 20, _("Derzeitige Ernte: %d/%d %s", size*itemsPerSize, maxSize*itemsPerSize, item), self):setAlignX("center")
+	GUILabel:new(10, 90, self.m_Width-20, 20, _("Şu anki hasat: %d/%d %s", size*itemsPerSize, maxSize*itemsPerSize, item), self):setAlignX("center")
 	local watered = math.floor(lastWatered+wateredTime*60*60-ts)
 	if watered > 0 then
 		local wateredOptical = timespanArray(watered)
-		GUILabel:new(10, 110, self.m_Width-20, 20, _("Bewässert für %s Stunden", wateredOptical["hour"]..":"..wateredOptical["min"]), self):setAlignX("center")
+		GUILabel:new(10, 110, self.m_Width-20, 20, _("%s saatliğine sulandı", wateredOptical["hour"]..":"..wateredOptical["min"]), self):setAlignX("center")
 	else
-		GUILabel:new(10, 110, self.m_Width-20, 20, _"nicht bewässert", self):setColor(Color.Red):setAlignX("center")
+		GUILabel:new(10, 110, self.m_Width-20, 20, _"sulanmadı", self):setColor(Color.Red):setAlignX("center")
 	end
-	GUILabel:new(10, 130, self.m_Width-20, 20, _"Drücke [E] zum ernten!", self):setColor(Color.Accent):setAlignX("center")
+	GUILabel:new(10, 130, self.m_Width-20, 20, _"Hasat için [E] tuşuna bas!", self):setColor(Color.Accent):setAlignX("center")
 	self.m_HarvestBind = bind(self.harvest, self)
 	bindKey("e", "down", self.m_HarvestBind)
 end

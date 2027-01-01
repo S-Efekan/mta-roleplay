@@ -11,16 +11,16 @@ WorldItemInformationMouseMenu = inherit(GUIMouseMenu)
 function WorldItemMouseMenu:constructor(posX, posY, element)
 	GUIMouseMenu.constructor(self, posX, posY, 300, 1)
 	if not element:getData("WorldItem:anonymousInfo") then
-		self:addItem(_("Besitzer: %s", tostring(element:getData("Owner")))):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s", tostring(element:getData("Owner")))):setTextColor(Color.Red)
 	elseif localPlayer:getRank() > 4 and localPlayer:getPublicSync("supportMode") then
-		self:addItem(_("Besitzer: %s", tostring(element:getData("Owner")))):setTextColor(Color.Red)
+		self:addItem(_("Sahibi: %s", tostring(element:getData("Owner")))):setTextColor(Color.Red)
 	end
-	self:addItem(_("Objekt: %s", tostring(element:getData("Name")))):setTextColor(Color.Accent)
+	self:addItem(_("Nesne: %s", tostring(element:getData("Name")))):setTextColor(Color.Accent)
 
 	self:addModelSpecificItems(element)
 
 	if self:hasPermissionTo("moveWorldItem", element, true) then
-		self:addItem(_"Verschieben", -- maybe some other day
+		self:addItem(_"Taşı", -- maybe some other day
 			function()
 				if self:getElement() then
 					triggerServerEvent("worldItemMove", self:getElement())
@@ -30,7 +30,7 @@ function WorldItemMouseMenu:constructor(posX, posY, element)
 	end
 
 	if self:hasPermissionTo("", element, true) then
-		self:addItem(_"Aufheben",
+		self:addItem(_"Al",
 			function()
 				if self:getElement() then
 					triggerServerEvent("worldItemCollect", self:getElement())
@@ -40,7 +40,7 @@ function WorldItemMouseMenu:constructor(posX, posY, element)
 	end
 
 	if self:hasPermissionTo("deleteWorldItem", element, true) then
-		self:addItem(_"Löschen",
+		self:addItem(_"Sil",
 			function()
 				if self:getElement() then
 					triggerServerEvent("worldItemDelete", self:getElement())
@@ -51,7 +51,7 @@ function WorldItemMouseMenu:constructor(posX, posY, element)
 
 	if self:hasPermissionTo("moveWorldItem", element, true) then
 		if getElementData(element, "detonatorSlam") then
-			self:addItem(_"Bewegungsmelder",
+			self:addItem(_"Hareket sensörü",
 				function()
 					if self:getElement() then
 						triggerServerEvent("onSlamToggleLaser", localPlayer, element)
@@ -62,7 +62,7 @@ function WorldItemMouseMenu:constructor(posX, posY, element)
 	end
 
 	if self:hasPermissionTo("showWorldItemInformation", element) then
-        self:addItem(_"Informationen >>>",
+        self:addItem(_"Bilgiler >>>",
 			function()
 				if self:getElement() then
 					delete(self)
@@ -78,15 +78,15 @@ function WorldItemMouseMenu:addModelSpecificItems(element)
 	local model = getElementModel(element)
 	if model == 2226 then -- Radio
 		if self:hasPermissionTo("showWorldItemInformation", element, true) then
-			self:addItem(_"Musik ändern",
+			self:addItem(_"Müziği değiştir",
 				function()
 					if element then
-						StreamGUI:new("Musik ändern", function(url) triggerServerEvent("itemRadioChangeURL", element, url) end, function() triggerServerEvent("itemRadioStopSound", element) end)
+						StreamGUI:new("Müziği değiştir", function(url) triggerServerEvent("itemRadioChangeURL", element, url) end, function() triggerServerEvent("itemRadioStopSound", element) end)
 					end
 				end
 			):setIcon(FontAwesomeSymbols.Music)
 		end
-		self:addItem(_"Sound an/aus",
+		self:addItem(_"Sesi aç/kapat",
 			function()
 				if element then
 					if element.Sound and isElement(element.Sound) then
@@ -101,7 +101,7 @@ function WorldItemMouseMenu:addModelSpecificItems(element)
 		):setIcon(FontAwesomeSymbols.SoundOn)
 	elseif model == 1238 then -- Warnkegel
 		if self:hasPermissionTo("", element, true) then
-			self:addItem(_"Warnleuchte",
+			self:addItem(_"Uyarı ışığı",
 				function()
 					if element then
 						triggerServerEvent("worldItemToggleBlinkingLight", element)
@@ -111,7 +111,7 @@ function WorldItemMouseMenu:addModelSpecificItems(element)
 		end
 	elseif model == 3902 then -- Blitzer
 		if self:hasPermissionTo("", element, true) then
-			self:addItem(_("Einnahmen: %d$", element:getData("earning"))):setTextColor(Color.Accent)
+			self:addItem(_("Gelir: %d$", element:getData("earning"))):setTextColor(Color.Accent)
 		end
 	end
 end
@@ -152,13 +152,13 @@ end
 function WorldItemInformationMouseMenu:constructor(posX, posY, element)
     GUIMouseMenu.constructor(self, posX, posY, 300, 1)
 	if not element:getData("WorldItem:anonymousInfo") then
-		self:addItem(_("Ersteller: %s", element:getData("Placer"))):setTextColor(Color.White)
+		self:addItem(_("Oluşturan: %s", element:getData("Placer"))):setTextColor(Color.White)
 	elseif localPlayer:getRank() > 4 and localPlayer:getPublicSync("supportMode") then
-		self:addItem(_("Ersteller: %s", element:getData("Placer"))):setTextColor(Color.White)
+		self:addItem(_("Oluşturan: %s", element:getData("Placer"))):setTextColor(Color.White)
     end
-	self:addItem(_("Zeit: %s", getOpticalTimestamp(element:getData("PlacedTimestamp")))):setTextColor(Color.White)
-    self:addItem(_("min. Rang: %s", element:getData("MinRank") or 0)):setTextColor(Color.White)
-    self:addItem(_("Superowner: %s", element:getData("SuperOwner") and element:getData("Owner") or element:getData("Placer"))):setTextColor(Color.White)
+	self:addItem(_("Zaman: %s", getOpticalTimestamp(element:getData("PlacedTimestamp")))):setTextColor(Color.White)
+    self:addItem(_("en az rütbe: %s", element:getData("MinRank") or 0)):setTextColor(Color.White)
+    self:addItem(_("Üst sahip: %s", element:getData("SuperOwner") and element:getData("Owner") or element:getData("Placer"))):setTextColor(Color.White)
 	self:addItem(_("Model: %s", tostring(getElementModel(element)))):setTextColor(Color.White)
 
 	self:adjustWidth()

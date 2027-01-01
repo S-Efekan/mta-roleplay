@@ -9,14 +9,14 @@ Weather = inherit(Singleton)
 local WEATHER_CHANGE_INTERVAL = 120*60*1000 -- it will bug without this as setWeatherBlended will perform the interpolation for a 2 hours period ingame
 
 Weather.Data = {
-	{0, "Hitzewelle"},
-	{1, "sonnig"},
-	{2, "sehr sonnig, Smog"},
-	{3, "sonnig, Smog"},
-	{4, "bewölkt"},
-	{5, "sonnig"},
-	{6, "sehr sonnig"},
-	{7, "stark bewölkt"},
+	{0, "Sıcak hava dalgası"},
+	{1, "güneşli"},
+	{2, "çok güneşli, sisli"},
+	{3, "güneşli, sisli"},
+	{4, "bulutlu"},
+	{5, "güneşli"},
+	{6, "çok güneşli"},
+	{7, "çok bulutlu"},
 	--{8, "Sturm"},
 	--{9, "Neblig und Bewoelkt"},
 	--{10, "Blauer Himmel"},
@@ -24,10 +24,10 @@ Weather.Data = {
 	--{12, "Grau und trist"},
 	--{13, "Grau und trist"},
 	--{14, "Grau und trist"},
-	{15, "Grau und trist"},
+	{15, "Gri ve kasvetli"},
 	--{16, "Bewoelkt und verregnet"},
-	{17, "Leichte Hitze"},
-	{18, "Leichte Hitze"},
+	{17, "Hafif sıcak"},
+	{18, "Hafif sıcak"},
 	--{19, "Sandsturm"},
 	--{20, "Neblig und Bewoelkt"} <-- This is a buggy weather
 }
@@ -43,7 +43,7 @@ end
 
 function Weather:changeWeatherRandomly()
 	self.m_NextWeather = Weather.Data[math.random(1, #Weather.Data)]
-	CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS):sendShortMessage(("Wetterbericht: Das Wetter ändert sich in der nächsten Stunde von %s zu %s"):format(self.m_CurrentWeather[2], self.m_NextWeather[2]))
+	CompanyManager:getSingleton():getFromId(CompanyStaticId.SANNEWS):sendShortMessage(("Hava durumu: Önümüzdeki bir saatte hava değişiyor, şu an %s, sonra %s"):format(self.m_CurrentWeather[2], self.m_NextWeather[2]))
 	self:setWeather()
 end
 

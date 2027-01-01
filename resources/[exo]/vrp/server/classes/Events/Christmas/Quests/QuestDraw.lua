@@ -53,18 +53,18 @@ function QuestDraw:addPlayer(player)
 	local result = sql:queryFetchSingle("SELECT Accepted FROM ??_drawContest WHERE Contest = ? AND UserId = ?", sql:getPrefix(), contestName, player:getId())
 	if result then
 		if not result["Accepted"] or result["Accepted"] == 0 then -- Picture Pending
-			player:sendWarning("Deine eingesendete Zeichnung wurde noch nicht von einem Admin bestätigt!")
+			player:sendWarning("Gönderdiğin çizimi henüz bir admin onaylamadı!")
 			self:removePlayer(player)
 		elseif result["Accepted"] == 1 then
-			player:sendSuccess("Glückwunsch! Deine Zeichnung wurde von einem Admin bestätigt! Hier deine Belohnung!")
+			player:sendSuccess("Tebrikler! Çizimini bir admin onayladı! İşte ödülün!")
 			sql:queryExec("UPDATE ??_drawContest SET Accepted = 2 WHERE Contest = ? AND UserId = ?", sql:getPrefix(), contestName, player:getId())
 			self:success(client)
 
 		elseif result["Accepted"] == 2 then
-			player:sendError("Du hast deine Belohnung für diesen Quest bereits erhalten!")
+			player:sendError("Bu görevin ödülünü zaten aldın!")
 			self:removePlayer(player)
 		elseif result["Accepted"] == 3 then
-			player:sendError("Deine Zeichnung wurde abgelehnt! Du hast nicht schön genug gezeichnet!")
+			player:sendError("Çizimin reddedildi! Yeterince güzel çizmedin!")
 			self:removePlayer(player)
 		end
 	else
@@ -91,10 +91,10 @@ function QuestDraw:acceptImage(drawId)
 	end
 
 	local contestName = self.m_Name
-	if not contestName then client:sendError("Aktuell läuft kein Zeichen-Wettbewerb!") return end
+	if not contestName then client:sendError("Şu anda çizim yarışması yok!") return end
 
 	sql:queryExec("UPDATE ??_drawContest SET Accepted = 1 AND Hidden = 0 WHERE Id = ?", sql:getPrefix(), drawId)
-	client:sendSuccess("Du hast die Zeichnung erfolgreich akzeptiert!")
+	client:sendSuccess("Çizimi kabul ettin!")
 	self:sendToClient(client)
 end
 
@@ -104,19 +104,19 @@ function QuestDraw:declineImage(drawId)
 	end
 
 	local contestName = self.m_Name
-	if not contestName then client:sendError("Aktuell läuft kein Zeichen-Wettbewerb!") return end
+	if not contestName then client:sendError("Şu anda çizim yarışması yok!") return end
 
 	sql:queryExec("UPDATE ??_drawContest SET Accepted = 3 WHERE Id = ?", sql:getPrefix(), drawId)
-	client:sendSuccess("Du hast die Zeichnung abgelehnt!")
+	client:sendSuccess("Çizimi reddettin!")
 	self:sendToClient(client)
 end
 
 function QuestDraw:savedImage()
-	client:sendShortMessage("Deine Zeichnung muss bestätigt werden!\nKomm später wieder und starte nochmal die Quest!")
+	client:sendShortMessage("Çiziminin onaylanması gerekiyor!\nDaha sonra gelip görevi yeniden başlat!")
 	self:removePlayer(client)
 end
 
 function QuestDraw:noScreenShot()
-	client:sendError("Bitte aktiviere die Option \"Erlauben von Screenshots\" unter MTA -> Einstellungen um die Quest zu machen!")
+	client:sendError("Görevi yapmak için lütfen MTA -> Ayarlar altında \"Ekran görüntüsüne izin ver\" seçeneğini aç!")
 	self:removePlayer(client)
 end

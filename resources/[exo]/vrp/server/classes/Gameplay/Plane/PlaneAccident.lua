@@ -58,17 +58,17 @@ function PlaneAccident:createAccidentFire()
     local zone = getZoneName(planePos.x, planePos.y, planePos.z)
     local city = getZoneName(planePos.x, planePos.y, planePos.z, true)
     FireManager:getSingleton().m_Fires[1000] = {
-        ["name"] = ("Flugzeug Unfall: %s"):format(zone),
-        ["message"] = ("Ein Flugzeugabsturz wurde in %s, %s gemeldet!"):format(zone, city),
+        ["name"] = ("Uçak kazası: %s"):format(zone),
+        ["message"] = ("Uçak kazası bildirildi: %s, %s!"):format(zone, city),
         ["position"] = Vector3(planePos.x-PlaneSizeTable[planeID][1], planePos.y-PlaneSizeTable[planeID][2], planePos.z),
         ["positionTbl"] = {planePos.x-PlaneSizeTable[planeID][1], planePos.y-PlaneSizeTable[planeID][2], planePos.z},
         ["width"] = PlaneSizeTable[planeID][1] * 2,
         ["height"] = PlaneSizeTable[planeID][2] * 2,
-        ["creator"] = "Flugzeug-Unfall",
+        ["creator"] = "Uçak kazası",
         ["enabled"] = true,
     }
     FireManager:getSingleton():startFire(1000)
-    PlayerManager:getSingleton():breakingNews(("Ein Flugzeugabsturz wurde in %s, %s gemeldet!"):format(zone, city))
+    PlayerManager:getSingleton():breakingNews(("Uçak kazası bildirildi: %s, %s!"):format(zone, city))
 end
 
 function PlaneAccident:createRubble()
@@ -132,22 +132,22 @@ function PlaneAccident:removeRubble(button, state, player)
                                     self.m_TrashTruck:setVariant(4, 2)
                                     self.m_TrashDeliveryMarker:setAlpha(255)
                                     self.m_TrashTruckLoaded = true
-                                    player:sendInfo(_("Fahre nun die Überreste zurück zur Mech&Tow Base!", player))
+                                    player:sendInfo(_("Şimdi enkazı tamirci üssüne götür!", player))
                                     self.m_AccidentDeliveryBlip = Blip:new("Marker.png", 2500, -2132.931, {company = 2}, 400, {255, 255, 255}, {175, 175, 175})
                                     self.m_AccidentMechanicBlip:delete()
                                 end
                             , 15100, 1, player)
                         else
-                            player:sendError(_("Der Flatbed ist zu weit entfernt!", player))
+                            player:sendError(_("Flatbed çok uzakta!", player))
                         end
                     else
-                        player:sendError(_("Du musst auf den Wrackteilen stehen!", player))
+                        player:sendError(_("Enkaz parçalarının üstünde durmalısın!", player))
                     end
                 else
-                    player:sendError(_("Die Wrackteile werden bereits verladen!", player))
+                    player:sendError(_("Enkaz zaten yükleniyor!", player))
                 end
             else
-                player:sendError(_("Du bist kein Mechaniker im Dienst!", player))
+                player:sendError(_("Görevde bir tamirci değilsin!", player))
             end
         end
     end
@@ -168,10 +168,10 @@ function PlaneAccident:createTrashTruck()
         function(player, seat)
             if player:getCompany() ~= CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC) then
                 cancelEvent()
-                player:sendError(_("Du bist kein Mechaniker!", player))
+                player:sendError(_("Tamirci değilsin!", player))
             elseif not player:isCompanyDuty() then
                 cancelEvent()
-                player:sendError(_("Du bist nicht im Dienst!", player))
+                player:sendError(_("Görevde değilsin!", player))
             end
         end
     )
@@ -179,7 +179,7 @@ function PlaneAccident:createTrashTruck()
     addEventHandler("onVehicleEnter", self.m_TrashTruck, 
         function(player)
             if self.m_TrashTruckLoaded == false then
-                player:sendInfo(_("Fahre die Überreste des Flugzeugunfalls hierher! Klicke auf die Überreste des Flugzeugs um sie auf den Flatbed aufzuladen!", player))
+                player:sendInfo(_("Uçak enkazını buraya getir! Flatbed'e yüklemek için enkaza tıkla!", player))
             end
         end
     )
@@ -188,7 +188,7 @@ function PlaneAccident:createTrashTruck()
 
     local planePos = self.m_Plane:getPosition()
     local zone = getZoneName(planePos.x, planePos.y, planePos.z)
-    CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC):sendWarning("Ein Mechaniker wird mit dem Flatbed aus der Base am Unfallort benötigt! Position: %s", "Flugzeug-Wrack", true, planePos, zone)
+    CompanyManager:getSingleton():getFromId(CompanyStaticId.MECHANIC):sendWarning("Kaza yerinde üsteki Flatbed ile bir tamirci gerekli! Konum: %s", "Uçak enkazı", true, planePos, zone)
     self.m_AccidentMechanicBlip = Blip:new("Marker.png", planePos.x, planePos.y, {company = 2}, 400, {255, 255, 255}, {175, 175, 175})
 
     addEventHandler("onMarkerHit", self.m_TrashDeliveryMarker, 
@@ -197,7 +197,7 @@ function PlaneAccident:createTrashTruck()
                 if hitElement == self.m_TrashTruck then
                     if self.m_TrashTruckLoaded == true then
                         if hitElement.controller then
-                            BankServer.get("company.mechanic"):transferMoney(hitElement.controller, 5000, "Flugzeug-Wrack Abgabe", "Company", "Plane accident removal", {silent = true})
+                            BankServer.get("company.mechanic"):transferMoney(hitElement.controller, 5000, "Uçak enkazı teslimi", "Company", "Plane accident removal", {silent = true})
                         end
                         self.m_TrashTruck:destroy()
                         self.m_TrashDeliveryMarker:destroy()

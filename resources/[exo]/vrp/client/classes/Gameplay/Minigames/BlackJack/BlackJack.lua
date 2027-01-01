@@ -91,21 +91,21 @@ function BlackJack:setup()
 
 	GUILabel:new(self.m_Width/2-36, self.m_Height/2-210, 72, 10, "Dealer", self):setFont(VRPFont(20)):setAlignX("center")
 	self.m_DealerBorder = self:createBorder(self.m_Width/2-36, self.m_Height/2-190, 72, 100, 2, Color.White, self)
-	self.m_DealerValueShadow = GUILabel:new(self.m_Width/2+91, self.m_Height/2-229, 120, 36, "Wert: 0", self):setFont(VRPFont(28)):setAlignX("center"):setColor(Color.Black):setAlignY("center")
-	self.m_DealerValue = GUILabel:new(self.m_Width/2+90, self.m_Height/2-230, 120, 36, "Wert: 0", self):setFont(VRPFont(28)):setAlignX("center"):setAlignY("center")
+	self.m_DealerValueShadow = GUILabel:new(self.m_Width/2+91, self.m_Height/2-229, 120, 36, "Değer: 0", self):setFont(VRPFont(28)):setAlignX("center"):setColor(Color.Black):setAlignY("center")
+	self.m_DealerValue = GUILabel:new(self.m_Width/2+90, self.m_Height/2-230, 120, 36, "Değer: 0", self):setFont(VRPFont(28)):setAlignX("center"):setAlignY("center")
 	self:createBorder(self.m_Width/2+91, self.m_Height/2-229, 120, 36, 2, Color.Black, self)
 	self:createBorder(self.m_Width/2+90, self.m_Height/2-230, 120, 36, 2, Color.White, self)
 
 	if not self.m_Spectate then
-		GUILabel:new(self.m_Width/2-36, self.m_Height/2+70, 72, 10, "Du", self):setFont(VRPFont(20)):setAlignX("center")
+		GUILabel:new(self.m_Width/2-36, self.m_Height/2+70, 72, 10, "Sen", self):setFont(VRPFont(20)):setAlignX("center")
 	else 	
 		if isValidElement(self.m_Spectate, "player") then 
 			GUILabel:new(self.m_Width/2-36, self.m_Height/2+70, 72, 10, self.m_Spectate.name, self):setFont(VRPFont(20)):setAlignX("center")
 		end
 	end
 	self.m_PlayerBorder = self:createBorder(self.m_Width/2-36, self.m_Height/2+90, 72, 100, 2, Color.White, self)
-	self.m_PlayerValueShadow = GUILabel:new(self.m_Width/2+91, self.m_Height/2+51, 120, 36, "Wert: 0", self):setFont(VRPFont(28)):setAlignX("center"):setColor(Color.Black):setAlignY("center")
-	self.m_PlayerValue = GUILabel:new(self.m_Width/2+90, self.m_Height/2+50, 120, 36, "Wert: 0", self):setFont(VRPFont(28)):setAlignX("center"):setAlignY("center")
+	self.m_PlayerValueShadow = GUILabel:new(self.m_Width/2+91, self.m_Height/2+51, 120, 36, "Değer: 0", self):setFont(VRPFont(28)):setAlignX("center"):setColor(Color.Black):setAlignY("center")
+	self.m_PlayerValue = GUILabel:new(self.m_Width/2+90, self.m_Height/2+50, 120, 36, "Değer: 0", self):setFont(VRPFont(28)):setAlignX("center"):setAlignY("center")
 	self:createBorder(self.m_Width/2+92, self.m_Height/2+52, 120, 36, 2, Color.Black, self)
 	self:createBorder(self.m_Width/2+91, self.m_Height/2+51, 120, 36, 2, Color.White, self)
 
@@ -132,17 +132,17 @@ function BlackJack:setup()
 
 	self.m_ResultLabel = GUILabel:new(self.m_Width/2-300, self.m_Height/2-70, 600, 10, "", self):setFont(VRPFont(36)):setAlignX("center"):setVisible(false)
 
-	self.m_RestartButton = GUIButton:new(self.m_Width/2-300, 506-120, 160, 30, "Nochmal", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White):setEnabled(false):setVisible(false)
+	self.m_RestartButton = GUIButton:new(self.m_Width/2-300, 506-120, 160, 30, "Yeniden", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White):setEnabled(false):setVisible(false)
 	self.m_RestartButton.m_AnimatedBar:setColor(Color.Black)
 	if not self.m_Spectate then
 		self.m_RestartButton.onLeftClick = bind(self.restart, self)
 	end
 
-	self.m_EndButton = GUIButton:new(10, 20, 160, 30, "← Ende", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White)
+	self.m_EndButton = GUIButton:new(10, 20, 160, 30, "← Bitir", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White)
 	self.m_EndButton.m_AnimatedBar:setColor(Color.Black)
 	self.m_EndButton.onLeftClick = bind(self.cancel, self)
 
-	self.m_InfoButton = GUIButton:new(self.m_Width-170, 20, 160, 30, "Hilfe", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White)
+	self.m_InfoButton = GUIButton:new(self.m_Width-170, 20, 160, 30, "Yardım", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White)
 	self.m_InfoButton.m_AnimatedBar:setColor(Color.Black)
 	self.m_InfoButton.onLeftClick = bind(self.info, self)
 
@@ -158,9 +158,9 @@ function BlackJack:setup()
 		self.m_InsuranceButton.onLeftClick = bind(self.insurance, self)
 	end
 
-	self.m_InsuranceLabel = GUILabel:new(self.m_Width/2-300, 506-130, 160, 30, "Insurance-Wette aktiv!", self):setFont(VRPFont(20)):setAlignX("center"):setAlignY("center"):setVisible(false)
+	self.m_InsuranceLabel = GUILabel:new(self.m_Width/2-300, 506-130, 160, 30, "Sigorta bahsi açık!", self):setFont(VRPFont(20)):setAlignX("center"):setAlignY("center"):setVisible(false)
 
-	self.m_StandButton = GUIButton:new(self.m_Width-260, 506-60, 160, 30, "Stand", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White)
+	self.m_StandButton = GUIButton:new(self.m_Width-260, 506-60, 160, 30, "Dur", self):setAlternativeColor(Color.Clear):setBackgroundColor(Color.White)
 	self.m_StandButton.m_AnimatedBar:setColor(Color.Black)
 	if not self.m_Spectate then
 		self.m_StandButton.onLeftClick = bind(self.stand, self)
@@ -171,7 +171,7 @@ function BlackJack:setup()
 
 	--self.m_SpectatorBorder = self:createBorder(10, 60, 160, 110, 2, Color.White, self)
 	self.m_SpectatorGrid = 	GUIGridList:new(10, 60, 160, 109, self, Color.Clear, Color.White):setBackgroundColor(Color.Clear):setColor(Color.Clear)
-	self.m_SpectatorGrid:addColumn("Zuschauer 0", 1)
+	self.m_SpectatorGrid:addColumn("İzleyici 0", 1)
 end
 
 function BlackJack:putCardPlayer(card)
@@ -207,8 +207,8 @@ function BlackJack:Event_DrawCard(bet, dealerCards, playerCards, isInitial, play
 		self.m_CardTimers[setTimer(function() 
 			self:putCardDealer(dealerCards[1]) 
 			if not isInitial then
-				self.m_DealerValue:setText(("Wert: %s"):format(dealerValue))
-				self.m_DealerValueShadow:setText(("Wert: %s"):format(dealerValue))
+				self.m_DealerValue:setText(("Değer: %s"):format(dealerValue))
+				self.m_DealerValueShadow:setText(("Değer: %s"):format(dealerValue))
 			end
 		end, 500, 1)] = true
 		if isInitial then 
@@ -222,8 +222,8 @@ function BlackJack:Event_DrawCard(bet, dealerCards, playerCards, isInitial, play
 				if not self.m_Spectate then
 					self.m_StandButton:setVisible(true)
 				end
-				self.m_DealerValue:setText(("Wert: %s + ?"):format(tonumber(initialDealerCard)))
-				self.m_DealerValueShadow:setText(("Wert: %s + ?"):format(tonumber(initialDealerCard)))
+				self.m_DealerValue:setText(("Değer: %s + ?"):format(tonumber(initialDealerCard)))
+				self.m_DealerValueShadow:setText(("Değer: %s + ?"):format(tonumber(initialDealerCard)))
 			end, 750, 1)] = true
 		end
 	end
@@ -233,19 +233,19 @@ function BlackJack:Event_DrawCard(bet, dealerCards, playerCards, isInitial, play
 		if isInitial then 
 			self.m_CardTimers[setTimer(function() 
 				self:putCardPlayer(playerCards[2]) 
-				self.m_PlayerValue:setText(("Wert: %s"):format(playerValue))
-				self.m_PlayerValueShadow:setText(("Wert: %s"):format(playerValue))
+				self.m_PlayerValue:setText(("Değer: %s"):format(playerValue))
+				self.m_PlayerValueShadow:setText(("Değer: %s"):format(playerValue))
 			end, 250, 1)] = true
 		else 
 			if not self.m_Spectate then
 				self.m_HitButton:setVisible(true)
 				self.m_StandButton:setVisible(true)	
 			end
-			self.m_PlayerValue:setText(("Wert: %s"):format(playerValue))
-			self.m_PlayerValueShadow:setText(("Wert: %s"):format(playerValue))
+			self.m_PlayerValue:setText(("Değer: %s"):format(playerValue))
+			self.m_PlayerValueShadow:setText(("Değer: %s"):format(playerValue))
 
-			self.m_DealerValue:setText(("Wert: %s"):format(dealerValue))
-			self.m_DealerValueShadow:setText(("Wert: %s"):format(dealerValue))
+			self.m_DealerValue:setText(("Değer: %s"):format(dealerValue))
+			self.m_DealerValueShadow:setText(("Değer: %s"):format(dealerValue))
 		end
 		if playerValue == 21 then 
 			self.m_HitButton:setVisible(false)
@@ -258,8 +258,8 @@ function BlackJack:Event_DrawCard(bet, dealerCards, playerCards, isInitial, play
 	else 
 		self.m_BlockInput = false
 		self.m_CardTimers[setTimer(function() 
-			self.m_DealerValue:setText(("Wert: %s"):format(dealerValue)) 
-			self.m_DealerValueShadow:setText(("Wert: %s"):format(dealerValue))
+			self.m_DealerValue:setText(("Değer: %s"):format(dealerValue)) 
+			self.m_DealerValueShadow:setText(("Değer: %s"):format(dealerValue))
 		end, 500, 1)] = true
 		
 	end
@@ -279,7 +279,7 @@ function BlackJack:Event_UpdateSpectator(spectators)
 			end
 		end
 	end
-	self.m_SpectatorGrid:setColumnText(1, ("Zuschauer %s"):format(count))
+	self.m_SpectatorGrid:setColumnText(1, ("İzleyici %s"):format(count))
 end
 
 function BlackJack:Event_Notify(text, win, instant)
@@ -354,10 +354,10 @@ function BlackJack:Event_ResetCards()
 	self.m_Dealer = {}
 	self.m_Player = {}
 
-	self.m_PlayerValue:setText(("Wert: %s"):format(0))
-	self.m_PlayerValueShadow:setText(("Wert: %s"):format(0))
-	self.m_DealerValue:setText(("Wert: %s"):format(0))
-	self.m_DealerValueShadow:setText(("Wert: %s"):format(0))
+	self.m_PlayerValue:setText(("Değer: %s"):format(0))
+	self.m_PlayerValueShadow:setText(("Değer: %s"):format(0))
+	self.m_DealerValue:setText(("Değer: %s"):format(0))
+	self.m_DealerValueShadow:setText(("Değer: %s"):format(0))
 	self.m_BlockInput = false
 end
 
@@ -374,7 +374,7 @@ function BlackJack:onRender()
 		local x2, y2, z2 = getElementPosition(localPlayer) 
 		if getDistanceBetweenPoints3D(x, y, z, x2, y2, z2) > 5 then 
 			self:cancel()
-			ErrorBox:new(_"Du bist zu weit vom Black-Jack entfernt!")
+			ErrorBox:new(_"Blackjack masasından çok uzaktasın!")
 		end
 	end
 	if self.m_Shader and self.m_ScreenSource then

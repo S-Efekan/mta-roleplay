@@ -12,20 +12,20 @@ addRemoteEvents{"showPublicTransportTaxiGUI"}
 function PublicTransportTaxiGUI:constructor(driver, player)
 	GUIButtonMenu.constructor(self, "Toplu taşıma")
 	if driver then
-		self:addItem(_"Taxometer aktivieren", Color.Green,
+		self:addItem(_"Taksimetreyi aç", Color.Green,
 			function()
 				triggerServerEvent("publicTransportStartTaxi", localPlayer, player, true)
 				self:delete()
 			end
 		)
-		self:addItem(_("%s gratis transportieren", player.name),Color.Green ,
+		self:addItem(_("%s ücretsiz taşınsın", player.name),Color.Green ,
 			function()
 				triggerServerEvent("publicTransportStartTaxi", localPlayer, player)
 				self:delete()
 			end
 		)
 	else
-		self:addItem(_"Ziel auf Karte markieren", Color.Green,
+		self:addItem(_"Hedefi haritada işaretle", Color.Green,
 			function()
 				CustomF11Map:getSingleton():setCustomClickCallback(function(posX, posY)
 					triggerServerEvent("publicTransportSetTargetMap", localPlayer, posX, posY)
@@ -34,7 +34,7 @@ function PublicTransportTaxiGUI:constructor(driver, player)
 				self:delete()
 			end
 		)
-		self:addItem(_"Ziel dem Fahrer mitteilen", Color.Green,
+		self:addItem(_"Hedefi şoföre bildir", Color.Green,
 			function()
 				triggerServerEvent("publicTransportSetTargetTell", localPlayer)
 				self:delete()
