@@ -44,7 +44,7 @@ function GUISkribble:onCursorMove(_, _, x, y)
 	if not self.m_DrawingEnabled then return end
 
 	if getKeyState("mouse1") and self.m_Hover then
-		local cursorPosition = Vector2(x, y)
+		local cursorPosition = Vector2(CacheArea.fare(self, x, y))
 
 		if self.m_LastPosition then
 			local pos = Vector2(self:getPosition(true))

@@ -169,6 +169,7 @@ function GUIEdit:onCursorMove(_, _, absoluteX, absoluteY)
 		return
 	end
 
+	absoluteX, absoluteY = CacheArea.fare(self, absoluteX, absoluteY)
 	local posX, posY = self:getPosition(true) -- DxElement:getPosition is necessary as m_Absolute_ depends on the position of the cache area
 	local relativeX, relativeY = absoluteX - posX, absoluteY - posY
 	if relativeX < 0 then relativeX = 0 end

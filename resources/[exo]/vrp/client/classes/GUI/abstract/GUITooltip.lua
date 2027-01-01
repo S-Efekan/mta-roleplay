@@ -51,6 +51,11 @@ function GUITooltip:createTooltip()
 	local f = getVRPFont(VRPFont(20))
 	local x, y = self:getPosition(true)
 	local w, h = self:getSize()
+	local alan = self.m_CacheArea
+	if alan and alan.m_Olceklenir then
+		local s, ax, ay = alan:ekranYeri()
+		x, y, w, h = ax + (x - alan.m_AbsoluteX) * s, ay + (y - alan.m_AbsoluteY) * s, w * s, h * s
+	end
 	local textW = fontWidth(self.m_TooltipText, f, 1) + 10 -- 30 is the margin
 	local textH = self.m_TooltipMultiline and (string.count(self.m_TooltipText, "\n")+1)*dxGetFontHeight(1, getVRPFont(VRPFont(20))) or 20
 

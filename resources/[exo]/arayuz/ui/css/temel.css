@@ -118,6 +118,15 @@
 #arayuz .al.sec>span:first-child{color:var(--secsoluk)}
 #arayuz .al .ok{color:var(--secsoluk);width:1.4rem;height:1.4rem}
 #arayuz .al:not(.sec) .ok{visibility:hidden}
+/* Sürgülü ayar: eksi, doluluk, artı, yüzde */
+#arayuz .srg button{display:grid;place-items:center;width:4rem;height:4rem;border-radius:.5rem;background:var(--z3);font-size:2.6rem;line-height:1}
+#arayuz .srg button:hover{background:#3a4047}
+#arayuz .srg.sec button{background:#cfd2d0}
+#arayuz .srg .son{opacity:.35}
+.srg i{position:relative;width:18rem;height:.8rem;border-radius:.4rem;background:var(--z3);overflow:hidden}
+.srg.sec i{background:#cfd2d0}
+.srg i::before{content:"";position:absolute;inset:0;transform-origin:0 0;transform:scaleX(var(--v));background:var(--sari)}
+.srg b{min-width:6.4rem}
 .imlec{display:inline-block;width:.2rem;height:2.4rem;background:currentColor;margin-left:.2rem;animation:im 1s steps(2,jump-none) infinite}
 @keyframes im{to{opacity:0}}
 

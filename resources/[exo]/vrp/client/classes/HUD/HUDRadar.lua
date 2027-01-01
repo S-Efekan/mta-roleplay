@@ -14,6 +14,7 @@ function HUDRadar:constructor()
 	local rem = math.min(screenWidth/192, screenHeight/108)
 	self.m_Width, self.m_Height = 44*rem, 25*rem
 	self.m_PosX, self.m_PosY = 2.4*rem, screenHeight - self.m_Height - 2.4*rem
+	if HUDRadar.Olcek then self:setOlcek(HUDRadar.Olcek) end
 	self.m_RenderTargetAll = dxCreateRenderTarget(screenWidth, screenHeight, true)
 	self.m_Diagonal = math.sqrt(self.m_Width^2+self.m_Height^2)
 	self.m_DesignSet = tonumber(core:getConfig():get("HUD", "RadarDesign")) or RadarDesign.Monochrome
@@ -521,6 +522,13 @@ function HUDRadar:getPosition()
 	else -- position of radar
 		return self.m_PosX, self.m_PosY
 	end
+end
+
+-- Küçük haritanın arayuz sayfasındaki ölçüsü değişince üstüne dizilen mesaj kutuları da yerini bulur
+function HUDRadar:setOlcek(olcek)
+	local rem = math.min(screenWidth/192, screenHeight/108) * olcek
+	self.m_Width, self.m_Height = 44*rem, 25*rem
+	self.m_PosX, self.m_PosY = 2.4*rem, screenHeight - self.m_Height - 2.4*rem
 end
 
 function HUDRadar:getWidth()

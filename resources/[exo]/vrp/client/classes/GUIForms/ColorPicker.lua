@@ -169,6 +169,7 @@ function ColorPicker:onCursorMove()
 	if not relCursorX then return end
 
 	local cursorX, cursorY = screenWidth*relCursorX, screenHeight*relCursorY
+	cursorX, cursorY = CacheArea.fare(self.m_Window, cursorX, cursorY)
 	local windowX, windowY = self.m_Window:getPosition(true)
 
 	if self.m_HueMouseDown then

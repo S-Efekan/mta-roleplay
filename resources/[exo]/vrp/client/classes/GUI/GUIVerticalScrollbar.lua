@@ -38,6 +38,7 @@ function GUIVerticalScrollbar:Event_onClientCursorMove(_, _, cursorX, cursorY)
 		return
 	end
 
+	cursorX, cursorY = CacheArea.fare(self, cursorX, cursorY)
 	local absoluteX, absoluteY = self:getPosition(true)
 	local scrollerY = absoluteY + self.m_ScrollPosition * (self.m_Height - self.m_ScrollerSize)
 

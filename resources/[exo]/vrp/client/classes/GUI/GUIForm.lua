@@ -11,6 +11,7 @@ GUIForm.BlurCounter = 0
 
 function GUIForm:constructor(posX, posY, width, height, incrementCursorCounter, postGUI, rangeElement, rangeToClose)
 	CacheArea.constructor(self, posX or 0, posY or 0, width or screenWidth, height or screenHeight, true, true, postGUI)
+	self.m_Olceklenir = true
 	self.m_KeyBinds = {}
 	if incrementCursorCounter ~= false then
 		Cursor:show()

@@ -28,6 +28,16 @@ local function tip(ad, rem)
 	return yaziTipi[ad]
 end
 
+-- Oyuncu arayüzü büyütünce sayfa yeni rem'i bildirir: yazılar ve listenin eni ona uyar
+function sehirOlcek(rem)
+	if not tonumber(rem) or math.abs(rem - R) < 0.01 then return end
+	R = rem
+	for _, f in pairs(yaziTipi) do if isElement(f) then destroyElement(f) end end
+	yaziTipi = {}
+	ustteki = nil
+	if S then sol = S.secim and 0 or 48 * R end
+end
+
 -- ---- Görünüm ----
 local function orta() return (W + sol) / 2 end
 local function ex(x) return orta() + (x - X) * Z end

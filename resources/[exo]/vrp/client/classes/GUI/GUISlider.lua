@@ -92,7 +92,7 @@ end
 
 function GUISlider:Event_onClientCursorMove(_, _, cursorX, cursorY)
 	if isCursorShowing() then
-		self:internalCheckForNewValue(cursorX, cursorY)
+		self:internalCheckForNewValue(CacheArea.fare(self, cursorX, cursorY))
 
         if not getKeyState("mouse1") then
 			removeEventHandler("onClientCursorMove", root, self.m_CursorMoveHandler)

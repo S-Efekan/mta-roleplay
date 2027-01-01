@@ -39,6 +39,7 @@ end
 
 function GUIHorizontalScrollbar:Event_onClientCursorMove(_, _, cursorX, cursorY)
 	if isCursorShowing() then
+		cursorX, cursorY = CacheArea.fare(self, cursorX, cursorY)
 		local currentX = self.m_ScrollPosition * self.m_Width
 		local cursorOffX = cursorX - self.m_AbsoluteX
 		local diff = cursorOffX - currentX

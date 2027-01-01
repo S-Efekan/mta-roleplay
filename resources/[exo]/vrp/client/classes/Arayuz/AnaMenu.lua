@@ -98,6 +98,7 @@ function AnaMenu.dinle(eylem, veri)
 		AnaMenu.tazele(veri.sayfa)
 	elseif eylem == "ayar" then
 		core:set("Arayuz", "ayarlar", toJSON(veri, true))
+		AnaMenu.olcek(veri)
 	elseif eylem == "eylem" then
 		if veri.sayfa == "ayarlar" then return AnaMenu.ayar(veri.is, veri.deger) end
 		if veri.is == "secildi" or veri.is == "sekme" then return end
@@ -442,10 +443,18 @@ function AnaMenu.ayar(is, deger)
 	end
 end
 
+addCommandHandler("ayarlar", function() AnaMenu.ac("ayarlar") end)
+
+-- Büyüklük ayarı eXo'nun kendi pencerelerine ve mesaj kutularına da uygulanır
+function AnaMenu.olcek(v)
+	local genel, gosterge = (tonumber(v.genel) or 100) / 100, (tonumber(v.olcek) or 100) / 100
+	CacheArea.Olcek = math.max(0.7, math.min(1.3, genel))
+	if HUDRadar:isInstantiated() then HUDRadar:getSingleton():setOlcek(genel * gosterge) else HUDRadar.Olcek = genel * gosterge end
+end
 -- Kayıtlı görünüş ayarları açılışta sayfaya verilir
 addEventHandler("onClientResourceStart", root, function(kaynak)
 	if kaynak ~= resource and getResourceName(kaynak) ~= "arayuz" then return end
 	local kayit = core and core:get("Arayuz", "ayarlar", "")
 	local ayarlar = kayit and kayit ~= "" and fromJSON(kayit)
-	if ayarlar then Arayuz.cagir("ayarla", ayarlar) end
+	if ayarlar then Arayuz.cagir("ayarla", ayarlar) AnaMenu.olcek(ayarlar) end
 end)

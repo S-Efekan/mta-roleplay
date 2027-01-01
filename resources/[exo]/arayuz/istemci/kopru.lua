@@ -119,7 +119,7 @@ local ic = {
 		calismaAyari()
 	end,
 	yazi = function(v) yaziAyari(v.acik) end,
-	radar = function(v) haritaKutu(v) end,
+	radar = function(v) haritaKutu(v) sehirOlcek(v.rem) end,
 	sehir = function(v) sehirEylem(v) end,
 	tuslar = function(v)
 		durum.tuslar = {}

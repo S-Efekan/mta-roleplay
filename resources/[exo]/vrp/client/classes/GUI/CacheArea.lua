@@ -25,6 +25,23 @@ function CacheArea:destructor()
 	GUIRenderer.removeFromDrawList(self)
 end
 
+-- Oyuncunun seçtiği arayüz büyüklüğü (F1 > Ayarlar). Pencere kendi boyunda çizilir, ekrana bu oranla basılır;
+-- içindeki öğeler bundan habersizdir, fare yeri CacheArea.fare ile pencerenin kendi ölçüsüne çevrilir.
+CacheArea.Olcek = 1
+function CacheArea:ekranYeri()
+	local x, y, w, h, s = self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, CacheArea.Olcek
+	if s == 1 or not self.m_Olceklenir or not self.m_CachingEnabled or w >= screenWidth * 0.95 or h >= screenHeight * 0.95 then return 1, x, y end
+	if s > 1 then s = math.max(1, math.min(s, screenWidth * 0.97 / w, screenHeight * 0.97 / h)) end
+	-- Kenara yakın pencere kenarında, ortadaki ortada kalır
+	return s, x * (screenWidth - w * s) / (screenWidth - w), y * (screenHeight - h * s) / (screenHeight - h)
+end
+function CacheArea.fare(oge, x, y)
+	local alan = oge.m_CacheArea
+	if not alan or not alan.m_Olceklenir then return x, y end
+	local s, ax, ay = alan:ekranYeri()
+	return alan.m_AbsoluteX + (x - ax) / s, alan.m_AbsoluteY + (y - ay) / s
+end
+
 function CacheArea:updateArea()
 	self.m_ChangedSinceLastFrame = true
 
@@ -83,7 +100,8 @@ function CacheArea:drawCached(skipPostGUI)
 	end
 	-- Render! :>
 	dxSetBlendMode(self.m_BlendMode or "add")
-	dxDrawImage(self.m_AbsoluteX, self.m_AbsoluteY, self.m_Width, self.m_Height, self.m_RenderTarget, 0, 0, 0, tocolor(255, 255, 255, self.m_Alpha), postGUI)
+	local s, x, y = self:ekranYeri()
+	dxDrawImage(x, y, self.m_Width * s, self.m_Height * s, self.m_RenderTarget, 0, 0, 0, tocolor(255, 255, 255, self.m_Alpha), postGUI)
 	dxSetBlendMode("blend")
 
 	return true

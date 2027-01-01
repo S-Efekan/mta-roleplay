@@ -275,6 +275,7 @@ function DxElement:isCursorWithinBox(left, top, right, bottom)
 	end
 
 	local cursorX, cursorY = relCursorX * screenWidth, relCursorY * screenHeight
+	cursorX, cursorY = CacheArea.fare(self, cursorX, cursorY)
 	local absoluteX, absoluteY = self:getPosition(true)
 
 	return cursorX >= absoluteX + left and cursorY >= absoluteY + top and cursorX < absoluteX + right and cursorY < absoluteY + bottom

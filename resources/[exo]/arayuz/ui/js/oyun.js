@@ -4,7 +4,7 @@
   const A = Arayuz, IZIN = ['ac', 'kapat', 'guncelle', 'gosterge', 'gostergeGizle', 'sohbet', 'fis', 'tus', 'yaz', 'bildirim', 'ayarla'];
   A.kur(document.getElementById('arayuz')); A.klavye();
   /* Küçük haritanın ekrandaki yeri: çerçeve sayfada (css .g-radar), içini istemci/harita.lua çizer */
-  A.radarBildir = () => { const g = document.getElementById('gosterge'), r = parseFloat(document.documentElement.style.fontSize) * (parseFloat(getComputedStyle(g).getPropertyValue('--og')) || 1); A.gonder('arayuz', 'radar', { x: 2.4 * r, y: innerHeight - 27.4 * r, w: 44 * r, h: 25 * r, r: r }); };
+  A.radarBildir = () => { const g = document.getElementById('gosterge'), r = parseFloat(document.documentElement.style.fontSize) * (parseFloat(getComputedStyle(g).getPropertyValue('--og')) || 1); A.gonder('arayuz', 'radar', { x: 2.4 * r, y: innerHeight - 27.4 * r, w: 44 * r, h: 25 * r, r: r, rem: parseFloat(document.documentElement.style.fontSize) }); };
   const boyut = () => { A.olcek(innerWidth, innerHeight); A.radarBildir(); }; addEventListener('resize', boyut); boyut();
   A.gosterge({ ipucu: [] }); A.gostergeGizle(true);
   window.Kopru = function (ad, veri) {

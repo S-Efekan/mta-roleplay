@@ -144,6 +144,7 @@ end
 function GUIWebView:onCursorMove(relX, relY, absX, absY)
     if not self.m_ControlsEnabled then return end
     if isCursorShowing() then
+		absX, absY = CacheArea.fare(self, absX, absY)
 		local guiX, guiY = self:getPosition(true)
 		self.m_Browser:injectMouseMove(absX - guiX, absY - guiY)
 	end

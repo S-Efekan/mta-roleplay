@@ -147,6 +147,7 @@ Sabitler `shared/constants/underworld.lua`, kod `server/classes/Underworld` ve `
 | Durak taksisi gerçekten gelir (`DurakTaksisi`, `TaksiYolu`) | Eski hâli ekranı karartıp ışınlıyordu, 600 metreden yakına hiç gitmiyordu. Araç yol ağında yürür, F ile binilir, boşluk yolu geçer; en kısa mesafe 150 m |
 | Yeni oyuncu turu F6 ya da `/turubitir` ile bitirilir, adım geçilebilir | Başlayan turdan çıkış yoktu. Geçilen adım ödül vermez; F1 > Ayarlar'dan sürdürülür |
 | eXo adı ve logoları oyuncunun gördüğü her yerden çıktı (yazılar, resimler, kaplamalar, veritabanı kayıtları) | Efekan'ın isteği. Dönen logo toplama işi (`Collectables`) bütünüyle silindi. Lisans, kaynak dosyalarındaki telif satırları ve iç isimler durur |
+| F1 > Ayarlar'da (ya da `/ayarlar`) arayüz büyüklüğü %70-%130 | Bütün sayfalar, gösterge, haritalar ve eXo pencereleri birlikte büyür (`A.olcek`, `CacheArea.Olcek`). Sığmayan ekran kendiliğinden küçülür |
 | Çeviri tablosu metnin parçalarına da bakar (`Turkce.lua`) | "Etiket: değer", numaralı ve çok satırlı metinler Almanca kalıyordu |
 
 Komutlar: `/cete`, `/kimliksat isim fiyat`; yönetici için `/yeralti acik|kapali|oto` ve `/sandikdusur`.

@@ -167,6 +167,7 @@ function GUIElement:updateInput()
 	if relCursorX then
 		local cursorX, cursorY = relCursorX * screenWidth, relCursorY * screenHeight
 
+		cursorX, cursorY = CacheArea.fare(self, cursorX, cursorY)
 		self:performChecks(getKeyState("mouse1"), getKeyState("mouse2"), cursorX, cursorY)
 	end
 end

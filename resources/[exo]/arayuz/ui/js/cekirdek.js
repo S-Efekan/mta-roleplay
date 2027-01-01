@@ -68,10 +68,11 @@
     y.append(d); while (y.children.length > 3) y.firstChild.remove(); setTimeout(() => d.remove(), Math.max(5000, m.length * 75));
   };
   /* Kişisel ayarlar: F1 menüsünden değişir, istemci saklar */
-  A.ayarlar = { olcek: 100, sohbet: 100, sayi: false, levha: true, hareket: true, desen: false };
+  /* genel: bütün arayüz, olcek: yalnız gösterge ve küçük harita (genelin üstüne biner) */
+  A.ayarlar = { genel: 100, olcek: 100, sohbet: 100, sayi: false, levha: true, hareket: true, desen: false };
   A.ayarla = function (v) {
     Object.assign(A.ayarlar, v); const a = A.ayarlar, k = document.documentElement;
-    k.style.setProperty('--og', a.olcek / 100); k.style.setProperty('--os', a.sohbet / 100);
+    sig = 1; A.olcek(); sigdir();
     k.classList.toggle('az-hareket', !a.hareket); k.classList.toggle('sayili', !!a.sayi); k.classList.toggle('desenli', !!a.desen);
     if (A.radarBildir) A.radarBildir();
   };
@@ -84,6 +85,7 @@
     const yeni = !!A.acik && A.kimlik() === (t.kimlik && veri && veri.ad || ad), ayni = yeni && A.acik === ad;
     if (A.acik) A.kapat(true, yeni ? 'yeni' : 'devam');
     A.acik = ad;
+    if (!ayni && sig !== 1) { sig = 1; A.olcek(); }
     if (t.ac) t.ac(veri || {}, ayni);
     const yer = typeof t.yer === 'function' ? t.yer() : t.yer || 'masa';
     govde.innerHTML = '<section class="ekran ' + yer + ' e-' + ad + (ayni ? '' : ' ilk') + '"></section>';
@@ -100,7 +102,7 @@
   A.kapat = function (sessiz, neden) {
     if (!A.acik) return;
     const ad = A.acik, t = A.ekranlar[ad], kim = A.kimlik();
-    A.acik = null; tut = null;
+    A.acik = null; tut = null; if (sig !== 1) { sig = 1; A.olcek(); }
     if (t.kapan) t.kapan();
     govde.innerHTML = ''; serit.innerHTML = '';
     document.documentElement.classList.remove('masada', 'tamda', 'elde', 'sagda', 'insada');
@@ -119,6 +121,7 @@
     const g = s.querySelector('[data-gor]'); if (g) g.scrollIntoView({ block: 'nearest' });
     A.seritCiz(t.tuslar ? t.tuslar() : [], t.ekTus && t.ekTus());
     if (t.ciz2) t.ciz2(s);
+    sigdir();
     yaziAyar();
   };
   A.govde = () => govde.firstChild;
@@ -177,5 +180,19 @@
     });
     addEventListener('keyup', ev => A.tus(ev.key, false));
   };
-  A.olcek = (w, h) => { document.documentElement.style.fontSize = Math.min(w / 192, h / 108) + 'px'; };
+  /* 1 rem = ekranın 1/192'si x oyuncunun seçtiği büyüklük. Büyütünce sığmayan ekran, açık kaldığı sürece sığacak kadar küçültülür (sig);
+     gösterge ve sohbet bundan etkilenmesin diye --og ve --os aynı oranda geri büyür. */
+  let en = 1920, boy = 1080, sig = 1;
+  A.olcek = (w, h) => {
+    if (w) { en = w; boy = h; }
+    const k = document.documentElement.style, a = A.ayarlar;
+    k.fontSize = Math.min(en / 192, boy / 108) * a.genel / 100 * sig + 'px'; k.setProperty('--og', a.olcek / 100 / sig); k.setProperty('--os', a.sohbet / 100 / sig);
+  };
+  function sigdir() {
+    const t = A.ekranlar[A.acik], s = govde && govde.firstChild; if (!t || !s || A.ayarlar.genel <= 100) return;
+    const rem = parseFloat(document.documentElement.style.fontSize), p = s.classList, el = p.contains('el'); let z = 1;
+    if (p.contains('masa') || p.contains('oyna') || el) [...s.children].forEach(x => { z = Math.min(z, (boy - (el ? 2 : p.contains('masa') ? 9 : 11.6) * rem) / x.offsetHeight, (en - 4 * rem) / x.offsetWidth); });
+    const sr = serit.offsetWidth; if (sr) z = Math.min(z, (en - 4 * rem) / sr);
+    if (z < .995) { sig *= Math.max(z, 100 / A.ayarlar.genel / sig); A.olcek(); }
+  }
 })();
