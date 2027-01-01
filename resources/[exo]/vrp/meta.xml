@@ -3659,7 +3659,6 @@
 	<file src="files/shader/pedWall.fx"/>
 
 	<!-- Fonts -->
-	<file src="files/fonts/gtafont.ttf"/><!-- do not replace the file tag -->
 	<file src="files/fonts/Barlow.ttf"/>
 	<file src="files/fonts/Barlow-LICENSE.txt"/>
 	<file src="files/fonts/Barlow-Bold.ttf"/>
@@ -3670,17 +3669,19 @@
 	<file src="files/fonts/FontAwesome5.ttf"/><!-- do not replace the file tag -->
 	<file src="files/fonts/FontAwesome6.otf"/><!-- do not replace the file tag -->
 	<file src="files/fonts/FontAwesome6.1.0.otf"/><!-- do not replace the file tag -->
-	<file src="files/fonts/Chapaza.ttf" /><!-- do not replace the file tag -->
 	<file src="files/fonts/Ghetto.ttf"/>
 	<file src="files/fonts/Gasalt.ttf"/>
 	<file src="files/fonts/Gasalt_Black.ttf"/>
 	<file src="files/fonts/JosefinSans-Thin.ttf"/>
 	<file src="files/fonts/JosefinSans-Regular.ttf"/>
-	<file src="files/fonts/digital-7.ttf"/>
+	<file src="files/fonts/Oxanium.ttf"/>
+	<file src="files/fonts/Oxanium-LICENSE.txt"/>
 	<file src="files/fonts/bit_font.ttf"/>
-	<file src="files/fonts/rage.ttf"/>
+	<file src="files/fonts/KaushanScript.ttf"/>
+	<file src="files/fonts/KaushanScript-LICENSE.txt"/>
 	<file src="files/fonts/fuelstation.ttf"/>
-	<file src="files/fonts/gobold-light.ttf"/>
+	<file src="files/fonts/BebasNeue.ttf"/>
+	<file src="files/fonts/BebasNeue-LICENSE.txt"/>
 	<file src="files/fonts/vanadine-bold.ttf"/>
 	<file src="files/fonts/JennaSue.ttf" />
 

@@ -45,6 +45,7 @@ http://freesound.org/people/kwahmah_02/sounds/319041/ -- door bell sound
 
 Fonts:
 http://www.dafont.com/mostwasted.font
+Barlow, Bebas Neue, Kaushan Script, Overpass, Oxanium - SIL Open Font License 1.1, https://fonts.google.com
 Font Awesome by Dave Gandy - http://fontawesome.io
 
 Javascript Libs:

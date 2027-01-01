@@ -13,21 +13,21 @@ Fonts = {
 	FontAwesome = "files/fonts/FontAwesome6.1.0.otf",				-- Icons
 	EkMukta = "files/fonts/EkMukta.ttf",							-- Main font
 	EkMukta_Bold = "files/fonts/EkMukta-Bold.ttf",					-- Toast messages
-	Digital = "files/fonts/digital-7.ttf",							-- Speedo
+	Digital = "files/fonts/Oxanium.ttf",								-- Speedo
 	JennaSue = "files/fonts/JennaSue.ttf",							-- Handwritten date for FishSpeciesGUI
 	Gasalt = "files/fonts/Gasalt.ttf",								-- Achievements
 	BitBold = "files/fonts/BitBold.ttf",							-- EasterEggArcade
 	JosefinSansThin = "files/fonts/JosefinSans-Thin.ttf",			-- Minigame: GoJump / 2Cars
 	JosefinSansRegular = "files/fonts/JosefinSans-Regular.ttf",		-- Minigame: SideSwipe
 	VanadineBold = "files/fonts/vanadine-bold.ttf",					-- Minigame: 2Cars
-	Gobold = "files/fonts/gobold-light.ttf",						-- Minigame: 2Cars
+	Gobold = "files/fonts/BebasNeue.ttf",							-- Minigame: 2Cars
 	Mario256 = "files/fonts/SuperMario256.ttf",						-- WareGame
 	Ghetto = "files/fonts/Ghetto.ttf",								-- GangArea, SprayWall
-	Rage = "files/fonts/rage.ttf",									-- Vehicle radio
+	Rage = "files/fonts/KaushanScript.ttf",							-- Vehicle radio
 }
 
 -- MTA yazıyı satır yüksekliğine göre büyütür. Barlow'un satırı EkMukta'dan kısa olduğu için aynı sayı daha iri harf verir.
-local OLCEK = {[Fonts.Barlow] = 0.77, [Fonts.Barlow_Bold] = 0.77, [Fonts.Baslik] = 0.8}
+local OLCEK = {[Fonts.Barlow] = 0.77, [Fonts.Barlow_Bold] = 0.77, [Fonts.Baslik] = 0.8, [Fonts.Digital] = 1.1, [Fonts.Gobold] = 1.3, [Fonts.Rage] = 0.9}
 
 -- This rescales our font to look good on a certain pixel height
 function VRPFont(height, font, bold)

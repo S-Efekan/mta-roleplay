@@ -13,7 +13,7 @@ function TCars:constructor()
 
 	self.font_JosefinSans13 = VRPFont(21, Fonts.JosefinSansThin) -- dxCreateFont("files/fonts/JosefinSans-Thin.ttf", 13)
 	self.font_Vanadine36 = VRPFont(58, Fonts.VanadineBold) --dxCreateFont("files/fonts/vanadine-bold.ttf", 36)
-	self.font_Gobold16 = VRPFont(26, Fonts.Gobold) -- dxCreateFont("files/fonts/gobold-light.ttf", 16)
+	self.font_Gobold16 = VRPFont(26, Fonts.Gobold)
 
 	self.m_Width, self.m_Height = 400, 600
 	self.m_RenderTarget = DxRenderTarget(self.m_Width, self.m_Height, false)
